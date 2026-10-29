@@ -1,0 +1,19 @@
+{
+  // The static site from `npm run build:cf` (out/), served by Workers static assets. No Worker script.
+  // Deployed by CI (../.github/workflows/deploy.yml): main -> <name>.devmonks.workers.dev (+ custom domain),
+  // dev -> <name>-dev.devmonks.workers.dev
+  // `name` must start with "dm-" and be unique in this repo; see ../CLAUDE.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm-heatline",
+  "compatibility_date": "2026-10-28",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "env": {
+    // The dev branch preview: dm-heatline-dev.devmonks.workers.dev. Inherits the settings above, but not
+    // bindings or routes: declare dev's own databases/buckets here, and never a custom domain.
+    "dev": {}
+  }
+}

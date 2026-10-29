@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Heatline design tokens.
+  Dark only: this is a control-room product and thermal imagery reads best on dark.
+  One accent (heat). Warn and ok are status colours, used only for state.
+*/
+@theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-subtle: var(--subtle);
+  --color-heat: var(--heat);
+  --color-heat-foreground: var(--heat-foreground);
+  --color-heat-wash: var(--heat-wash);
+  --color-warn: var(--warn);
+  --color-warn-foreground: var(--warn-foreground);
+  --color-ok: var(--ok);
+  --color-paper: var(--paper);
+
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2);
+
+  --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Sprint brief: a printed engineering document, light. */
+  --font-display: "Archivo Variable", ui-sans-serif, sans-serif;
+  --font-plex: "IBM Plex Mono", ui-monospace, monospace;
+  --color-b-paper: var(--b-paper);
+  --color-b-paper-2: var(--b-paper-2);
+  --color-b-ink: var(--b-ink);
+  --color-b-ink-2: var(--b-ink-2);
+  --color-b-ink-3: var(--b-ink-3);
+  --color-b-rule: var(--b-rule);
+  --color-b-heat: var(--b-heat);
+  --color-b-hot: var(--b-hot);
+  --color-b-cool: var(--b-cool);
+}
+
+/*
+  Console theme, "Daylight ops". Grey when healthy, colour only when something is wrong.
+  Orange is reserved for the one decision (Approve) and the selected item.
+*/
+@theme {
+  --color-day-ground: #e9ecef;
+  --color-day-panel: #f6f7f9;
+  --color-day-ink: #13202e;
+  --color-day-ink-2: #3d4b59;
+  --color-day-muted: #5b6b7c;
+  --color-day-line: #e3e7eb;
+  --color-day-line-2: #d5dbe1;
+  --color-day-rail: #121a24;
+  --color-day-rail-2: #1f2a37;
+  --color-day-rail-icon: #c8d1db;
+  --color-day-approve: #c2480a;
+  --color-day-mark: #f06a1d;
+  --color-day-peach: #fff4ec;
+  --color-day-crit: #b42318;
+  --color-day-crit-wash: #fbe4e1;
+  --color-day-amber: #b26a00;
+  --color-day-amber-ink: #8a560a;
+  --color-day-ok: #1e6b52;
+  --color-day-ok-wash: #e8f4ee;
+  --color-day-ok-ink: #154d3b;
+  --font-day: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root,
+.dark {
+  --background: oklch(15.5% 0.012 260);
+  --foreground: oklch(95.5% 0.006 85);
+  --card: oklch(18.5% 0.013 260);
+  --card-foreground: oklch(95.5% 0.006 85);
+  --popover: oklch(20% 0.014 260);
+  --popover-foreground: oklch(95.5% 0.006 85);
+  --surface-2: oklch(18.5% 0.013 260);
+  --surface-3: oklch(22% 0.015 260);
+
+  --primary: oklch(72% 0.18 50);
+  --primary-foreground: oklch(22% 0.05 50);
+  --secondary: oklch(22% 0.015 260);
+  --secondary-foreground: oklch(95.5% 0.006 85);
+  --muted: oklch(22% 0.015 260);
+  --muted-foreground: oklch(76% 0.012 260);
+  --subtle: oklch(60% 0.014 260);
+  --accent: oklch(24% 0.015 260);
+  --accent-foreground: oklch(95.5% 0.006 85);
+  --destructive: oklch(68% 0.19 25);
+
+  --border: oklch(28% 0.015 260);
+  --input: oklch(34% 0.016 260);
+  --ring: oklch(72% 0.18 50);
+
+  --heat: oklch(72% 0.18 50);
+  --heat-foreground: oklch(22% 0.05 50);
+  --heat-wash: oklch(72% 0.18 50 / 0.12);
+  --warn: oklch(82% 0.14 85);
+  --warn-foreground: oklch(25% 0.05 85);
+  --ok: oklch(74% 0.1 165);
+  --paper: oklch(97% 0.05 95);
+
+  --radius: 0.125rem;
+  color-scheme: dark;
+}
+
+.day {
+  --background: #e9ecef;
+  --foreground: #13202e;
+  --card: #ffffff;
+  --card-foreground: #13202e;
+  --popover: #ffffff;
+  --popover-foreground: #13202e;
+  --primary: #c2480a;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f7f9;
+  --secondary-foreground: #13202e;
+  --muted: #f6f7f9;
+  --muted-foreground: #5b6b7c;
+  --accent: #f6f7f9;
+  --accent-foreground: #13202e;
+  --destructive: #b42318;
+  --border: #e3e7eb;
+  --input: #d5dbe1;
+  --ring: #c2480a;
+  --radius: 0.75rem;
+  color-scheme: light;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-day);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.brief {
+  --b-paper: oklch(96.6% 0.004 250);
+  --b-paper-2: oklch(92.5% 0.006 250);
+  --b-ink: oklch(19% 0.02 262);
+  --b-ink-2: oklch(40% 0.02 262);
+  --b-ink-3: oklch(56% 0.016 262);
+  --b-rule: oklch(83% 0.008 260);
+  --b-heat: oklch(60% 0.21 35);
+  --b-hot: oklch(82% 0.16 80);
+  --b-cool: oklch(33% 0.14 305);
+  color-scheme: light;
+  background: var(--b-paper);
+  color: var(--b-ink);
+  font-family: var(--font-display);
+  font-stretch: 100%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  .font-mono, .tabular {
+    font-feature-settings: "tnum";
+  }
+}
+
+/* ---------- thermal look (pairs with <ThermalFilters />) ---------- */
+@layer components {
+  .th-bright { filter: url(#th-bright); }
+  .th-dark { filter: url(#th-dark); }
+
+  .hotspot {
+    position: absolute;
+    translate: -50% -50%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background: radial-gradient(circle,
+      oklch(99% 0.06 100) 0 7%,
+      oklch(90% 0.16 95) 16%,
+      oklch(75% 0.18 60) 30%,
+      oklch(55% 0.2 25 / 0.7) 46%,
+      oklch(40% 0.15 330 / 0.25) 60%,
+      transparent 70%);
+    animation: hotspot-breathe 3.2s ease-in-out infinite;
+  }
+
+  .detect-box {
+    position: absolute;
+    translate: -50% -50%;
+    border: 1.5px solid var(--paper);
+  }
+  .detect-box::before,
+  .detect-box::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 3px solid var(--paper);
+  }
+  .detect-box::before { left: -5px; top: -5px; border-right: 0; border-bottom: 0; }
+  .detect-box::after { right: -5px; bottom: -5px; border-left: 0; border-top: 0; }
+  .detect-box.dashed { border-style: dashed; }
+
+  .thermal-ramp {
+    background: linear-gradient(to right, rgb(0 0 4), rgb(85 15 109), rgb(186 54 85), rgb(249 140 10), rgb(252 255 164));
+  }
+}
+
+@keyframes hotspot-breathe {
+  50% { scale: 1.06; opacity: 0.9; }
+}
+
+@keyframes ping-ring {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
