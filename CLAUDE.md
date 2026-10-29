@@ -16,6 +16,10 @@ Two branches deploy, each to its own Worker:
 
 Work lands on `dev`, gets checked on the preview, then is merged into `main`. Other branches don't deploy.
 
+Both URLs appear on their own: nothing is set up in Cloudflare. The first push of a new folder to `dev` creates
+`<name>-dev`, and the first merge into `main` creates `<name>`. Each Actions run lists the URLs it deployed in
+its summary (Actions → the run → Summary).
+
 `.github/workflows/deploy.yml` runs on every push to either branch:
 
 1. It checks every `wrangler.jsonc` in the repo for the naming rule (see "The project contract") and stops the
@@ -66,6 +70,9 @@ Pick the shape first:
   need a server at request time (route handlers reading the request, `next/image` optimization, middleware)
   won't build. If the site needs a small API (forms, a database), add `main` pointing at a Worker script that
   handles `/api/*`, and `run_worker_first: ["/api/*"]` under `assets`.
+  Redirects go in `public/_redirects` (e.g. `/  /app/  302`), which Cloudflare applies before serving any page.
+  Don't redirect from a page with `router.replace` in an effect: it worked locally and left a blank page on
+  Cloudflare (`heatline/`). `next dev` ignores `_redirects`, so keep the page too if you need it in development.
 - **Server-rendered Next.js** (SSR, server actions, middleware). Scaffold with
   `npm create cloudflare@latest -- <folder> --framework=next` from the repo root, which sets up whatever adapter
   Cloudflare currently recommends. Then make `build:cf` run that adapter's build step only (for OpenNext,
