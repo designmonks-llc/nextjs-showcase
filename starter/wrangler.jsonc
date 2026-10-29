@@ -1,0 +1,13 @@
+{
+  // The static site from `npm run build:cf` (out/), served by Workers static assets. No Worker script.
+  // Deployed by CI on every push to main (../.github/workflows/deploy.yml) -> <name>.devmonks.workers.dev
+  // `name` must start with "dm-" and be unique in this repo; see ../CLAUDE.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm-starter",
+  "compatibility_date": "2026-10-28",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
