@@ -1,0 +1,2 @@
+# served by Cloudflare before any page; `next dev` ignores it and uses src/app/page.tsx
+/  /app/  302
