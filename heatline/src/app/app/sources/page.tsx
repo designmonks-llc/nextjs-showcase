@@ -1,5 +1,5 @@
-import { ComingSoon } from "@/console/ComingSoon"
+import { Sources } from "@/console/Sources"
 
 export default function SourcesPage() {
-  return <ComingSoon page="sources" />
+  return <Sources />
 }
