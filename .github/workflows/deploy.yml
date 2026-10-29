@@ -1,11 +1,13 @@
 # Deploys every top-level folder that holds a wrangler.jsonc to its own Cloudflare Worker.
-# A push to main deploys only the folders it touched; "Run workflow" deploys the folders you name, or all.
+# main deploys the live Worker (<name>, and any custom domain); dev deploys the preview, the wrangler.jsonc's
+# env.dev (<name>-dev, on workers.dev only). A push deploys only the folders it touched; "Run workflow" on either
+# branch deploys the folders you name, or all.
 # See CLAUDE.md for the project contract (wrangler.jsonc + a build:cf script).
 name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
     inputs:
       projects:
@@ -14,7 +16,7 @@ on:
         default: ""
 
 concurrency:
-  group: deploy-main
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -22,6 +24,8 @@ permissions:
 
 jobs:
   detect:
+    # "Run workflow" can be started on any branch; only main and dev deploy
+    if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     outputs:
       projects: ${{ steps.find.outputs.projects }}
@@ -32,7 +36,8 @@ jobs:
 
       # The Cloudflare account also holds devmonks-co's Workers, and a deploy overwrites any Worker with the same
       # name. So every Worker here is named dm-*, and no two folders share a name (a copied starter/ that wasn't
-      # renamed would otherwise replace dm-starter). Checks every folder, not just the changed ones
+      # renamed would otherwise replace dm-starter). Every project also needs an env.dev: without one, a deploy
+      # from dev only warns and replaces the live Worker. Checks every folder, not just the changed ones
       - name: Check Worker names
         run: |
           npm install --no-save --prefix "$RUNNER_TEMP/jsonc" jsonc-parser@3 > /dev/null
@@ -45,6 +50,7 @@ jobs:
               const file = `${dir}/wrangler.jsonc`;
               if (!fs.existsSync(file)) continue;
               const config = parse(fs.readFileSync(file, "utf8"));
+              if (!config.env?.dev) { console.log(`::error file=${file}::needs an env.dev block (the dev branch preview)`); bad = true; }
               // an environment without its own name deploys as <name>-<env>
               const envs = Object.entries(config.env ?? {}).map(([env, c]) => c.name ?? `${config.name}-${env}`);
               const names = [config.name, ...envs];
@@ -95,6 +101,8 @@ jobs:
         working-directory: ${{ matrix.project }}
     env:
       PROJECT: ${{ matrix.project }}
+      # empty on main; on dev every wrangler command targets the env.dev Worker and its own bindings
+      ENV_FLAG: ${{ github.ref_name == 'dev' && '--env dev' || '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -114,7 +122,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: ${{ matrix.project }}
-          command: deploy
+          command: deploy ${{ env.ENV_FLAG }}
 
       # Bindings carry no IDs: the deploy finds each resource by name (database_name, bucket_name) or by the
       # Worker's existing binding, and creates it if missing. D1 bindings with a migrations_dir then get their
@@ -128,9 +136,11 @@ jobs:
           bindings=$(JSONC="$RUNNER_TEMP/jsonc/node_modules/jsonc-parser" node -e '
             const { parse } = require(process.env.JSONC);
             const config = parse(require("fs").readFileSync("wrangler.jsonc", "utf8"));
-            for (const db of config.d1_databases ?? []) if (db.migrations_dir) console.log(db.binding);
+            // env.dev declares its own databases; bindings are not inherited
+            const target = process.env.ENV_FLAG ? config.env.dev : config;
+            for (const db of target.d1_databases ?? []) if (db.migrations_dir) console.log(db.binding);
           ')
-          for b in $bindings; do npx wrangler d1 migrations apply "$b" --remote; done
+          for b in $bindings; do npx wrangler d1 migrations apply "$b" --remote $ENV_FLAG; done
 
       - name: Summary
         env:

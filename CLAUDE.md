@@ -7,19 +7,30 @@ the Worker's link (`<name>.devmonks.workers.dev`, or a custom domain added later
 
 ## How deploys work
 
-`.github/workflows/deploy.yml` runs on every push to `main`:
+Two branches deploy, each to its own Worker:
+
+| Branch | Deploys | URL |
+|---|---|---|
+| `main` | the top level of `wrangler.jsonc` | `<name>.devmonks.workers.dev`, plus its custom domain |
+| `dev` | `env.dev` in `wrangler.jsonc` | `<name>-dev.devmonks.workers.dev` |
+
+Work lands on `dev`, gets checked on the preview, then is merged into `main`. Other branches don't deploy.
+
+`.github/workflows/deploy.yml` runs on every push to either branch:
 
 1. It checks every `wrangler.jsonc` in the repo for the naming rule (see "The project contract") and stops the
-   whole run if one breaks it.
+   whole run if one breaks it. It also stops the run if a project has no `env.dev`.
 2. It finds the top-level folders the push changed that contain a `wrangler.jsonc`. A new folder is picked up
    automatically; nothing has to be registered.
 3. For each one, in that folder: `npm ci`, `npm run build:cf`, `wrangler deploy`, then
-   `wrangler d1 migrations apply <binding> --remote` for every D1 binding with a `migrations_dir`.
+   `wrangler d1 migrations apply <binding> --remote` for every D1 binding with a `migrations_dir`. On `dev`,
+   each of these gets `--env dev`, so it touches only the dev Worker and dev's own resources.
 4. The deploy creates the Worker, and any D1/KV/R2 resource it binds to, if they don't exist yet (see
    "Bindings" below). CI never writes to the repo.
 5. The job summary on the Actions run lists each Worker's URL.
 
-To redeploy without a code change: Actions → Deploy → Run workflow, with folder names or empty for all.
+To redeploy without a code change: Actions → Deploy → Run workflow, pick the branch, with folder names or
+empty for all.
 
 The Cloudflare account is saiful@devmonks.co, shared with devmonks-co/shopify-headless-showcase. CI uses the
 repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; locally, `npx wrangler login` with that account.
@@ -30,6 +41,8 @@ A folder deploys if, and only if, it has:
 
 - `wrangler.jsonc` with a `name` that starts with `dm-` and is unique across the repo (it becomes the Worker
   name and the URL). No `account_id`: the account comes from CI.
+- An `env.dev` block in `wrangler.jsonc`, even an empty one (`"env": { "dev": {} }`). Without it Wrangler only
+  warns on `--env dev` and deploys over the live Worker, so CI rejects the project.
 
 The `dm-` prefix exists because the Cloudflare account also holds devmonks' Workers, and deploying a name that
 already exists replaces that Worker without warning. CI rejects a name without the prefix, and two folders with
@@ -145,8 +158,13 @@ CI does not set Worker secrets. Set them once per Worker with `npx wrangler secr
 the value) or in the dashboard; deploys keep them. Never put secret values in `wrangler.jsonc`, commands or
 commits; local values go in `.dev.vars`, which is git-ignored.
 
-## Staging
+## The dev environment
 
-`env.staging` blocks in `wrangler.jsonc` are deployed by hand with
-`npx wrangler deploy --env staging`. CI only deploys the top-level Worker. Bindings are not inherited by an
-environment, so it declares its own.
+`env.dev` inherits the top-level settings (`main`, `assets`, `compatibility_date`, vars) but not bindings or
+routes:
+
+- Declare dev's own D1/R2/KV in `env.dev`, named `<name>-dev-db` and so on, so the preview never writes to live
+  data. If `env.dev` declares none, the dev Worker has no bindings at all.
+- Never put a custom domain in `env.dev`. The preview stays on `workers.dev`.
+- Secrets are per Worker: set them for dev with `npx wrangler secret put <NAME> --env dev`.
+- To deploy dev by hand: `npm run build:cf && npx wrangler deploy --env dev`.
