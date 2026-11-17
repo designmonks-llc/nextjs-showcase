@@ -5,6 +5,7 @@ import { useEffect } from "react";
 export default function Reveal() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.classList.add("reveal-armed");
     const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     items.forEach((el, index) => {
       el.style.transitionDelay = `${(index % 8) * 55}ms`;
