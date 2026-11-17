@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Inter, Zilla_Slab } from "next/font/google";
 import "./globals.css";
 
-const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-display" });
+const display = Zilla_Slab({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-display" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
