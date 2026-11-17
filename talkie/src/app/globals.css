@@ -126,7 +126,7 @@ p { margin: 0; }
   .hero-stage { height: 340px; }
   .dot-grid { width: 100%; max-width: 1000px; }
   .silhouette { width: 320px; opacity: .55; }
-  .float-card { display: none; }
+  .float-card.left, .float-card.right { display: none; }
   .workflow-card { grid-template-columns: 1fr; }
   .logos { flex-wrap: wrap; gap: 20px; }
 }
