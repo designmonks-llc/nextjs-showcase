@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Dueline Prototype</title>
+<meta name="description" content="Clickable prototype of Dueline, AI-assisted overdue payment follow-ups.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{
+  --band:#1C1D20; --band2:#2A2B30; --band3:#3A3B41; --bandText:#A8A8B0;
+  --canvas:#F2F2F5; --surface:#FFFFFF; --sub:#F5F5F7; --line:#E9E9EE; --line2:#F1F1F4;
+  --ink:#141416; --text:#2A2A30; --mute:#6D6D76; --mute2:#75757E;
+  --lav:#C8BBF4; --lav-d:#5B47C2; --lav-s:#EEE9FD; --lav-xs:#F7F4FF;
+  --sage:#DCE8D8; --sage-d:#3E6B3A; --peach:#FBE4D3; --peach-d:#8A4A1E;
+  --sky:#D5EEF6; --sky-d:#245A6A; --blush:#FBE1DD; --risk:#C9473C; --risk-s:#FCEBE8;
+  --display:'Urbanist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r-xl:24px; --r-lg:20px; --r-md:14px; --r-sm:10px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--display);font-size:15px;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lav-d);outline-offset:2px;border-radius:8px}
+svg.i{width:18px;height:18px;flex:none;stroke-width:1.7}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- band ---------- */
+.band{background:var(--band);color:#fff;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:132px}
+.wrap{max-width:1360px;margin:0 auto}
+.nav{display:flex;align-items:center;gap:20px;height:76px;border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.3px;min-width:170px;background:none;border:0;cursor:pointer;color:#fff;padding:0}
+.logo .mk{width:30px;height:20px;position:relative}
+.logo .mk i{position:absolute;top:0;width:20px;height:20px;border-radius:50%;background:#fff}
+.logo .mk i+i{left:10px;background:var(--lav)}
+.navitems{display:flex;gap:4px}
+.navitems a{display:flex;align-items:center;gap:8px;color:var(--bandText);font-size:14.5px;font-weight:500;padding:10px 16px;border-radius:999px;text-decoration:none;cursor:default}
+.navitems a.on{background:var(--band2);color:#fff;cursor:pointer}
+.navitems svg.i{width:16px;height:16px}
+.nav-r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.circ{width:42px;height:42px;border-radius:50%;background:var(--band2);display:flex;align-items:center;justify-content:center;color:#E6E6EA;position:relative;border:0}
+.circ .bd{position:absolute;top:11px;right:12px;width:7px;height:7px;border-radius:50%;background:#F0A27A;box-shadow:0 0 0 2px var(--band2)}
+.user{display:flex;align-items:center;gap:10px;background:var(--band2);border-radius:999px;padding:4px 14px 4px 4px;font-size:14px;font-weight:600}
+.av{width:34px;height:34px;border-radius:50%;background:#E3C9B3;display:flex;align-items:center;justify-content:center;color:#5b3d28;font-weight:700;font-size:13px}
+
+.ph{display:flex;align-items:flex-end;gap:20px;padding-top:34px;flex-wrap:wrap}
+.ph .hello{font-size:20px;font-weight:300;color:#C9C9D0;margin-bottom:4px}
+.ph h1{font-size:40px;font-weight:600;letter-spacing:-1px;margin:0;line-height:1.05}
+.meta{margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--bandText);font-weight:500}
+.meta span{display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#8FCB8A}
+.dot.warn{background:#F0A27A}
+.ph .acts{margin-left:auto;display:flex;gap:10px}
+
+.crumb{display:flex;gap:8px;align-items:center;color:var(--bandText);font-size:14px;font-weight:500;padding-top:26px}
+.crumb button{background:none;border:0;color:var(--bandText);display:flex;align-items:center;gap:8px;cursor:pointer;padding:0;font-size:14px}
+.crumb button:hover{color:#fff}
+.crumb b{color:#fff;font-weight:600}
+.crumb svg.i{width:15px;height:15px}
+.casehead{display:flex;align-items:center;gap:18px;padding-top:18px;flex-wrap:wrap}
+.casehead .mono{width:60px;height:60px;border-radius:18px;font-size:21px}
+.casehead h1{font-size:38px;font-weight:600;letter-spacing:-1px;margin:0;line-height:1.05}
+.casehead .sub{font-size:14.5px;color:var(--bandText);margin-top:6px;font-weight:500}
+.casehead .chips{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14.5px;font-weight:600;white-space:nowrap;border:0;cursor:pointer;transition:transform .12s,background .2s,box-shadow .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn svg.i{width:17px;height:17px}
+.btn.lav{background:var(--lav);color:var(--ink)}
+.btn.lav:hover{background:#BCADF0}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#2A2A30}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #D5D5DD}
+.btn.ghost-d{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #44454B}
+.btn.ghost-d:hover{box-shadow:inset 0 0 0 1.5px #6A6B72}
+.btn.text{background:none;height:auto;padding:4px 2px;color:var(--lav-d);font-weight:600}
+.btn.sm{height:36px;padding:0 15px;font-size:13.5px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.btn.danger{background:var(--risk);color:#fff}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s}
+.c-att{background:var(--peach);color:var(--peach-d)}
+.c-wait{background:var(--lav-s);color:#4c3b96}
+.c-ver{background:var(--sky);color:var(--sky-d)}
+.c-cls{background:var(--sage);color:var(--sage-d)}
+.c-pay{background:transparent;color:#D9D9DF;box-shadow:inset 0 0 0 1.5px #4A4B51}
+.c-pay-l{background:#fff;color:#45454c;box-shadow:inset 0 0 0 1.5px var(--line)}
+.aip{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;border-radius:5px;background:var(--lav);color:#2d2366;font-size:10px;font-weight:800;letter-spacing:.6px;font-style:normal}
+.aip.dk{background:#2d2366;color:#fff}
+
+/* ---------- page ---------- */
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:80px;margin-top:-112px;position:relative}
+.card{background:var(--surface);border-radius:var(--r-xl);box-shadow:0 1px 2px rgba(20,20,22,.03)}
+.mono{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14.5px;flex:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.3fr));gap:16px}
+.stat{padding:20px 22px;min-height:168px;display:flex;flex-direction:column;border:0;text-align:left;cursor:pointer;font:inherit;transition:box-shadow .2s,transform .2s}
+.stat:hover{box-shadow:0 10px 30px -18px rgba(40,24,120,.35)}
+.stat.on{box-shadow:inset 0 0 0 2px var(--lav)}
+.tile{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
+.tile svg.i{width:20px;height:20px}
+.t-peach{background:var(--peach)}.t-lav{background:var(--lav-s)}.t-sky{background:var(--sky)}.t-sage{background:var(--sage)}.t-grey{background:var(--sub)}
+.stat .lbl{margin-top:auto;font-size:14.5px;color:#45454c;font-weight:500}
+.stat .val{font-size:36px;font-weight:600;letter-spacing:-1px;line-height:1.1;margin-top:2px}
+.stat .val small{font-size:19px;font-weight:400;color:var(--mute2)}
+.stat.wide{flex-direction:row;align-items:center;gap:20px;cursor:default}
+.stat.wide:hover{box-shadow:none}
+.donut{width:118px;height:118px;position:relative;flex:none}
+.donut svg{width:118px;height:118px;transform:rotate(-90deg)}
+.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .c b{font-size:24px;font-weight:700}
+.donut .c span{font-size:11.5px;color:var(--mute)}
+.legend{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#45454c}
+.legend div{display:flex;gap:8px;align-items:center}
+.legend b{min-width:18px}
+.legend i{width:9px;height:9px;border-radius:50%}
+.bars{display:flex;flex-direction:column;gap:11px;flex:1;min-width:0}
+.barrow{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:10px;font-size:13px;color:#45454c}
+.barrow .tr{height:10px;border-radius:999px;background:var(--sub);overflow:hidden}
+.barrow .tr i{display:block;height:100%;border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.barrow b{text-align:right;color:var(--ink)}
+
+/* list */
+.listcard{margin-top:16px;padding:20px 22px 8px}
+.lc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{height:38px;padding:0 15px;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#45454c;background:#fff;border:0;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:var(--ink);color:#fff;box-shadow:none}
+.seg .n{font-size:11.5px;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--sub);color:#45454c;display:inline-flex;align-items:center;justify-content:center}
+.seg button.on .n{background:var(--band3);color:#fff}
+.search{margin-left:auto;height:38px;width:280px;max-width:100%;border-radius:999px;background:var(--sub);display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--mute2)}
+.search input{border:0;background:none;outline:none;font:inherit;font-size:14px;color:var(--ink);width:100%}
+.sel{height:38px;padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);font:inherit;font-size:14px;font-weight:600;color:#45454c;background:#fff;cursor:pointer}
+.tblwrap{overflow-x:auto}
+.tbl{min-width:1040px}
+.tr-h,.tr-r{display:grid;grid-template-columns:2fr .85fr 1fr .8fr 2.2fr 1.2fr .8fr 96px;align-items:center;column-gap:16px}
+.tr-h{height:40px;background:var(--sub);border-radius:12px;padding:0 16px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.tr-h span{display:flex;gap:6px;align-items:center}
+.tr-r{min-height:70px;padding:10px 16px;border-bottom:1px solid var(--line2);font-size:14.5px;cursor:pointer;border-radius:14px;transition:background .2s}
+.tr-r:last-child{border-bottom:0}
+.tr-r:hover{background:var(--lav-xs)}
+.tr-r.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--lav-s)}100%{background:transparent}}
+.cl{display:flex;gap:12px;align-items:center;min-width:0}
+.cl .nm{font-weight:700}
+.cl .pj{font-size:12.5px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt b{font-weight:700;font-size:15px}
+.amt span,.od span{display:block;font-size:12px;color:var(--mute2);font-weight:500}
+.od{font-weight:600}
+.why{font-size:13.5px;color:#35353b;line-height:1.35}
+.why b{font-weight:700;color:var(--ink)}
+.rv{height:34px;border-radius:999px;background:var(--lav-s);color:#3b2d80;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;position:relative}
+.tr-r:hover .rv{background:var(--lav)}
+.empty{padding:50px 20px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.hint{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:9px;white-space:nowrap;pointer-events:none;animation:hintIn .4s ease}
+.hint:after{content:"";position:absolute;right:-5px;top:50%;margin-top:-5px;width:10px;height:10px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+.rv.pulse{animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(155,135,235,.55)}50%{box-shadow:0 0 0 7px rgba(155,135,235,0)}}
+@keyframes hintIn{from{opacity:0;transform:translate(6px,-50%)}}
+
+/* case page */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.colL,.colR{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pad{padding:22px 24px}
+.ctitle{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.ov-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.upd{font-size:12.5px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.swb{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:var(--sub);color:#45454c;font-size:12px;font-weight:700}
+.swb svg.i{width:13px;height:13px}
+.ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kv{background:var(--sub);border-radius:16px;padding:14px 16px;min-width:0;transition:background .5s}
+.kv .k{font-size:12.5px;color:var(--mute);font-weight:500}
+.kv .v{font-size:25px;font-weight:600;letter-spacing:-.6px;margin-top:4px}
+.kv .s{font-size:12px;color:var(--mute2);margin-top:3px}
+.kv.hi{background:var(--peach)}.kv.hi .k,.kv.hi .s{color:#8a5530}
+.kv.ok{background:var(--sage)}.kv.ok .k,.kv.ok .s{color:var(--sage-d)}
+.kv.flashv .v{animation:vf 1.2s ease}
+@keyframes vf{0%,30%{color:var(--lav-d)}}
+.prog{margin-top:16px;display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--mute)}
+.prog .tr{flex:1;height:8px;border-radius:999px;background:var(--sub);overflow:hidden}
+.prog .tr i{display:block;height:100%;background:var(--ink);border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+
+.ai{position:relative;overflow:hidden}
+.ai-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aitag{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px 0 4px;border-radius:999px;background:var(--lav-s);color:#4c3b96;font-size:12px;font-weight:700}
+.ai-top .src{font-size:12.5px;color:var(--mute)}
+.ai h2{font-size:24px;font-weight:600;letter-spacing:-.5px;margin:14px 0 0;line-height:1.2}
+.ai .sum{font-size:15.5px;line-height:1.55;color:#2c2c31;margin-top:8px;max-width:760px}
+.reveal{animation:rv .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rv{from{opacity:0;transform:translateY(6px)}}
+.whytog{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;font-size:13.5px;font-weight:600;color:var(--lav-d);cursor:pointer}
+.whytog svg.i{width:15px;height:15px;transition:transform .25s}
+.whytog.open svg.i{transform:rotate(180deg)}
+.whybox{margin-top:10px;border-radius:14px;background:var(--sub);padding:12px 16px}
+.whybox li{list-style:none;display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#35353b;padding:4px 0;line-height:1.4}
+.whybox li svg.i{width:16px;height:16px;color:var(--sage-d);stroke-width:2.4;margin-top:1px}
+.srcrow{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.srcrow .l{font-size:12.5px;color:var(--mute);margin-right:2px}
+.sc{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:13px;font-weight:600;color:#2c2c31;background:#fff;border:0;cursor:pointer;transition:box-shadow .2s}
+.sc:hover{box-shadow:inset 0 0 0 1.5px var(--lav)}
+.sc svg.i{width:15px;height:15px;color:var(--mute)}
+.ai-act{display:flex;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.ai-act .fine{margin-left:auto;font-size:12px;color:var(--mute2)}
+.inline{margin-top:14px;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5}
+.inline.lav{background:var(--lav-xs);box-shadow:inset 0 0 0 1px var(--lav-s)}
+.inline.warn{background:var(--risk-s);color:#7a2a22}
+.inline.sky{background:#EEF8FB}
+.inline .row{display:flex;gap:10px;align-items:center}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.optr{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;font-size:14px}
+.optr:hover{box-shadow:inset 0 0 0 1.5px var(--lav)}
+.optr.on{box-shadow:inset 0 0 0 2px var(--lav-d)}
+.optr .rd{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #C9C9D2;flex:none}
+.optr.on .rd{box-shadow:inset 0 0 0 5px var(--lav-d)}
+.optr .r{margin-left:auto;color:var(--mute);font-size:13px}
+.manual{display:flex;gap:12px;align-items:flex-start}
+.manual .tile{width:40px;height:40px}
+
+.person{display:flex;gap:12px;align-items:center;margin-top:14px}
+.pa{width:44px;height:44px;border-radius:50%;background:#D8E3F2;display:flex;align-items:center;justify-content:center;font-weight:700;color:#2f4a6e;flex:none}
+.person b{font-size:15px}
+.person .em{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.vf{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--sage-d);font-weight:600;margin-top:2px}
+.vf svg.i{width:13px;height:13px;stroke-width:2.3}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mini .kv{padding:11px 13px}
+.mini .kv .v{font-size:15px;letter-spacing:-.2px;font-weight:600}
+.quote{margin-top:12px;border-radius:14px;background:var(--sub);padding:12px 14px;border:0;width:100%;text-align:left;cursor:pointer;font:inherit}
+.quote:hover{background:#EFEFF3}
+.quote .qh{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);font-weight:600}
+.quote p{font-size:14px;line-height:1.5;margin:5px 0 0;color:#2c2c31}
+.quote.new{box-shadow:inset 0 0 0 2px var(--lav)}
+.acth{display:flex;justify-content:space-between;align-items:center}
+.nr{text-align:right}
+.nr small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.nr b{font-size:14.5px}
+.tl{margin-top:12px;display:flex;flex-direction:column}
+.tl-i{display:grid;grid-template-columns:52px 16px 1fr;gap:10px;padding:7px 0;font-size:13.5px;align-items:start}
+.tl-i .d{color:var(--mute);font-weight:600}
+.tl-i .dt{width:10px;height:10px;border-radius:50%;background:var(--line);margin-top:4px;justify-self:center}
+.tl-i .dt.k{background:var(--ink)}.tl-i .dt.l{background:#9F8BE8}.tl-i .dt.r{background:var(--risk)}.tl-i .dt.g{background:#6BAE65}
+.tl-i .tx{color:#2c2c31;line-height:1.4}
+.tl-i .tx span{color:var(--mute)}
+.tl-i.new{animation:rv .5s ease both}
+
+/* processing */
+.proc{min-height:540px;display:flex;align-items:center;justify-content:center}
+.proc .in{width:min(440px,100%)}
+.proc h3{font-size:22px;font-weight:600;letter-spacing:-.4px;margin:0}
+.proc .s{font-size:14px;color:var(--mute);margin-top:4px}
+.pl{display:flex;gap:12px;align-items:center;font-size:15px;margin-top:12px;opacity:.3;transition:opacity .3s}
+.pl.on{opacity:1}
+.pl .tile{width:36px;height:36px}
+.pl .tile svg.i{width:16px;height:16px}
+.pl b{margin-left:auto;font-weight:600}
+.pl .ck{width:20px;height:20px;border-radius:50%;background:var(--sage);color:var(--sage-d);display:none;align-items:center;justify-content:center}
+.pl .ck svg.i{width:12px;height:12px;stroke-width:3}
+.pl.done .ck{display:flex}
+.pl.done b{display:none}
+
+/* side panel */
+.scrim{position:fixed;inset:0;background:rgba(20,20,24,.32);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:#fff;z-index:41;border-radius:24px 0 0 24px;transform:translateX(102%);transition:transform .42s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 80px -30px rgba(0,0,0,.35);display:flex;flex-direction:column;padding-right:env(safe-area-inset-right,0px)}
+.panel.on{transform:none}
+.p-head{padding:22px 26px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line2);padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.p-head h3{font-size:19px;font-weight:700;letter-spacing:-.3px;margin:0}
+.p-head .s{font-size:12.5px;color:var(--mute);margin-top:2px;display:flex;gap:6px;align-items:center}
+.p-head .x{margin-left:auto;width:38px;height:38px;border-radius:50%;background:var(--sub);display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
+.p-body{padding:12px 26px 20px;flex:1;overflow:auto}
+.field{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.field .k{color:var(--mute);font-weight:500}
+.field .v{font-weight:600;display:flex;gap:8px;align-items:center;min-width:0;flex-wrap:wrap}
+.field input{width:100%;border:0;font:inherit;font-weight:600;font-size:14px;color:var(--ink);background:none;padding:6px 8px;margin:-6px -8px;border-radius:8px;outline:none}
+.field input:focus{background:var(--sub)}
+.mailbody{font-size:15px;line-height:1.65;color:#232327;margin-top:16px;white-space:pre-wrap}
+.mark{background:#E9E2FF;border-radius:4px;padding:1px 3px;box-shadow:0 0 0 1.5px #C8BBF4}
+.note-used{margin-top:20px;display:flex;gap:10px;align-items:center;font-size:13.5px;color:#45454c;padding:12px 14px;border-radius:14px;background:var(--lav-xs);font-weight:500}
+.draftbox{margin-top:14px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);padding:16px 18px;font-size:15px;line-height:1.6;color:#232327;min-height:240px;white-space:pre-wrap;outline:none;transition:box-shadow .2s}
+.draftbox:focus{box-shadow:inset 0 0 0 2px var(--lav)}
+.draftbox mark{background:#FFF0B8;border-radius:4px;padding:0 2px;animation:mk 2.4s ease}
+@keyframes mk{0%{background:#FFD95C}}
+.attach{margin-top:12px;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--sub);font-size:13.5px;font-weight:600}
+.attach small{color:var(--mute);font-weight:500;margin-left:auto}
+.payref{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.payref .kv{padding:11px 13px}
+.payref .kv .v{font-size:16px;letter-spacing:-.2px}
+.payref select{font:inherit;font-size:16px;font-weight:600;border:0;background:none;padding:0;margin-top:4px;color:var(--ink);cursor:pointer}
+.warnline{margin-top:8px;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#7a2a22;background:var(--risk-s);padding:10px 12px;border-radius:12px;line-height:1.4}
+.warnline label{display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:600;cursor:pointer}
+.p-foot{padding:16px 26px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.p-foot .grow{margin-left:auto}
+.check{margin:0 26px 0;border-radius:18px;background:var(--ink);color:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;animation:rv .3s ease both}
+.check .ln{display:flex;gap:10px;align-items:center}
+.check .ok{width:20px;height:20px;border-radius:50%;background:#9ED39A;color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.check .ok svg.i{width:12px;height:12px;stroke-width:3}
+.check .bad{width:20px;height:20px;border-radius:50%;background:#F09A8F;color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;font-weight:800;font-size:12px}
+.check .muted{color:#A8A8B0}
+.stop{margin:0 26px;border-radius:18px;padding:18px 20px;animation:rv .35s ease both}
+.stop.lav{background:var(--lav-xs);box-shadow:inset 0 0 0 1.5px var(--lav)}
+.stop.warn{background:var(--risk-s);box-shadow:inset 0 0 0 1.5px #F3C4BC}
+.stop.ok{background:#EEF6EC;box-shadow:inset 0 0 0 1.5px #CFE3CB}
+.stop .t{font-size:16px;font-weight:700;display:flex;gap:9px;align-items:center}
+.stop p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#3a3a40}
+.stop blockquote{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fff;font-size:14px;line-height:1.5}
+.stop blockquote small{display:block;color:var(--mute);font-size:12px;font-weight:600;margin-bottom:3px}
+.stop .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+/* dialog */
+.dlg-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;pointer-events:none}
+.dlg{width:min(540px,100%);background:#fff;border-radius:24px;padding:26px 26px 22px;box-shadow:0 50px 100px -40px rgba(0,0,0,.45);opacity:0;transform:translateY(12px) scale(.98);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;max-height:calc(100% - 32px);overflow:auto}
+.dlg.on{opacity:1;transform:none;pointer-events:auto}
+.dlg h3{font-size:22px;font-weight:600;letter-spacing:-.4px;margin:0}
+.dlg .s{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.5}
+.dlg .lbl{font-size:12.5px;font-weight:700;color:var(--mute);margin-top:18px;margin-bottom:8px;display:block}
+.dlg .ctx{margin-top:16px;border-radius:14px;background:var(--sub);padding:12px 14px;font-size:14px;line-height:1.5}
+.dlg .ctx small{display:block;color:var(--mute);font-size:12px;font-weight:600}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills button{height:38px;padding:0 14px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;font-weight:600;cursor:pointer}
+.pills button.on{box-shadow:inset 0 0 0 2px var(--lav-d);background:var(--lav-xs);color:#3b2d80}
+.dlg textarea{width:100%;min-height:84px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);padding:12px 14px;font:inherit;font-size:14.5px;resize:vertical;outline:none}
+.dlg textarea:focus{box-shadow:inset 0 0 0 2px var(--lav)}
+.dlg .err{font-size:12.5px;color:var(--risk);margin-top:6px;font-weight:600}
+.dlg .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.conf .ct{width:54px;height:54px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;color:var(--sage-d)}
+.conf .ct svg.i{width:26px;height:26px;stroke-width:2.4}
+.conf h3{margin-top:18px}
+.rows{margin-top:18px;border-radius:16px;background:var(--sub);padding:4px 16px}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rows div:last-child{border:0}
+.rows span{color:var(--mute)}
+.rows b{font-weight:600;text-align:right}
+.fn{display:flex;gap:9px;align-items:center;margin-top:14px;font-size:13.5px;color:#45454c}
+
+/* toast */
+.toasts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(520px,calc(100% - 32px))}
+.toast{background:var(--ink);color:#fff;border-radius:16px;padding:13px 16px;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);animation:tin .35s cubic-bezier(.2,.8,.2,1) both;width:100%}
+.toast.out{animation:tout .3s ease forwards}
+.toast .ti{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.toast .ti svg.i{width:15px;height:15px}
+.toast span{color:#B5B5BD}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}}
+@keyframes tout{to{opacity:0;transform:translateY(8px)}}
+
+/* bank card */
+.bank{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));top:calc(96px + env(safe-area-inset-top,0px));width:min(380px,calc(100% - 32px));background:#fff;border-radius:22px;padding:18px 20px;z-index:55;box-shadow:0 40px 80px -30px rgba(0,0,0,.4);animation:tin .45s cubic-bezier(.2,.8,.2,1) both}
+.bank .bh{display:flex;gap:12px;align-items:center}
+.bank .bh b{font-size:15px}
+.bank .bh div span{display:block;font-size:12.5px;color:var(--mute)}
+.bank .amt2{font-size:30px;font-weight:600;letter-spacing:-.8px;margin-top:12px}
+.bank .bg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.bank .bg2 div{background:var(--sub);border-radius:12px;padding:8px 11px;font-size:12px;color:var(--mute)}
+.bank .bg2 b{display:block;color:var(--ink);font-size:13.5px;margin-top:1px}
+.bank .m{margin-top:12px;display:flex;gap:8px;align-items:center;font-weight:600;color:var(--sage-d);font-size:13.5px}
+
+/* banner */
+.banner{display:flex;gap:12px;align-items:center;background:#FFF4EC;color:#7a4420;border-radius:16px;padding:12px 16px;font-size:14px;margin-bottom:16px;box-shadow:inset 0 0 0 1px #F6DCC8}
+.banner .btn{margin-left:auto}
+
+/* demo */
+.fab{position:fixed;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;height:42px;padding:0 16px 0 12px;border-radius:999px;background:#fff;color:var(--ink);border:0;box-shadow:0 14px 30px -14px rgba(0,0,0,.4),inset 0 0 0 1px var(--line);font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.fab i{width:8px;height:8px;border-radius:50%;background:var(--lav-d)}
+.demo{position:fixed;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:46;width:min(360px,calc(100% - 40px));background:#fff;border-radius:22px;padding:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45),inset 0 0 0 1px var(--line);transform-origin:bottom left;transition:opacity .2s,transform .25s;max-height:calc(100% - 100px);overflow:auto}
+.demo.off{opacity:0;transform:scale(.96) translateY(8px);pointer-events:none}
+.demo h4{margin:0;font-size:15px;font-weight:700}
+.demo .s{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.45}
+.demo .grp{margin-top:14px;font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:var(--mute2);text-transform:uppercase}
+.tg{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:13.5px;cursor:pointer;line-height:1.35}
+.tg .sw{width:36px;height:22px;border-radius:999px;background:#DADAE0;position:relative;flex:none;transition:background .2s}
+.tg .sw:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tg.on .sw{background:var(--lav-d)}
+.tg.on .sw:after{transform:translateX(14px)}
+.tg small{display:block;color:var(--mute);font-size:12px}
+.demo .trylist{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.demo .trylist button{display:flex;gap:10px;align-items:center;border:0;background:var(--sub);border-radius:12px;padding:9px 11px;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.demo .trylist button:hover{background:var(--lav-xs)}
+.demo .trylist .mono{width:28px;height:28px;border-radius:9px;font-size:11px}
+.demo .trylist span{color:var(--mute)}
+
+/* responsive */
+@media (max-width:1180px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat.wide{grid-column:span 3}
+  .cgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .navitems{display:none}
+  .user span:not(.av){display:none} .user{padding:4px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat.wide{grid-column:span 2}
+  .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ph h1,.casehead h1{font-size:30px}
+  .search{margin-left:0;width:100%}
+  .casehead .chips{margin-left:0;width:100%}
+  .stat.wide{flex-wrap:wrap}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat.wide{grid-column:auto}
+  .payref{grid-template-columns:1fr 1fr}
+  .barrow{grid-template-columns:96px 1fr 58px}
+  .panel{border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.panel:not(.on){box-shadow:none}
+.fab{z-index:39}
+@media (max-width:520px){.fab{height:38px;font-size:12.5px;padding:0 13px 0 11px}}
+.banner .bacts{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.banner .bnote{font-size:12.5px;color:var(--mute);font-weight:600}
+.attach .af{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-top:1px}
+.dlg .steps{margin-top:18px;display:flex;flex-direction:column;gap:4px}
+.dlg .stp{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;color:var(--mute);transition:background .2s}
+.dlg .stp.on{background:var(--lav-xs);color:var(--ink)}
+.dlg .stp.done{color:var(--ink)}
+.dlg .stp b{display:block;font-size:14.5px;font-weight:600}
+.dlg .stp small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.45}
+.dlg .stp .sd{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px var(--line);margin-top:1px}
+.dlg .stp.done .sd{background:#9ED39A;box-shadow:none;color:var(--ink)}
+.dlg .stp.done .sd svg.i{width:12px;height:12px;stroke-width:3}
+.dlg .stp .sd .spin{width:14px;height:14px}
+.dlg .fn{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mute);margin-top:14px;line-height:1.5}
+.dlg .lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--lav-d);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+.stack{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:3px;margin:2px 0 14px;background:var(--sub)}
+.stack i{display:block;min-width:6px;border-radius:999px}
+.bars{gap:9px}
+.barrow{grid-template-columns:1fr auto!important}
+.barrow span{display:flex;align-items:center;gap:8px}
+.barrow .sw{width:8px;height:8px;border-radius:50%;flex:none}
+.hint{right:50%;top:auto;bottom:calc(100% + 10px);transform:translateX(50%)}
+.hint:after{right:50%;top:auto;bottom:-5px;margin:0 -5px 0 0}
+@media (max-width:520px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .stat:not(.wide){min-height:0;padding:14px 14px 12px}
+  .stat:not(.wide) .tile{display:none}
+  .stat:not(.wide) .lbl{font-size:12.5px;line-height:1.25;margin-top:0}
+  .stat:not(.wide) .val{font-size:26px}
+  .stat.wide{grid-column:1/-1;min-height:0}
+}
+/* attachment review */
+.attwrap{margin-top:12px}
+.attwrap .attach{margin-top:0;padding:0;gap:0;overflow:hidden}
+.att-main{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:10px 14px;background:none;border:0;text-align:left;cursor:pointer;font:inherit;font-size:13.5px}
+.att-main[disabled]{cursor:default;opacity:1}
+.att-main:not([disabled]):hover{background:var(--line2)}
+.att-t{min-width:0;display:flex;flex-direction:column}
+.att-t b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-main small{color:var(--mute);font-weight:500;margin-left:auto;white-space:nowrap}
+.att-pv{font-size:12.5px;font-weight:700;color:var(--lav-d);white-space:nowrap}
+.att-x{width:44px;align-self:stretch;border:0;background:none;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line)}
+.att-x:hover{color:var(--risk);background:var(--risk-s)}
+.att-x[disabled]{opacity:.4;cursor:default}
+.pdf{margin-top:8px;border-radius:14px;background:var(--sub);padding:14px;display:flex;flex-direction:column;gap:10px}
+.pg{background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -14px rgba(0,0,0,.25);padding:18px 20px;font-size:12.5px}
+.pg-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.pg-h b{font-size:14px}.pg-h span{color:var(--mute)}
+.pg-r{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:5px 0;color:var(--mute)}
+.pg-r b{color:var(--ink);font-weight:600}
+.pg-s{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.pg-s i{display:block;font-family:'Segoe Script','Brush Script MT','Snell Roundhand',cursive;font-size:20px;color:#2B3A8C;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.pg-s span{display:block;font-size:11px;color:var(--mute);margin-top:4px;line-height:1.4}
+.pdf-src{display:flex;gap:10px;font-size:13px;line-height:1.5;color:var(--text)}
+.pdf-src b{display:block;font-size:12px;color:var(--mute)}
+.pdf-src svg{margin-top:2px;color:var(--mute)}
+.pdf-note{font-size:12.5px;color:var(--mute);line-height:1.5}
+.att-empty{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1.5px dashed #E3B693;background:#FFFBF7}
+.att-empty>div:first-of-type{flex:1;min-width:200px}
+.att-empty b{display:block;font-size:14px}
+.att-empty span:not(.tile){display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.att-acts{display:flex;gap:8px}
+.att-acts label{cursor:pointer;position:relative}
+.att-acts label:focus-within{outline:2px solid var(--lav-d);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (max-width:520px){.pg-s{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band" id="band"></header>
+<main id="main"></main>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Details" aria-hidden="true" inert></aside>
+<div class="dlg-wrap" id="dlg"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<button class="fab" id="fab" data-a="fab" aria-expanded="false" aria-controls="demo"><i></i>Demo controls</button>
+<div class="demo off" id="demo"></div>
+<script>const ICONS={"grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />","file":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />","banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />","chart":"<line x1=\"18\" x2=\"18\" y1=\"20\" y2=\"10\" /> <line x1=\"12\" x2=\"12\" y1=\"20\" y2=\"4\" /> <line x1=\"6\" x2=\"6\" y1=\"20\" y2=\"14\" />","search":"<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />","bell":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />","refresh":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />","left":"<path d=\"m15 18-6-6 6-6\" />","right":"<path d=\"m9 18 6-6-6-6\" />","alert":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /> <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />","hourglass":"<path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />","scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> <path d=\"m16 16-1.9-1.9\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","bank":"<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />","mail":"<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />","note":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />","pause":"<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" /> <rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />","paperclip":"<path d=\"m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48\" />","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />","calendar":"<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />","down":"<path d=\"m6 9 6 6 6-6\" />"};
+/* ---------- sample data (all fictional) ---------- */
+const TONES={lav:['#E6E0FB','#4c3b96'],sky:['#D5EEF6','#245a6a'],peach:['#FBE4D3','#7a4420'],sand:['#F3EAD9','#7a5a1f'],sage:['#DCE8D8','#3f5a39'],blush:['#FBE1DD','#8a3a30'],grey:['#EDEDEF','#45454c'],pink:['#FCE4EE','#93365f']};
+const TODAY='Oct 25';
+function seed(){return [
+{id:'atlas',name:'Atlas Software',mono:'AS',tone:'lav',project:'Website redesign',inst:'Final installment',inv:'INV-1042',amount:5000,received:2000,due:'Oct 15',days:10,sent:'Oct 1',
+ contact:{name:'Alex Morgan',first:'Alex',email:'alex@atlassoftware.io'},am:'Sam Okafor',onTime:'5 of 6 invoices',fu:'att',next:'Today',
+ reason:['Follow up.','Paid $2,000, no date for the remaining $3,000.'],
+ sug:{act:'follow',title:'Follow up to ask for the payment date',sum:'$3,000 remains outstanding. Alex acknowledged the partial payment but did not give a date for the remainder.',
+   why:['Accounting confirms $3,000 is still outstanding.','Alex acknowledged the $2,000 payment on Oct 18.','No payment date or accepted arrangement found in connected email or notes.'],src:['inv','pay:0','msg:0'],review:'Oct 28'},
+ pays:[{date:'Oct 12',amt:2000,ref:'TXN-612',from:'ATLAS SOFTWARE INC'}],
+ msgs:[{from:'Alex Morgan',email:'alex@atlassoftware.io',date:'Oct 18 · 4:12 PM',short:'Oct 18',subj:'Re: INV-1042 — Final installment',body:"Hi Nadia,\n\n[[We've paid $2,000.]] [[We'll confirm when we can send the rest.]]\n\nOur finance team is closing the month, I'll come back to you once I have a date.\n\nThanks,\nAlex",used:'Partial payment acknowledged. No date given for the remainder.'}],
+ notes:[],
+ act:[{d:'Oct 18',c:'l',t:'Alex replied',s:'acknowledged $2,000'},{d:'Oct 15',c:'',t:'Due date passed'},{d:'Oct 12',c:'k',t:'$2,000 received',s:'matched'},{d:'Oct 1',c:'',t:'Invoice sent',s:'$5,000'}],
+ draft:{subj:'Re: INV-1042 — Final installment',body:"Hi Alex,\n\nThanks for the $2,000 payment toward the website redesign's final installment. The remaining balance is {BAL}.\n\nCould you confirm when we can expect it?\n\nBest,\nNadia\nNorthfold Studio"},
+ atSend:null},
+
+{id:'beacon',name:'Beacon Studio',mono:'BS',tone:'peach',project:'Customer portal design',inst:'Installment 2',inv:'INV-1043',amount:3000,received:0,due:'Oct 15',days:10,sent:'Oct 1',
+ contact:{name:'Jamie Lee',first:'Jamie',email:'jamie@beaconstudio.co'},am:'Sam Okafor',onTime:'3 of 3 invoices',fu:'att',next:'Today',
+ reason:['Wait.','Promised Oct 30. Accepted by Sam Okafor.'],
+ sug:{act:'wait',title:'Wait until the agreed payment date',sum:'Jamie proposed October 30 and Sam Okafor accepted it. A reminder now would contradict that agreement.',
+   why:['$3,000 is still outstanding against the Oct 15 due date.','Jamie wrote "We\'ll make the payment on October 30."','Sam Okafor recorded his acceptance on Oct 21.'],src:['inv','msg:0','note:0'],review:'Oct 31',reasonText:'Jamie proposed Oct 30. Sam Okafor accepted it on Oct 21.'},
+ pays:[],
+ msgs:[{from:'Jamie Lee',email:'jamie@beaconstudio.co',date:'Oct 21 · 11:03 AM',short:'Oct 21',subj:'Re: INV-1043 — Installment 2',body:"Hi Nadia,\n\nApologies for the delay on this one. [[We'll make the payment on October 30.]]\n\nBest,\nJamie",used:'Payment date proposed: Oct 30.'}],
+ notes:[{by:'Sam Okafor',date:'Oct 21',text:'Accepted Oct 30 with Jamie on our call. Fine to wait.',used:'Internal acceptance of the Oct 30 date.'}],
+ act:[{d:'Oct 21',c:'l',t:'Sam accepted Oct 30',s:'internal note'},{d:'Oct 21',c:'l',t:'Jamie proposed Oct 30'},{d:'Oct 15',c:'',t:'Due date passed'},{d:'Oct 1',c:'',t:'Invoice sent',s:'$3,000'}],
+ draft:{subj:'Re: INV-1043 — Installment 2',body:"Hi Jamie,\n\nA quick note that INV-1043 for {BAL} is now past due.\n\nCould you confirm when we can expect it?\n\nBest,\nNadia\nNorthfold Studio"}},
+
+{id:'cedar',name:'Cedar Labs',mono:'CL',tone:'sky',project:'Brand platform',inst:'Milestone 2',inv:'INV-1051',amount:4000,received:0,due:'Oct 15',days:10,sent:'Oct 2',
+ contact:{name:'Ana Ruiz',first:'Ana',email:'ap@cedarlabs.com'},am:'Rafi Karim',onTime:'4 of 4 invoices',fu:'ver',next:'Today',
+ reason:['Verify payment.','Client says it was sent. Not in records yet.'],
+ sug:{act:'verify',title:'Check the payment before any reminder',sum:'Cedar says a $4,000 transfer went out on Oct 24. No matching payment appears in connected records yet.',
+   why:['Ana reports a transfer but gives no reference or receipt.','Accounting shows $0 received against INV-1051.','A reminder now could tell a client who paid that they haven\'t.'],src:['inv','msg:0'],review:'Oct 27'},
+ pays:[],
+ msgs:[{from:'Ana Ruiz',email:'ap@cedarlabs.com',date:'Oct 24 · 9:40 AM',short:'Oct 24',subj:'INV-1051 payment',body:"Hello,\n\n[[The transfer for INV-1051 was sent this morning.]]\n\nKind regards,\nAna Ruiz\nAccounts Payable, Cedar Labs",used:'Client reports the payment was sent. Not a confirmed receipt.'}],
+ notes:[],
+ act:[{d:'Oct 24',c:'l',t:'Ana reported a transfer'},{d:'Oct 15',c:'',t:'Due date passed'},{d:'Oct 2',c:'',t:'Invoice sent',s:'$4,000'}],
+ draft:{subj:'Re: INV-1051 payment',body:"Hi Ana,\n\nThanks for letting us know the transfer for INV-1051 went out. It hasn't appeared on our side yet.\n\nCould you share the payment reference or the bank confirmation so we can match it?\n\nBest,\nNadia\nNorthfold Studio"}},
+
+{id:'halden',name:'Halden & Co',mono:'H&',tone:'sand',project:'Design system',inst:'October retainer',inv:'INV-1038',amount:4860,received:0,due:'Oct 8',days:17,sent:'Sep 30',
+ contact:{name:'Chris Hale',first:'Chris',email:'chris@halden.co'},am:'Rafi Karim',onTime:'7 of 8 invoices',fu:'att',next:'Today',
+ reason:['Investigate.','Client disputes 6 hours on the invoice.'],
+ sug:{act:'investigate',title:'Resolve the disputed hours first',sum:'Chris questions 6 of the 38 hours billed. A payment reminder before that is answered would read as ignoring the question.',
+   why:['Chris asked to check the hours before paying (Oct 20).','No reply to that question found in the connected thread.','$4,860 is outstanding, 17 days past due.'],src:['inv','msg:0'],review:'Oct 28',issue:'Disputed amount',noteText:'Client disputes 6 of 38 hours on INV-1038. Checking the project log with Rafi.'},
+ alt:{label:'Draft a reply',subj:'Re: Hours on INV-1038',body:"Hi Chris,\n\nThanks for flagging the hours on INV-1038. We're checking the 38 billed hours against the project log and will come back to you by Oct 28.\n\nWe've paused reminders on this invoice until it's resolved.\n\nBest,\nNadia\nNorthfold Studio",noPay:true},
+ pays:[],
+ msgs:[{from:'Chris Hale',email:'chris@halden.co',date:'Oct 20 · 2:18 PM',short:'Oct 20',subj:'Hours on INV-1038',body:"Hi Nadia,\n\n[[The October invoice lists 38 hours of design QA. Our records show 32.]] Could you check before we pay?\n\nThanks,\nChris",used:'Dispute: 6 of 38 hours questioned.'}],
+ notes:[],
+ act:[{d:'Oct 20',c:'r',t:'Chris questioned the hours'},{d:'Oct 8',c:'',t:'Due date passed'},{d:'Sep 30',c:'',t:'Invoice sent',s:'$4,860'}],
+ draft:null},
+
+{id:'mosaic',name:'Mosaic Health',mono:'MH',tone:'sage',project:'Patient app',inst:'Installment 3',inv:'INV-1049',amount:12750,received:0,due:'Oct 19',days:6,sent:'Oct 5',
+ contact:{name:'Lena Park',first:'Lena',email:'ap@mosaichealth.com'},am:'Sam Okafor',onTime:'2 of 2 invoices',fu:'att',next:'Today',
+ reason:['Send document.','Asked for the signed completion form before paying.'],
+ sug:{act:'docs',title:'Send the signed completion form',sum:'Mosaic\'s AP team needs the signed completion form before releasing $12,750. The next step is ours, not theirs.',
+   why:['Lena asked for the form on Oct 22.','Sam emailed the signed form to finance@ on Oct 17. Dueline found it in that email.','No reply has been sent yet.'],src:['inv','msg:0','msg:1'],review:'Oct 29'},
+ pays:[],
+ msgs:[{from:'Lena Park',email:'ap@mosaichealth.com',date:'Oct 22 · 10:26 AM',short:'Oct 22',subj:'INV-1049 — documents needed',body:"Hi,\n\n[[Could you send the signed completion form first?]] Our AP team needs it before releasing payment.\n\nThank you,\nLena Park\nAccounts Payable, Mosaic Health",used:'Document request before payment.'},{from:'Sam Okafor',email:'sam@northfold.studio',date:'Oct 17 · 4:12 PM',short:'Oct 17',subj:'Mosaic sign-off, installment 3',body:"Hi finance,\n\n[[Signed completion form for Mosaic installment 3 attached]], for when they ask.\n\nSam",used:'Source of the attached completion form.'}],
+ notes:[],
+ act:[{d:'Oct 22',c:'l',t:'Lena requested a document'},{d:'Oct 19',c:'',t:'Due date passed'},{d:'Oct 5',c:'',t:'Invoice sent',s:'$12,750'}],
+ draft:{subj:'Re: INV-1049 — documents needed',attach:'Completion form, Patient app, Installment 3 (signed).pdf',attachFrom:'Found in Sam Okafor\'s email · Oct 17 · described as signed',needsAttach:true,attachLabel:'signed completion form',body:"Hi Lena,\n\nAttached is the signed completion form for installment 3 of the patient app.\n\nWith this in place, could you let me know when the {BAL} payment will be released?\n\nBest,\nNadia\nNorthfold Studio"}},
+
+{id:'quarry',name:'Quarry Labs',mono:'QL',tone:'blush',project:'Web app QA',inst:'September hours',inv:'INV-1033',amount:1375,received:0,due:'Oct 1',days:24,sent:'Sep 24',
+ contact:{name:'Dana Wells',first:'Dana',email:'dana@quarrylabs.io'},am:'Rafi Karim',onTime:'3 of 5 invoices',fu:'att',next:'Today',
+ reason:['Follow up.','No reply to two reminders. Consider a call.'],
+ sug:{act:'follow',title:'Follow up, and offer a call',sum:'$1,375 is 24 days overdue. Reminders on Oct 9 and Oct 17 got no reply.',
+   why:['Accounting shows $0 received.','Two reminders sent, no reply in the connected thread.','Dana usually replies within 2 days, so a third email alone may not land.'],src:['inv'],review:'Oct 28',escalate:'Ask Rafi to reach out'},
+ pays:[],msgs:[],notes:[],
+ act:[{d:'Oct 17',c:'l',t:'Reminder sent by Nadia',s:'no reply'},{d:'Oct 9',c:'l',t:'Reminder sent by Nadia',s:'no reply'},{d:'Oct 1',c:'',t:'Due date passed'},{d:'Sep 24',c:'',t:'Invoice sent',s:'$1,375'}],
+ draft:{subj:'Re: Reminder — INV-1033',body:"Hi Dana,\n\nI'm following up on INV-1033 for the September QA hours. The balance of {BAL} was due on Oct 1.\n\nIs anything holding this up on your side? If it's easier, I'm happy to set up a quick call this week.\n\nBest,\nNadia\nNorthfold Studio"},
+ atSend:'timeout'},
+
+{id:'juniper',name:'Juniper Foods',mono:'JF',tone:'grey',project:'E-commerce rebuild',inst:'Installment 1',inv:'INV-1040',amount:9800,received:2560,due:'Oct 12',days:13,sent:'Sep 28',
+ contact:{name:'Marco Bell',first:'Marco',email:'marco@juniperfoods.com'},am:'Sam Okafor',onTime:'4 of 5 invoices',fu:'att',next:'Today',
+ reason:['Follow up.','Paid $2,560. No date for the rest.'],
+ sug:{act:'follow',title:'Follow up on the remaining balance',sum:'$7,240 remains on installment 1 after a $2,560 payment on Oct 23. No date given for the rest.',
+   why:['Accounting confirms $7,240 outstanding.','$2,560 received Oct 23 without a note.','No arrangement found in email or notes.'],src:['inv','pay:0'],review:'Oct 28'},
+ pays:[{date:'Oct 23',amt:2560,ref:'TXN-655',from:'JUNIPER FOODS LTD'}],msgs:[],notes:[],
+ act:[{d:'Oct 23',c:'k',t:'$2,560 received',s:'matched'},{d:'Oct 12',c:'',t:'Due date passed'},{d:'Sep 28',c:'',t:'Invoice sent',s:'$9,800'}],
+ draft:{subj:'INV-1040 — remaining balance',body:"Hi Marco,\n\nThanks for the $2,560 toward installment 1 of the e-commerce rebuild. The remaining balance is {BAL}.\n\nCould you let me know when we can expect it?\n\nBest,\nNadia\nNorthfold Studio"},
+ atSend:'paid'},
+
+{id:'kestrel',name:'Kestrel Media',mono:'KM',tone:'pink',project:'Campaign site',inst:'Final installment',inv:'INV-1036',amount:2400,received:0,due:'Oct 17',days:8,sent:'Oct 3',
+ contact:{name:'Ines Duarte',first:'Ines',email:'ines@kestrel.media'},am:'Rafi Karim',onTime:'6 of 6 invoices',fu:'att',next:'Today',
+ reason:['Follow up.','No update since the invoice.'],
+ sug:{act:'follow',title:'Send a first reminder',sum:'$2,400 is 8 days overdue. No reply or payment arrangement found.',
+   why:['Accounting shows $0 received.','No messages after the invoice was sent.','Kestrel has paid every past invoice.'],src:['inv'],review:'Oct 29'},
+ pays:[],msgs:[],notes:[],
+ act:[{d:'Oct 17',c:'',t:'Due date passed'},{d:'Oct 3',c:'',t:'Invoice sent',s:'$2,400'}],
+ draft:{subj:'INV-1036 — Campaign site',body:"Hi Ines,\n\nA quick reminder that the {BAL} balance on INV-1036 was due on Oct 17.\n\nCould you confirm when it's scheduled for payment?\n\nBest,\nNadia\nNorthfold Studio"},
+ atSend:'partial'},
+
+{id:'pine',name:'Pine & Co',mono:'P&',tone:'sage',project:'Mobile app MVP',inst:'Installment 2',inv:'INV-1046',amount:6200,received:0,due:'Oct 14',days:11,sent:'Sep 30',
+ contact:{name:'Priya Nair',first:'Priya',email:'priya@pineandco.com'},am:'Sam Okafor',onTime:'2 of 3 invoices',fu:'att',next:'Today',
+ reason:['Follow up.','Invoice received, no payment date.'],
+ sug:{act:'follow',title:'Ask for a payment date',sum:'$6,200 is 11 days overdue. Priya confirmed she received the invoice on Oct 13 but gave no date.',
+   why:['Accounting shows $0 received.','Priya confirmed receipt on Oct 13.','No date or arrangement found since.'],src:['inv','msg:0'],review:'Oct 28'},
+ pays:[],
+ msgs:[{from:'Priya Nair',email:'priya@pineandco.com',date:'Oct 13 · 5:51 PM',short:'Oct 13',subj:'Re: INV-1046',body:"Hi Nadia,\n\n[[Got it, thanks.]] I'll pass this to our finance team.\n\nPriya",used:'Invoice received. No date.'}],
+ notes:[],
+ act:[{d:'Oct 14',c:'',t:'Due date passed'},{d:'Oct 13',c:'l',t:'Priya confirmed receipt'},{d:'Sep 30',c:'',t:'Invoice sent',s:'$6,200'}],
+ draft:{subj:'Re: INV-1046',body:"Hi Priya,\n\nThanks for confirming you received INV-1046. The balance of {BAL} was due on Oct 14.\n\nCould you share the date you expect to pay?\n\nBest,\nNadia\nNorthfold Studio"},
+ atSend:'reply'},
+
+{id:'lark',name:'Lark Studio',mono:'LS',tone:'lav',project:'Brand refresh',inst:'Installment 1',inv:'INV-1044',amount:3600,received:0,due:'Oct 16',days:9,sent:'Oct 2',
+ contact:{name:'Tom Reyes',first:'Tom',email:'tom@larkstudio.design'},am:'Sam Okafor',onTime:'1 of 1 invoices',fu:'att',next:'Today',
+ reason:['Decide.','Proposed Nov 3. Not accepted yet.'],
+ sug:{act:'accept',title:'Payment date proposed. Acceptance not found.',sum:'Tom proposed paying on November 3. Nobody on the team has accepted that date, so Dueline won\'t treat it as agreed.',
+   why:['$3,600 is 9 days overdue.','Tom wrote "We can pay on November 3." on Oct 23.','No internal note accepts the date.'],src:['inv','msg:0'],review:'Nov 4',date:'Nov 3'},
+ pays:[],
+ msgs:[{from:'Tom Reyes',email:'tom@larkstudio.design',date:'Oct 23 · 3:05 PM',short:'Oct 23',subj:'Re: INV-1044',body:"Hi Nadia,\n\nCashflow is tight this month. [[We can pay on November 3.]] Hope that works.\n\nTom",used:'Payment date proposed: Nov 3. No acceptance recorded.'}],
+ notes:[],
+ act:[{d:'Oct 23',c:'l',t:'Tom proposed Nov 3'},{d:'Oct 16',c:'',t:'Due date passed'},{d:'Oct 2',c:'',t:'Invoice sent',s:'$3,600'}],
+ draft:{subj:'Re: INV-1044',body:"Hi Tom,\n\nThanks for the update. Could you make it this week instead? The {BAL} was due on Oct 16.\n\nBest,\nNadia\nNorthfold Studio"}},
+
+{id:'harbor',name:'Harbor & Bell',mono:'HB',tone:'sky',project:'Retail kiosk UI',inst:'Installment 2',inv:'INV-1047',amount:2150,received:0,due:'Oct 18',days:7,sent:'Oct 4',
+ contact:{name:'Mei Tan',first:'Mei',email:'mei@harborbell.com'},am:'Rafi Karim',onTime:'5 of 5 invoices',fu:'att',next:'Today',
+ reason:['Clarify.','Message could match 3 open invoices.'],
+ sug:{act:'clarify',title:'Which invoice does this message mean?',sum:'Mei wrote "We\'ll settle the remaining amount next week." Harbor & Bell has three open invoices, so Dueline won\'t guess.',
+   why:['The message names no invoice or amount.','Three invoices are open for this client.','Only INV-1047 is overdue.'],src:['msg:0'],review:'Oct 31'},
+ others:[{inv:'INV-1047',amt:2150,note:'Overdue · due Oct 18'},{inv:'INV-1052',amt:1900,note:'Due Nov 1'},{inv:'INV-1055',amt:3400,note:'Due Nov 15'}],
+ pays:[],
+ msgs:[{from:'Mei Tan',email:'mei@harborbell.com',date:'Oct 24 · 6:12 PM',short:'Oct 24',subj:'Payments',body:"Hi Nadia,\n\n[[We'll settle the remaining amount next week.]]\n\nMei",used:'Vague promise. No invoice or date named.'}],
+ notes:[],
+ act:[{d:'Oct 24',c:'l',t:'Mei wrote about payment',s:'invoice unclear'},{d:'Oct 18',c:'',t:'Due date passed'},{d:'Oct 4',c:'',t:'Invoice sent',s:'$2,150'}],
+ draft:{subj:'Re: Payments',body:"Hi Mei,\n\nThanks for the update on INV-1047 ({BAL}). Could you confirm which day next week, so we can note it?\n\nBest,\nNadia\nNorthfold Studio"}},
+
+{id:'orbit',name:'Orbit Retail',mono:'OR',tone:'peach',project:'Loyalty app',inst:'Installment 1',inv:'INV-1039',amount:5400,received:0,due:'Oct 13',days:12,sent:'Sep 29',
+ contact:{name:'Lucas Ford',first:'Lucas',email:'lucas@orbitretail.com'},am:'Sam Okafor',onTime:'2 of 3 invoices',fu:'wait',next:'Oct 28',know:'reminded',
+ reason:['Wait.','Reminder sent Oct 21. Review Oct 28.'],
+ sug:{act:'none',title:'Nothing to do until Oct 28',sum:'Nadia sent a reminder on Oct 21. No reply yet. Dueline will bring this back on the review date.',why:['Reminder sent Oct 21.','No reply in the connected thread.','Review date set for Oct 28.'],src:['inv'],review:'Oct 28'},
+ pays:[],msgs:[],notes:[],act:[{d:'Oct 21',c:'l',t:'Reminder sent by Nadia',s:'review Oct 28'},{d:'Oct 13',c:'',t:'Due date passed'},{d:'Sep 29',c:'',t:'Invoice sent',s:'$5,400'}],
+ draft:{subj:'INV-1039',body:"Hi Lucas,\n\nFollowing up on INV-1039. The balance of {BAL} was due on Oct 13.\n\nCould you confirm when we can expect it?\n\nBest,\nNadia\nNorthfold Studio"}},
+
+{id:'vela',name:'Vela Finance',mono:'VF',tone:'lav',project:'Investor dashboard',inst:'Milestone 1',inv:'INV-1048',amount:4200,received:0,due:'Oct 20',days:5,sent:'Oct 6',
+ contact:{name:'Hana Ito',first:'Hana',email:'hana@velafinance.com'},am:'Rafi Karim',onTime:'3 of 3 invoices',fu:'wait',next:'Oct 30',know:'promised',
+ reason:['Wait.','Promised Oct 29. Accepted by Rafi.'],
+ sug:{act:'none',title:'Wait until the agreed date',sum:'Hana promised payment on Oct 29 and Rafi Karim accepted it. Review is set for Oct 30.',why:['Promise recorded Oct 22.','Accepted by Rafi Karim.'],src:['inv'],review:'Oct 30'},
+ pays:[],msgs:[],notes:[],act:[{d:'Oct 22',c:'l',t:'Rafi accepted Oct 29'},{d:'Oct 20',c:'',t:'Due date passed'},{d:'Oct 6',c:'',t:'Invoice sent',s:'$4,200'}],draft:null},
+
+{id:'nimbus',name:'Nimbus Labs',mono:'NL',tone:'sky',project:'Docs site',inst:'Final installment',inv:'INV-1041',amount:1980,received:0,due:'Oct 16',days:9,sent:'Oct 2',
+ contact:{name:'Ravi Shah',first:'Ravi',email:'ravi@nimbuslabs.dev'},am:'Rafi Karim',onTime:'4 of 4 invoices',fu:'wait',next:'Oct 29',know:'reminded',
+ reason:['Wait.','Reminder sent Oct 22. Review Oct 29.'],
+ sug:{act:'none',title:'Nothing to do until Oct 29',sum:'A reminder went out on Oct 22. No reply yet.',why:['Reminder sent Oct 22.','Review date set for Oct 29.'],src:['inv'],review:'Oct 29'},
+ pays:[],msgs:[],notes:[],act:[{d:'Oct 22',c:'l',t:'Reminder sent by Nadia'},{d:'Oct 16',c:'',t:'Due date passed'},{d:'Oct 2',c:'',t:'Invoice sent',s:'$1,980'}],draft:null},
+
+{id:'tandem',name:'Tandem Health',mono:'TH',tone:'sage',project:'Clinic booking flow',inst:'Installment 2',inv:'INV-1045',amount:2640,received:0,due:'Oct 17',days:8,sent:'Oct 3',
+ contact:{name:'Ella Moss',first:'Ella',email:'ella@tandemhealth.org'},am:'Sam Okafor',onTime:'3 of 4 invoices',fu:'ver',next:'Today',
+ reason:['Verify payment.','$500 arrived without a reference.'],
+ sug:{act:'verify',title:'Payment found. Matching needs review.',sum:'A $500 transfer from "TANDEM HLTH" arrived on Oct 22 with no invoice reference. It may belong to INV-1045, but the amount doesn\'t match.',
+   why:['Bank feed shows $500 on Oct 22, no reference.','INV-1045 is for $2,640.','No message explains a partial payment.'],src:['inv'],review:'Oct 27',bank:'Unmatched: $500 from TANDEM HLTH on Oct 22, no reference.',askLabel:'Ask which invoice it covers'},
+ pays:[],msgs:[],notes:[],act:[{d:'Oct 22',c:'k',t:'$500 received',s:'unmatched'},{d:'Oct 17',c:'',t:'Due date passed'},{d:'Oct 3',c:'',t:'Invoice sent',s:'$2,640'}],
+ draft:{subj:'INV-1045 — payment received',body:"Hi Ella,\n\nWe received a $500 transfer on Oct 22 without an invoice reference. Could you confirm which invoice it's for?\n\nINV-1045 has a balance of {BAL}.\n\nBest,\nNadia\nNorthfold Studio"}},
+
+{id:'copper',name:'Copper & Co',mono:'C&',tone:'sand',project:'Packaging site',inst:'Installment 2',inv:'INV-1037',amount:3250,received:0,due:'Oct 10',days:15,sent:'Sep 26',
+ contact:{name:'Noah Green',first:'Noah',email:'noah@copperandco.com'},am:'Sam Okafor',onTime:'5 of 6 invoices',fu:'wait',next:'Oct 31',know:'promised',
+ reason:['Wait.','Promised Oct 30. Accepted by Sam.'],
+ sug:{act:'none',title:'Wait until the agreed date',sum:'Noah promised payment on Oct 30 and Sam Okafor accepted it.',why:['Promise recorded Oct 19.','Accepted by Sam Okafor.'],src:['inv'],review:'Oct 31'},
+ pays:[],msgs:[],notes:[],act:[{d:'Oct 19',c:'l',t:'Sam accepted Oct 30'},{d:'Oct 10',c:'',t:'Due date passed'},{d:'Sep 26',c:'',t:'Invoice sent',s:'$3,250'}],draft:null},
+
+{id:'fieldnote',name:'Fieldnote',mono:'FN',tone:'grey',project:'Research repository',inst:'Installment 1',inv:'INV-1050',amount:1860,received:0,due:'Oct 21',days:4,sent:'Oct 7',
+ contact:{name:'Owen Grant',first:'Owen',email:'owen@fieldnote.app'},am:'Rafi Karim',onTime:'2 of 2 invoices',fu:'att',next:'Today',
+ reason:['Follow up.','Due Oct 21. No reminder sent yet.'],
+ sug:{act:'follow',title:'Send a friendly first reminder',sum:'$1,860 is 4 days overdue. This would be the first reminder.',why:['Accounting shows $0 received.','No messages since the invoice.','Fieldnote has paid on time before.'],src:['inv'],review:'Oct 30'},
+ pays:[],msgs:[],notes:[],act:[{d:'Oct 21',c:'',t:'Due date passed'},{d:'Oct 7',c:'',t:'Invoice sent',s:'$1,860'}],
+ draft:{subj:'INV-1050 — Research repository',body:"Hi Owen,\n\nJust a friendly note that INV-1050 for {BAL} was due on Oct 21.\n\nCould you let me know when it's scheduled?\n\nBest,\nNadia\nNorthfold Studio"}},
+
+{id:'sora',name:'Sora Travel',mono:'ST',tone:'blush',project:'Booking widget',inst:'Final installment',inv:'INV-1035',amount:2315,received:0,due:'Oct 11',days:14,sent:'Sep 27',
+ contact:{name:'Kai Mori',first:'Kai',email:'kai@soratravel.jp'},am:'Rafi Karim',onTime:'3 of 4 invoices',fu:'wait',next:'Oct 30',know:'reminded',
+ reason:['Wait.','Reminder sent Oct 23. Review Oct 30.'],
+ sug:{act:'none',title:'Nothing to do until Oct 30',sum:'A reminder went out on Oct 23. No reply yet.',why:['Reminder sent Oct 23.','Review date set for Oct 30.'],src:['inv'],review:'Oct 30'},
+ pays:[],msgs:[],notes:[],act:[{d:'Oct 23',c:'l',t:'Reminder sent by Nadia'},{d:'Oct 11',c:'',t:'Due date passed'},{d:'Sep 27',c:'',t:'Invoice sent',s:'$2,315'}],draft:null}
+];}
+
+/* ================= Dueline prototype ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const FU={att:['Needs attention','c-att'],wait:['Waiting','c-wait'],ver:['Needs verification','c-ver'],cls:['Closed','c-cls']};
+const DAYN=s=>{if(!s||s==='Today')return 25;const [m,d]=s.split(' ');return (m==='Nov'?31:0)+(+d)};
+
+let C,S,D;
+function boot(){
+  C=seed();
+  S={view:'list',id:null,tab:'all',q:'',sort:'review',seen:{},aiFailed:{},demo:{reply:false,outage:false,aifail:false},mailOff:false,mailSince:null,catchup:false,adminAsked:null,
+     clock:12,hint:true,synced:'9:02 AM',why:{},actAll:{},verify:{},linked:{},override:{},demoOpen:false,flash:null};
+  D=null;
+}
+const byId=id=>C.find(c=>c.id===id);
+const bal=c=>Math.max(0,c.amount-c.received);
+const payStatus=c=>bal(c)===0?'Paid':c.received>0?'Partially paid':'Unpaid';
+const now=()=>`9:${String(S.clock).padStart(2,'0')} AM`;
+const tick=()=>{S.clock=Math.min(59,S.clock+1);return now()};
+const mono=(c,cls='mono')=>{const t=TONES[c.tone];return `<div class="${cls}" style="background:${t[0]};color:${t[1]}">${esc(c.mono)}</div>`};
+function addAct(c,t,s='',col='l',d=TODAY){c.act.unshift({d,c:col,t,s,fresh:true})}
+
+/* ---------- band ---------- */
+function mailBanner(){
+  if(!S.mailOff)return '';
+  const acts=S.adminAsked?`<span class="bnote">Imran asked at ${S.adminAsked}</span><button class="btn sm ghost" data-a="reconnect">Reconnect</button>`:`<button class="btn sm text" data-a="askadmin">Ask an admin</button><button class="btn sm ghost" data-a="reconnect">Reconnect</button>`;
+  return `<div class="banner">${ic('alert')}<div><b>Dueline can't reach finance@northfold.studio.</b> Access stopped at ${S.mailSince}. Follow-ups are paused, and replies that arrived since then haven't been read yet.</div><div class="bacts">${acts}</div></div>`;
+}
+function band(){
+  const nav=`<div class="nav">
+    <button class="logo" data-a="home" aria-label="Dueline home"><span class="mk"><i></i><i></i></span>Dueline</button>
+    <nav class="navitems" aria-label="Main"><a class="on" data-a="home">${ic('grid')}Follow-ups</a><a>${ic('file')}Invoices</a><a>${ic('banknote')}Payments</a><a>${ic('users')}Clients</a><a>${ic('chart')}Reports</a></nav>
+    <div class="nav-r"><span class="circ">${ic('search')}</span><span class="circ">${ic('bell')}<i class="bd"></i></span><span class="user"><span class="av">NR</span><span>Nadia Rahman</span></span></div></div>`;
+  if(S.view==='list'){
+    const off=S.demo.outage;
+    return nav+`<div class="ph"><div><div class="hello">Good morning, Nadia.</div><h1>Payment follow-ups</h1>
+      <div class="meta"><span><i class="dot ${off?'warn':''}"></i>${off?'Accounting not responding':'Accounting connected'}</span><span><i class="dot ${S.mailOff?'warn':''}"></i>finance@northfold.studio ${S.mailOff?'disconnected':'connected'}</span><span><i class="dot"></i>Slack connected</span><span>Updated ${S.synced}</span></div></div>
+      <div class="acts"><button class="btn ghost-d" data-a="refresh" id="refreshBtn">${ic('refresh')}Refresh records</button></div></div>`;
+  }
+  const c=byId(S.id);const f=FU[c.fu];
+  return nav+`<div class="crumb"><button data-a="home">${ic('left')}Payment follow-ups</button>${ic('right')}<b>${esc(c.name)}</b></div>
+   <div class="casehead">${mono(c)}<div><h1>${esc(c.name)}</h1><div class="sub">${esc(c.project)} · ${esc(c.inst)} · ${c.inv}</div></div>
+   <div class="chips"><span class="chip c-pay">${payStatus(c)}</span><span class="chip ${f[1]}">${f[0]}${c.fu==='wait'&&c.next!=='Today'?' · '+c.next:''}</span></div></div>`;
+}
+
+/* ---------- list ---------- */
+function counts(){const o={all:0,att:0,wait:0,ver:0,cls:0};C.forEach(c=>{o[c.fu]++;if(c.fu!=='cls')o.all++});return o}
+function list(){
+  const n=counts(),open=C.filter(c=>c.fu!=='cls');
+  const total=open.reduce((a,c)=>a+bal(c),0);
+  const b1=open.filter(c=>c.days<=15).length,b2=open.filter(c=>c.days>15&&c.days<=30).length,b3=open.filter(c=>c.days>30).length;
+  const P=2*Math.PI*46,seg=(k,off)=>[(k/Math.max(1,open.length))*P,off];
+  const [l1]=seg(b1),[l2]=seg(b2),[l3]=seg(b3);
+  const prom=open.filter(c=>c.fu==='wait'&&c.know==='promised').reduce((a,c)=>a+bal(c),0);
+  const rem=open.filter(c=>c.fu==='wait'&&c.know!=='promised').reduce((a,c)=>a+bal(c),0);
+  const dec=open.filter(c=>c.fu!=='wait').reduce((a,c)=>a+bal(c),0);
+    const tabs=[['all','All open',n.all],['att','Needs attention',n.att],['wait','Waiting',n.wait],['ver','Needs verification',n.ver]];
+  if(n.cls)tabs.push(['cls','Closed',n.cls]);
+  let rows=C.filter(c=>S.tab==='all'?c.fu!=='cls':c.fu===S.tab);
+  if(S.q){const q=S.q.toLowerCase();rows=rows.filter(c=>(c.name+' '+c.project+' '+c.inv).toLowerCase().includes(q))}
+  const ord={att:0,ver:1,wait:2,cls:3};
+  rows.sort(S.sort==='review'?(a,b)=>DAYN(a.next)-DAYN(b.next)||ord[a.fu]-ord[b.fu]||C.indexOf(a)-C.indexOf(b):S.sort==='late'?(a,b)=>b.days-a.days:(a,b)=>bal(b)-bal(a));
+  const stat=(k,t,i,lbl)=>`<button class="card stat ${S.tab===k?'on':''}" data-a="tab" data-k="${k}"><span class="tile ${t}">${ic(i)}</span><span class="lbl">${lbl}</span><span class="val num">${n[k]}<small>/${open.length}</small></span></button>`;
+  return `<div class="wrap">
+  ${S.demo.outage?`<div class="banner">${ic('alert')}<div><b>Accounting isn't responding.</b> You're seeing records from ${S.synced}. Sending is paused until they refresh.</div><button class="btn sm ghost" data-a="refresh">Try again</button></div>`:''}
+  ${mailBanner()}
+  <div class="stats">
+    ${stat('att','t-peach','alert','Needs attention')}${stat('wait','t-lav','hourglass','Waiting')}${stat('ver','t-sky','scan','Needs verification')}
+    <div class="card stat wide"><div class="donut"><svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="46" fill="none" stroke="#F1F1F4" stroke-width="16"/>
+      <circle cx="59" cy="59" r="46" fill="none" stroke="#1C1D20" stroke-width="16" stroke-dasharray="${l1} ${P}"/>
+      <circle cx="59" cy="59" r="46" fill="none" stroke="#C8BBF4" stroke-width="16" stroke-dasharray="${l2} ${P}" stroke-dashoffset="${-l1}"/>
+      <circle cx="59" cy="59" r="46" fill="none" stroke="#F3C9A9" stroke-width="16" stroke-dasharray="${l3} ${P}" stroke-dashoffset="${-(l1+l2)}"/></svg>
+      <div class="c"><b class="num">${open.length}</b><span>overdue</span></div></div>
+      <div style="min-width:0"><div style="font-size:13px;color:var(--mute);font-weight:500">Outstanding</div><div class="num" style="font-size:30px;font-weight:600;letter-spacing:-.8px;margin:2px 0 10px">${money(total)}</div>
+      <div class="legend"><div><i style="background:#1C1D20"></i><b>${b1}</b>0–15 days</div><div><i style="background:#C8BBF4"></i><b>${b2}</b>16–30 days</div><div><i style="background:#F3C9A9"></i><b>${b3}</b>30+ days</div></div></div></div>
+    <div class="card stat wide" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;margin-bottom:14px"><b style="font-size:14.5px">Where the money stands</b><span style="font-size:12.5px;color:var(--mute)">by amount</span></div>
+      <div class="stack" role="img" aria-label="Promised ${money(prom)}, reminder sent ${money(rem)}, needs a decision ${money(dec)}"><i style="flex:${prom};background:var(--lav)"></i><i style="flex:${rem};background:var(--ink)"></i><i style="flex:${dec};background:#E3B693"></i></div>
+      <div class="bars">
+        <div class="barrow"><span><i class="sw" style="background:var(--lav)"></i>Promised</span><b class="num">${money(prom)}</b></div>
+        <div class="barrow"><span><i class="sw" style="background:var(--ink)"></i>Reminder sent</span><b class="num">${money(rem)}</b></div>
+        <div class="barrow"><span><i class="sw" style="background:#E3B693"></i>Needs a decision</span><b class="num">${money(dec)}</b></div></div></div>
+  </div>
+  <div class="card listcard">
+    <div class="lc-head"><div class="seg" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${S.tab===t[0]}" class="${S.tab===t[0]?'on':''}" data-a="tab" data-k="${t[0]}">${t[1]}<span class="n">${t[2]}</span></button>`).join('')}</div>
+      <label class="search">${ic('search')}<input id="q" placeholder="Search client, project or invoice" value="${esc(S.q)}" aria-label="Search"></label>
+      <select class="sel" id="sort" aria-label="Sort"><option value="review" ${S.sort==='review'?'selected':''}>Next review</option><option value="late" ${S.sort==='late'?'selected':''}>Most overdue</option><option value="amt" ${S.sort==='amt'?'selected':''}>Largest balance</option></select></div>
+    <div class="tblwrap"><div class="tbl">
+      <div class="tr-h"><span>Client</span><span>Invoice</span><span>Outstanding</span><span>Overdue</span><span>Suggested next step <i class="aip">AI</i></span><span>Follow-up status</span><span>Next review</span><span></span></div>
+      ${rows.length?rows.map(c=>row(c)).join(''):`<div class="empty"><b>Nothing here</b>${S.q?'No cases match that search.':'No cases in this view right now.'}</div>`}
+    </div></div>
+  </div></div>`;
+}
+function row(c){
+  const f=FU[c.fu];const b=bal(c);
+  return `<div class="tr-r ${S.flash===c.id?'flash':''}" data-a="open" data-id="${c.id}" tabindex="0" role="button" aria-label="Review ${esc(c.name)}">
+   <div class="cl">${mono(c)}<div style="min-width:0"><div class="nm">${esc(c.name)}</div><div class="pj">${esc(c.project)} · ${esc(c.inst)}</div></div></div>
+   <div>${c.inv}</div>
+   <div class="amt num"><b>${money(b)}</b><span>of ${money(c.amount)}</span></div>
+   <div class="od num">${c.fu==='cls'?'Settled':c.days+' days'}<span>Due ${c.due}</span></div>
+   <div class="why"><b>${esc(c.reason[0])}</b> ${esc(c.reason[1])}</div>
+   <div><span class="chip ${f[1]}">${f[0]}</span></div>
+   <div class="num">${c.next}</div>
+   <div><span class="rv ${S.hint&&c.id==='atlas'?'pulse':''}">${c.fu==='cls'?'View':'Review'}${S.hint&&c.id==='atlas'?'<span class="hint">Start with Atlas</span>':''}</span></div></div>`;
+}
+
+/* ---------- case ---------- */
+function casePage(){
+  const c=byId(S.id);
+  if(!S.seen[c.id])return `<div class="wrap"><div class="card proc" id="proc"><div class="in"><h3>Checking the latest records</h3><div class="s">${esc(c.name)} · ${c.inv}</div>
+    <div class="pl" id="pl0"><span class="tile t-grey">${ic('file')}</span>Invoice and installment<b>1</b><span class="ck" style="margin-left:auto">${ic('check')}</span></div>
+    <div class="pl" id="pl1"><span class="tile t-grey">${ic('bank')}</span>Confirmed payments<b>${c.pays.length}</b><span class="ck" style="margin-left:auto">${ic('check')}</span></div>
+    <div class="pl" id="pl2"><span class="tile t-grey">${ic('mail')}</span>Linked emails<b>${c.msgs.length}</b><span class="ck" style="margin-left:auto">${ic('check')}</span></div>
+    <div class="pl" id="pl3"><span class="tile t-grey">${ic('note')}</span>Internal notes<b>${c.notes.length}</b><span class="ck" style="margin-left:auto">${ic('check')}</span></div>
+    <div class="pl" id="pl4"><span class="tile t-lav">${ic('scan')}</span>Reading the conversation<b></b><span class="ck" style="margin-left:auto">${ic('check')}</span></div></div></div></div>`;
+  const b=bal(c),pct=Math.round(c.received/c.amount*100);
+  const latest=c.msgs[0];
+  const acts=S.actAll[c.id]?c.act:c.act.slice(0,4);
+  return `<div class="wrap">
+  ${S.demo.outage?`<div class="banner">${ic('alert')}<div><b>Accounting isn't responding.</b> These figures are from ${S.synced}. Sending is paused until records refresh.</div><button class="btn sm ghost" data-a="refresh">Try again</button></div>`:''}
+  ${mailBanner()}
+  <div class="cgrid"><div class="colL">
+    <div class="card pad" id="ov"><div class="ov-top"><div class="ctitle">Payment overview</div><div class="upd"><span class="swb">${ic('bank')}From accounting</span>Updated ${S.synced}</div></div>
+      <div class="ov-grid">
+        <div class="kv"><div class="k">Invoice amount</div><div class="v num">${money(c.amount)}</div><div class="s">Sent ${c.sent}</div></div>
+        <div class="kv" id="kvRec"><div class="k">Confirmed received</div><div class="v num">${money(c.received)}</div><div class="s">${c.pays.length?c.pays.map(p=>p.date).join(' + '):'Nothing yet'}</div></div>
+        <div class="kv ${b===0?'ok':'hi'}" id="kvOut"><div class="k">Outstanding</div><div class="v num">${money(b)}</div><div class="s">${b===0?'Matched to '+c.inv:c.received?money(c.amount)+' − '+money(c.received):'Nothing received'}</div></div>
+        <div class="kv"><div class="k">Overdue</div><div class="v num">${b===0?'Settled':c.days+' days'}</div><div class="s">Due ${c.due}</div></div></div>
+      <div class="prog"><span class="num">${pct}% received</span><span class="tr"><i style="width:${pct}%"></i></span></div></div>
+    ${aiCard(c)}
+  </div><div class="colR">
+    <div class="card pad"><div class="ctitle">Client</div>
+      <div class="person"><div class="pa">${c.contact.name.split(' ').map(x=>x[0]).join('')}</div><div style="min-width:0"><b>${esc(c.contact.name)}</b><div class="em">${esc(c.contact.email)}</div><div class="vf">${ic('shield')}Verified billing contact</div></div></div>
+      <div class="mini"><div class="kv"><div class="k">Account manager</div><div class="v">${c.am}</div></div><div class="kv"><div class="k">Paid on time</div><div class="v num">${c.onTime}</div></div></div>
+      ${latest?`<button class="quote ${latest.fresh?'new':''}" data-a="src" data-ref="msg:0"><div class="qh"><span>Latest from ${esc(latest.from.split(' ')[0])}</span><span>${latest.short}</span></div><p>“${esc(latest.body.match(/\[\[(.+?)\]\]/)?.[1]||latest.body.split('\n')[2])}”</p></button>`:`<div class="quote" style="cursor:default"><div class="qh"><span>Connected inbox</span></div><p style="color:var(--mute)">No messages from ${esc(c.contact.first)} since the invoice.</p></div>`}
+    </div>
+    <div class="card pad"><div class="acth"><div class="ctitle">Activity</div><div class="nr"><small>Next review</small><b>${c.fu==='cls'?'None':c.next}</b></div></div>
+      <div class="tl">${acts.map(a=>`<div class="tl-i ${a.fresh?'new':''}"><span class="d num">${a.d}</span><span class="dt ${a.c}"></span><span class="tx">${esc(a.t)}${a.s?` <span>· ${esc(a.s)}</span>`:''}</span></div>`).join('')}</div>
+      ${c.act.length>4?`<button class="whytog" data-a="actall">${S.actAll[c.id]?'Show less':'Show all '+c.act.length}</button>`:''}
+    </div>
+  </div></div></div>`;
+}
+const srcLabel=(c,r)=>{const [t,i]=r.split(':');if(t==='inv')return [ic('file'),'Invoice '+c.inv];if(t==='pay')return [ic('bank'),'Receipt '+c.pays[i].ref];if(t==='msg')return [ic('mail'),'Email · '+c.msgs[i].short];return [ic('note'),'Note · '+c.notes[i].by.split(' ')[0]]};
+function askBtn(c,label){const f=c.am.split(' ')[0];
+  if(!c._ask)return `<button class="btn ghost" data-a="ask">${ic('users')}${label}</button>`;
+  return `<button class="btn ghost" disabled>${ic(c._askReply?'check':'hourglass')}${c._askReply?f+' replied · '+c._askReply:f+' asked · '+c._ask}</button>`}
+function aiCard(c){
+  const s=c.sug;
+  if(S.aiFailed[c.id])return `<div class="card pad ai"><div class="manual"><span class="tile t-grey">${ic('alert')}</span><div><h2 style="margin:0;font-size:20px">The summary couldn't be generated</h2><div class="sum" style="margin-top:4px">Every record is still here. Check the sources and choose the next step yourself.</div></div></div>
+    <div class="srcrow"><span class="l">Sources</span>${['inv',...c.pays.map((p,i)=>'pay:'+i),...c.msgs.map((m,i)=>'msg:'+i),...c.notes.map((n,i)=>'note:'+i)].map(r=>{const [i,l]=srcLabel(c,r);return `<button class="sc" data-a="src" data-ref="${r}">${i}${esc(l)}</button>`}).join('')}</div>
+    <div class="ai-act">${c.draft?`<button class="btn ghost" data-a="draft" data-mode="follow">${ic('send')}Prepare follow-up</button>`:''}<button class="btn ghost" data-a="wait">${ic('pause')}Wait and set review</button><button class="btn ghost" data-a="flag">${ic('scan')}Flag for investigation</button><button class="btn text" data-a="retryai">Try the summary again</button></div></div>`;
+  const nP=c.pays.length,nM=c.msgs.length,nN=c.notes.length;
+  const read=`Read from 1 invoice, ${nP} payment${nP===1?'':'s'}, ${nM} email${nM===1?'':'s'}, ${nN} note${nN===1?'':'s'}`+(S.mailOff?` · emails up to ${S.mailSince}`:'');
+  let extra='',actions='';const dl=l=>c._draft?'Continue draft':l;
+  const P=(a,lbl,i,more='')=>`<button class="btn lav" data-a="${a}" ${more}>${ic(i)}${lbl}</button>`;
+  const G=(a,lbl,i,more='')=>`<button class="btn ghost" data-a="${a}" ${more}>${ic(i)}${lbl}</button>`;
+  const std=`${G('wait','Wait and set review','pause','data-ov="1"')}${G('flag','Flag for investigation','scan','data-ov="1"')}`;
+  switch(s.act){
+    case 'follow':actions=P('draft',dl('Prepare follow-up'),'send','data-mode="follow"')+(s.escalate?askBtn(c,s.escalate):'')+std;break;
+    case 'wait':actions=P('wait',(s.hold?'Hold the email, review ':'Wait, review ')+s.review,'pause')+(c._ask?askBtn(c,''):'')+G('draft',s.hold?'Send the email anyway':dl('Prepare follow-up'),'send','data-mode="follow" data-ov="1"')+G('flag','Flag for investigation','scan','data-ov="1"');break;
+    case 'docs':actions=P('draft',dl('Send completion form'),'paperclip','data-mode="follow"')+std;break;
+    case 'investigate':actions=P('flag','Flag for investigation','scan')+G('draft',c.alt.label,'mail','data-mode="alt"');extra=`<div class="inline lav"><div class="row">${ic('pause')}Payment reminders are off while the hours are in question.</div></div>`;break;
+    case 'accept':actions=P('accept','Accept '+s.date,'check')+askBtn(c,'Ask '+c.am.split(' ')[0])+G('draft',dl('Prepare follow-up'),'send','data-mode="follow" data-ov="1"');break;
+    case 'verify':{
+      const v=S.verify[c.id];
+      if(!v)actions=P('verify','Check payment records','bank')+G('flag','Flag for verification','scan');
+      else if(v==='checking'){extra=`<div class="inline sky"><div class="row"><span class="spin"></span>Checking the bank feed and accounting…</div></div>`;actions=''}
+      else{extra=`<div class="inline sky reveal"><div class="row" style="align-items:flex-start">${ic('bank')}<div><b>Checked at ${v}.</b> ${c.id==='cedar'?'No $4,000 transfer from Cedar Labs in the bank feed or accounting yet. Transfers can take a few business days, and Ana gave no reference to trace it.':esc(s.bank)}</div></div></div>`;
+        actions=P('draft',dl(s.askLabel||'Ask for the payment reference'),'mail','data-mode="follow"')+G('flag','Flag for verification','scan')}
+      break;}
+    case 'clarify':{
+      const sel=S.linked[c.id];
+      extra=`<div class="opts" role="radiogroup">${c.others.map(o=>`<div class="optr ${sel===o.inv?'on':''}" role="radio" aria-checked="${sel===o.inv}" tabindex="0" data-a="pick" data-inv="${o.inv}"><span class="rd"></span><b>${o.inv}</b><span>${money(o.amt)}</span><span class="r">${o.note}</span></div>`).join('')}</div>`;
+      actions=`<button class="btn lav" data-a="link" ${sel?'':'disabled'}>${ic('link')}Link message${sel?' to '+sel:''}</button>`;break;}
+    case 'close':actions=P('close','Close case','check');break;
+    case 'none':actions=(c.alt&&c._flag?G('draft',c.alt.label,'mail','data-mode="alt"'):'')+(c.draft&&!c._sent&&!c._flag&&!c._ask&&c.know!=='promised'?G('draft',dl('Follow up early'),'send','data-mode="follow"'):'')+G('wait','Change review date','calendar');break;
+    case 'closed':actions='';break;
+  }
+  return `<div class="card pad ai" id="aicard"><div class="ai-top"><span class="aitag"><i class="aip dk">AI</i>Case summary</span><span class="src">${s.act==='close'||s.act==='closed'?'Updated from bank feed · '+(c._paidAt||S.synced):read}</span></div>
+   <div class="reveal"><h2>${esc(s.title)}</h2><div class="sum">${esc(s.sum)}</div></div>
+   ${s.why&&s.why.length?`<button class="whytog ${S.why[c.id]?'open':''}" data-a="why" aria-expanded="${!!S.why[c.id]}">Why this suggestion ${ic('down')}</button>${S.why[c.id]?`<ul class="whybox reveal" style="margin:10px 0 0;padding:12px 16px">${s.why.map(w=>`<li>${ic('check')}${esc(w)}</li>`).join('')}</ul>`:''}`:''}
+   ${s.src&&s.src.length?`<div class="srcrow"><span class="l">Evidence</span>${s.src.map(r=>{const [i,l]=srcLabel(c,r);return `<button class="sc" data-a="src" data-ref="${r}">${i}${esc(l)}</button>`}).join('')}</div>`:''}
+   ${extra}
+   ${actions?`<div class="ai-act">${actions}<span class="fine">${c._draft?'Draft saved at '+c._draft.at+' · not sent':'Based on connected records only'}</span></div>`:''}</div>`;
+}
+
+/* ---------- source panel ---------- */
+function srcPanel(c,ref){
+  const [t,i]=ref.split(':');let head,sub,body;
+  if(t==='inv'){head='Invoice '+c.inv;sub='From accounting';body=`
+    <div class="field"><span class="k">Client</span><span class="v">${esc(c.name)}</span></div>
+    <div class="field"><span class="k">Project</span><span class="v">${esc(c.project)} · ${esc(c.inst)}</span></div>
+    <div class="field"><span class="k">Amount</span><span class="v num">${money(c.amount)}</span></div>
+    <div class="field"><span class="k">Sent</span><span class="v">${c.sent}</span></div>
+    <div class="field"><span class="k">Due</span><span class="v">${c.due} · net 14</span></div>
+    <div class="field"><span class="k">Paid</span><span class="v num">${money(c.received)} of ${money(c.amount)}</span></div>
+    <div class="note-used">${ic('scan')}Used for the amount, due date and days overdue.</div>`}
+  else if(t==='pay'){const p=c.pays[i];head='Payment '+p.ref;sub=(p.via||'Bank feed')+' · read-only';body=`
+    <div class="field"><span class="k">Amount</span><span class="v num">${money(p.amt)}</span></div>
+    <div class="field"><span class="k">From</span><span class="v">${p.from}</span></div>
+    <div class="field"><span class="k">Reference</span><span class="v">${c.inv}</span></div>
+    <div class="field"><span class="k">Date</span><span class="v">${p.date} · posted</span></div>
+    <div class="field"><span class="k">Matched</span><span class="v">${c.inv} <span class="vf">${ic('check')}Confirmed</span></span></div>
+    <div class="note-used">${ic('scan')}Counted in “Confirmed received”. AI doesn't change this figure.</div>`}
+  else if(t==='msg'){const m=c.msgs[i];head='Email from '+m.from;sub='Original source · finance inbox';body=`
+    <div class="field"><span class="k">From</span><span class="v">${esc(m.from)} &lt;${m.email}&gt;</span></div>
+    <div class="field"><span class="k">To</span><span class="v">finance@northfold.studio</span></div>
+    <div class="field"><span class="k">Date</span><span class="v">${m.date}</span></div>
+    <div class="field"><span class="k">Subject</span><span class="v">${esc(m.subj)}</span></div>
+    <div class="mailbody">${esc(m.body).replace(/\[\[(.+?)\]\]/g,'<span class="mark">$1</span>')}</div>
+    <div class="note-used">${ic('scan')}Used in the summary: ${esc(m.used)}</div>`}
+  else{const n=c.notes[i];head='Note from '+n.by;sub='Internal note · '+n.date;body=`<div class="mailbody">${esc(n.text)}</div><div class="note-used">${ic('scan')}Used in the summary: ${esc(n.used)}</div>`}
+  return `<div class="p-head"><span class="tile t-lav" style="width:40px;height:40px">${ic(t==='inv'?'file':t==='pay'?'bank':t==='msg'?'mail':'note')}</span><div><h3>${esc(head)}</h3><div class="s">${sub}</div></div><button class="x" data-a="closepanel" aria-label="Close">${ic('x')}</button></div><div class="p-body">${body}</div>`;
+}
+
+/* ---------- draft panel ---------- */
+function openDraft(mode){
+  const c=byId(S.id);
+  const src=mode==='alt'?c.alt:c.draft;const sv=mode!=='alt'&&c._draft;
+  D={id:c.id,mode,subj:src.subj,to:c.contact.email,toOk:false,attach:src.attach||null,attachSize:src.attach?'284 KB':null,needsAttach:!!src.needsAttach,attachLabel:src.attachLabel||'file',prev:false,
+     attachFrom:src.attachFrom||null,html:esc(src.body).replace('{BAL}',`<span data-bal>${money(bal(c))}</span>`),
+     review:c.sug.review||'Oct 28',phase:'edit',stop:null,noPay:!!src.noPay};
+  D.orig=src.attach?{attach:src.attach,attachFrom:src.attachFrom,attachSize:'284 KB'}:null;
+  if(sv){D.subj=sv.subj;D.to=sv.to;D.toOk=sv.toOk;D.html=sv.html;D.review=sv.review;D.attach=sv.attach;D.attachFrom=sv.attachFrom;D.attachSize=sv.attachSize}
+  D.init=dsig();
+  showPanel('draft');
+}
+function attachBlock(c,dis){
+  if(D.attach){const fromSam=D.orig&&D.attach===D.orig.attach;
+    return `<div class="attwrap"><div class="attach">
+      <button class="att-main" data-a="attprev" aria-expanded="${D.prev}" ${fromSam?'':'disabled'}>${ic('paperclip')}<span class="att-t"><b>${esc(D.attach)}</b><span class="af">${esc(D.attachFrom||'')}</span></span><small>${D.attachSize||''}</small>${fromSam?`<span class="att-pv">${D.prev?'Hide':'Preview'}</span>`:''}</button>
+      <button class="att-x" data-a="attremove" aria-label="Remove attachment" ${dis?'disabled':''}>${ic('x')}</button></div>
+      ${D.prev&&fromSam?`<div class="pdf reveal" aria-label="Preview of ${esc(D.attach)}">
+        <div class="pg"><div class="pg-h"><b>Project completion form</b><span>Northfold Studio</span></div>
+          <div class="pg-r"><span>Client</span><b>${esc(c.name)}</b></div><div class="pg-r"><span>Project</span><b>${esc(c.project)} · ${esc(c.inst)}</b></div>
+          <div class="pg-r"><span>Delivered</span><b>Appointment booking, clinician dashboard, release 1.3</b></div><div class="pg-r"><span>Accepted on</span><b>Oct 16</b></div>
+          <div class="pg-s"><div><i>Daniel Cho</i><span>Daniel Cho · Product Lead, Mosaic Health · Oct 16</span></div><div><i>Sam Okafor</i><span>Sam Okafor · Account Manager, Northfold · Oct 17</span></div></div></div>
+        <div class="pdf-src">${ic('mail')}<div><b>Sam Okafor to finance@ · Oct 17</b>“Signed completion form for Mosaic installment 3 attached, for when they ask.”</div></div>
+        <div class="pdf-note">Dueline found this file by matching Lena's request to Sam's email. Check the signatures before you send. Dueline can't verify them.</div></div>`:''}</div>`}
+  if(D.needsAttach)return `<div class="att-empty"><span class="tile t-peach" style="width:36px;height:36px">${ic('paperclip')}</span><div><b>Attach the ${esc(D.attachLabel)}</b><span>The email says it's attached, so sending stays off until a file is added.</span></div>
+    <div class="att-acts"><label class="btn sm dark">Choose file<input type="file" id="attFile" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" class="vh"></label>${D.orig?`<button class="btn sm ghost" data-a="attrestore">Use Sam's file</button>`:''}</div></div>`;
+  return '';
+}
+function draftPanel(){
+  const c=byId(D.id);const wrong=D.to.trim().toLowerCase()!==c.contact.email;
+  const locked=D.phase==='verifying';
+  const busy=['checking','sending','verifying','reconnecting'].includes(D.phase);
+  const st=D.stop||(S.mailOff&&D.phase==='edit'?{tone:'warn',icon:'alert',title:'Sending is paused',body:`<p>Dueline can't reach finance@northfold.studio, and hasn't read replies from ${esc(c.contact.first)} since ${S.mailSince}. Your draft is kept here.</p>`,acts:`<button class="btn sm dark" data-a="reconnect">Reconnect</button>${S.adminAsked?'':'<button class="btn sm ghost" data-a="askadmin">Ask an admin</button>'}`}:null);
+  const stopHtml=st?`<div class="stop ${st.tone}"><div class="t">${st.icon==='spin'?'<span class="spin"></span>':st.icon?ic(st.icon):''}${esc(st.title)}</div>${st.body}${st.acts?`<div class="acts">${st.acts}</div>`:''}</div>`:'';
+  const check=D.phase==='checking'?`<div class="check"><div class="ln"><span class="spin"></span>Checking for new payments and replies…</div></div>`:
+    D.phase==='sending'?`<div class="check"><div class="ln"><span class="ok">${ic('check')}</span>No changes since ${S.synced} <span class="muted">· balance still ${money(bal(c))}</span></div><div class="ln"><span class="spin"></span>Sending from finance@northfold.studio…</div></div>`:'';
+  const opts=['Oct 27','Oct 28','Oct 29','Oct 30','Oct 31','Nov 3','Nov 4'];if(!opts.includes(D.review))opts.push(D.review);
+  return `<div class="p-head"><span class="tile t-lav" style="width:40px;height:40px">${ic('send')}</span><div><h3>${D.mode==='alt'?'Reply to '+esc(c.contact.first):'Follow-up email'}</h3><div class="s"><i class="aip">AI</i>Draft · review before sending</div></div><button class="x" data-a="closepanel" aria-label="Close">${ic('x')}</button></div>
+  <div class="p-body">
+    <div class="field"><span class="k">From</span><span class="v">finance@northfold.studio</span></div>
+    <div class="field"><span class="k">To</span><span class="v" style="flex-wrap:nowrap"><input id="dTo" value="${esc(D.to)}" aria-label="Recipient" ${busy||locked?'disabled':''}>${wrong?'':`<span class="vf" style="margin:0;white-space:nowrap">${ic('shield')}Verified</span>`}</span></div>
+    ${wrong?`<div class="warnline">${ic('alert')}<div>This isn't a saved billing contact for ${esc(c.name)}. The saved contact is ${c.contact.email}.<label><input type="checkbox" id="dToOk" ${D.toOk?'checked':''}> I've checked this address</label></div></div>`:''}
+    <div class="field"><span class="k">Subject</span><span class="v"><input id="dSubj" value="${esc(D.subj)}" aria-label="Subject" ${busy||locked?'disabled':''}></span></div>
+    <div class="draftbox" id="dBody" contenteditable="${!(busy||locked)}" role="textbox" aria-multiline="true" aria-label="Message">${D.html}</div>
+    ${attachBlock(c,busy||locked)}
+    <div class="payref"><div class="kv"><div class="k">Invoice</div><div class="v">${c.inv}</div></div><div class="kv"><div class="k">Outstanding</div><div class="v num">${money(bal(c))}</div></div>
+      <div class="kv"><div class="k">Next review</div><select id="dRev" aria-label="Next review" ${busy||locked?'disabled':''}>${opts.map(o=>`<option ${o===D.review?'selected':''}>${o}</option>`).join('')}</select></div></div>
+  </div>
+  ${check}${stopHtml}
+  <div class="p-foot"><button class="btn ghost" data-a="discarddraft" ${busy||locked?'disabled':''}>Discard</button><button class="btn ghost" data-a="savedraft" ${busy||locked?'disabled':''}>Save draft</button>
+    <button class="btn dark grow" data-a="send" ${busy||locked||D.phase==='stopped'||(D.needsAttach&&!D.attach)||(wrong&&!D.toOk)||S.demo.outage&&D.phase!=='edit'||S.mailOff?'disabled':''}>${locked?ic('lock')+'Sending locked':busy?'<span class="spin"></span>Working…':ic('send')+'Approve and send'}</button></div>`;
+}
+function syncDraft(){if(!D)return;const b=$('#dBody'),t=$('#dTo'),s=$('#dSubj'),r=$('#dRev');if(b)D.html=b.innerHTML;if(t)D.to=t.value;if(s)D.subj=s.value;if(r)D.review=r.value}
+function setPhase(p,stop=null){D.phase=p;D.stop=stop;renderPanel()}
+function doSend(){
+  syncDraft();const c=byId(D.id);
+  setPhase('checking');
+  setTimeout(()=>{
+    if(S.demo.outage)return setPhase('stopped',{tone:'warn',icon:'alert',title:"Couldn't reach accounting",body:`<p>Sending is paused so this email can't quote an out-of-date balance. Your draft is saved.</p>`,acts:`<button class="btn sm dark" data-a="retrysend">Check again</button><button class="btn sm ghost" data-a="savedraft">Save draft and close</button>`});
+    let sc=c.atSend;if(c.id==='atlas'&&S.demo.reply&&!c._replied)sc='reply';
+    if(sc==='reply'){
+      const isAtlas=c.id==='atlas';c._replied=true;c.atSend=null;
+      const t=tick(),date=isAtlas?'Oct 30':'Oct 31';
+      const txt=isAtlas?"Quick update: we'll pay the remaining $3,000 on Oct 30.":"We'll pay the $6,200 on Oct 31. Sorry for the delay.";
+      c.msgs.unshift({from:c.contact.name,email:c.contact.email,date:'Oct 25 · '+t,short:'Today',subj:'Re: '+c.inv,body:`Hi Nadia,\n\n[[${txt}]]\n\n${c.contact.first}`,used:'Payment date proposed: '+date+'.',fresh:true});
+      addAct(c,c.contact.first+' replied',`proposed ${date}`);
+      c._prop=date;
+      return setPhase('stopped',{tone:'lav',icon:'mail',title:'Stopped before sending',body:`<p>${esc(c.contact.first)} replied 2 minutes ago.</p><blockquote><small>${esc(c.contact.name)} · ${t}</small>“${esc(txt)}”</blockquote><p>That reads as a promise to pay on ${date}. A reminder sent now would cross ${esc(c.contact.first)}'s message.</p>`,
+        acts:`<button class="btn sm lav" data-a="replywait">${ic('pause')}Wait until ${date}</button><button class="btn sm ghost" data-a="backedit">Keep editing</button>`});
+    }
+    if(sc==='paid'){
+      const amt=bal(c),t=tick();c.received=c.amount;c.pays.push({date:'Oct 25',amt,ref:'PAY-701',from:c.name+' (card)',via:'Invoice payment link'});c.atSend=null;
+      addAct(c,money(amt)+' received','matched','k');c._paidAt=t;setSugClose(c,'today at '+t);render();
+      return setPhase('stopped',{tone:'ok',icon:'check',title:'Stopped before sending',body:`<p>${esc(c.name)} paid ${money(amt)} through the invoice payment link at ${t}. Accounting now shows a $0 balance.</p><p>This email would have asked a client who already paid. Nothing was sent.</p>`,
+        acts:`<button class="btn sm dark" data-a="discard">Discard draft</button>`});
+    }
+    if(sc==='partial'){
+      const t=tick();c.received+=1000;c.pays.push({date:'Oct 25',amt:1000,ref:'PAY-703',from:c.name+' (card)',via:'Invoice payment link'});c.atSend=null;
+      addAct(c,'$1,000 received','matched','k');
+      c.sug.sum=`${money(bal(c))} is still outstanding after a $1,000 payment today.`;c.reason=['Follow up.',`Paid $1,000 today. ${money(bal(c))} left.`];
+      const b=$('#dBody');let h=b?b.innerHTML:D.html;
+      h=h.replace(/<span data-bal="">.*?<\/span>|<span data-bal>.*?<\/span>/,`<span data-bal><mark>${money(bal(c))}</mark></span>`);
+      h=h.replace(/^(Hi [^\n<]+,\n\n)/,m=>m+'<mark>Thanks for the $1,000 payment that came through today.</mark> ');
+      D.html=h;c._paidAt=t;render();
+      return setPhase('edit',{tone:'lav',icon:'refresh',title:'The balance changed while you were sending',body:`<p>${esc(c.name)} paid $1,000 through the invoice payment link at ${t}. The balance is now ${money(bal(c))}, and the draft has been updated. Check the highlighted lines, then approve again.</p>`});
+    }
+    if(sc==='disconnected'){const t=tick();S.mailOff=true;S.mailSince=t;S.catchup=false;c.atSend=null;
+      addAct(c,'Send blocked','lost access to finance@','r');render();
+      return setPhase('stopped',{tone:'warn',icon:'alert',title:'Dueline lost access to finance@northfold.studio',body:`<p>Access stopped at ${t}, just as this was sending. The mailbox password may have changed, or someone removed Dueline's access. Nothing reached ${esc(c.contact.first)}, and your draft is saved.</p><p>Trying again won't help until the mailbox is reconnected.</p>`,
+        acts:`<button class="btn sm dark" data-a="reconnect">Reconnect</button><button class="btn sm ghost" data-a="askadmin">Ask an admin</button>`});}
+    if(sc==='timeout'){
+      setPhase('sending');
+      return setTimeout(()=>{
+        setPhase('verifying',{tone:'lav',icon:'spin',title:'Checking whether this went out',body:`<p>The send didn't confirm. Dueline is looking for it in the finance@ sent folder before anything else, so ${esc(c.contact.first)} can't get the same email twice.</p>`});
+        setTimeout(()=>{
+          const t=tick();c.atSend=null;
+          setPhase('verifying',{tone:'ok',icon:'check',title:'Sent at '+t,body:`<p>Found in the sent folder. It went out once, so there's nothing to resend.</p>`});
+          setTimeout(()=>finishSend('confirmed in sent folder'),1500);
+        },1900);
+      },1100);}
+    setPhase('sending');setTimeout(()=>finishSend(),1000);
+  },1300);
+}
+const ADMIN={name:'Imran Hossain',first:'Imran',role:'Google Workspace admin'};
+const ASK={
+  quarry:{msg:"Hi Rafi, Quarry Labs owes $1,375 on INV-1033, now 24 days overdue. I emailed Dana on Oct 9 and Oct 17 and haven't heard back. Could you give her a quick call?\n\nCase: dueline.app/c/INV-1033\nNadia",
+    reply:"On it. I'll call Dana after lunch and let you know what she says.",
+    after(c,t){c.sug={act:'wait',hold:true,title:'Hold the email while Rafi calls',sum:`Rafi replied at ${t}: he'll call Dana this afternoon. Sending the email as well would contact her twice today.`,why:['Rafi Karim agreed to call Dana (Slack, '+t+').','Two emails since Oct 9 went unanswered.','One contact at a time reads as a conversation. Two in a day reads as chasing.'],src:['inv','note:0'],review:'Oct 27',reasonText:'Rafi is calling Dana today. Hold the email until he reports back.'};c.reason=['Hold.','Rafi is calling Dana today.']}},
+  lark:{msg:"Hi Sam, Tom at Lark Studio has proposed paying INV-1044 ($3,600) on Nov 3. It was due Oct 16. Are you OK with us accepting that date?\n\nCase: dueline.app/c/INV-1044\nNadia",
+    reply:"Fine by me. Tom has been reliable, and phase 2 starts next month.",
+    after(c,t){c.sug.title='Sam supports Nov 3. Acceptance not recorded yet.';c.sug.sum=`Tom proposed November 3. Sam replied at ${t} that he's fine with it. Accepting records you as the person who agreed.`;c.sug.why=[...c.sug.why.filter(w=>!w.startsWith('No internal')),`Sam Okafor supports the date (Slack, ${t}).`];c.sug.src=['inv','msg:0','note:0']}}
+};
+function catchUp(){
+  // what Dueline finds when it reads the mailbox again
+  if(!S.catchup)return {n:0,changed:null};
+  S.catchup=false;const k=byId('sora');
+  k.msgs.unshift({from:'Kai Mori',email:'kai@soratravel.jp',date:'Oct 25 · 8:58 AM',short:'Today',subj:'Re: Reminder — INV-1035',body:"Hi Nadia,\n\nSorry for the delay. [[We sent the payment for INV-1035 this morning.]]\n\nBest,\nKai",used:'Client reports the payment was sent. Not a confirmed receipt.',fresh:true});
+  k.fu='ver';k.next='Today';k.reason=['Verify payment.','Says it paid today. Not in records yet.'];
+  k.act.unshift({d:'Oct 25',c:'l',t:'Kai reported a payment',s:'read after reconnect',fresh:true});
+  k.sug={act:'verify',title:'Check the payment before any reminder',sum:'Kai says the payment went out this morning. Dueline read this after the mailbox was reconnected. No matching payment appears in connected records yet.',why:['Kai\'s email arrived at 8:58 AM, while the mailbox was disconnected.','Accounting shows $0 received against INV-1035.','A reminder now could tell a client who paid that they haven\'t.'],src:['inv','msg:0'],review:'Oct 27',bank:'No payment from Sora Travel in the bank feed or accounting yet. Transfers can take a few business days to arrive.'};
+  k.draft={subj:'Re: Reminder — INV-1035',body:"Hi Kai,\n\nThanks for letting us know. The payment hasn't reached us yet.\n\nCould you share the payment reference so we can match it when it lands?\n\nBest,\nNadia\nNorthfold Studio"};
+  return {n:2,changed:k};
+}
+function doReconnect(byAdmin){
+  const res=catchUp();S.mailOff=false;const since=S.mailSince;S.mailSince=null;S.adminAsked=null;
+  if(res.changed)S.flash=res.changed.id;render();
+  if(D&&PANEL?.type==='draft'){const c=byId(D.id);setPhase('edit',{tone:'ok',icon:'check',title:'Mailbox reconnected',body:`<p>Your draft is unchanged. When you approve, Dueline checks again for new payments and replies from ${esc(c.contact.first)} before sending.</p>`})}
+  return {res,since};
+}
+function finishSend(note){
+  const c=byId(D.id);delete c._draft;const t=tick();
+  const label=D.mode==='alt'?'Reply sent by Nadia':c.sug.act==='docs'?'Completion form sent by Nadia':c.sug.act==='verify'?'Asked for payment reference':'Follow-up sent by Nadia';
+  addAct(c,label,note||('review '+D.review));
+  if(D.mode==='alt'){c.reason=['Investigate.',c._flag?`Replied about the hours. Review ${c.next}.`:'Replied about the hours. Flag to pause reminders.'];c.alt.label='Send another reply'}
+  else{
+    c._sent=true;c.fu=c.sug.act==='verify'?'ver':'wait';c.next=D.review;c.know='reminded';
+    c.reason=c.sug.act==='verify'?['Verify payment.','Asked for the payment reference.']:['Wait.',`${label.replace(' by Nadia','')} today. Review ${D.review}.`];
+    c.sug={act:'none',title:c.sug.act==='verify'?'Waiting for the payment reference':'Waiting for a reply',sum:`Sent today at ${t}. Dueline brings this back on ${D.review}, or sooner if ${c.contact.first} replies or pays.`,why:[],src:['inv'],review:D.review};
+  }
+  const to=D.to,rev=D.review,b=bal(c),mode=D.mode,inv=c.inv;
+  closePanel();S.flash=c.id;render();
+  dialog('confirm',{c,to,rev,b,mode,inv,t});
+}
+function setSugClose(c,when){
+  c.sug={act:'close',title:'Payment confirmed. Ready to close.',sum:`The remaining balance arrived ${when} and is matched to ${c.inv}. Nothing is outstanding, so reminders have stopped.`,why:['Bank feed shows the payment as posted.',`Matched to ${c.inv} by reference.`,'Outstanding balance is $0.'],src:['inv','pay:'+(c.pays.length-1)]};
+  c.reason=['Close.','Paid in full. Ready to close.'];c.days=c.days;
+}
+
+/* ---------- dialogs ---------- */
+let DLG=null;
+let DOPENER=null;
+function dialog(type,ctx={}){if(!DLG&&!PANEL)DOPENER=opener();DLG={type,ctx,pick:{},err:''};renderDialog()}
+function renderDialog(){
+  const w=$('#dlg');if(!DLG){const had=w.innerHTML!=='';w.classList.remove('on');w.innerHTML='';syncInert();if(had&&!PANEL)setTimeout(()=>refocus(DOPENER),30);$('#scrim').classList.toggle('on',!!$('#panel.on'));return}
+  const c=byId(S.id);const k=DLG.type;let h='';
+  const dates=(base)=>{const all=['Oct 27','Oct 28','Oct 29','Oct 30','Oct 31','Nov 3','Nov 4'];const i=Math.max(0,all.indexOf(base));return all.slice(Math.max(0,i-1),i+3)};
+  if(k==='wait'){const d=DLG.pick.date??=c.sug.review||'Oct 28';
+    h=`<h3>${c.sug.act==='none'?'Change the review date':'Wait and set a review date'}</h3><div class="s">No email goes out. The invoice stays overdue against ${c.due}.</div>
+    ${c.sug.reasonText?`<div class="ctx"><small>Why wait</small>${esc(c.sug.reasonText)}</div>`:''}
+    <span class="lbl">Review on</span><div class="pills">${dates(c.sug.review||'Oct 28').map(x=>`<button class="${x===d?'on':''}" data-a="dpick" data-f="date" data-v="${x}">${x}</button>`).join('')}</div>
+    <span class="lbl">Note for the team <span style="font-weight:500">(optional)</span></span><textarea id="dNote" placeholder="Add context for whoever picks this up"></textarea>
+    <div class="foot"><button class="btn ghost" data-a="dclose">Cancel</button><button class="btn dark" data-a="dok">Schedule review</button></div>`}
+  if(k==='flag'){const iss=DLG.pick.issue??=(c.sug.act==='verify'?'Payment not in records':c.sug.issue||'Missing information');const d=DLG.pick.date??=c.sug.review||'Oct 28';
+    h=`<h3>Flag for investigation</h3><div class="s">Routine reminders pause until someone reviews this case.</div>
+    <span class="lbl">What needs checking</span><div class="pills">${['Payment not in records','Disputed amount','Missing information','Something else'].map(x=>`<button class="${x===iss?'on':''}" data-a="dpick" data-f="issue" data-v="${x}">${x}</button>`).join('')}</div>
+    <span class="lbl">Note</span><textarea id="dNote" placeholder="What should the next person check?">${esc(c.sug.noteText||'')}</textarea>${DLG.err?`<div class="err">${DLG.err}</div>`:''}
+    <span class="lbl">Review on</span><div class="pills">${dates(c.sug.review||'Oct 28').map(x=>`<button class="${x===d?'on':''}" data-a="dpick" data-f="date" data-v="${x}">${x}</button>`).join('')}</div>
+    <div class="foot"><button class="btn ghost" data-a="dclose">Cancel</button><button class="btn dark" data-a="dok">Flag case</button></div>`}
+  if(k==='accept'){const m=c.msgs[0];
+    h=`<h3>Accept ${c.sug.date}?</h3><div class="s">You'll be recorded as accepting the date. The invoice stays overdue against ${c.due}, and no reminder goes out before ${c.sug.review}.</div>
+    <div class="ctx"><small>${esc(m.from)} · ${m.short}</small>“${esc(m.body.match(/\[\[(.+?)\]\]/)[1])}”</div>
+    <div class="foot"><button class="btn ghost" data-a="dclose">Cancel</button><button class="btn dark" data-a="dok">Accept and review ${c.sug.review}</button></div>`}
+  if(k==='override'){const r=DLG.pick.r;
+    h=`<h3>Choose a different step?</h3><div class="s">The suggestion was “${esc(c.sug.title)}”. A short reason helps whoever picks this up next.</div>
+    <span class="lbl">Reason</span><div class="pills">${['I spoke to the client','Relationship reasons','The suggestion is wrong','Something else'].map(x=>`<button class="${x===r?'on':''}" data-a="dpick" data-f="r" data-v="${x}">${x}</button>`).join('')}</div>
+    <div class="foot"><button class="btn ghost" data-a="dclose">Cancel</button><button class="btn dark" data-a="dok">Continue</button></div>`}
+  if(k==='reconnect'){const st=DLG.pick.step||0,r=DLG.ctx.res;
+    const row=(i,t,sub)=>`<div class="stp ${st>i?'done':st===i?'on':''}"><span class="sd">${st>i?ic('check'):st===i?'<span class="spin"></span>':''}</span><div><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
+    h=`<h3>Reconnect finance@northfold.studio</h3><div class="s">${st<1?'A Google sign-in window opened. Sign in as finance@northfold.studio and allow Dueline to send and read email.':st<3?'Signed in. Finishing up.':'Connected again.'}</div>
+    <div class="steps">${row(0,'Sign in and allow access',st<1?'Waiting for the sign-in window…':'Approved as finance@northfold.studio')}
+    ${row(1,'Check send and read access',st>1?'Both working':'')}
+    ${row(2,'Read emails that arrived since '+DLG.ctx.since,st>2?(r&&r.n?`${r.n} new emails. One changes a case: Kai Mori says Sora Travel's payment was sent, so it moved to Needs verification. The other needs nothing.`:'No new emails since then.'):'')}</div>
+    ${st<1?`<div class="fn">${ic('info')}<span>Can't sign in as finance@? <button class="lnk" data-a="askadmin">Ask an admin</button> instead.</span></div>`:''}
+    <div class="foot">${st<3?`<button class="btn ghost" data-a="dclose">Cancel</button>`:`<button class="btn dark" data-a="dclose">Done</button>`}</div>`}
+  if(k==='admin'){
+    h=`<h3>Ask an admin to reconnect</h3><div class="s">Reconnecting needs someone who can sign in as finance@northfold.studio.</div>
+    <div class="ctx"><small>To</small>${ADMIN.name} · ${ADMIN.role}</div>
+    <span class="lbl">Message</span><textarea id="dNote" style="min-height:120px">Hi Imran, Dueline lost access to finance@northfold.studio at ${S.mailSince}, so payment follow-ups are paused. Could you sign in and reconnect it here: dueline.app/settings/mailbox
+
+Thanks,
+Nadia</textarea>
+    <div class="fn">${ic('info')}Sent by email from notifications@dueline.app, since finance@ can't send right now.</div>
+    <div class="foot"><button class="btn ghost" data-a="dclose">Cancel</button><button class="btn dark" data-a="dok">Send to Imran</button></div>`}
+  if(k==='ask'){const a=ASK[c.id],f=c.am.split(' ')[0];
+    h=`<h3>Ask ${f}</h3><div class="s">${f} manages ${esc(c.name)}. Dueline sends this as a Slack direct message from you, and brings the reply back to this case.</div>
+    <div class="ctx"><small>To</small>${c.am} · Slack direct message</div>
+    <span class="lbl">Message</span><textarea id="dNote" style="min-height:130px">${esc(a.msg)}</textarea>${DLG.err?`<div class="err">${DLG.err}</div>`:''}
+    <div class="foot"><button class="btn ghost" data-a="dclose">Cancel</button><button class="btn dark" data-a="dok">${ic('send')}Send to ${f}</button></div>`}
+  if(k==='confirm'){const x=DLG.ctx;
+    h=`<div class="conf"><div class="ct">${ic('check')}</div><h3>${x.mode==='alt'?'Reply sent to':'Follow-up sent to'} ${esc(x.c.contact.name)}</h3><div class="s">Recorded on the case.${x.mode==='alt'?'':' Next review is set.'}</div>
+    <div class="rows"><div><span>Approved by</span><b>Nadia Rahman · ${x.t}</b></div><div><span>To</span><b>${esc(x.to)}</b></div><div><span>Invoice</span><b>${x.inv} · ${money(x.b)} outstanding</b></div>${x.mode==='alt'?'':`<div><span>Next review</span><b>${x.rev}</b></div>`}</div>
+    <div class="fn">${ic('info')}${x.mode==='alt'?'Reminders stay paused until the hours are resolved.':`The invoice stays ${payStatus(x.c).toLowerCase()} until a confirmed payment arrives.`}</div>
+    <div class="foot"><button class="btn ghost" data-a="dclose">Stay on case</button><button class="btn dark" data-a="dhome">Back to follow-ups</button></div></div>`}
+  w.innerHTML=`<div class="dlg on" role="dialog" aria-modal="true" aria-labelledby="dlgT">${h}</div>`;w.querySelector('h3')?.setAttribute('id','dlgT');w.classList.add('on');syncInert();
+  $('#scrim').classList.add('on');
+  setTimeout(()=>w.querySelector('.dlg button:last-child')?.focus(),50);
+}
+function dialogOk(){
+  if(DLG.type==='admin'){const t=tick();S.adminAsked=t;DLG=null;renderDialog();render();if(PANEL)renderPanel();toast('mail','Sent to Imran.','From notifications@dueline.app.');
+    setTimeout(()=>{if(!S.mailOff)return;tick();const {res}=doReconnect(true);toast('check','Imran reconnected finance@northfold.studio.',res.n?`Read ${res.n} new emails. Sora Travel moved to Needs verification.`:'No new emails since access stopped.','ok')},7000);return}
+  if(DLG.type==='ask'){const c=byId(S.id),note=$('#dNote').value.trim();if(!note){DLG.err='Write a message first.';renderDialog();return}
+    const t=tick(),id=c.id,f=c.am.split(' ')[0];c._ask=t;addAct(c,'Asked '+c.am,'Slack · '+t);DLG=null;renderDialog();render();toast('users',`Sent to ${f} in Slack.`,'The reply will appear on this case.');
+    setTimeout(()=>{const k=byId(id),a=ASK[id],rt=tick();k._askReply=rt;k.notes.unshift({by:k.am,date:'Oct 25 · '+rt,text:a.reply,used:'Reply from the account manager in Slack.'});
+      addAct(k,f+' replied','Slack · '+rt);a.after(k,rt);S.flash=id;render();toast('users',`${f} replied in Slack.`,`“${a.reply}”`)},6500);return}
+  const c=byId(S.id);const k=DLG.type;const note=$('#dNote')?.value?.trim();
+  if(k==='wait'&&c.sug.act==='none'){const d=DLG.pick.date,old=c.next;c.next=d;c.sug.review=d;c.sug.sum=c.sug.sum.split(old).join(d);tick();
+    addAct(c,'Review moved to '+d,'from '+old+(note?' · '+note:''),'');c.reason=[c.reason[0],c.reason[1].split(old).join(d)];
+    DLG=null;renderDialog();S.flash=c.id;render();toast('calendar',`Review moved to ${d}.`,'No email sent.');return}
+  if(k==='wait'){const d=DLG.pick.date;const promise=(c.sug.act==='wait'&&!c.sug.hold)||c.sug.act==='accept'||c._prop;
+    c.fu='wait';c.next=d;c.know=promise?'promised':'reminded';tick();
+    addAct(c,'Review set for '+d,'no email sent'+(note?' · '+note:''),'l');
+    c.reason=['Wait.',c.sug.hold?`Rafi is calling. Review ${d}.`:c.sug.act==='wait'?`Promised ${c.sug.reasonText?.match(/Oct \d+/)?.[0]||''}. Review ${d}.`:`Review ${d}. No email sent.`];
+    c.sug={act:'none',title:c.sug.hold?'Email on hold while '+c.am.split(' ')[0]+' calls':'Waiting until '+d,sum:c.sug.hold?`No email sent. ${c.am.split(' ')[0]} is calling ${c.contact.first}. Dueline brings this back on ${d}, or sooner if ${c.contact.first} replies or pays.`:`No email sent. The original due date stays ${c.due}. Dueline brings this back on ${d}.`,why:[],src:c.sug.src,review:d};
+    DLG=null;renderDialog();S.flash=c.id;render();toast('calendar',`Review scheduled for ${d}.`,'No email sent.');return}
+  if(k==='flag'){if(!note){DLG.err='Add a note so the next person knows what to check.';renderDialog();return}
+    const d=DLG.pick.date,iss=DLG.pick.issue;c.fu='ver';c._flag=true;c.next=d;tick();
+    addAct(c,'Flagged by Nadia',iss.toLowerCase(),'r');
+    c.reason=['Investigate.',iss+'. Reminders paused.'];
+    c.sug={act:'none',title:'Flagged: '+iss.toLowerCase(),sum:`“${note}” Routine reminders are paused until the review on ${d}.`,why:[],src:c.sug.src,review:d};
+    DLG=null;renderDialog();S.flash=c.id;render();toast('scan','Flagged for investigation.','Routine reminders are paused.');return}
+  if(k==='accept'){const d=c.sug.review,date=c.sug.date;c.fu='wait';c.next=d;c.know='promised';tick();
+    addAct(c,'Nadia accepted '+date,'review '+d);c.notes.unshift({by:'Nadia Rahman',date:TODAY,text:`Accepted ${date} for ${c.inv}.`,used:'Internal acceptance.'});
+    c.reason=['Wait.',`Promised ${date}. Accepted by Nadia.`];
+    c.sug={act:'none',title:'Waiting until '+date,sum:`You accepted ${date}. The invoice stays overdue against ${c.due}. Review on ${d}.`,why:[],src:['inv','msg:0','note:0'],review:d};
+    DLG=null;renderDialog();render();toast('check',`${date} accepted.`,'Review set for '+d+'.');return}
+  if(k==='override'){S.override[c.id]=true;addAct(c,'Nadia chose a different step',DLG.pick.r||'no reason given','');const nx=DLG.ctx.next;DLG=null;renderDialog();render();nx();return}
+}
+
+/* ---------- panel + toasts ---------- */
+let PANEL=null;
+let OPENER=null;
+function showPanel(type,ref){if(!PANEL)OPENER=opener();PANEL={type,ref};renderPanel();requestAnimationFrame(()=>{$('#panel').classList.add('on');$('#scrim').classList.add('on');syncInert();setTimeout(()=>$('#panel .x')?.focus(),60)})}
+function opener(){const a=document.activeElement;return a&&a.dataset&&a.dataset.a?{a:a.dataset.a,ref:a.dataset.ref}:null}
+function refocus(o){if(!o)return;const el=[...document.querySelectorAll('#main [data-a="'+o.a+'"]')].find(e=>(!o.ref||e.dataset.ref===o.ref));if(el)el.focus()}
+function syncInert(){const p=!!PANEL,d=!!DLG;['#band','#main'].forEach(x=>{const el=$(x);if(el)el.inert=p||d});const pn=$('#panel');if(pn){pn.inert=!p||d;pn.setAttribute('aria-hidden',String(!p))}}
+function renderPanel(){if(!PANEL)return;const c=byId(S.id);$('#panel').innerHTML=PANEL.type==='src'?srcPanel(c,PANEL.ref):draftPanel();bindPanel()}
+function saveDraft(){syncDraft();const c=byId(D.id);if(D.mode==='alt')return;const t=tick();c._draft={subj:D.subj,to:D.to,toOk:D.toOk,html:D.html,review:D.review,attach:D.attach,attachFrom:D.attachFrom,attachSize:D.attachSize,at:t}}
+function dsig(){return [D.subj,D.to,D.html,D.review,D.attach].join('|')}
+function keepOrClose(){if(D&&PANEL?.type==='draft'){syncDraft();if(dsig()!==D.init&&D.mode!=='alt'){saveDraft();closePanel();render();toast('note','Draft kept.','Not sent. Open it again from the case.');return}}closePanel()}
+function closePanel(){const was=!!PANEL;$('#panel').classList.remove('on');if(!DLG)$('#scrim').classList.remove('on');PANEL=null;D=null;syncInert();if(was){const o=OPENER;OPENER=null;setTimeout(()=>refocus(o),30)}}
+function bindPanel(){
+  const b=$('#dBody');if(b)b.addEventListener('input',()=>{D.html=b.innerHTML});
+  const t=$('#dTo');if(t)t.addEventListener('input',()=>{const was=D.to.trim().toLowerCase()!==byId(D.id).contact.email;D.to=t.value;const is=D.to.trim().toLowerCase()!==byId(D.id).contact.email;if(was!==is){syncDraft();const pos=t.selectionStart;renderPanel();const n=$('#dTo');n.focus();n.setSelectionRange(pos,pos)}});
+  const ok=$('#dToOk');if(ok)ok.addEventListener('change',()=>{syncDraft();D.toOk=ok.checked;renderPanel()});
+  const af=$('#attFile');if(af)af.addEventListener('change',()=>{const f=af.files&&af.files[0];if(!f)return;syncDraft();const kb=f.size/1024;D.attach=f.name;D.attachFrom='Added by you';D.attachSize=kb>1024?(kb/1024).toFixed(1)+' MB':Math.max(1,Math.round(kb))+' KB';D.prev=false;renderPanel();$('#panel .att-x')?.focus()});
+}
+function toast(i,t,s='',tone='lav'){
+  const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
+  const bg={lav:'#C8BBF4',ok:'#9ED39A',warn:'#F0A27A'}[tone];
+  el.innerHTML=`<span class="ti" style="background:${bg};color:#141416">${ic(i)}</span><div>${esc(t)} ${s?`<span>${esc(s)}</span>`:''}</div>`;
+  const tl=$('#toasts');while(tl.children.length>=3)tl.firstElementChild.remove();tl.appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),300)},3600);
+}
+
+/* ---------- demo ---------- */
+function demo(){
+  const tg=(k,t,s)=>{const on=k==='mail'?S.mailOff:S.demo[k];return `<div class="tg ${on?'on':''}" role="switch" tabindex="0" aria-checked="${on}" data-a="tg" data-k="${k}"><span class="sw"></span><div>${t}<small>${s}</small></div></div>`};
+  const tries=[['juniper','pays in full while you send'],['kestrel','pays part while you send'],['pine','replies while you send'],['quarry','has gone quiet, then the send times out'],['cedar','says it paid'],['halden','disputes the hours'],['mosaic','asks for a document'],['lark','proposes a date'],['harbor','sends a vague message']];
+  return `<h4>Demo controls</h4><div class="s">Sample data only. Every case below has its own situation. Open one and work it like Nadia would.</div>
+   <div class="grp">Try a case</div><div class="trylist">${tries.map(([id,s])=>{const c=byId(id);return `<button data-a="open" data-id="${id}">${mono(c)}<div><b>${esc(c.name)}</b> <span>${s}</span></div></button>`}).join('')}</div>
+   <div class="grp">Simulate</div>
+   ${tg('reply','Alex replies while Nadia sends','Atlas, on Approve and send')}
+   ${tg('outage','Accounting stops responding','Blocks sending, shows stale data')}
+   ${tg('aifail','AI summary fails','On cases you haven\'t opened yet')}
+   ${tg('mail','finance@ mailbox access expires','Pauses sending until reconnected')}
+   <div class="grp">Time</div>
+   <div class="trylist"><button data-a="atlaspays">${ic('bank')}<div><b>Jump to Oct 29</b> <span>Atlas pays the remaining $3,000</span></div></button></div>
+   <div style="display:flex;gap:8px;margin-top:14px"><button class="btn sm ghost" data-a="reset">${ic('refresh')}Reset prototype</button></div>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  $('#band').innerHTML=`<div class="wrap">${band()}</div>`;
+  $('#main').innerHTML=S.view==='list'?list():casePage();
+  $('#demo').innerHTML=demo();$('#demo').classList.toggle('off',!S.demoOpen);
+  if(S.view==='case'&&!S.seen[S.id])runProc();
+  const q=$('#q');if(q)q.addEventListener('input',e=>{S.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)});
+  const so=$('#sort');if(so)so.addEventListener('change',e=>{S.sort=e.target.value;render()});
+  C.forEach(c=>{c.act.forEach(a=>delete a.fresh);c.msgs.forEach(m=>delete m.fresh)});
+  if(S.flash)setTimeout(()=>{S.flash=null},1700);
+}
+function runProc(){
+  const id=S.id;let i=0;
+  const step=()=>{if(S.id!==id||S.view!=='case')return;
+    if(i>0){const p=$('#pl'+(i-1));p&&p.classList.add('done')}
+    if(i===5){S.seen[id]=true;render();return}
+    const p=$('#pl'+i);
+    if(i===4&&S.demo.aifail){p&&p.classList.add('on');setTimeout(()=>{S.seen[id]=true;S.aiFailed[id]=true;render();toast('alert',"The summary couldn't be generated.",'Records are still available.','warn')},700);return}
+    p&&p.classList.add('on');i++;setTimeout(step,i===5?520:300)};
+  setTimeout(step,120);
+}
+function openCase(id){S.view='case';S.id=id;S.hint=false;S.demoOpen=false;try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo({top:0});render()}
+function goHome(){S.view='list';S.id=null;closePanel();try{history.replaceState(null,'',location.pathname)}catch(e){}render();window.scrollTo({top:0})}
+
+/* ---------- actions ---------- */
+function guard(el,fn){const c=byId(S.id);if(el.dataset.ov&&!S.override[c.id]&&c.sug.act!=='none'&&c.sug.act!=='close')return dialog('override',{next:fn});fn()}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;if(el.disabled)return;const a=el.dataset.a;const c=S.id?byId(S.id):null;
+  switch(a){
+    case 'home':goHome();break;
+    case 'tab':S.tab=S.tab===el.dataset.k&&el.classList.contains('stat')?'all':el.dataset.k;render();break;
+    case 'open':openCase(el.dataset.id);break;
+    case 'why':S.why[c.id]=!S.why[c.id];render();break;
+    case 'actall':S.actAll[c.id]=!S.actAll[c.id];render();break;
+    case 'src':showPanel('src',el.dataset.ref);break;
+    case 'closepanel':syncDraft();if(D&&PANEL?.type==='draft'&&D.phase!=='edit'&&D.phase!=='stopped')break;keepOrClose();break;
+    case 'attprev':syncDraft();D.prev=!D.prev;renderPanel();$('#panel .att-main')?.focus();break;
+    case 'attremove':syncDraft();D.attach=null;D.attachFrom=null;D.attachSize=null;D.prev=false;renderPanel();$('#attFile')?.focus();break;
+    case 'attrestore':syncDraft();Object.assign(D,D.orig);D.prev=false;renderPanel();$('#panel .att-main')?.focus();break;
+    case 'discarddraft':{const had=c&&c._draft;if(c)delete c._draft;closePanel();render();if(had)toast('note','Saved draft discarded.','Nothing was sent.');break;}
+    case 'draft':guard(el,()=>openDraft(el.dataset.mode));break;
+    case 'wait':guard(el,()=>dialog('wait'));break;
+    case 'flag':guard(el,()=>dialog('flag'));break;
+    case 'accept':dialog('accept');break;
+    case 'ask':dialog('ask');break;
+    case 'verify':S.verify[c.id]='checking';render();setTimeout(()=>{S.verify[c.id]=tick();addAct(c,'Nadia checked payment records',c.id==='cedar'?'no matching transfer':'unmatched $500 found','');render()},1400);break;
+    case 'pick':S.linked[c.id]=el.dataset.inv;render();break;
+    case 'link':{const inv=S.linked[c.id];tick();addAct(c,'Message linked to '+inv,'by Nadia');c.msgs[0].used=`Linked to ${inv} by Nadia. No date given.`;
+      c.sug={act:'follow',title:inv==='INV-1047'?'Ask Mei for the exact day':'Follow up on INV-1047',sum:inv==='INV-1047'?'Mei promised to settle INV-1047 “next week” without a day. Asking for the day lets you set the right review.':`Mei's message was about ${inv}, which isn't overdue. INV-1047 still has no payment plan.`,why:['The message is now linked to '+inv+'.','“Next week” isn\'t a date.','$2,150 is 7 days overdue.'],src:['inv','msg:0'],review:'Oct 31'};
+      c.reason=['Follow up.','Ask for the exact payment day.'];render();toast('link','Message linked to '+inv+'.');break;}
+    case 'close':c.fu='cls';c.next='—';tick();addAct(c,'Case closed by Nadia','paid in full','g');c.sug={act:'closed',title:'Closed',sum:'Paid in full and matched. No further follow-up.',why:[],src:['inv']};c.reason=['Closed.','Paid in full.'];S.flash=c.id;render();toast('check',c.name+' closed.','Paid in full.','ok');break;
+    case 'retryai':if(S.demo.aifail){toast('alert','Still failing.','Turn off “AI summary fails” to recover.','warn')}else{delete S.aiFailed[c.id];S.seen[c.id]=false;render()}break;
+    case 'send':doSend();break;
+    case 'retrysend':doSend();break;
+    case 'backedit':setPhase('edit');break;
+    case 'savedraft':saveDraft();closePanel();render();toast('note','Draft saved.','Not sent. It stays on the case.');break;
+    case 'discard':delete c._draft;closePanel();S.flash=c.id;render();toast('check','Draft discarded.','Nothing was sent. The case is ready to close.','ok');break;
+    case 'replywait':{const d=c._prop;const rv=d==='Oct 30'?'Oct 31':'Nov 3';closePanel();
+      c.fu='wait';c.next=rv;c.know='promised';addAct(c,'Nadia accepted '+d,'draft discarded');c.reason=['Wait.',`Promised ${d}. Accepted by Nadia.`];
+      c.sug={act:'none',title:'Waiting until '+d,sum:`${c.contact.first} promised ${d} and you accepted it. No reminder was sent. Review on ${rv}.`,why:[],src:['inv','msg:0'],review:rv};
+      S.flash=c.id;render();toast('calendar',`Waiting until ${d}.`,'No reminder sent.');break;}
+    case 'reconnect':{const since=S.mailSince;DLG={type:'reconnect',ctx:{since,res:null},pick:{step:0},err:''};renderDialog();
+      const adv=(n,ms)=>setTimeout(()=>{if(!DLG||DLG.type!=='reconnect')return;if(n===3){tick();DLG.ctx.res=doReconnect(false).res}DLG.pick.step=n;renderDialog();if(n===3)toast('check','finance@northfold.studio reconnected.','Sending is available again.','ok')},ms);
+      adv(1,1800);adv(2,2600);adv(3,3800);break;}
+    case 'askadmin':dialog('admin');break;
+    case 'refresh':{const btn=el;btn.disabled=true;btn.innerHTML='<span class="spin"></span>Refreshing';
+      setTimeout(()=>{if(S.demo.outage){render();toast('alert',"Accounting didn't respond.",'Still showing records from '+S.synced+'.','warn')}else{const old=S.synced;S.synced=tick();render();toast('refresh','Records updated.','No changes since '+old+'.')}},1000);break;}
+    case 'fab':S.demoOpen=!S.demoOpen;$('#demo').classList.toggle('off',!S.demoOpen);$('#fab').setAttribute('aria-expanded',S.demoOpen);break;
+    case 'tg':if(el.dataset.k==='mail'){S.mailOff=!S.mailOff;S.mailSince=S.mailOff?'8:47 AM':null;S.catchup=S.mailOff;S.adminAsked=null;S.demo.mail=S.mailOff;render();$('#demo').classList.remove('off');S.demoOpen=true;if(PANEL)renderPanel();break}S.demo[el.dataset.k]=!S.demo[el.dataset.k];render();$('#demo').classList.remove('off');S.demoOpen=true;break;
+    case 'atlaspays':{const a=byId('atlas');if(bal(a)===0){toast('info','Atlas has already paid in full.');break}
+      const amt=bal(a);a.msgs.forEach(m=>{if(m.short==='Today')m.short='Oct 25'});a.received=a.amount;a.pays.push({date:'Oct 29',amt,ref:'TXN-789',from:'ATLAS SOFTWARE INC'});addAct(a,money(amt)+' received','matched','k','Oct 29');
+      S.synced='Oct 29, 10:41 AM';setSugClose(a,'on Oct 29');a.fu=a.fu==='cls'?'cls':'att';a.next='Today';S.demoOpen=false;
+      const bk=document.createElement('div');bk.className='bank';bk.innerHTML=`<div class="bh"><span class="tile t-sage" style="width:42px;height:42px">${ic('bank')}</span><div><b>Payment received</b><span>Bank feed · Oct 29, 10:41 AM</span></div></div><div class="amt2 num">${money(amt)}.00</div><div class="bg2"><div>From<b>Atlas Software Inc</b></div><div>Reference<b>INV-1042</b></div><div>Transaction<b>TXN-789</b></div><div>Status<b>Posted</b></div></div><div class="m">${ic('check')}Matched to INV-1042 · reminders stopped</div>`;
+      document.body.appendChild(bk);setTimeout(()=>{bk.classList.add('toast','out')},3800);setTimeout(()=>bk.remove(),4200);
+      if(S.view==='case'&&S.id==='atlas'){S.seen.atlas=true;render();$('#kvOut')?.classList.add('flashv');$('#kvRec')?.classList.add('flashv')}else{S.flash='atlas';render()}break;}
+    case 'reset':$('#toasts').innerHTML='';boot();PANEL=null;DLG=null;closePanel();renderDialog();goHome();toast('refresh','Prototype reset.');break;
+    case 'dpick':DLG.pick[el.dataset.f]=el.dataset.v;renderDialog();break;
+    case 'dclose':DLG=null;renderDialog();break;
+    case 'dhome':DLG=null;renderDialog();goHome();break;
+    case 'dok':dialogOk();break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(DLG){DLG=null;renderDialog()}else if(PANEL&&(!D||['edit','stopped'].includes(D.phase))){keepOrClose()}else if(S.demoOpen){S.demoOpen=false;$('#demo').classList.add('off')}}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tr-r,[role=radio],[role=switch]')){e.preventDefault();e.target.click()}
+  if(e.key==='Tab'){const box=DLG?$('#dlg .dlg'):PANEL?$('#panel'):null;if(!box)return;const f=[...box.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea,[contenteditable=true],[tabindex="0"]')];if(!f.length)return;
+    const first=f[0],last=f[f.length-1];if(!box.contains(document.activeElement)){e.preventDefault();first.focus();return}
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+$('#scrim').addEventListener('click',()=>{if(DLG){if(DLG.type==='confirm'){DLG=null;renderDialog()}return}if(PANEL&&(!D||['edit','stopped'].includes(D.phase))){keepOrClose()}});
+
+boot();
+const h=(location.hash||'').slice(1);if(h&&byId(h)){S.view='case';S.id=h;S.hint=false}
+render();
+</script>
+
+
+</body>
+</html>
