@@ -1,0 +1,18 @@
+{
+  // Orvane Scout as one self-contained page (out/index.html from `npm run build:cf`), served by Workers static
+  // assets. No Worker script: Scout's built-in answers run in the browser, so the optional live AI model is off here.
+  // Deployed by CI (../.github/workflows/deploy.yml): main -> dm-orvane.devmonks.workers.dev,
+  // dev -> dm-orvane-dev.devmonks.workers.dev. See ../CLAUDE.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm-orvane",
+  "compatibility_date": "2026-10-28",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  "env": {
+    // The dev branch preview: dm-orvane-dev.devmonks.workers.dev. Never a custom domain here.
+    "dev": {}
+  }
+}
