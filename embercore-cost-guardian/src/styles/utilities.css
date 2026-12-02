@@ -1,0 +1,273 @@
+/*
+ * Small custom utilities built from tokens.
+ *
+ * These exist because the effect cannot be written with one of Tailwind's
+ * own utilities. Each is used by more than one component.
+ */
+
+/* The brand gradient, left to right. Figma: brand/gradient-start → brand/gradient-end. */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(
+    to right,
+    var(--brand-gradient-start),
+    var(--brand-gradient-end)
+  );
+}
+
+/*
+ * Hover on a filled control. Figma lays the page color over the fill at
+ * 10% or 20% to darken it. An overlay is drawn as a second background
+ * layer, so it works on any fill color.
+ */
+@utility overlay-scrim-10 {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--scrim) 10%, transparent),
+    color-mix(in srgb, var(--scrim) 10%, transparent)
+  );
+}
+
+@utility overlay-scrim-20 {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--scrim) 20%, transparent),
+    color-mix(in srgb, var(--scrim) 20%, transparent)
+  );
+}
+
+/* The brand gradient with the 10% hover overlay on top. */
+@utility bg-brand-gradient-hover {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--scrim) 10%, transparent),
+      color-mix(in srgb, var(--scrim) 10%, transparent)
+    ),
+    linear-gradient(to right, var(--brand-gradient-start), var(--brand-gradient-end));
+}
+
+/*
+ * The soft indigo glow at the top of a raised surface: the side panel and
+ * the toast. Figma: a radial gradient over the fill, centered on the top
+ * edge, 70% of the width and 25% of the height, data/primary at 7% fading
+ * to nothing at 70% of its radius (Review Panel 28050:23817, Toast
+ * 28080:30932). Drawn as a background layer, so it works on any fill.
+ */
+@utility overlay-surface-glow {
+  background-image: radial-gradient(
+    70% 25% at 50% 0%,
+    color-mix(in srgb, var(--data-primary) 7%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+/*
+ * The quieter glow of a sunken card: the Stat Card. Figma: a radial
+ * gradient over the `surface/sunken` fill, centered a little below the
+ * middle (50% across, 62% down), 120% of the width and 70% of the height,
+ * data/secondary at 7% fading to nothing at its edge (Stat Card
+ * 28038:23380).
+ */
+@utility overlay-sunken-glow {
+  background-image: radial-gradient(
+    120% 70% at 50% 62%,
+    color-mix(in srgb, var(--data-secondary) 7%, transparent) 0%,
+    transparent 100%
+  );
+}
+
+/*
+ * The dot texture of a Stat Card: soft dots, brightest at the top right,
+ * fading to nothing (Figma layer "Pixel Texture" in 28038:23380).
+ *
+ * It is a glow seen through a sheet of dots, not a picture of dots. The
+ * glow is two radial gradients of the `highlight` white (9% and 20%). The
+ * dots are one small image used as a mask: a mask only lets the layer show
+ * where the image has ink, so the glow appears as dots. Figma tiles the
+ * image every 127px, which is 31.75 steps of the 4px spacing scale. The
+ * image is the designer's export in design/assets, kept beside this file.
+ *
+ * Put it on an empty layer that covers the card, behind the content.
+ *
+ * The glow is read from `--pixel-texture-glow` when a second utility sets
+ * it (see `pixel-texture-strip` below); left alone, it is the Stat Card's.
+ */
+@utility pixel-texture {
+  background-image: var(
+    --pixel-texture-glow,
+    radial-gradient(
+      60% 70% at 62% 30%,
+      color-mix(in srgb, var(--highlight) 9%, transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      46% 34% at 86% 24%,
+      color-mix(in srgb, var(--highlight) 20%, transparent) 0%,
+      transparent 100%
+    )
+  );
+  mask-image: url("./pixel-texture.png");
+  mask-size: calc(var(--spacing) * 31.75);
+  mask-repeat: repeat;
+}
+
+/*
+ * The glow behind the dots of a Metric Strip, used together with
+ * `pixel-texture` (Figma layer "Glow" in the frame "Metric Strip",
+ * 28124:16906). It replaces the Stat Card's white glow and keeps the same
+ * sheet of dots.
+ *
+ * Two layers, the first on top:
+ * - a faint `highlight` white (22%) spreading in from beyond the left edge,
+ *   71% of the way down, 83% of the width and 36% of the height
+ * - the indigo `data/primary`, strongest at the right edge (62%) and fading
+ *   to nothing at the left (20% at 45% of the way, 3% at 85%), so the first
+ *   figure sits on a clean background
+ */
+@utility pixel-texture-strip {
+  --pixel-texture-glow:
+    radial-gradient(
+      83.33% 35.71% at -8.33% 71.43%,
+      color-mix(in srgb, var(--highlight) 22%, transparent) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to left,
+      color-mix(in srgb, var(--data-primary) 62%, transparent) 0%,
+      color-mix(in srgb, var(--data-primary) 20%, transparent) 45%,
+      color-mix(in srgb, var(--data-primary) 3%, transparent) 85%,
+      transparent 100%
+    );
+}
+
+/*
+ * The glow behind the dots of the Activity summary card, used together
+ * with `pixel-texture` (Figma layer "Glow" in "Pixel Texture" on the
+ * "This month" card of 05.1 · Activity, 28130:17808). It replaces the
+ * Stat Card's white glow and keeps the same sheet of dots.
+ *
+ * One layer: the indigo `data/primary` from the top edge down, 40% at the
+ * top, 8% at 60% of the way, nothing at the bottom. Figma draws the
+ * texture 150px tall across the full card.
+ */
+@utility pixel-texture-summary {
+  --pixel-texture-glow: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--data-primary) 40%, transparent) 0%,
+    color-mix(in srgb, var(--data-primary) 8%, transparent) 60%,
+    transparent 100%
+  );
+}
+
+/*
+ * A row of ticks: 3px bars with 2px between them, repeated across the whole
+ * element (Figma: a dashed line, dash 3, gap 2, on Tick Meter 28038:23322).
+ * The ticks take the element's text color, so `text-data-track` draws the
+ * empty meter and `text-data-primary` the filled part. Sizes come from the
+ * spacing scale, where one step is 4px.
+ */
+@utility bg-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 calc(var(--spacing) * 0.75),
+    transparent calc(var(--spacing) * 0.75) calc(var(--spacing) * 1.25)
+  );
+}
+
+/*
+ * An upright dashed line: 3px dashes with 3px between them, in the
+ * element's text color (Figma: the Warn and Pause markers of Threshold
+ * Track 28081:30905, a 1px line with dash 3, gap 3). Give the element a
+ * width of 1px and a height.
+ */
+@utility bg-dashes-y {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    currentColor 0 calc(var(--spacing) * 0.75),
+    transparent calc(var(--spacing) * 0.75) calc(var(--spacing) * 1.5)
+  );
+}
+
+/*
+ * The highlight that sweeps across a Skeleton: a soft band of the text
+ * color at 6%, twice as wide as the shape, moved by the `shimmer` animation
+ * in theme.css. Not drawn in Figma, where skeletons are still; its notes
+ * ask for "a gentle shimmer in code".
+ */
+@utility overlay-shimmer {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--foreground) 6%, transparent),
+    transparent
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}
+
+/*
+ * A tone that fades out from the left edge: the fill and the 1px outline of
+ * a Callout (Figma 28080:30807). Figma writes the gradient stops as raw
+ * colors, because a stop cannot be linked to a variable there. Here every
+ * stop is mixed from one tone token, so the tone is still defined once.
+ *
+ * Three utilities work together:
+ * - `fade-from-<color>` names the tone, for example `fade-from-status-warning`
+ * - `fade-fill` draws the fill: the tone at 16%, 4.5% at 55% of the width,
+ *   1.9% at the right edge
+ * - `fade-outline` draws the outline: the tone at 42%, 20% halfway, 10% at
+ *   the right edge
+ */
+@utility fade-from-* {
+  --fade-color: --value(--color-*);
+}
+
+@utility fade-fill {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--fade-color) 16%, transparent) 0%,
+    color-mix(in srgb, var(--fade-color) 4.5%, transparent) 55%,
+    color-mix(in srgb, var(--fade-color) 1.9%, transparent) 100%
+  );
+}
+
+/*
+ * The stronger fill of a Page Banner (Figma 28080:30840): the tone at 20%,
+ * 5.6% at 55% of the width, 2.4% at the right edge. Same shape as
+ * `fade-fill`, a quarter stronger. The outline is the same `fade-outline`.
+ */
+@utility fade-fill-strong {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--fade-color) 20%, transparent) 0%,
+    color-mix(in srgb, var(--fade-color) 5.6%, transparent) 55%,
+    color-mix(in srgb, var(--fade-color) 2.4%, transparent) 100%
+  );
+}
+
+/*
+ * A CSS border cannot be a gradient and follow rounded corners at once. So
+ * the outline is a layer over the element, as Figma's inside stroke is,
+ * with its middle cut away by a mask to leave a 1px ring. A mask only reads
+ * how solid its ink is, never its color, so any solid token works as ink.
+ * The ring takes no room: give the element 1px more padding than Figma
+ * shows.
+ */
+@utility fade-outline {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--fade-color) 42%, transparent) 0%,
+      color-mix(in srgb, var(--fade-color) 20%, transparent) 50%,
+      color-mix(in srgb, var(--fade-color) 10%, transparent) 100%
+    );
+    mask:
+      linear-gradient(var(--foreground), var(--foreground)) content-box exclude,
+      linear-gradient(var(--foreground), var(--foreground));
+  }
+}
