@@ -6,11 +6,11 @@ Created by **Sabbir Hossain** ([@sabbirH99](https://github.com/sabbirH99)).
 
 ## Download
 
-**[Download the Windows installer (.exe)](../../releases/latest/download/Lightshot-Maxima_0.2.0_x64-setup.exe)**
+**[Download the Windows installer (.exe)](https://github.com/sabbirdevmonks/lightshot-maxima/releases/latest/download/Lightshot-Maxima_0.2.0_x64-setup.exe)**
 
-**[Download the macOS installer (.dmg)](../../releases/latest/download/Lightshot-Maxima-macOS.dmg)**
+**[Download the macOS installer (.dmg)](https://github.com/sabbirdevmonks/lightshot-maxima/releases/latest/download/Lightshot-Maxima-macOS.dmg)**
 
-All versions are on the [Releases page](../../releases).
+All versions are on the [Releases page](https://github.com/sabbirdevmonks/lightshot-maxima/releases).
 
 The installer is not code-signed, so Windows SmartScreen may warn you:
 choose **More info**, then **Run anyway**.
