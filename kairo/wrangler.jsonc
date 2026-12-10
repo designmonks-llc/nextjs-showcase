@@ -1,0 +1,18 @@
+{
+  // Kairo: a static site (plain HTML, CSS and JavaScript, no build step), copied into out/ by `npm run build:cf`
+  // and served by Workers static assets. No Worker script.
+  // Deployed by CI (../.github/workflows/deploy.yml): main -> dm-kairo.devmonks.workers.dev (+ custom domain),
+  // dev -> dm-kairo-dev.devmonks.workers.dev
+  // `name` must start with "dm-" and be unique in this repo; see ../CLAUDE.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm-kairo",
+  "compatibility_date": "2026-10-28",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash"
+  },
+  "env": {
+    // The dev branch preview: dm-kairo-dev.devmonks.workers.dev. Never a custom domain here.
+    "dev": {}
+  }
+}

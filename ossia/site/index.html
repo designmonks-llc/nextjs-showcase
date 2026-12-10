@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ossia — Jewels for the Wrist and the Hand</title>
+  <meta name="description" content="Ossia, Milano. Bangles, cuffs, wrap rings and woven chains in gold, silver and ivory — made for the wrist and the hand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" />
+  <link rel="stylesheet" href="css/style.css?v=35" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23030303'/%3E%3Cpath fill='%23f4f3eb' fill-rule='evenodd' d='M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84zm-5 16a22 22 0 1 0 0 44a22 22 0 1 0 0-44z'/%3E%3C/svg%3E" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- Ossia mark: the O is a bangle seen face-on — heavy where it rests on the wrist -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="o" viewBox="0 0 100 100">
+      <path fill="currentColor" fill-rule="evenodd" d="M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84zm-5 16a22 22 0 1 0 0 44a22 22 0 1 0 0-44z"/>
+    </symbol>
+  </svg>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav mono">
+    <a href="#top" class="nav__brand" aria-label="Ossia, back to the top">Ossia</a>
+    <a href="#top" class="nav__logo" aria-label="Ossia home"><svg><use href="#o"/></svg></a>
+    <div class="nav__right">
+      <a href="#footer" class="link">Contact</a>
+      <button class="nav__menu" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="ri-menu-line" aria-hidden="true"></i><i class="ri-close-line" aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <!-- ============ MENU OVERLAY ============ -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links">
+      <a href="#index">Collections</a>
+      <a href="#index">Selected pieces</a>
+      <a href="#story">Stories</a>
+      <a href="#everyday">Everyday</a>
+      <a href="#footer">Contact</a>
+    </nav>
+    <div class="menu__foot mono"><span>Via Solferino 11, Milano</span><span>atelier@ossia.it</span></div>
+  </div>
+
+  <main id="top">
+    <!-- ============ 1 · HERO ============ -->
+    <section class="hero" data-theme="dark">
+      <!-- one family of stones, the pale speckled geode from the Pietra shoot, keyed onto black: two close to the lens,
+           one cut by the fold, two small and further back -->
+      <div class="hero__stones" aria-hidden="true">
+        <span class="stone stone--left"><img src="assets/img/hero/stone-left.jpg" alt="" /></span>
+        <span class="stone stone--fold"><img src="assets/img/hero/stone-geode-close.jpg" alt="" /></span>
+        <span class="stone stone--shard"><img src="assets/img/hero/stone-shard.jpg" alt="" /></span>
+        <span class="stone stone--pebble"><img src="assets/img/hero/stone-pebble.jpg" alt="" /></span>
+      </div>
+      <canvas class="hero__canvas" aria-label="A turning bundle of sterling, sky-enamel and pearl bracelets"></canvas>
+      <div class="hero__grain" aria-hidden="true"></div>
+      <h1 class="hero__logo" aria-label="Ossia"><svg><use href="#o"/></svg></h1>
+
+      <div class="hero__menu">
+        <p class="mono hero__label"><span class="chip">N°07</span> For the wrist &amp; the hand</p>
+        <nav class="hero__list">
+          <a href="#index">Sterling silver</a>
+          <a href="#index" class="is-current">Sky enamel</a>
+          <a href="#index">Seed pearl</a>
+          <a href="#index">Made in Milano</a>
+        </nav>
+      </div>
+
+      <span class="mono hero__side">Milano — MMXXVI</span>
+      <span class="chip hero__corner">Drag to turn · Click a piece</span>
+
+      <!-- product card: filled from the clicked piece -->
+      <aside class="pcard" aria-live="polite" aria-hidden="true">
+        <div class="pcard__top mono"><span class="chip chip--sm pcard__idx">N°01</span><button class="pcard__close" aria-label="Close product card">Close <i class="ri-close-line" aria-hidden="true"></i></button></div>
+        <div class="pcard__main">
+          <div class="pcard__thumb"><img alt="" /></div>
+          <div class="pcard__info">
+            <h3 class="pcard__name">Alloro wreath</h3>
+            <p class="mono pcard__mat">18k vermeil · Pearls</p>
+          </div>
+        </div>
+        <p class="pcard__desc">A laurel wreath of hand-chased gold leaves.</p>
+        <div class="pcard__foot">
+          <span class="pcard__price">€ 1,240</span>
+          <div class="pcard__actions">
+            <a class="pcard__details" href="piece.html">Details</a>
+            <a class="pcard__cta" href="#checkout">Checkout <span aria-hidden="true"><i class="ri-arrow-right-line" aria-hidden="true"></i></span></a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ 2 · INTRO ============ -->
+    <!-- the Ossia ring, measured, beside why it is made that way -->
+    <section class="intro" data-theme="light">
+      <div class="intro__inner">
+        <figure class="intro__plate" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <defs>
+              <pattern id="intro-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="intro__hatch" x1="0" y1="0" x2="0" y2="5" /></pattern>
+              <clipPath id="intro-hole"><circle cx="200" cy="200" r="104" /></clipPath>
+            </defs>
+            <!-- a measuring scale round the ring: one mark every 30 degrees -->
+            <circle class="intro__tick intro__scale intro__depth" cx="200" cy="200" r="156" pathLength="360" />
+            <!-- the centre line, carried past the ring -->
+            <g class="intro__axis intro__depth">
+              <line x1="16" y1="200" x2="76" y2="200" /><line x1="324" y1="200" x2="384" y2="200" />
+            </g>
+            <!-- depth by projection: the ring's back edge, set off down and right; only what the front leaves showing is drawn -->
+            <g class="intro__backrim intro__depth">
+              <circle class="intro__back" cx="212" cy="212" r="132" />
+              <line class="intro__edge" x1="280" y1="120" x2="305.3" y2="118.7" /><line class="intro__edge" x1="120" y1="280" x2="118.7" y2="305.3" />
+            </g>
+            <circle class="intro__face" cx="200" cy="200" r="132" />
+            <g clip-path="url(#intro-hole)">
+              <circle class="intro__backhole" cx="212" cy="212" r="104" />
+            </g>
+            <circle class="intro__ring intro__ring--out" cx="200" cy="200" r="132" pathLength="1" />
+            <circle class="intro__ring intro__ring--in" cx="200" cy="200" r="104" />
+            <line x1="96" y1="200" x2="304" y2="200" class="intro__dim intro__dim--d" />
+            <line x1="200" y1="68" x2="200" y2="96" class="intro__dim intro__dim--w" />
+            <circle class="intro__pin" cx="96" cy="200" r="3" /><circle class="intro__pin" cx="304" cy="200" r="3" />
+            <circle class="intro__spark" cx="200" cy="68" r="2.5" />
+          </svg>
+          <figcaption class="mono">
+            <span class="intro__tag intro__tag--d">Inner diameter <b><span class="intro__count" data-to="62">62</span> mm</b></span>
+            <span class="intro__tag intro__tag--w">Wall <b>6 mm</b></span>
+            <span class="intro__tag intro__tag--f">Finish <b>Polished by hand</b></span>
+            <span class="intro__tag intro__tag--m">Cast <b>Milano</b></span>
+          </figcaption>
+        </figure>
+        <div class="intro__text">
+          <p class="intro__label"><span class="chip">Intro</span></p>
+          <h2 class="display intro__title"><span class="split">Made to</span> <span class="split">live on</span> <span class="split">the wrist</span></h2>
+          <p class="lead reveal">We begin where the light begins: on skin. Each piece is drawn around the bones of the wrist, cast in Milano and finished by hand until it moves the way you do.</p>
+          <p class="body intro__small">An invitation to feel what is worn close.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ 3 · SELECTED PIECES (endless gapless row, dragged; the centre masks in the details) ============ -->
+    <section class="index" id="index" data-theme="light">
+      <div class="index__pin">
+        <header class="sec-head index__head">
+          <div class="sec-head__row">
+            <p class="sec-head__chips"><span class="chip">Selected pieces</span><span class="chip index__num">07</span></p>
+            <p class="sec-head__meta"><a href="#everyday" class="mono link index__all">View all</a><span class="chip index__count"><b>01</b> / 07</span></p>
+          </div>
+          <h2 class="display sec-head__title"><span>Selected</span><span>Pieces</span></h2>
+        </header>
+        <div class="index__track index__track--plain" aria-hidden="true"></div>
+        <div class="index__frame">
+          <div class="index__track index__track--rich"></div>
+        </div>
+
+        <nav class="index__thumbs" aria-label="Selected pieces"></nav>
+        <p class="mono index__hint">Drag <i class="ri-arrow-left-right-line" aria-hidden="true"></i></p>
+      </div>
+    </section>
+
+    <!-- ============ 4 · FULL-VIEWPORT STORY + CARD ============ -->
+    <section class="story" id="story" data-theme="dark">
+      <!-- six still close-ups, shot dark; grain and vignette over them -->
+      <div class="story__slide"><img src="assets/img/story/01-curb-wrist.jpg" alt="" style="object-position:50% 34%" /></div>
+      <div class="story__slide"><img src="assets/img/story/02-solitaire.jpg" alt="" /></div>
+      <div class="story__slide"><img src="assets/img/story/03-hand-rings.jpg" alt="" style="object-position:50% 70%" /></div>
+      <div class="story__slide"><img src="assets/img/story/04-stones-coal.jpg" alt="" /></div>
+      <div class="story__slide story__slide--foglia"><img src="assets/img/story/05-bangle-leaf.jpg" alt="" /></div>
+      <div class="story__slide"><img src="assets/img/story/06-rose-ring.jpg" alt="" /></div>
+      <div class="story__focus" aria-hidden="true"></div>
+      <div class="story__grain" aria-hidden="true"></div>
+
+      <!-- the card floats after the cursor: thumbnail beside the essentials -->
+      <a class="card card--c" href="piece.html?id=catena" aria-label="Catena bracelet — view details">
+        <div class="card__top mono"><span class="chip chip--sm card__idx">01</span><span class="card__bar" aria-hidden="true"><i></i></span><span class="card__total">06</span></div>
+        <div class="card__thumb">
+<img src="assets/img/story/01-curb-wrist.jpg" alt="" /><img src="assets/img/story/02-solitaire.jpg" alt="" /><img src="assets/img/story/03-hand-rings.jpg" alt="" /><img src="assets/img/story/04-stones-coal.jpg" alt="" /><img src="assets/img/story/05-bangle-leaf.jpg" alt="" /><img src="assets/img/story/06-rose-ring.jpg" alt="" />
+        </div>
+        <div class="card__text">
+          <div class="swap"><p class="card__title">Catena — Links cast whole</p></div>
+          <div class="swap"><p class="card__desc">Silver curb links, each cast in one piece and polished inside and out, so the chain lies flat against the wrist.</p></div>
+        </div>
+        <div class="card__meta mono">
+          <div class="swap"><span class="card__cat">Collection</span></div>
+          <div class="swap"><span class="card__date">Bracelets</span></div>
+        </div>
+        <div class="card__foot">
+          <div class="swap"><span class="card__price">€ 780</span></div>
+          <span class="card__go mono">View details <span aria-hidden="true"><i class="ri-arrow-right-line" aria-hidden="true"></i></span></span>
+        </div>
+      </a>
+    </section>
+
+    <!-- ============ 5 · EVERYDAY — pieces hung on two cords, turning on hover ============ -->
+    <section class="everyday" id="everyday" data-theme="light">
+      <header class="sec-head everyday__head">
+        <div class="sec-head__row">
+          <p class="sec-head__chips"><span class="chip">Everyday</span><span class="chip">08</span></p>
+          <p class="sec-head__meta mono">Drag to turn a piece</p>
+        </div>
+        <h2 class="display sec-head__title"><span>Every</span><span>Day</span></h2>
+      </header>
+      <svg class="everyday__cords" aria-hidden="true"></svg>
+      <ul class="everyday__pieces"></ul>
+      <div class="everyday__cta mono" aria-hidden="true">View details <i class="ri-arrow-right-line" aria-hidden="true"></i></div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="footer" data-theme="dark">
+    <div class="footer__top">
+      <div class="footer__letter">
+        <p class="footer__chip"><span class="chip">Letters from the atelier</span></p>
+        <h2 class="footer__lead">New pieces, quiet previews and the occasional evening in Brera. Four letters a year, never more.</h2>
+        <form class="footer__form" action="#" novalidate>
+          <label class="visually-hidden" for="ft-email">Email address</label>
+          <input id="ft-email" type="email" placeholder="Your email" autocomplete="email" required />
+          <button type="submit" class="mono">Subscribe <i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+          <p class="mono footer__note" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="footer__visit">
+        <p class="footer__chip"><span class="chip">Visit</span></p>
+        <p>Via Solferino 11<br />20121 Milano</p>
+        <p class="mono footer__clock">Milano <span class="footer__time">--:--</span> · <span class="footer__open">Tue — Sat, 11 — 19</span></p>
+        <a class="link mono" href="#">Book an appointment <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <div><p class="mono">Collections</p><ul><li><a class="link" href="#index">Bangles</a></li><li><a class="link" href="#index">Cuffs</a></li><li><a class="link" href="#index">Wrap rings</a></li><li><a class="link" href="#index">Chains</a></li><li><a class="link" href="#everyday">Everyday</a></li></ul></div>
+      <div><p class="mono">Atelier</p><ul><li><a class="link" href="#story">Stories</a></li><li><a class="link" href="#">The workshop</a></li><li><a class="link" href="#">Materials</a></li><li><a class="link" href="#">Bespoke</a></li></ul></div>
+      <div><p class="mono">Client care</p><ul><li><a class="link" href="#">Sizing guide</a></li><li><a class="link" href="#">Shipping &amp; returns</a></li><li><a class="link" href="#">Care &amp; repairs</a></li><li><a class="link" href="#">Gift wrapping</a></li></ul></div>
+      <div><p class="mono">Contact</p><ul><li><a class="link" href="mailto:atelier@ossia.it">atelier@ossia.it</a></li><li>+39 02 0000 0000</li><li><a class="link" href="#">Instagram</a></li><li><a class="link" href="#">Pinterest</a></li></ul></div>
+    </div>
+
+    <ul class="footer__promise mono">
+      <li><span class="chip chip--sm">01</span> Made by hand in Milano</li>
+      <li><span class="chip chip--sm">02</span> Recycled 925 sterling &amp; 18k vermeil</li>
+      <li><span class="chip chip--sm">03</span> Free polishing, for life</li>
+      <li><span class="chip chip--sm">04</span> Complimentary shipping &amp; 30-day returns</li>
+    </ul>
+
+    <!-- the O stays put; on hover it lights like polished silver and sends a trail of echoes after the cursor -->
+    <div class="footer__word" aria-hidden="true">
+      <div class="footer__ghosts"><span class="footer__ghost"><span class="footer__ring-o"></span></span><span class="footer__ghost"><span class="footer__ring-o"></span></span><span class="footer__ghost"><span class="footer__ring-o"></span></span><span class="footer__ghost"><span class="footer__ring-o"></span></span><span class="footer__ghost"><span class="footer__ring-o"></span></span><span class="footer__ghost"><span class="footer__ring-o"></span></span><span class="footer__ghost"><span class="footer__ring-o"></span></span></div>
+      <div class="footer__ring"><span class="footer__ring-o"></span></div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Ossia S.r.l. · P.IVA 00000000000</span>
+      <span class="footer__legal"><a class="link" href="#">Privacy</a><a class="link" href="#">Terms</a><a class="link" href="#">Cookies</a><span>IT / <b>EN</b> · EUR</span></span>
+      <span>Story photography: <a class="link" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+      <a href="#top" class="link">Back to top <i class="ri-arrow-up-line" aria-hidden="true"></i></a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js?v=34"></script>
+</body>
+</html>

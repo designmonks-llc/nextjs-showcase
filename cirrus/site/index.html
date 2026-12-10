@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cirrus — see your subscription revenue from above</title>
+<link rel="icon" href="logo/mark.svg?v=112">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=166">
+<link rel="stylesheet" href="hero-b.css?v=112">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav nav-classic" data-nav>
+  <a class="nav__block nav__brand" href="#hero" aria-label="Cirrus home"><img src="logo/mark.svg?v=112" alt=""><span class="brand-wm">Cirrus</span></a>
+  <nav class="nav__block nav__links" aria-label="Primary">
+    <a href="#features">Product</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#customers">Customers</a>
+    <a href="#how">Docs</a>
+  </nav>
+  <a class="nav__block nav__cta" href="#start">Book a demo</a>
+</header>
+
+<main>
+<!-- 01 HERO -->
+<section class="hero hb" id="hero">
+  <div class="sky" aria-hidden="true"><img src="img/sky-valley.jpg" alt=""><div class="sky-shade"></div></div>
+
+  <div class="hero-copy">
+    <h1 class="display"><span class="ln"><span>See all your subscription</span></span><span class="ln"><span>revenue from above</span></span></h1>
+    <p class="lead rise">MRR, churn and cohorts from Stripe, Paddle and Chargebee in one calm, live view. Know what moved, why it moved and what comes next.</p>
+    <div class="ctas rise"><a class="btn ember lg" href="#start">Start free trial</a><a class="btn ghost glass lg" href="#how">See how it works</a></div>
+  </div>
+
+  <div class="scene" data-scene>
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="mrr"><i class="ic" data-lucide="chart-column"></i>MRR</button>
+      <button data-tab="churn"><i class="ic" data-lucide="user-minus"></i>Churn</button>
+      <button data-tab="cohorts"><i class="ic" data-lucide="layers"></i>Cohorts</button>
+      <button data-tab="billing"><i class="ic" data-lucide="receipt"></i>Billing</button>
+      <button data-tab="forecast"><i class="ic" data-lucide="trending-up"></i>Forecast</button>
+    </div>
+    <div class="stage">
+      <div class="tilt">
+        <div class="board" id="dash">
+          <!-- account tiles are written by main.js; the hub and the lifted card live here -->
+          <div class="hub">
+            <div class="h-top"><span id="hTitle">Monthly recurring revenue</span><span class="h-pill" id="hPill">Nov 2026</span></div>
+            <div class="h-big"><b id="hBig">$482,310</b><span id="hDelta">+$29.8K on October</span></div>
+            <div class="h-bars" id="hBars"></div>
+            <div class="h-axis"><span>Dec</span><span>Mar</span><span>Jun</span><span>Sep</span><span>Nov</span></div>
+            <div class="h-break" id="hBreak"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="trust">
+  <p>Trusted by 2,400 subscription teams</p>
+  <div class="logos">
+    <span class="lg lg-a"><i data-lucide="sunrise"></i>Halcyon</span>
+    <span class="lg lg-b"><i data-lucide="waves"></i>tidewater</span>
+    <span class="lg lg-c"><i data-lucide="triangle"></i>Penrose</span>
+    <span class="lg lg-a"><i data-lucide="feather"></i>Kestrel</span>
+    <span class="lg lg-d"><i data-lucide="gem"></i>Quarry</span>
+    <span class="lg lg-b"><i data-lucide="layout-grid"></i>mosaic</span>
+    <span class="lg lg-c"><i data-lucide="orbit"></i>Orbitly</span>
+  </div>
+</div>
+</section>
+
+<!-- trust strip -->
+
+<!-- 02 PROBLEM (light) -->
+<section class="problem light" id="problem">
+  <div class="p-head">
+    <span class="chip"><i data-lucide="layers"></i>The problem</span>
+    <h2 class="two-tone">Your revenue lives in five places<br>Your answers live in none</h2>
+  </div>
+  <div class="p-art">
+    <figure class="pa"><img src="img/obj/csv-t.webp" alt=""></figure>
+    <span class="s-link"><i data-lucide="arrow-right"></i>exported to</span>
+    <figure class="pa"><img src="img/obj/sheet-t.webp" alt=""></figure>
+    <span class="s-link"><i data-lucide="arrow-right"></i>rebuilt in</span>
+    <figure class="pa"><img src="img/obj/bi-flat.webp" alt=""></figure>
+  </div>
+  <div class="p-cols">
+    <div class="p-col"><h3>CSV exports</h3><p>Someone pulls charges, refunds and plan changes out of Stripe by hand.</p></div>
+    <div class="p-col"><h3>Spreadsheets</h3><p>Pasted, re-checked and formula-patched, with one cell that is still wrong.</p></div>
+    <div class="p-col"><h3>BI dashboards</h3><p>Charts built on last week's copy, so churn shows up after the customer is gone.</p></div>
+  </div>
+  <div class="resolve cta-1">
+    <div class="cta-art cl"><img src="img/sky-ember.jpg" alt=""><span class="cl-chip"><i></i>Live MRR <b>$482,190</b></span></div>
+    <div class="r-copy"><h3>Cirrus pulls it all into one live model</h3><p>Every charge, plan change and refund, reconciled in real time, so the number on your screen is the number in the bank.</p></div>
+    <a class="btn ember lg" href="#how">See how it works</a>
+  </div>
+</section>
+
+<!-- 03 HOW IT CONNECTS (dark, core + beams) -->
+<section class="flow fl2" id="how">
+  <div class="fl-bg" aria-hidden="true"><img src="img/night-clouds.jpg" alt=""></div>
+  <div class="sec-c">
+    <span class="chip dark"><i data-lucide="plug"></i>Integrations</span>
+    <h2 class="display-2">Plugs into the stack you already bill with</h2>
+    <p>Connect your billing tools in two minutes. Cirrus backfills five years of history and keeps every source in sync.</p>
+    <a class="btn ember lg" href="#">See all 40 integrations</a>
+  </div>
+  <div class="ig-strip">
+    <div class="ig-p ig-p1">
+      <span class="ig-tag" id="igTag"><i></i><span>Stripe, 2,140 invoices</span></span>
+      <div class="ig-grid" id="igGrid"><i class="ig-c ig-c"></i><i class="ig-c ig-a"></i><i class="ig-c ig-b"></i><i class="ig-c ig-s" data-s="0"><img src="img/obj/i3-receipt.webp?v=d1" alt=""></i><i class="ig-c ig-c"></i><i class="ig-c ig-b"></i><i class="ig-c ig-s" data-s="1"><img src="img/obj/i3-card.webp?v=d1" alt=""></i><i class="ig-c ig-a"></i><i class="ig-c ig-b"></i><i class="ig-c ig-s" data-s="2"><img src="img/obj/i3-layers.webp?v=d1" alt=""></i><i class="ig-c ig-s" data-s="3"><img src="img/obj/i3-retry.webp?v=d1" alt=""></i><i class="ig-c ig-b"></i><i class="ig-c ig-c"></i><i class="ig-c ig-s" data-s="4"><img src="img/obj/i3-person.webp?v=d1" alt=""></i><i class="ig-c ig-a"></i><i class="ig-c ig-c"></i><i class="ig-c ig-a"></i><i class="ig-c ig-s" data-s="5"><img src="img/obj/i3-ledger.webp?v=d1" alt=""></i><i class="ig-c ig-b"></i><i class="ig-c ig-c"></i><span class="ig-focus" id="igFocus"><em></em></span></div>
+    </div>
+    <div class="ig-p ig-p2">
+      <svg class="ig-svg" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+        <g class="ig-lanes"><path d="M0 96 H150 V0"/><path d="M0 146 H230 V0"/><path d="M0 254 H230 V400"/><path d="M0 304 H150 V400"/><path d="M0 176 H96 Q120 176 120 200"/><path d="M0 224 H96 Q120 224 120 200"/></g>
+        <line x1="0" y1="200" x2="388" y2="200" stroke="#E2553A" stroke-width="1.6"/>
+        <path d="M388 194 L400 200 L388 206 Z" fill="#E2553A"/>
+      </svg>
+      <i class="ig-pk"></i><i class="ig-pk"></i><i class="ig-pk"></i>
+      <span class="ig-tag ig-tag2"><i></i><span>312 duplicates removed</span></span>
+    </div>
+    <div class="ig-p ig-p3">
+      <svg class="ig-svg" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+        <g class="ig-lanes"><rect x="62" y="70" width="276" height="260" rx="6"/><rect x="128" y="128" width="144" height="144" rx="6"/>
+          <line x1="200" y1="70" x2="200" y2="128"/><line x1="200" y1="272" x2="200" y2="330"/><line x1="62" y1="200" x2="128" y2="200"/><line x1="272" y1="200" x2="338" y2="200"/></g>
+        <g class="ig-joints"><rect x="196" y="124" width="8" height="8" rx="2"/><rect x="196" y="268" width="8" height="8" rx="2"/><rect x="124" y="196" width="8" height="8" rx="2"/><rect x="268" y="196" width="8" height="8" rx="2"/></g>
+      </svg>
+      <img class="ig-core" src="img/obj/core-sq.webp" alt="">
+      <span class="ig-node" style="left:50%;top:17.5%"><span class="gi"><i data-lucide="chart-line"></i></span>MRR<b>$482K</b></span>
+      <span class="ig-node" style="left:15.5%;top:50%"><span class="gi"><i data-lucide="user-minus"></i></span>Churn</span>
+      <span class="ig-node" style="left:84.5%;top:50%"><span class="gi"><i data-lucide="layers"></i></span>Cohorts</span>
+      <span class="ig-node" style="left:50%;top:82.5%"><span class="gi"><i data-lucide="trending-up"></i></span>Forecast<b>$566K</b></span>
+    </div>
+    <div class="ig-lb"><em>01</em><b>Every billing source</b><span>Stripe, Paddle, Chargebee and 37 more</span></div>
+    <div class="ig-lb"><em>02</em><b>Matched in real time</b><span>Duplicates and refunds cleaned up</span></div>
+    <div class="ig-lb"><em>03</em><b>One live model</b><span>MRR, churn and forecasts in one place</span></div>
+  </div>
+</section>
+<!-- 04 FEATURES -->
+<section class="feats fx-sec fx3" id="features">
+  <div class="fx-bg" aria-hidden="true"><img src="img/sky-gold.jpg" alt=""></div>
+  <div class="sec-c">
+    <span class="chip dark"><i data-lucide="sparkles"></i>Features</span>
+    <h2 class="display-2">Everything to grow your subscriptions</h2>
+  </div>
+  <div class="fx-grid">
+    <article class="fx f-ai">
+      <div class="f-vis">
+        <img class="ai-sky" src="img/sky-ember.jpg" alt="">
+        <div class="ai-chat fz-chat" id="aiChat">
+          <div class="q" id="aiQ"><p></p><img src="img/portrait-maya.jpg" alt=""></div>
+          <div class="a" id="aiA">
+            <div class="a-h"><span class="ai-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="aiG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C17A"/><stop offset="1" stop-color="#E2553A"/></linearGradient></defs><path class="s1" d="M10 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="url(#aiG)"/><path class="s2" d="M18.5 14c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5z" fill="#F6C17A"/></svg></span><b>Cirrus</b><small id="aiState">Thinking</small></div>
+            <ul class="ai-think" id="aiThink"><li></li><li></li></ul>
+            <p id="aiText"></p>
+            <div class="a-src" id="aiSrc"><span><i data-lucide="file-text"></i><em></em></span></div>
+          </div>
+          <div class="ai-in"><span id="aiIn" class="ai-ph">Ask about your revenue</span><b><i data-lucide="arrow-up"></i></b></div>
+        </div>
+      </div>
+      <div class="f-txt fz-head"><img class="i3" src="img/obj/i3-sparkle.webp?v=d1" alt=""><div><span class="fz-chip">AI analyst</span><h3>Ask your revenue anything</h3></div></div>
+    </article>
+    <article class="fx f-conn">
+      <div class="f-vis">
+        <div class="cn-head"><b>Sources</b><span id="cnCount">3 of 40 connected</span></div>
+        <div class="cn-row d1"><span class="ni"><i data-lucide="credit-card"></i></span><div><b>Stripe</b><small>2,147 invoices synced</small></div><em class="ok">Live</em></div>
+        <div class="cn-row d2" id="cnPaddle"><span class="ni"><i data-lucide="layout-grid"></i></span><div><b>Paddle</b><small>Backfilling since March 2021</small><i class="pg"><i></i></i></div><em class="run">64%</em></div>
+        <div class="cn-row d3" id="cnCb"><span class="ni"><i data-lucide="receipt"></i></span><div><b>Chargebee</b><small>Plans and add-ons</small></div><a class="cn-btn" href="#">Connect</a></div>
+      </div>
+      <div class="f-txt fz-head"><img class="i3" src="img/obj/i3-plug.webp?v=d1" alt=""><div><span class="fz-chip">Integrations</span><h3>Live in two minutes</h3></div></div>
+    </article>
+    <article class="fx f-rec">
+      <div class="f-vis">
+        <img class="photo" src="img/photo-founder.jpg?v=2" alt="">
+        <div class="rc-note" id="rcNote">
+          <span class="rc-ic"><i data-lucide="refresh-cw"></i><i data-lucide="check"></i></span>
+          <div><b><span class="t1">Retrying card</span><span class="t2">Payment recovered</span></b><small>Northwind, Visa ending 7319</small></div>
+          <em><span class="t1">Day 3</span><span class="t2">+$249</span></em>
+        </div>
+      </div>
+      <div class="f-txt fz-head"><img class="i3" src="img/obj/i3-retry.webp?v=d1" alt=""><div><span class="fz-chip">Recovery</span><h3>Failed payments recovered</h3></div></div>
+    </article>
+    <article class="fx f-grow fx-chart">
+      <div class="f-vis">
+        <div class="gr-head"><div><small>Net new MRR</small><b id="grNum">+$18,240</b></div><span class="gr-pill"><i data-lucide="arrow-up-right"></i>14.7%</span></div>
+        <div class="gr-dv" id="grDv">
+          <div><i class="n" style="--v:.42"></i><i class="e" style="--nv:46px;--v:.18"></i><i class="c" style="--v:.14"></i><span>Jan</span></div>
+          <div><i class="n" style="--v:.5"></i><i class="e" style="--nv:55px;--v:.22"></i><i class="c" style="--v:.12"></i><span>Feb</span></div>
+          <div><i class="n" style="--v:.46"></i><i class="e" style="--nv:51px;--v:.2"></i><i class="c" style="--v:.2"></i><span>Mar</span></div>
+          <div><i class="n" style="--v:.58"></i><i class="e" style="--nv:64px;--v:.26"></i><i class="c" style="--v:.1"></i><span>Apr</span></div>
+          <div class="on"><i class="n" style="--v:.66"></i><i class="e" style="--nv:73px;--v:.3"></i><i class="c" style="--v:.09"></i><span>May</span></div>
+        </div>
+        <div class="gr-key"><span style="--c:#E2553A">New</span><span style="--c:#F2B36B">Expansion</span><span style="--c:#5E656E">Churn, below the line</span></div>
+      </div>
+      <div class="f-txt fz-head"><img class="i3" src="img/obj/i3-bars.webp?v=d1" alt=""><div><span class="fz-chip">Reporting</span><h3>Growth you can explain</h3></div></div>
+    </article>
+    <article class="fx f-risk">
+      <div class="f-vis rk3">
+        <img class="rk-fan" src="img/obj/rk-fan3d.webp" alt="">
+        <div class="rk-stack">
+          <i class="rk-ghost"></i>
+          <div class="rk-alert">
+            <div class="rk-top"><span class="rk-dot"></span><small>Monday, 9:12 am</small></div>
+            <b class="rk-t">Fieldnote removed 12 seats</b>
+            <small class="rk-d">Health dropped from 64 to 41</small>
+            <div class="rk-acts"><a class="rk-act" href="#">Tell their CSM</a><a class="rk-act q" href="#">Snooze</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="f-txt fz-head"><img class="i3" src="img/obj/i3-shield.webp?v=d1" alt=""><div><span class="fz-chip">Retention</span><h3>Churn caught days early</h3></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- 05 DEEP-DIVE (pinned) -->
+<section class="deep ib" id="deep">
+  <div class="deep-pin">
+    <div class="mtn-bg dp-bg" aria-hidden="true"><img src="img/night-clouds.jpg" alt=""></div>
+    <div class="ib-head">
+      <span class="chip dark"><i data-lucide="lightbulb"></i>Insights</span>
+      <h2 class="display-2">Answers, not exports</h2>
+      <p>Every insight Cirrus finds sits on one board. Open any of them to see what changed, why, and what to do next.</p>
+    </div>
+    <div class="ib-board">
+      <div class="ib-bar">
+        <div class="ib-l"><span class="ib-pill"><span class="lg-mk" style="--lc:#8A80E2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill-opacity=".55"/></svg></span>Loops</span><span class="ib-pill"><i data-lucide="calendar"></i>Last 30 days</span></div>
+        <div class="ib-r"><span class="ib-hint"><i data-lucide="mouse-pointer-click"></i>Click an insight to open it</span><span class="ib-live"><i></i>Updated 2 min ago</span></div>
+      </div>
+      <div class="ib-body">
+        <div class="ib-grid"><button class="ib-cell on" type="button" data-i="0" aria-pressed="true" style="--d:0s"><span class="ib-new">New</span><span class="ib-ico"><img src="img/obj/i3-drop.webp?v=d1" alt="" width="104" height="104"></span><b>Revenue leaks</b><small>$86.2K at risk</small></button><button class="ib-cell" type="button" data-i="1" aria-pressed="false" style="--d:1.2s"><span class="ib-ico"><img src="img/obj/i3-bubble.webp?v=d1" alt="" width="104" height="104"></span><b>Churn reasons</b><small>614 answers</small></button><button class="ib-cell" type="button" data-i="2" aria-pressed="false" style="--d:0.5s"><span class="ib-new">New</span><span class="ib-ico"><img src="img/obj/i3-coins.webp?v=d1" alt="" width="104" height="104"></span><b>Expansion</b><small>61 accounts ready</small></button><button class="ib-cell" type="button" data-i="3" aria-pressed="false" style="--d:1.8s"><span class="ib-ico"><img src="img/obj/i3-trend.webp?v=d1" alt="" width="104" height="104"></span><b>Forecast Q3</b><small>$537K base case</small></button><button class="ib-cell" type="button" data-i="4" aria-pressed="false" style="--d:2.4s"><span class="ib-ico"><img src="img/obj/i3-cohort.webp?v=d1" alt="" width="104" height="104"></span><b>Cohorts</b><small>24 months</small></button><button class="ib-cell" type="button" data-i="5" aria-pressed="false" style="--d:0.9s"><span class="ib-ico"><img src="img/obj/i3-retry.webp?v=d1" alt="" width="104" height="104"></span><b>Recovered payments</b><small>$12.4K this month</small></button></div>
+        <div class="ib-dock"><img class="ib-sky" src="img/night-clouds.jpg" alt="" aria-hidden="true"><div class="ib-panel" id="ibPanel" aria-live="polite"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 06 CUSTOMERS (light) -->
+<section class="cust light cv3" id="customers">
+  <div class="sec-head">
+    <div><span class="chip"><i data-lucide="users"></i>Customers</span>
+    <h2 class="display-2">How subscription teams<br>grow with Cirrus</h2></div>
+    <div class="c-btns"><a class="btn ink" href="#">Customer stories</a><a class="btn outline" href="#">Wall of love</a></div>
+  </div>
+  <div class="vframe vf2 cs3"><article class="cs-card"><div class="cs-ph"><img src="img/photo-team.jpg?v=2" alt=""><span class="cs-ind">Productivity SaaS</span></div><div class="cs-co"><img src="img/obj/i3-loops.webp?v=d1" alt="">Loops</div><div class="cs-body"><p class="cs-q">“Cirrus found the expansion revenue hiding in our annual plans.”</p><div class="cs-who"><img src="img/portrait-maya.jpg" alt=""><div><b>Maya Lin</b><span>VP Finance</span></div></div></div><div class="cs-foot"><div class="cs-m"><b>+18%</b><span>expansion MRR</span></div><a class="v2-go" href="#" aria-label="Read the Loops story"><i data-lucide="arrow-right"></i></a></div></article><article class="cs-card"><div class="cs-ph"><img src="img/photo-window.jpg" alt=""><span class="cs-ind">Developer tools</span></div><div class="cs-co"><img src="img/obj/i3-tri.webp?v=d1" alt="">Northwind</div><div class="cs-body"><p class="cs-q">“Expired cards were costing us customers. Retries win most back.”</p><div class="cs-who"><img src="img/portrait-jonas.jpg?v=2" alt=""><div><b>Jonas Reyes</b><span>Head of Growth</span></div></div></div><div class="cs-foot"><div class="cs-m"><b>−32%</b><span>involuntary churn</span></div><a class="v2-go" href="#" aria-label="Read the Northwind story"><i data-lucide="arrow-right"></i></a></div></article><article class="cs-card"><div class="cs-ph"><img src="img/photo-founder.jpg?v=2" alt=""><span class="cs-ind">Sales software</span></div><div class="cs-co"><img src="img/obj/i3-grid.webp?v=d1" alt="">Pitchwell</div><div class="cs-body"><p class="cs-q">“Three spreadsheets became one live board. Mondays start with decisions.”</p><div class="cs-who"><img src="img/portrait-amara.jpg?v=2" alt=""><div><b>Amara Stone</b><span>COO</span></div></div></div><div class="cs-foot"><div class="cs-m"><b>9 hrs</b><span>saved every week</span></div><a class="v2-go" href="#" aria-label="Read the Pitchwell story"><i data-lucide="arrow-right"></i></a></div></article></div>
+</section>
+
+
+<!-- 07 PRICING + FAQ -->
+<section class="pricing" id="pricing">
+  <div class="mtn-bg dp-bg pr-bg" aria-hidden="true"><img src="img/night-clouds.jpg" alt=""></div>
+  <div class="pr-beam" aria-hidden="true"><img src="img/obj/pr-beam2.webp" alt=""></div>
+  <div class="pr4-head">
+    <span class="chip dark"><i data-lucide="tag"></i>Pricing</span>
+    <h2 class="display-2">Simple plans for every stage</h2>
+    <p>Start free, then pay as your MRR grows. Every plan reads from your billing tools, never writes.</p>
+  </div>
+  <div class="pr4 pr3">
+    <div class="pcol">
+      <article class="plan p4"><h3>Starter</h3><p class="pd">For new subscription products finding their first customers.</p>
+        <div class="p4-row"><div class="price"><b>$0</b><span>/mo</span></div></div>
+        <a class="btn p4-btn" href="#">Start free</a></article>
+      <ul class="p4-f"><li class="lead">What you get:</li><li><i class="ic" data-lucide="check"></i>Live MRR, ARR and churn</li><li><i class="ic" data-lucide="check"></i>One billing source</li><li><i class="ic" data-lucide="check"></i>12 months of history</li><li><i class="ic" data-lucide="check"></i>Weekly email digest</li></ul>
+    </div>
+    <div class="pcol">
+      <article class="plan p4 hot4"><img class="p4-sky" src="img/obj/team-steps.webp" alt=""><span class="badge"><i data-lucide="sparkles"></i>Recommended</span><h3>Team</h3><p class="pd">For teams that report to a board every month.</p>
+        <div class="p4-row"><div class="price"><b>$149</b><span>/mo</span></div></div>
+        <a class="btn p4-btn" href="#">Start free trial</a></article>
+      <ul class="p4-f"><li class="lead">Everything in Starter, plus:</li><li><i class="ic" data-lucide="check"></i>All 40 integrations</li><li><i class="ic" data-lucide="check"></i>Ask Cirrus in plain words</li><li><i class="ic" data-lucide="check"></i>Failed payment recovery</li><li><i class="ic" data-lucide="check"></i>Forecasts and board reports</li></ul>
+    </div>
+    <div class="pcol">
+      <article class="plan p4"><h3>Enterprise</h3><p class="pd">For finance teams that need control, security and scale.</p>
+        <div class="p4-row"><div class="price"><b class="txt">Custom</b></div></div>
+        <a class="btn p4-btn" href="#">Talk to sales</a></article>
+      <ul class="p4-f"><li class="lead">Everything in Team, plus:</li><li><i class="ic" data-lucide="check"></i>Single sign-on and audit log</li><li><i class="ic" data-lucide="check"></i>Warehouse export</li><li><i class="ic" data-lucide="check"></i>Dedicated analyst</li><li><i class="ic" data-lucide="check"></i>Priority support</li></ul>
+    </div>
+  </div>
+  <div class="faq">
+    <div class="fq-l"><span class="chip dark"><i data-lucide="circle-help"></i>FAQ</span><h2 class="display-3">Questions,<br>answered</h2><p>Still unsure? <a href="#">Talk to a person</a> — we reply within an hour.</p></div>
+    <div class="fq-r">
+      <details open><summary>Is my billing data safe?<i></i></summary><p>Cirrus only reads from your billing tools, never writes. Data is encrypted in transit and at rest, and we are SOC 2 Type II audited every year.</p></details>
+      <details><summary>How long does setup take?<i></i></summary><p>About two minutes. Connect Stripe, Paddle or Chargebee and Cirrus backfills up to five years of history in the background.</p></details>
+      <details><summary>Will the numbers match my Stripe dashboard?<i></i></summary><p>Yes — and when they differ, Cirrus shows you exactly which refunds, discounts or failed payments explain the gap.</p></details>
+      <details><summary>Which billing tools do you support?<i></i></summary><p>Stripe, Paddle, Chargebee, Recurly and Braintree, plus HubSpot, Salesforce and QuickBooks for the rest of the picture.</p></details>
+      <details><summary>Can I cancel anytime?<i></i></summary><p>Yes. Monthly plans stop at the end of the month, and you can export everything before you go.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FINAL CTA + FOOTER -->
+<section class="final f23" id="start">
+  <div class="fsky" aria-hidden="true"><img src="img/sky-ember.jpg" alt=""></div>
+  <div class="f-in">
+    <div class="f-l">
+      <span class="chip dark"><i data-lucide="rocket"></i>Get started</span>
+      <h2 class="display">Know your numbers<br>by Monday</h2>
+      <p class="lead">Connect Stripe in two minutes. Your first real MRR, churn and cohort numbers are waiting on the other side.</p>
+      <div class="ctas left"><a class="btn ember lg" href="#">Start free trial</a><a class="btn ghost lg" href="#">Book a demo</a></div>
+      <div class="f-trust">
+        <small>Trusted by subscription teams at</small>
+        <div class="ft-logos">
+          <span class="dl" style="--lc:#8A80E2"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill-opacity=".55"/></svg>Loops</span>
+          <span class="dl" style="--lc:#E2553A"><svg viewBox="0 0 24 24"><path d="M3 18 12 4l9 14z"/></svg>Northwind</span>
+          <span class="dl" style="--lc:#4E9F7C"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Pitchwell</span>
+          <span class="dl" style="--lc:#E5A65A"><svg viewBox="0 0 24 24"><path d="M4 4h10a6 6 0 0 1 0 12H10v4H4z"/></svg>Fieldnote</span>
+        </div>
+      </div>
+    </div>
+    <div class="f-r">
+      <div class="shelf" id="shelf">
+        <button class="bk on" type="button" style="--b:#D9553C" data-t="The SaaS Metrics Playbook" data-d="38 pages on MRR, churn and cohorts." aria-label="The SaaS Metrics Playbook">
+          <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/sky-ember.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>SaaS Metrics</em></span>
+          <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>The SaaS Metrics Playbook</b><small>Cirrus playbook</small></span></span><img src="img/sky-ember.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
+        </button>
+        <button class="bk" type="button" style="--b:#E5A65A" data-t="Churn Recovery" data-d="24 pages on retries, dunning and win-backs." aria-label="Churn Recovery">
+          <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/night-clouds.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>Churn Recovery</em></span>
+          <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>Churn Recovery</b><small>Cirrus playbook</small></span></span><img src="img/night-clouds.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
+        </button>
+        <button class="bk" type="button" style="--b:#6F9CC9" data-t="Pricing and Packaging" data-d="31 pages on tiers, seats and annual plans." aria-label="Pricing and Packaging">
+          <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/sky-hero.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>Pricing and Packaging</em></span>
+          <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>Pricing and Packaging</b><small>Cirrus playbook</small></span></span><img src="img/sky-hero.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
+        </button>
+        <button class="bk" type="button" style="--b:#4E9F7C" data-t="Board Reporting" data-d="18 pages and 6 slides for monthly board updates." aria-label="Board Reporting">
+          <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/sky-gold.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>Board Reporting</em></span>
+          <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>Board Reporting</b><small>Cirrus playbook</small></span></span><img src="img/sky-gold.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
+        </button>
+        <button class="bk" type="button" style="--b:#8A80E2" data-t="Forecasting" data-d="22 pages on ranges, scenarios and confidence." aria-label="Forecasting">
+          <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/sky-horizon.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>Forecasting</em></span>
+          <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>Forecasting</b><small>Cirrus playbook</small></span></span><img src="img/sky-horizon.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
+        </button>
+      </div>
+      <form class="lead-form" onsubmit="event.preventDefault();this.classList.add('sent')">
+        <label><b id="bkT">The SaaS Metrics Playbook</b><span id="bkD">38 pages on MRR, churn and cohorts.</span></label>
+        <div class="lf"><input type="email" placeholder="you@company.com" required><button class="btn light">Get the free guide</button></div>
+        <span class="ok"><i class="ic" data-lucide="check"></i>On its way to your inbox.</span>
+      </form>
+    </div>
+  </div>
+  <footer class="foot">
+    <div class="ft-top">
+      <div class="ft-brand"><a class="brand" href="#"><img src="logo/mark.svg?v=112" alt=""><span class="brand-wm">Cirrus</span></a>
+        <p>Subscription revenue analytics for teams who want the number and the reason behind it.</p>
+        <div class="ft-badges"><span><i data-lucide="shield-check"></i>SOC 2 Type II</span><span><i data-lucide="lock"></i>GDPR ready</span><span class="ok"><i></i>All systems normal</span></div>
+      </div>
+      <div class="ft-cols">
+        <div><b>Product</b><a href="#">Revenue analytics</a><a href="#">Ask Cirrus</a><a href="#">Churn alerts</a><a href="#">Payment recovery</a><a href="#">Forecasting</a><a href="#">Pricing</a></div>
+        <div><b>Integrations</b><a href="#">Stripe</a><a href="#">Paddle</a><a href="#">Chargebee</a><a href="#">HubSpot</a><a href="#">QuickBooks</a><a href="#">All 40</a></div>
+        <div><b>Resources</b><a href="#">Docs</a><a href="#">Metrics playbooks</a><a href="#">MRR calculator</a><a href="#">Changelog</a><a href="#">Status</a></div>
+        <div><b>Company</b><a href="#">About</a><a href="#">Customers</a><a href="#">Careers</a><a href="#">Security</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">cirrus</div>
+  </footer>
+</section>
+</main>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="smooth.js?v=2"></script>
+<script>
+  // variant B: a quiet board like a field of cards, only a few filled in
+  window.BOARD_MAP = ['x', 'x', 'x', 'x', 'a', 'x',
+                      'a', 'x', 'x', 'a', 'x', 'x',
+                      'x', 'a', 'x', 'x', 'y', 'x',
+                      'a', 'x', 'x', 'a', 'x', 'x'];
+  window.TILT_CFG = { rx: 56, ts: .5, ty: -30, bh: 900 };
+</script>
+<script>{ const v = new URLSearchParams(location.search).get("cta"); if (v) { const r = document.querySelector(".resolve"); r.classList.remove("cta-1"); r.classList.add("cta-" + v); } }</script>
+<script src="ig.js?v=2"></script>
+<script src="ib.js?v=6"></script>
+<script src="features.js?v=7"></script>
+<script src="main.js?v=135"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lode — Autonomous trucks for every road on earth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=101">
+</head>
+<body>
+
+<!-- NAV — on the hero: logo + a white pill with the primary links (aligned to the logo), secondary links sit underneath.
+     After scrolling it becomes the plain white bar. -->
+<header class="nav is-top" id="nav">
+  <div class="nav__bar">
+    <a class="nav__logo" href="#top" aria-label="Lode home"><span class="nav__mark">Lode</span></a>
+    <div class="nav__main">
+      <nav class="nav__pill" aria-label="Primary">
+        <a href="#lineup">Trucks</a><i class="nav__sep">+</i>
+        <a href="#capability">Technology</a><i class="nav__sep">+</i>
+        <a href="#ownership">Fleet support</a><i class="nav__sep">+</i>
+        <a href="#visit">Ride-along</a>
+      </nav>
+      <nav class="nav__sub" aria-label="Secondary">
+        <a href="#visit">Find a hub</a>
+        <a href="#visit">Spec sheets</a>
+        <a href="#ownership">Support</a>
+        <a href="#community">Road reports</a>
+        <a href="tel:+18005550144">+1 800 555 0144</a>
+      </nav>
+    </div>
+    <div class="nav__end">
+      <a class="btn btn--light btn--sm nav__cta" href="#visit"><span>Get a quote</span></a>
+      <button class="nav__menu" aria-label="Open menu" aria-expanded="false"><i data-i="menu"></i></button>
+    </div>
+  </div>
+  <nav class="nav__drawer" aria-label="Menu">
+    <a href="#lineup">Trucks</a><a href="#capability">Technology</a><a href="#ownership">Fleet support</a><a href="#visit">Ride-along</a>
+    <a href="#community">Road reports</a><a href="tel:+18005550144">+1 800 555 0144</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO — top layer of the stack: rounded film frame, a two-to-three line title, one simple model card -->
+<section class="hero" id="hero">
+  <div class="hero__wrap">
+    <div class="hero__frame">
+      <!-- hero still (round 40): desert convoy, sky trimmed so the trucks sit clear of title and card -->
+      <img class="hero__video" style="object-position:64% 50%" src="assets/img/hero-desert.jpg?v=1" alt="Three trucks in convoy on a desert highway at sunrise">
+      <div class="hero__shade"></div>
+      <i class="grain hero__grain" aria-hidden="true"></i>
+
+      <h1 class="hero__title t-h1">Long-haul freight that drives itself</h1>
+
+      <aside class="hcard" aria-label="Featured model">
+        <div class="hcard__media"><img id="hcImg" src="assets/img/hc-1.jpg?v=1" alt=""><i class="hcard__bar"><b id="hcBar"></b></i></div>
+        <div class="hcard__body" id="hcBody">
+          <div>
+            <p class="t-small body-2" id="hcLabel">Orders open</p>
+            <p class="t-h6" id="hcModel">Lode Atlas</p>
+          </div>
+          <a class="tcta" id="hcBtn" href="#visit"><span>Reserve</span><i class="tcta__ic" aria-hidden="true"><i data-i="arrow-cta"></i><i data-i="arrow-cta"></i></i></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 2. NUMBERS — United Carriers layout, compact, normal scroll. The statement block sits on the same bottom line as the last stat. -->
+<section class="numbers" id="numbers">
+  <div class="container numbers__grid">
+    <div class="numbers__left">
+      <img class="numbers__media" src="assets/img/v2-numbers.jpg?v=1" alt="A polished trailer reflecting autumn trees as the truck passes">
+      <h2 class="t-h3 numbers__statement">We build the driver and the truck around it.</h2>
+    </div>
+    <div class="numbers__right">
+      <div class="numbers__about">
+        <p class="t-body">Every Lode truck ships with the Lode Driver: a virtual driver trained on billions of simulated kilometres and proven on public highways across four continents before it hauls a single load.</p>
+        <p class="t-body">That means no guessing on night shifts, border runs or mountain grades. One system, one safety standard, from the Port of Rotterdam to the Nevada desert.</p>
+        <a class="btn btn--grey" href="#capability"><span>What Route Rated means</span></a>
+      </div>
+      <p class="t-small numbers__cap">Ten years of autonomy research, in four numbers</p>
+      <div class="stats">
+        <div class="stat"><p class="stat__num"><span class="count" data-to="12">0</span><small>B km</small></p><p class="t-body body-2 stat__label">Driven in simulation</p></div>
+        <div class="stat"><p class="stat__num"><span class="count" data-to="24">0</span><small>h</small></p><p class="t-body body-2 stat__label">On the road, every day</p></div>
+        <div class="stat"><p class="stat__num"><span class="count" data-to="360">0</span><small>°</small></p><p class="t-body body-2 stat__label">Lidar, radar and camera coverage</p></div>
+        <div class="stat"><p class="stat__num"><span class="count" data-to="40">0</span><small>%</small></p><p class="t-body body-2 stat__label">Lower cost per long-haul kilometre</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LINEUP — makedesign "key benefits" pattern: grey car fixed in the centre, model columns slide in from the right
+     and show their model inside the column. At the end the whole scene lifts off the launch-list section below. -->
+<section class="lineup" id="lineup">
+  <div class="lineup__sticky">
+    <div class="lu-reveal" id="updates">
+      <div class="lu-reveal__media"><img class="lu-reveal__img" src="assets/img/v2-hangar.jpg?v=1" alt="Three covered trucks in rust, graphite and pearl in a bright hangar"><i class="lu-spot" aria-hidden="true"></i></div>
+      <div class="lu-reveal__card">
+        <div><h3 class="t-h3 on-dark">Be first to run the next Lode</h3><p class="t-small on-dark-2 lu-reveal__text">New models join the fleet soon. Join the list for first looks, pilot routes and early fleet slots.</p></div>
+        <form class="launch__form" onsubmit="event.preventDefault();this.classList.add('is-sent');this.querySelector('button span').textContent='You\'re on the list'">
+          <label class="launch__field"><i data-i="mail"></i><input type="email" placeholder="name@email.com" aria-label="Email" required></label>
+          <button class="btn btn--light" type="submit"><span>Notify me</span></button>
+        </form>
+      </div>
+    </div>
+    <div class="lu-stage"><div class="lu-stage__in">
+    <h2 class="lu-head t-h2">Five Route Rated trucks built to carry the world's freight</h2>
+    <div class="lu-base" aria-hidden="true"></div>
+    <div class="lu-track" id="track">
+      <div class="lu-col">
+        <div class="lu-win" aria-hidden="true"><div class="lu-scene"><p class="lu-head lu-head--ink t-h2">Five Route Rated trucks built to carry the world's freight</p><div class="lu-car"><img src="assets/img/cut-atlas.webp?v=3" alt=""></div></div></div>
+        <img class="lu-col__img" src="assets/img/cut-atlas.webp?v=3" alt="Lode Atlas">
+        <article class="lu-card">
+          <p class="t-small lu-card__top">Long-haul sleeper</p>
+          <h3 class="t-h5">Atlas</h3>
+          <p class="t-small lu-card__text">The flagship. A sleeper cab built from the chassis up for a virtual driver, running hub to hub around the clock.</p>
+          <div class="lu-card__foot"><ul class="lu-card__specs"><li><b>24 h</b>duty</li><li><b>1 km</b>sensing</li></ul><a class="btn btn--light btn--sm" href="#spotlight"><span>Explore</span></a></div>
+        </article>
+      </div>
+      <div class="lu-col">
+        <div class="lu-win" aria-hidden="true"><div class="lu-scene"><p class="lu-head lu-head--ink t-h2">Five Route Rated trucks built to carry the world's freight</p><div class="lu-car"><img src="assets/img/cut-vela.webp?v=3" alt=""></div></div></div>
+        <img class="lu-col__img" src="assets/img/cut-vela.webp?v=3" alt="Lode Vela">
+        <article class="lu-card">
+          <p class="t-small lu-card__top">Electric day cab</p>
+          <h3 class="t-h5">Vela</h3>
+          <p class="t-small lu-card__text">Battery-electric and quiet. Sized for port drayage and the first and last hundred kilometres of every lane.</p>
+          <div class="lu-card__foot"><ul class="lu-card__specs"><li><b>480 km</b>range</li><li><b>0</b>tailpipe</li></ul><a class="btn btn--light btn--sm" href="#visit"><span>Explore</span></a></div>
+        </article>
+      </div>
+      <div class="lu-col">
+        <div class="lu-win" aria-hidden="true"><div class="lu-scene"><p class="lu-head lu-head--ink t-h2">Five Route Rated trucks built to carry the world's freight</p><div class="lu-car"><img src="assets/img/cut-ridge.webp?v=3" alt=""></div></div></div>
+        <img class="lu-col__img" src="assets/img/cut-ridge.webp?v=3" alt="Lode Ridge">
+        <article class="lu-card">
+          <p class="t-small lu-card__top">Heavy haul</p>
+          <h3 class="t-h5">Ridge</h3>
+          <p class="t-small lu-card__text">Rated to 80 tonnes for mine roads and mountain grades, with sensing that reads loose gravel and steep descents.</p>
+          <div class="lu-card__foot"><ul class="lu-card__specs"><li><b>80 t</b>GCW</li><li><b>12%</b>grade</li></ul><a class="btn btn--light btn--sm" href="#visit"><span>Explore</span></a></div>
+        </article>
+      </div>
+      <div class="lu-col">
+        <div class="lu-win" aria-hidden="true"><div class="lu-scene"><p class="lu-head lu-head--ink t-h2">Five Route Rated trucks built to carry the world's freight</p><div class="lu-car"><img src="assets/img/cut-polar.webp?v=3" alt=""></div></div></div>
+        <img class="lu-col__img" src="assets/img/cut-polar.webp?v=3" alt="Lode Polar">
+        <article class="lu-card">
+          <p class="t-small lu-card__top">Cold climate</p>
+          <h3 class="t-h5">Polar</h3>
+          <p class="t-small lu-card__text">Heated sensor glass and ice-aware braking for winter lanes from northern Finland to the Yukon.</p>
+          <div class="lu-card__foot"><ul class="lu-card__specs"><li><b>-40 °C</b>rated</li><li><b>Heated</b>sensors</li></ul><a class="btn btn--light btn--sm" href="#updates"><span>Notify me</span></a></div>
+        </article>
+      </div>
+      <div class="lu-col">
+        <div class="lu-win" aria-hidden="true"><div class="lu-scene"><p class="lu-head lu-head--ink t-h2">Five Route Rated trucks built to carry the world's freight</p><div class="lu-car"><img src="assets/img/cut-dune.webp?v=3" alt=""></div></div></div>
+        <img class="lu-col__img" src="assets/img/cut-dune.webp?v=3" alt="Lode Dune">
+        <article class="lu-card">
+          <p class="t-small lu-card__top">Desert freight</p>
+          <h3 class="t-h5">Dune</h3>
+          <p class="t-small lu-card__text">Sealed against sand and heat for the long straights of the Gulf, the Outback and the American Southwest.</p>
+          <div class="lu-card__foot"><ul class="lu-card__specs"><li><b>55 °C</b>rated</li><li><b>Sealed</b>sensors</li></ul><a class="btn btn--light btn--sm" href="#visit"><span>Explore</span></a></div>
+        </article>
+      </div>
+    </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 4. CAPABILITY — two-line title, narrow description column, Lightship card carousel (drag, arrows, + detail) -->
+<section class="capability" id="capability">
+  <div class="container cap__head">
+    <div>
+      <h2 class="t-h2 cap__title">Built for the roads freight actually runs on</h2>
+    </div>
+    <div class="cap__text t-body body-2">
+      <p>Freight does not wait for good weather. It moves at night, through rain and fog, over borders and mountain passes, on roads that were never built with a computer in mind.</p>
+      <p>Every Lode truck is engineered for all of it: redundant sensors that see past the headlights, a driver that plans a kilometre ahead, and brakes, steering and power that each have a backup.</p>
+      <p>None of it is a claim. It is tested, and the Route Rated® badge is the proof.</p>
+    </div>
+  </div>
+  <div class="cap__viewport" id="capViewport">
+    <div class="cap__track" id="capTrack">
+      <article class="ccard"><img src="assets/img/v2-cap-1.jpg?v=1" alt="Close-up of the lidar and camera bar on a Lode cab roof" draggable="false"><h3 class="ccard__title">Sees through rain fog and the dark</h3><button class="ccard__plus" aria-label="Read more about sensing"><i data-i="plus"></i></button></article>
+      <article class="ccard"><img src="assets/img/v2-cap-2.jpg?v=1" alt="A Lode truck on a long coastal highway seen from above" draggable="false"><h3 class="ccard__title">Reads the road a kilometre ahead</h3><button class="ccard__plus" aria-label="Read more about planning"><i data-i="plus"></i></button></article>
+      <article class="ccard"><img src="assets/img/v2-cap-3.jpg?v=1" alt="The front wheel of a truck rolling along the centre line" draggable="false"><h3 class="ccard__title">A backup for every system</h3><button class="ccard__plus" aria-label="Read more about redundancy"><i data-i="plus"></i></button></article>
+      <article class="ccard"><img src="assets/img/v2-cap-4.jpg?v=1" alt="A truck grille coming straight at the camera on a mountain road" draggable="false"><h3 class="ccard__title">Proven on five tests not promised</h3><button class="ccard__plus" aria-label="Read more about Route Rated"><i data-i="plus"></i></button></article>
+    </div>
+  </div>
+  <div class="container cap__ctrl">
+    <button class="arrow" id="capPrev" aria-label="Previous"><i data-i="arrow-left"></i></button>
+    <button class="arrow" id="capNext" aria-label="Next"><i data-i="arrow-right"></i></button>
+    <div class="dots" id="capDots"></div>
+  </div>
+
+  <div class="modal" id="capModal" aria-hidden="true">
+    <div class="modal__box" role="dialog" aria-modal="true">
+      <button class="modal__close" aria-label="Close"><i data-i="x"></i></button>
+      <h3 class="t-h4 modal__title"></h3>
+      <img class="modal__img" alt="">
+      <p class="t-body body-2 modal__text"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MODEL IN FOCUS — editorial spread: issue line, giant title, pull quote + drop-cap column, image with numbers card -->
+<section class="spotlight" id="spotlight">
+  <div class="container">
+    <div class="ed-meta t-small"><span>No. 01</span><span>Model in focus</span><span class="ed-meta__fill"></span><span>Worldwide, 2026</span></div>
+    <!-- Layout B: cover + sidebar. The title owns the left with the facts under it; everything you read sits in one right-hand column -->
+    <div class="ed-grid">
+      <div class="ed-cover">
+        <h2 class="spotlight__title">Lode Atlas</h2>
+        <ul class="ed-facts">
+          <li><b>24 h</b><span>Duty cycle</span></li>
+          <li><b>1 km</b><span>Sensing range</span></li>
+          <li><b>360°</b><span>Coverage</span></li>
+          <li><b>3</b><span>Redundant systems</span></li>
+        </ul>
+      </div>
+      <aside class="ed-side">
+        <blockquote class="ed-quote t-h5">“The truck that keeps going after the driver would have had to stop.”</blockquote>
+        <i class="ed-rule"></i>
+        <div class="ed-body t-body body-2">
+          <p class="ed-drop">Atlas is the reason Lode exists. A long-haul sleeper built from the chassis up for a virtual driver, with the sensors designed into the cab instead of bolted on afterwards.</p>
+          <p>It runs hub to hub around the clock, hands over to a human for the first and last kilometre, and logs every decision it makes. On a 2,000 km lane that is the difference between two days and one.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="spotlight__hero">
+      <img src="assets/img/v2-spot.jpg?v=1" alt="A Lode Atlas at the roadside in morning light">
+      <aside class="spec-card">
+        <p class="t-small on-dark-2 card-label">Atlas, in numbers</p>
+        <ul class="spec-card__list">
+          <li><b>1 km</b><span>Lidar sensing range</span></li>
+          <li><b>24 h</b><span>Hub-to-hub duty cycle</span></li>
+          <li><b>40 t</b><span>Gross combined weight</span></li>
+          <li><b>3</b><span>Redundant brake systems</span></li>
+        </ul>
+        <a class="btn btn--light btn--sm" href="#visit"><span>Book an Atlas ride-along</span></a>
+      </aside>
+    </div>
+    <div class="spotlight__duo">
+      <div><img src="assets/img/v2-duo-1.jpg?v=1" alt="A Lode Atlas on a desert interstate"></div>
+      <div><img src="assets/img/v2-duo-2.jpg?v=1" alt="The seven-slot grille of a Lode Atlas with one slot lit"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. OWNERSHIP — Hyer three-panel split -->
+<section class="sup" id="ownership">
+  <div class="container">
+    <div class="sup__head">
+      <h2 class="t-h2">Support that runs as long as your routes</h2>
+      <div><p class="t-body">Buying the truck is the easy part. We look after it at 3 a.m. on a highway shoulder, and every day after.</p>
+        <a class="btn btn--dark" href="#visit"><span>Talk to a fleet advisor</span></a></div>
+    </div>
+    <figure class="sup__band"><img src="assets/img/v2-hub.jpg?v=1" alt="A fleet advisor beside a truck at a freight hub at blue hour"></figure>
+    <ul class="sup__figs">
+      <li><b>24/7</b><p class="t-h6">Remote assistance</p><p>Every truck watched by a human team, day and night.</p></li>
+      <li><b>Monthly</b><p class="t-h6">Over-the-air updates</p><p>A smarter driver every month, with no workshop visit.</p></li>
+      <li><b>Per km</b><p class="t-h6">Truck as a service</p><p>Pay for the kilometres you run, not for the truck.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. COMMUNITY -->
+<section class="community" id="community">
+  <img class="community__video" src="assets/img/v2-community.jpg?v=1" alt="Three trucks in convoy on a coastal highway at golden hour">
+  <div class="community__shade"></div>
+  <div class="container community__content">
+    <h2 class="t-h2 on-dark">Every Lode runs with a network</h2>
+    <div class="community__row">
+      <p class="t-body on-dark-2">Road reports from the lanes we run, new routes as they open and the engineers who teach the driver. Follow the Lode network.</p>
+      <div class="community__links">
+        <a class="social" href="#" aria-label="Facebook"><i data-i="facebook"></i></a>
+        <a class="social" href="#" aria-label="Instagram"><i data-i="instagram"></i></a>
+        <a class="social" href="#" aria-label="YouTube"><i data-i="youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TEST DRIVE — bento: form card (left, full height), photo (top right), showroom card (bottom right). 8px gaps like every other card grid. -->
+<section class="ride" id="visit">
+  <div class="container">
+    <div class="ride__meta"><span>No. 02</span><span>Ride along</span><span>Dallas, Rotterdam, Dubai and Perth</span></div>
+    <h2 class="ride__title">Ride along on a lane you already run</h2>
+    <div class="ride__grid">
+      <figure class="ride__img"><img src="assets/img/hero-a.jpg?v=1" alt="A truck with a polished trailer taking a hairpin bend through autumn forest"></figure>
+      <div class="ride__side">
+        <div><p class="ride__lead">See the Lode Driver work on your own freight before you sign anything.</p>
+          <p class="ride__body">A fleet advisor picks a stretch of highway near your hub, brings the truck and rides with you. One hour, one lane, no driver at the wheel.</p></div>
+        <div class="ride__act"><a class="btn btn--dark" href="mailto:fleet@lode.example"><span>Book a ride-along</span></a><a class="ride__tel" href="tel:+18005550144">or call +1 800 555 0144</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER — informative -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <p class="footer__mark">Lode</p>
+        <p class="t-h6">News, launches and new lanes from Lode</p>
+        <form class="footer__news" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed'">
+          <input type="email" placeholder="Your email address" aria-label="Email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+      <img class="footer__film" src="assets/img/v2-footer.jpg?v=1" alt="" aria-hidden="true">
+      <div class="footer__contact">
+        <a class="footer__hot" href="tel:+18005550144"><span class="t-small on-dark-2">Fleet sales and remote assist</span><span class="t-h4">+1 800 555 0144</span></a>
+        <ul class="footer__meta t-small">
+          <li><i data-i="map-pin"></i><span>Lode HQ, Dallas, Texas</span></li>
+          <li><i data-i="clock"></i><span>Remote assist open 24/7</span></li>
+          <li><i data-i="mail"></i><span>fleet@lode.example</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <div><p class="footer__h">Trucks</p><a href="#">Atlas</a><a href="#">Vela</a><a href="#">Ridge</a><a href="#">Polar</a><a href="#">Dune</a></div>
+      <div><p class="footer__h">Buying</p><a href="#visit">Book a ride-along</a><a href="#visit">Get a quote</a><a href="#">Truck as a service</a><a href="#">Fleet pilots</a><a href="#">Spec sheets</a></div>
+      <div><p class="footer__h">Fleet support</p><a href="#">Remote assist</a><a href="#">Fleet protection</a><a href="#">Software updates</a><a href="#">Service hubs</a><a href="#">Parts</a></div>
+      <div><p class="footer__h">Technology</p><a href="#">Route Rated®</a><a href="#">The Lode Driver</a><a href="#">Sensing</a><a href="#">Safety report</a></div>
+      <div><p class="footer__h">Company</p><a href="#">About Lode</a><a href="#">Research</a><a href="#">News</a><a href="#">Careers</a><a href="#">Contact</a></div>
+    </div>
+
+    <div class="footer__legal t-small">
+      <span>© 2026 Lode. All rights reserved.</span>
+      <div class="footer__social">
+        <a class="social social--sm" href="#" aria-label="Facebook"><i data-i="facebook"></i></a>
+        <a class="social social--sm" href="#" aria-label="Instagram"><i data-i="instagram"></i></a>
+        <a class="social social--sm" href="#" aria-label="YouTube"><i data-i="youtube"></i></a>
+      </div>
+      <span class="footer__links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Legal</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="icons.js?v=85"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js?v=95"></script>
+</body>
+</html>

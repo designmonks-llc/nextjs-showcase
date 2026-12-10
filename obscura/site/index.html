@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>OBSCURA Pictures — Film & Commercial Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- one family: Inter Tight (headings, titles, body, labels) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS — 8pt grid, 1.25 type scale (base 16) ============
+   Colour + light from Infinity Socks: espresso darks, cream, terracotta, warm tungsten beams */
+:root{
+  --ink:#0B0907; --ink-1:#0F0C09; --ink-2:#17130F; --espresso:#211A12; --espresso-2:#2B2219;
+  --cream:#F6F0E2; --cream-2:rgba(255,250,240,.72); --cream-3:rgba(255,250,240,.45);
+  --line:rgba(255,250,240,.14);
+  --terra:#C96F4A; --peach:#F2A46B;
+  --paper:#FAF7F2; --type:#2A231C; --type-2:rgba(42,35,28,.62); --type-3:rgba(42,35,28,.45);
+  --t-1:12.8px; --t0:16px; --t1:20px; --t2:25px; --t3:31.25px; --t4:39px; --t5:48.8px;
+  --t6:61px; --t7:76.3px; --t8:95.4px; --t9:119.2px; --t10:149px;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px; --s8:64px; --s10:80px; --s12:96px; --s16:128px; --s20:160px;
+  --pad:40px; --r:8px;
+  --f-display:"Inter Tight",system-ui,sans-serif;
+  --ease:cubic-bezier(.625,.05,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{background:var(--ink-1);color:var(--cream);font-family:var(--f-display);font-size:var(--t0);line-height:24px;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-width:1440px;cursor:none}
+body.is-loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:none}
+img,video{display:block;max-width:100%}
+::selection{background:var(--terra);color:var(--cream)}
+/* TYPE — four styles only:
+   H  61/64 800 caps (every section heading)     ·   T  25/32 700 caps (item titles, key figures)
+   B  16/24 500 (body, values, CTAs)             ·   L  12.8/16 500 (labels, captions) — one family, Inter Tight.
+   Hierarchy: a label sits ABOVE / BESIDE its value at 60% opacity; the value is B at full strength. (.mono = the L style) */
+.mono{font-family:var(--f-display);font-size:var(--t-1);line-height:16px;letter-spacing:.01em;font-weight:500}
+.lbl{display:block;font-size:var(--t-1);line-height:16px;font-weight:500;letter-spacing:.01em;opacity:.6}
+.acc{color:var(--peach)}
+.br::before{content:"[ "}.br::after{content:" ]"}
+.lucide{width:16px;height:16px;stroke-width:1.5;flex:none}
+
+/* static grain — no animation, no blend (cheap) */
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.06;background:url(assets/grain-warm-256.png) 0 0/256px 256px}
+.grainy::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/grain-warm-256.png) 0 0/256px 256px;opacity:.06;z-index:0}
+main{position:relative;z-index:1}
+
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;z-index:200;pointer-events:none}
+.cursor-dot{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cream);transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .3s}
+.cursor-label{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.4);opacity:0;color:var(--cream);white-space:nowrap;transition:opacity .3s,transform .4s var(--ease)}
+.cursor.is-label .cursor-dot{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--terra)}
+.cursor.is-label .cursor-label{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cursor.is-hover .cursor-dot{width:40px;height:40px;margin:-20px 0 0 -20px;background:transparent;border:1px solid var(--cream)}
+
+/* ============ MARKER REVEAL (all headings) ============ */
+.mk-line{display:block}
+.mk-w{position:relative;display:inline-block}
+.mk-t{opacity:0}
+.mk-b{position:absolute;left:-6px;right:-6px;top:.08em;bottom:.02em;background:var(--cream);transform:scaleX(0);transform-origin:left;z-index:2}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;left:-8px;right:-8px;top:.1em;bottom:.04em;background:var(--terra);transform:scaleX(var(--hl,0));transform-origin:left;z-index:-1}
+
+/* ============ PRELOADER ============ */
+.loader{position:fixed;inset:0;z-index:150;background:var(--ink-1);display:flex;flex-direction:column;justify-content:space-between;padding:var(--s4) var(--pad);overflow:hidden}
+.loader-top,.loader-bot{position:relative;display:flex;justify-content:space-between;align-items:flex-end}
+.loader-count{font-weight:800;font-size:var(--t6);line-height:64px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.loader-word{overflow:hidden;font-family:var(--f-display);font-size:var(--t-1);line-height:16px;color:var(--cream-2)}
+.loader-word span{display:inline-block;transform:translateY(100%)}
+.wipe{position:fixed;inset:0;z-index:160;display:flex;pointer-events:none}
+.wipe i{flex:1;background:var(--cream);transform:scaleY(0);transform-origin:bottom}
+.wipe i:nth-child(3n+2){background:var(--terra)}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start;padding:var(--s3) var(--pad);color:var(--cream)}
+.nav::before{content:"";position:absolute;inset:0 0 -40px;background:linear-gradient(180deg,rgba(11,9,7,.7),transparent);pointer-events:none;z-index:-1}
+/* brand: flat O° mark (big ring + degree ring, from the 3D logo) with the wordmark small underneath */
+.logo{grid-column:1/4;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1)}
+.logo svg{display:block;width:40px;height:32px}
+.logo b{font-weight:800;font-size:var(--t0);line-height:16px;letter-spacing:-.04em}
+.nav-right{grid-column:10/13;display:flex;justify-content:flex-end;gap:var(--s3);align-items:center}
+.mk{position:relative;display:inline-block;padding:0 2px;isolation:isolate}
+.mk::after{content:"";position:absolute;inset:-2px -4px;background:var(--cream);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease);z-index:-1}
+.mk:hover{color:var(--ink)}
+.mk:hover::after{transform:scaleX(1);transform-origin:left}
+.clock{color:var(--cream-2)}
+
+/* ============ SHARED SECTION SHELL — one header pattern everywhere ============ */
+.sec{position:relative;padding:var(--s16) var(--pad);background-color:var(--ink-1)}
+.sh{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;padding-bottom:var(--s8);margin-bottom:var(--s8);border-bottom:1px solid var(--line)}
+.sh .label{grid-column:1/13;display:flex;gap:var(--s2);color:var(--cream-2);margin-bottom:var(--s4)}
+.sh .label b{color:var(--peach);font-weight:500}
+.sh .h2{grid-column:1/9}
+.sh p{grid-column:9/13;color:var(--cream-2);font-size:var(--t0);line-height:24px}
+.h2{font-weight:800;font-size:var(--t6);line-height:64px;letter-spacing:-.05em;text-transform:uppercase}
+/* CTA — one component everywhere: mono label + filled square Lucide icon; hover nudges the icon (the click cue) */
+/* CTA — one text style everywhere: B weight 600 + Lucide arrow; hover = brand marker block sweeps in, text flips (--mk / --mkt) */
+.cta{position:relative;display:inline-flex;align-items:center;gap:var(--s1);padding:0 4px;margin:0 -4px;font-weight:600;font-size:var(--t0);line-height:24px;isolation:isolate;--mk:var(--cream);--mkt:var(--ink);transition:color .5s var(--ease)}
+.cta::after{content:"";position:absolute;inset:0 0 0 0;background:var(--mk);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease);z-index:-1}
+.cta:hover{color:var(--mkt)}
+.cta:hover::after{transform:scaleX(1);transform-origin:left}
+.cta .lucide{width:16px;height:16px}
+/* hero chevrons: quiet outline circles (secondary to the filled Contact chip) */
+.arrow{width:40px;height:40px;border:1px solid rgba(255,250,240,.24);border-radius:50%;display:grid;place-items:center;color:rgba(255,250,240,.72);transition:background .4s,border-color .4s,color .4s}
+.arrow:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.nav-cta{display:inline-flex;align-items:center;gap:4px;padding:4px var(--s1);background:var(--cream);color:var(--ink);transition:background .3s,color .3s}
+.nav-cta .lucide{width:14px;height:14px}
+.nav-cta:hover{background:var(--terra);color:var(--cream)}
+body.on-light .nav-cta,body.on-foot .nav-cta{background:var(--type);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);height:48px;padding:0 var(--s3);border:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate;transition:color .4s,border-color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--cream);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease);z-index:-1}
+.btn:hover{color:var(--ink);border-color:var(--cream)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn--fill{background:var(--terra);border-color:var(--terra);color:var(--cream)}
+
+/* ============ HERO — Osmo layered image slider ============ */
+.hero{position:relative;height:100vh;min-height:840px;overflow:clip;background:var(--ink)}
+.hero-bgs{position:absolute;inset:0}
+.hero-bg{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-tint{position:absolute;inset:0;background:rgba(11,9,7,.22)}
+.hero-light{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(110% 80% at 50% 40%,transparent 45%,rgba(11,9,7,.65) 100%),
+  linear-gradient(180deg,rgba(11,9,7,.45) 0%,transparent 18%,transparent 62%,rgba(11,9,7,.6) 100%)}
+.hero-count{position:absolute;top:var(--s12);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:var(--s2)}
+.hero-bar{width:64px;height:1px;background:rgba(255,250,240,.3);position:relative;overflow:hidden}
+.hero-bar i{position:absolute;inset:0;background:var(--cream);transform:scaleX(0);transform-origin:left}
+.hero-titles{position:absolute;left:0;right:0;top:50%;height:32px;margin-top:-88px}
+.hero-title{position:absolute;left:50%;top:0;width:880px;margin-left:-440px;text-align:center;font-weight:700;font-size:var(--t2);line-height:32px;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;will-change:transform,opacity}
+.hero-mask{position:absolute;left:calc(50% - 128px);bottom:var(--s8);width:256px;height:320px;border-radius:var(--r);overflow:hidden;z-index:3;box-shadow:0 32px 64px rgba(0,0,0,.45)}
+.hero-mask video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-mask-tag{position:absolute;left:var(--s1);bottom:var(--s1);z-index:2;display:flex;align-items:center;gap:6px;padding:4px 8px;background:rgba(11,9,7,.6);color:var(--cream)}
+.hero-mask-tag .lucide{width:12px;height:12px}
+.hero-arrows{position:absolute;right:var(--pad);bottom:var(--s8);display:flex;gap:var(--s1)}
+.hero-meta{position:absolute;left:var(--pad);bottom:var(--s8);color:var(--cream-2)}
+
+/* ============ STUDIO — PSP style: deep B/W film behind a dot screen, right-aligned statement ============ */
+.studio{padding:0;height:100vh;min-height:820px;overflow:hidden;background:#000}
+.st-vid{position:absolute;inset:0}
+.st-vid video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04) brightness(1.18)}
+.st-dots{position:absolute;inset:0;background:url(assets/dot-4.png) 0 0/4px 4px;image-rendering:pixelated;opacity:.38;filter:grayscale(1)}
+.st-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.34) 100%),linear-gradient(180deg,rgba(0,0,0,.28) 0%,transparent 30%,transparent 70%,rgba(0,0,0,.42) 100%)}
+.st-inner{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto 1fr auto;column-gap:24px;padding:var(--s16) var(--pad) var(--s5)}
+.st-tag{grid-column:1/4;grid-row:1;font-weight:500;font-size:var(--t0);line-height:24px}
+.st-head{grid-column:4/13;grid-row:1;text-align:right;font-weight:800;font-size:var(--t6);line-height:64px;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap}
+.st-head .mk-b{top:6px;bottom:4px}
+.st-bar{display:inline-block;width:80px;height:10px;background:var(--cream);vertical-align:middle;margin-right:24px;transform:translateY(-6px)}
+.st-row{grid-column:1/13;grid-row:2;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:var(--s8);font-weight:500;font-size:var(--t0);line-height:24px}
+.st-row > *{display:flex;flex-direction:column}
+.st-c1{grid-column:1/4}
+.st-c2{grid-column:4/7}
+.st-more{margin-top:var(--s3) !important}
+.st-more{display:inline-flex;align-items:center;gap:var(--s1);align-self:flex-start}
+.st-c3{grid-column:7/10}
+.st-row .lbl{margin-bottom:var(--s1)}
+.st-fig{font-weight:700;font-size:var(--t2);line-height:32px;letter-spacing:-.02em}
+.st-fig b{font-weight:700}
+.st-c4{grid-column:10/13;justify-content:flex-end;align-items:flex-end}
+.st-c4 i{display:block;width:96px;height:8px;background:var(--cream)}
+.st-foot{grid-column:1/13;grid-row:4;display:flex;justify-content:space-between;color:var(--cream-2)}
+
+/* ============ WORKS — huyml.co "webgl-magazine" stage (v18) ============
+   full-stage WebGL deck (z 3); meta (z 1, under the pages) + counter (z 5, over) blend by difference,
+   so they read as --type on paper and invert over a film; project list (z 8) right, swatches far right.
+   --cw = one grid column + gutter; col n starts at pad + (n−1)·cw */
+.works{padding:0;margin-top:-40vh;background:var(--paper);color:var(--type);visibility:hidden}
+.wk{position:relative;height:100vh;min-height:820px;overflow:hidden;background:var(--paper);--cw:calc((100% - 344px) / 12 + 24px)}
+.wk-gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3}
+.wk-vids{position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
+.wk-dif{mix-blend-mode:difference;color:rgb(208,212,214)} /* |paper − this| = --type */
+/* meta: top edge = top edge of the centre page (--cardT, set from the projection in wkResize) */
+.wk-m{position:absolute;z-index:1;top:var(--cardT,40%);display:grid;grid-template-columns:calc((100vw - 344px) / 12 + 24px) auto;align-items:baseline;font-size:var(--t0);line-height:24px;font-weight:500;pointer-events:none}
+.wk-m .mono{opacity:.6;line-height:24px}
+.wk-v{white-space:pre-line;will-change:filter}
+.wk-mA{left:var(--pad);grid-template-columns:88px auto}
+.wk-mB{left:calc(var(--pad) + 2 * var(--cw));row-gap:var(--s1)}
+.wk-lab{grid-column:1/-1;margin-bottom:var(--s2)}
+.wk-lab .mk-b{background:rgb(208,212,214)}
+.wk-num{font-variant-numeric:tabular-nums}
+.wk-scroll{position:absolute;left:var(--pad);bottom:var(--s3);z-index:5;opacity:.5;pointer-events:none}
+.wk-list{position:absolute;top:0;bottom:0;left:calc(var(--pad) + 10 * var(--cw) - 12px - 128px);width:256px;z-index:8;pointer-events:none}
+/* list: centre line = centre of the centre page (--cardC); top and bottom melt away (mask + blur by distance) so it never meets the nav */
+.wk-list{-webkit-mask:linear-gradient(180deg,transparent calc(var(--cardT,40%) - 240px),#000 calc(var(--cardT,40%) - 72px),#000 calc(var(--cardT,40%) + 240px),transparent calc(var(--cardT,40%) + 420px));mask:linear-gradient(180deg,transparent calc(var(--cardT,40%) - 240px),#000 calc(var(--cardT,40%) - 72px),#000 calc(var(--cardT,40%) + 240px),transparent calc(var(--cardT,40%) + 420px))}
+.wk-list-col{position:absolute;left:0;top:var(--cardT,40%);width:256px;will-change:transform}
+.wk-it{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:var(--s6);opacity:.24;transition:opacity .32s ease}
+.wk-it.on{opacity:1}
+.wk-it b{margin-top:var(--s1);font-weight:700;font-size:var(--t2);line-height:32px;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.wk-it i{display:block;width:12px;height:1px;background:var(--type);margin:var(--s2) 0}
+.wk-it p{font-weight:500;font-size:var(--t0);line-height:24px}
+
+
+/* ============ GRADIENT REVEAL (Studio → Works, Annnimate gradient-reveal; storyboard-reveal-v2.png) ============
+   A small canvas (240px wide) holds a distance field: every pixel is coloured by its distance to one soft edge,
+   edge(x) = base + height·gaussian(x, width) → wide bowl first, then a hanging bell (ref frame flipped), then it lifts off.
+   The browser upscales it to full screen (bilinear = blur-smooth), static grain on top hides any banding. */
+.reveal{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;visibility:hidden;opacity:0;image-rendering:auto}
+
+/* nav + cursor over the light section */
+.nav,.nav .clock,.nav-right{transition:color .5s}
+.nav::before{transition:opacity .5s}
+body.on-light .nav{color:var(--type)}
+body.on-light .nav .clock{color:var(--type-2)}
+body.on-light .nav::before{opacity:0}
+body.on-light .nav .mk::after{background:var(--type)}
+body.on-light .nav .mk:hover{color:var(--paper)}
+body.on-light .cursor-dot{background:var(--type)}
+body.on-light .cursor.is-hover .cursor-dot{background:transparent;border-color:var(--type)}
+
+/* ============ PROJECT OVERLAY ============ */
+.proj{position:fixed;inset:0;z-index:120;background:var(--ink-1);display:none;flex-direction:column;padding:var(--s3) var(--pad) var(--s4)}
+.proj.open{display:flex}
+.proj-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:var(--s3);border-bottom:1px solid var(--line)}
+.proj-close{display:flex;align-items:center;gap:var(--s1)}
+.proj-body{flex:1;display:grid;grid-template-columns:320px 1fr 160px;gap:var(--s4);padding:var(--s4) 0;min-height:0}
+.proj-left{display:flex;flex-direction:column;justify-content:space-between}
+.proj-left p{color:var(--cream-2);font-weight:500;font-size:var(--t0);line-height:24px}
+.proj-title{font-weight:800;font-size:var(--t6);line-height:64px;letter-spacing:-.05em;text-transform:uppercase}
+.proj-kicker{color:var(--peach);margin-bottom:var(--s1)}
+.proj-media{position:relative;overflow:hidden;background:#000;border-radius:var(--r)}
+.proj-media video{width:100%;height:100%;object-fit:cover}
+.proj-play{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;border:1px solid rgba(255,250,240,.7);border-radius:50%;display:grid;place-items:center;transition:transform .6s var(--ease),background .4s}
+.proj-play .lucide{width:28px;height:28px}
+.proj-play:hover{transform:scale(1.1);background:rgba(255,250,240,.08)}
+.proj-next{display:flex;flex-direction:column;gap:var(--s1);align-self:center;text-align:left}
+.proj-next img{width:160px;height:224px;object-fit:cover;filter:saturate(.5);transition:filter .5s}
+.proj-next:hover img{filter:none}
+.proj-creds{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--s6);row-gap:var(--s1);padding-top:var(--s3);border-top:1px solid var(--line)}
+.cred{display:grid;grid-template-columns:136px 1fr auto;align-items:center;gap:var(--s2)}
+.cred b{font-weight:400;color:var(--cream-3)}
+.cred .ln{height:1px;background:var(--line)}
+
+/* ============ TWO VIBRANT SECTIONS (v19.1, polcode.com hero panel + showreel card) — replaces the Directors orbit ============
+   full-bleed colour, no outer gap; the only margin is around the film card inside (24px, radius 12).
+   Head row (thumb / headline / CTA) → 96px → label + paragraph / scroll down → film card 16:9.
+   Section 2 rises over section 1 (1 holds once its film card is fully in view); section 2 and Services just scroll. */
+.dcards{position:relative;margin-top:-100vh;background:var(--ink);padding:0}
+.dc{position:relative;background:var(--dc);color:var(--cream);padding:96px 0 28px;transform-origin:50% 100%}
+.dc::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:url(assets/grain-mono-256.png) 0 0/256px 256px;mix-blend-mode:overlay;opacity:.32}  /* static, never animated */
+.dc-a{z-index:1;--dc:#E2400D}
+.dc-b{z-index:2;--dc:#C40F66}
+.dc-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5}
+.dc-row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:0 28px}
+.dc-thumb{grid-column:1/3;align-self:start;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:rgba(0,0,0,.2)}
+.dc-thumb img{width:100%;height:100%;object-fit:cover}
+.dc-h{grid-column:5/11;white-space:nowrap}
+.dc-cta{grid-column:11/13;justify-self:end;align-self:start;--mkt:var(--dc)}
+.dc-mid{margin-top:var(--s6)}
+.dc-foot{grid-column:5/9;display:flex;flex-direction:column;gap:var(--s2)}
+.dc-lab{display:flex;align-items:center;gap:var(--s1);opacity:.72}
+.dc-lab::before{content:"";width:8px;height:8px;background:currentColor}
+.dc-foot p{font-weight:500;font-size:var(--t0);line-height:24px}
+.dc-media{position:relative;margin:var(--s6) 28px 0;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;cursor:none}
+.dc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dc-play{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;gap:var(--s1);padding:var(--s1) 12px;background:var(--cream);color:var(--ink);font-weight:600;font-size:var(--t0);line-height:24px;pointer-events:none;will-change:transform}
+.dc-play .lucide{width:14px;height:14px;fill:currentColor}
+
+/* ============ SERVICES (v20, polcode.com layout) — title, rule, CTA left, numbered rows right;
+   hover = brand marker highlight on the title (cream block sweeps in, text turns ink), arrow lifts, caption + still left ============ */
+.svc{position:relative;min-height:100vh;padding:var(--s16) var(--pad) var(--s12);background:var(--ink-1);color:var(--cream)}
+.svc-top{padding-bottom:var(--s8)}
+.svc-body{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;border-top:1px solid rgba(255,250,240,.24);margin:0 calc(var(--pad) * -1);padding:0 var(--pad)}
+.svc-left{grid-column:1/5;position:relative;padding-top:var(--s3)}
+.svc-prev{position:absolute;left:0;bottom:0;width:208px;border-radius:var(--r);opacity:0;transition:opacity .3s cubic-bezier(.22,.61,.36,1)}
+.svc-prev.on{opacity:1}
+.svc-prev span{display:block;margin-bottom:var(--s1);opacity:.6}
+.svc-prev div{aspect-ratio:4/3;overflow:hidden;background:var(--espresso);border-radius:var(--r)}
+.svc-prev img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.svc-list{grid-column:5/13}
+.svc-row{position:relative;display:grid;grid-template-columns:repeat(8,1fr);column-gap:24px;align-items:center;height:72px;border-bottom:1px solid rgba(255,250,240,.24)}
+.svc-row b{grid-column:1/2;font-family:var(--f-display);font-weight:400;font-size:var(--t-1);line-height:16px;opacity:.4;font-variant-numeric:tabular-nums}
+.svc-row h3{grid-column:2/8;font-weight:700;font-size:var(--t2);line-height:32px;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.svc-t{position:relative;display:inline-block;padding:0 6px;margin-left:-6px;isolation:isolate;transition:color .5s var(--ease)}
+.svc-t::after{content:"";position:absolute;left:0;right:0;top:2px;bottom:1px;background:var(--cream);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease);z-index:-1}
+.svc-row:hover .svc-t{color:var(--ink)}
+.svc-row:hover .svc-t::after{transform:scaleX(1);transform-origin:left}
+.svc-ic{grid-column:8/9;justify-self:end;opacity:.4;transition:transform .4s var(--ease),opacity .3s}
+.svc-ic .lucide{width:20px;height:20px}
+.svc-row:hover .svc-ic{opacity:1;transform:translate(4px,-4px)}
+
+/* ============ CTA + FOOTER (v20, productionportugal.com layout) ============ */
+.cf{position:relative;height:100vh;min-height:820px;display:grid;grid-template-columns:calc(var(--pad) + 6 * ((100% - 344px) / 12 + 24px) - 24px) 1fr;background:var(--paper);color:var(--type)}
+.cf-film{position:relative;overflow:hidden;background:#000}
+.cf-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.cf-film video.on{opacity:1}
+.cf-card{position:absolute;left:var(--pad);top:96px;z-index:2;display:flex;gap:var(--s2);padding:var(--s1);background:var(--cream);color:var(--type);width:320px;border-radius:var(--r)}
+.cf-card img{width:96px;height:72px;object-fit:cover;flex:none;border-radius:var(--r)}
+.cf-card b{display:block;font-weight:700;font-size:var(--t2);line-height:32px;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:4px}
+.cf-card a{display:block;font-family:var(--f-display);font-size:var(--t-1);line-height:16px}
+.cf-main{display:flex;flex-direction:column;padding:96px var(--pad) var(--s5) var(--s3)}
+.cf-h{color:var(--type)}
+.cf-h .mk-b{background:var(--type)}
+.cf-mail{margin-top:var(--s5);align-self:flex-start;--mk:var(--type);--mkt:var(--paper)}
+.cf-loc{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:var(--s2);font-weight:500;border-bottom:1px solid rgba(42,35,28,.18)}
+.cf-addr{display:flex;flex-direction:column;padding:var(--s3) 0 var(--s8);font-weight:500;font-size:var(--t0);line-height:24px}
+.cf-legal{display:flex;justify-content:space-between;align-items:center}
+.cf-legal span:not(:last-child){opacity:.6}
+.cf-top{--mk:var(--type);--mkt:var(--paper)}
+body.on-foot .nav-right{color:var(--type)}
+body.on-foot .nav-right .clock{color:var(--type-2)}
+body.on-foot .nav::before,body.on-card .nav::before{opacity:0}
+
+/* stacked sharp transitions (Production Portugal) */
+.stack{position:relative}
+</style>
+</head>
+<body class="is-loading">
+<div class="grain"></div>
+<canvas class="reveal" aria-hidden="true"></canvas>
+<div class="cursor"><div class="cursor-dot"></div><div class="cursor-label mono">View</div></div>
+
+<!-- PRELOADER -->
+<div class="loader">
+  <div class="loader-top"><span class="mono">Obscura° Pictures — Showreel 2026</span><span class="mono">Lisbon / Los Angeles</span></div>
+  <div class="loader-bot">
+    <div class="loader-word"><span>Setting the key light —</span></div>
+    <div class="loader-count">000</div>
+  </div>
+</div>
+<div class="wipe"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a class="logo" href="#top" data-hover aria-label="Obscura Pictures"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor"><circle cx="15" cy="17" r="11.5" stroke-width="5"/><circle cx="34" cy="5.5" r="3.5" stroke-width="2.5"/></svg><b>OBSCURA° PICTURES</b></a>
+  <div class="nav-right mono">
+    <span class="clock" id="clock">Lisbon 00:00</span>
+    <a class="nav-cta" href="#contact" data-hover>Contact<i data-lucide="arrow-down-right"></i></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO — layered image slider: thumbnail behind, film in the frame -->
+<section class="hero" id="hero">
+  <div class="hero-bgs"></div>
+  <div class="hero-tint"></div>
+  <div class="hero-light"></div>
+  <div class="hero-count mono"><span id="hcNow">01</span><span class="hero-bar"><i id="heroBar"></i></span><span id="hcAll">05</span></div>
+  <div class="hero-titles"></div>
+  <div class="hero-meta mono" id="heroMeta"></div>
+  <div class="hero-mask"><span class="hero-mask-tag mono"><i data-lucide="play"></i>Now playing</span></div>
+  <div class="hero-arrows">
+    <button class="arrow" id="heroPrev" data-hover aria-label="Previous"><i data-lucide="chevron-left"></i></button>
+    <button class="arrow" id="heroNext" data-hover aria-label="Next"><i data-lucide="chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section class="studio" id="studio">
+  <div class="st-vid"><video muted loop playsinline preload="metadata" poster="assets/media/studio-bw.jpg" src="assets/media/studio-bw.mp4"></video></div>
+  <div class="st-dots"></div>
+  <div class="st-shade"></div>
+  <div class="st-inner">
+    <p class="st-tag">Film · TV · Commercials · Photography<br>Senior-led. Fast. Seamless.</p>
+    <h2 class="st-head" data-mark>We stage even the<br>most demanding<br>briefs on film<br><span class="st-bar"></span>without the noise</h2>
+    <div class="st-row">
+      <div class="st-c1"><span class="lbl">Productions</span><span class="st-fig"><b data-count="240">0</b>+</span></div>
+      <div class="st-c2"><span class="lbl">Based in</span><span>Lisbon · LA · Worldwide</span><a class="st-more cta" href="#work" data-hover>See work<i data-lucide="arrow-down-right"></i></a></div>
+      <div class="st-c3"><span class="lbl">Clients</span><span>Aurel Watches</span><span>Maison Vey</span><span>Kade Motors</span><span>Hikari Audio</span><span>Nordsee</span><span>Vanta Records</span></div>
+      <div class="st-c4"><i></i></div>
+    </div>
+    <div class="st-foot mono"><span>The studio</span><span>On set — Take Forty-One</span></div>
+  </div>
+</section>
+
+<!-- WORKS — light stage (Dokmeh Awards look), revealed from the Studio by the gradient curtain -->
+<section class="works" id="work">
+  <div class="wk" id="wk">
+    <div class="wk-m wk-mA wk-dif">
+      <h2 class="wk-lab mono" id="wkLab">Selected work</h2>
+      <span class="mono">Client</span><span class="wk-v" id="wkMA1"></span>
+      <span class="mono">Category</span><span class="wk-v" id="wkMA2"></span>
+    </div>
+    <div class="wk-m wk-mB wk-dif">
+      <span class="mono">No.</span><span class="wk-v wk-num" id="wkNum"></span>
+      <span class="mono">Year</span><span class="wk-v" id="wkMB1"></span>
+      <span class="mono">Credits</span><span class="wk-v" id="wkMB2"></span>
+    </div>
+    <canvas class="wk-gl" id="wkGl"></canvas>
+    <div class="wk-vids" id="wkVids"></div>
+    <span class="wk-scroll mono wk-dif">Scroll</span>
+    <div class="wk-list" id="wkList"><div class="wk-list-col" id="wkListCol"></div></div>
+  </div>
+</section>
+
+<!-- TWO VIBRANT SECTIONS (polcode.com hero panel + showreel card): roster + locations; section 2 rises over section 1 -->
+<section class="dcards" id="directors">
+  <article class="dc dc-a">
+    <div class="dc-row">
+      <div class="dc-thumb"><img src="assets/media/dca-t.jpg" alt="" loading="lazy" decoding="async"></div>
+      <h2 class="h2 dc-h" data-mark>Seven directors,<br>one obsession</h2>
+      <a class="dc-cta cta" href="#contact" data-hover>Book a director<i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="dc-row dc-mid">
+      <div class="dc-foot"><span class="dc-lab mono">The roster</span><p>Exclusive directors across fashion, automotive, music and long form. Each one writes their own treatment, picks their own DOP and stays on the job from pitch to final grade.</p></div>
+    </div>
+    <div class="dc-media" data-film="6"><video muted loop playsinline preload="none" poster="assets/media/dca.jpg" data-src="assets/media/dca.mp4"></video><span class="dc-play"><i data-lucide="play"></i>Play</span></div>
+    <i class="dc-dim"></i>
+  </article>
+  <article class="dc dc-b">
+    <div class="dc-row">
+      <div class="dc-thumb"><img src="assets/media/dcb-t.jpg" alt="" loading="lazy" decoding="async"></div>
+      <h2 class="h2 dc-h" data-mark>One coast,<br>every look</h2>
+      <a class="dc-cta cta" href="#contact" data-hover>Scout with us<i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="dc-row dc-mid">
+      <div class="dc-foot"><span class="dc-lab mono">Locations</span><p>Within two hours of Lisbon: Atlantic cliffs, white dunes, alpine pine, brutalist towns and old colonial streets. We scout, permit and lock it, so one trip doubles for six countries.</p></div>
+    </div>
+    <div class="dc-media" data-film="5"><video muted loop playsinline preload="none" poster="assets/media/dcb.jpg" data-src="assets/media/dcb.mp4"></video><span class="dc-play"><i data-lucide="play"></i>Play</span></div>
+    
+  </article>
+</section>
+
+<!-- SERVICES (polcode.com) -->
+<section class="svc" id="services">
+  <div class="svc-top"><h2 class="h2" data-mark>Services</h2></div>
+  <div class="svc-body">
+    <div class="svc-left">
+      <a class="svc-all cta" href="#contact" data-hover>All services<i data-lucide="arrow-right"></i></a>
+      <div class="svc-prev" id="svcPrev"><span class="mono" id="svcCap"></span><div><img id="svcImg" alt=""></div></div>
+    </div>
+    <div class="svc-list" id="svcList"></div>
+  </div>
+</section>
+
+<!-- CTA + FOOTER in one viewport (productionportugal.com) -->
+<footer class="cf" id="contact">
+  <div class="cf-film" id="cfFilm">
+    <div class="cf-card"><img id="cfThumb" alt=""><div><b>Come say hi</b><a href="mailto:hello@obscura.pictures" data-hover>hello@obscura.pictures</a><a href="mailto:jobs@obscura.pictures" data-hover>jobs@obscura.pictures</a></div></div>
+  </div>
+  <div class="cf-main">
+    <h2 class="h2 cf-h" data-mark>Bring the idea.<br>We'll bring<br>the light.</h2>
+    <a class="cf-mail cta" href="mailto:hello@obscura.pictures" data-hover>hello@obscura.pictures<i data-lucide="arrow-up-right"></i></a>
+    <div class="cf-loc"><span class="lbl">Our studios</span><span>Lisbon · Los Angeles</span></div>
+    <div class="cf-addr"><span>Rua da Boavista 84, 3º — 1200-066 Lisboa</span><span>Phone: +351 210 000 841</span><span>1820 Industrial St — Los Angeles, CA 90021</span></div>
+    <div class="cf-legal mono"><span>© 2026 Obscura Pictures Lda.</span><span id="clock2">Lisbon 00:00 — Los Angeles 00:00</span><span>Instagram · Vimeo · LinkedIn</span><a class="cf-top cta" href="#top" data-hover>Back to top<i data-lucide="arrow-up"></i></a></div>
+  </div>
+</footer>
+</main>
+
+<!-- project overlay -->
+<div class="proj" id="proj">
+  <div class="proj-top mono"><span>OBSCURA° — <span id="pjNo">01</span> / 08</span><span id="pjCat">Commercial</span><button class="mk proj-close" id="pjClose" data-hover><i data-lucide="x"></i>Close</button></div>
+  <div class="proj-body">
+    <div class="proj-left"><p id="pjDesc"></p><div><div class="proj-kicker mono" id="pjKick"></div><h3 class="proj-title" id="pjTitle"></h3></div></div>
+    <div class="proj-media"><video id="pjVideo" muted loop playsinline></video><button class="proj-play" id="pjPlay" data-cursor="Sound"><i data-lucide="volume-2"></i></button></div>
+    <button class="proj-next mono" id="pjNext" data-cursor="Next"><span style="color:var(--cream-3)">Next</span><img id="pjNextImg" alt=""><span id="pjNextT"></span></button>
+  </div>
+  <div class="proj-creds mono" id="pjCreds"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Observer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger,CustomEase,SplitText,Observer);
+CustomEase.create('osmo','M0,0 C0.625,0.05 0,1 1,1');
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const U=(id,w=1600)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+const MD='assets/media/';  /* v21: local Pexels footage, 1080p + 720p (deck) + stills */
+const V=(id,q=720)=>`https://assets.mixkit.co/videos/${id}/${id}-${q}.mp4`;
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const icons=()=>lucide.createIcons({attrs:{'stroke-width':1.5}});
+
+/* ---------- stock library ---------- */
+const I={
+ cowboy:'1622797377969-cff2753dd56f',rider:'1624125278758-c0572f6ebc55',hat2:'1646949169893-04a3cc28a1aa',hat3:'1646949170016-a871176b31dd',
+ backlit:'1619896849560-f92c4330f1a6',backlit2:'1526835746352-0b9da4054862',shadowFace:'1550783663-4c9ad5dee0eb',
+ stage:'1629327896333-7ecec1515ae5',leak:'1623261894439-d9726930d157',forestSun:'1438179152657-8ce7dfda4f0b',hills:'1552838671-4c793a745d03',
+ flare:'1541429222367-285a893182f2',window:'1570504666100-682f142692fa',hoop:'1620771429059-69010afc5264',setLow:'1681137063068-081072cf04b4',
+ setWarm:'1632187981988-40f3cbaeef5e',setNight:'1632187989763-c9c620420b4d',camGold:'1621701816825-b5abfadae6c3',clap:'1485846234645-a62644f84728',
+ des2:'1568801556940-e5b3a55fa6ea',des3:'1614935981447-893ce3858657',des4:'1621795307430-3ff25aa08945',
+ car3:'1582472978953-12929ab18f3e',sea1:'1565643355044-000fbad87cc5',sea2:'1524679166686-04237b4667b4',fog:'1486707471592-8e7eb7e36f78',
+ horse2:'1618241686959-04d5c365a0ad',horse3:'1672881622055-931d0dceb75a',red1:'1607364611429-93933b339d85',con2:'1470229722913-7c0e2dbbafd3',box1:'1607702713064-0143212236ae'
+};
+const P=[
+ {t:'Blue Hour',k:'A spot by',c:'Aurel Watches',d:'Inês Valcárcel',dop:'Rui Tavares',ep:'Marta Lins',ag:'Field & Co.',cat:'Commercial',ind:'Luxury',y:2026,v:4285,img:I.cowboy,m:'p1',desc:'A 60-second spot for a dive watch, told through one dancer and a single cyan backlight in a flooded black studio.'},
+ {t:'Chrome Heart',k:'A campaign by',c:'Maison Vey',d:'Sofia Duarte',dop:'Jun Takeda',ep:'Leo Castell',ag:'Atelier Nine',cat:'Fashion',ind:'Fashion',y:2026,v:44556,img:I.backlit,m:'p2',desc:'SS26 campaign film and stills. A black stage, three fluorescent tubes and a wardrobe of chrome and leather, shot on anamorphic.'},
+ {t:'Smoke Oracle',k:'A music video by',c:'Vanta Records',d:'Amara Okafor',dop:'Jun Takeda',ep:'Leo Castell',ag:'—',cat:'Music Video',ind:'Music',y:2026,v:33899,img:I.stage,m:'p3',desc:'One dancer, a rain rig, a haze machine and a single backlight. A one-take performance film for the lead single.'},
+ {t:'Shadow Play',k:'A dance film by',c:'Northvale',d:'Mateo Ruiz',dop:'Rui Tavares',ep:'Marta Lins',ag:'—',cat:'Dance Film',ind:'Arts',y:2024,v:28342,img:I.forestSun,m:'p4',desc:'A dance film built from shadows alone: one performer, one hard key and a white wall, cut to a solo cello.'},
+ {t:'Night Bloom',k:'A campaign by',c:'Lumen Beauty',d:'Theo Marlowe',dop:'Ana Reis',ep:'Marta Lins',ag:'Northbound',cat:'Beauty',ind:'Beauty',y:2025,v:35540,img:I.flare,m:'p5',desc:'Beauty campaign film lit only by coloured practicals. Close portraits and slow push-ins, shot in one night on a Lisbon stage.'},
+ {t:'Salt & Iron',k:'A film by',c:'Nordsee Outfitters',d:'Lior Brandt',dop:'Rui Tavares',ep:'Hana Weiss',ag:'Grey Water',cat:'Brand Film',ind:'Apparel',y:2025,v:48525,img:I.sea2,m:'p6',desc:'A brand manifesto filmed on the Atlantic coast in force-eight winds, with a cast of real fishermen from Nazaré.'},
+ {t:'Neon Liturgy',k:'A spot by',c:'Hikari Audio',d:'Kenji Arata',dop:'Ana Reis',ep:'Hana Weiss',ag:'Signal/Noise',cat:'Commercial',ind:'Tech',y:2025,v:40640,img:I.leak,m:'p7',desc:'Noise-cancelling headphones, sold through the silence of a city at 3am. Shot in Tokyo, graded in Lisbon.'},
+ {t:'Take Forty-One',k:'A short by',c:'Obscura Originals',d:'Inês Valcárcel',dop:'Jun Takeda',ep:'Leo Castell',ag:'—',cat:'Short Film',ind:'Fiction',y:2024,v:46353,img:I.setWarm,m:'p8',desc:'Our own short: a film crew stuck on the 41st take of a scene nobody remembers writing. Festival run across nine countries.'}
+];
+/* extra frames for the dome so it never repeats side by side (all map back to a project) */
+const WX=[I.rider,I.backlit2,I.red1,I.fog,I.des2,I.sea1,I.shadowFace,I.clap,I.hat2,I.hills,I.horse2,I.con2,I.window,I.camGold,I.des3,I.hat3];
+
+/* ---------- smooth scroll ---------- */
+const lenis=new Lenis({lerp:.14,wheelMultiplier:1,smoothWheel:true});
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+lenis.stop();
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href'),t=$(h);if(t){e.preventDefault();
+  /* #work: land after the gradient reveal, on the settled light stage */
+  lenis.scrollTo(h==='#work'&&window.wkST?wkST.start+RV_B()+2:t,{duration:1.6,easing:x=>1-Math.pow(1-x,4)})}}));
+
+/* ---------- cursor ---------- */
+const cur=$('.cursor'),curLabel=$('.cursor-label');
+const cx=gsap.quickTo(cur,'x',{duration:.4,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.4,ease:'power3'});
+addEventListener('mousemove',e=>{cx(e.clientX);cy(e.clientY)});
+document.addEventListener('mouseover',e=>{
+  const lab=e.target.closest('[data-cursor]'),hov=e.target.closest('[data-hover],a,button,input,textarea,.cap');
+  if(lab&&!(hov&&hov!==lab&&lab.contains(hov))){curLabel.textContent=lab.dataset.cursor;cur.classList.add('is-label');cur.classList.remove('is-hover')}
+  else if(hov){cur.classList.add('is-hover');cur.classList.remove('is-label')}
+  else cur.classList.remove('is-label','is-hover');
+});
+
+
+/* ---------- clocks ---------- */
+function tick(){const f=tz=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz});$('#clock').textContent='Lisbon '+f('Europe/Lisbon');$('#clock2').textContent='Lisbon '+f('Europe/Lisbon')+' — Los Angeles '+f('America/Los_Angeles')}tick();setInterval(tick,15000);
+
+/* =========================================================
+   MARKER REVEAL — staircase blocks on every heading (smooth, unhurried)
+   ========================================================= */
+const MK={in:.9,out:.95,ease:'power3.inOut',step:.32};
+function markify(el){
+  const sp=new SplitText(el,{type:'lines',linesClass:'mk-line'});
+  sp.lines.forEach(l=>{l.innerHTML=`<span class="mk-w"><span class="mk-t">${l.innerHTML}</span><span class="mk-b"></span></span>`});
+  return sp.lines;
+}
+function markTl(lines,step=MK.step,slow=1){
+  const tl=gsap.timeline();
+  lines.forEach((l,i)=>{const b=$('.mk-b',l),t=$('.mk-t',l),at=i*step,a=MK.in*slow,o=MK.out*slow;
+    tl.fromTo(b,{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:a,ease:MK.ease},at)
+      .set(t,{opacity:1},at+a).set(b,{transformOrigin:'100% 50%'},at+a)
+      .to(b,{scaleX:0,duration:o,ease:MK.ease},at+a+.05)});
+  return tl;
+}
+function swapMarker(wrap,html){
+  const b=$('.mk-b',wrap),t=$('.mk-t',wrap);
+  return gsap.timeline().fromTo(b,{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:MK.in,ease:MK.ease})
+    .add(()=>{t.innerHTML=html;t.style.opacity=1}).set(b,{transformOrigin:'100% 50%'}).to(b,{scaleX:0,duration:MK.out,ease:MK.ease});
+}
+function initMarkers(){
+  $$('[data-mark]').forEach(h=>{const lines=markify(h);const tl=markTl(lines);tl.pause();
+    const hl=$$('.hl',h);if(hl.length)tl.to(hl,{'--hl':1,duration:.9,ease:MK.ease},'-=.2');
+    ScrollTrigger.create({trigger:h,start:'clamp(top 72%)',end:'bottom top',onEnter:()=>tl.restart(),onEnterBack:()=>tl.restart()})});
+  $$('.cap h3').forEach(h=>{const tl=markTl(markify(h));tl.pause();ScrollTrigger.create({trigger:h,start:'top 85%',end:'bottom top',onEnter:()=>tl.restart(),onEnterBack:()=>tl.restart()})});
+}
+
+/* =========================================================
+   HERO — Osmo layered slider: thumbnails crossfade behind, films slide in the frame
+   ========================================================= */
+const H=P.slice(0,5),N=H.length;
+const bgs=$('.hero-bgs'),tt=$('.hero-titles'),mask=$('.hero-mask');
+H.forEach((p,i)=>{
+  bgs.insertAdjacentHTML('beforeend',`<div class="hero-bg"><img src="${MD+p.m}.jpg" alt=""></div>`);
+  tt.insertAdjacentHTML('beforeend',`<button class="hero-title" data-i="${i}"><span class="mk-w"><span class="mk-t" style="opacity:1">${p.t}</span><span class="mk-b"></span></span></button>`);
+  mask.insertAdjacentHTML('afterbegin',`<video muted loop playsinline preload="${i===0?'auto':'metadata'}" poster="${MD+p.m}.jpg" src="${MD+p.m}.mp4" data-i="${i}"></video>`);
+});
+$('#hcAll').textContent=pad(N);
+const hb=$$('.hero-bg'),ht=$$('.hero-title'),hm=$$('.hero-mask video').sort((a,b)=>a.dataset.i-b.dataset.i);
+const hs={p:0,t:0};let hIdx=0;const STEP=620;
+const wrapOff=x=>{x=((x%N)+N)%N;return x>N/2?x-N:x};
+function renderHero(){
+  hb.forEach((el,i)=>{const o=wrapOff(i-hs.p),a=Math.max(0,1-Math.abs(o));el.style.opacity=a;el.style.transform=`scale(${1+(1-a)*.08})`;el.style.zIndex=Math.round(a*10)});
+  ht.forEach((el,i)=>{const o=wrapOff(i-hs.p),a=Math.min(Math.abs(o),1.6);el.style.transform=`translateX(${o*STEP}px)`;el.style.opacity=a<1?1-a*.6:Math.max(0,.4-(a-1)*.66)});
+  hm.forEach((el,i)=>{const o=wrapOff(i-hs.p),on=Math.abs(o)<1;el.style.display=on?'':'none';if(on)el.style.transform=`translateX(${o*100}%)`});
+}
+function heroMeta(i){$('#heroMeta').textContent=`${H[i].cat} — ${H[i].c}, ${H[i].y}`}
+let barTw;
+function startBar(){barTw&&barTw.kill();gsap.set('#heroBar',{scaleX:0});barTw=gsap.to('#heroBar',{scaleX:1,duration:6,ease:'none',onComplete:()=>heroGo(1)})}
+function heroGo(delta){
+  hs.t+=delta;hIdx=((Math.round(hs.t)%N)+N)%N;
+  $('#hcNow').textContent=pad(hIdx+1);heroMeta(hIdx);
+  if(heroLive)hm[hIdx].play().catch(()=>{});
+  const t=ht[hIdx];gsap.delayedCall(.3,()=>{$('.mk-t',t).style.opacity=0;markTl([t],0,1.2)});
+  gsap.to(hs,{p:hs.t,duration:1.4,ease:'osmo',onUpdate:renderHero,overwrite:true,onComplete:()=>hm.forEach((v,i)=>{if(i!==hIdx)v.pause()})});
+  startBar();
+}
+renderHero();heroMeta(0);
+$('#heroNext').onclick=()=>heroGo(1);$('#heroPrev').onclick=()=>heroGo(-1);
+ht.forEach((el,i)=>el.onclick=()=>{const o=wrapOff(i-hs.t);if(Math.abs(o)>.5)heroGo(Math.round(o))});
+Observer.create({target:'#hero',type:'touch,pointer',dragMinimum:10,tolerance:25,lockAxis:true,onLeft:()=>heroGo(1),onRight:()=>heroGo(-1)});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeProj()});
+$('#hero').addEventListener('mouseover',e=>{if(e.target.closest('.hero-title,.arrow,.hero-mask'))barTw&&barTw.pause()});
+$('#hero').addEventListener('mouseout',e=>{if(e.target.closest('.hero-title,.arrow,.hero-mask'))barTw&&barTw.resume()});
+
+/* =========================================================
+   STUDIO — counters
+   ========================================================= */
+$$('.studio [data-count]').forEach(b=>{const o={v:0};gsap.to(o,{v:+b.dataset.count,duration:2,ease:'power3.out',scrollTrigger:{trigger:'#studio',start:'top 60%'},onUpdate:()=>b.textContent=Math.round(o.v)})});
+/* one video at a time (two decoding at once halved scroll fps):
+   hero film plays until the studio covers the screen, then the studio film takes over until Works covers it */
+const stV=$('.st-vid video');stV.defaultPlaybackRate=.8;stV.playbackRate=.8;stV.addEventListener('play',()=>stV.playbackRate=.8);let heroLive=true;
+const vPlay=v=>v.play().catch(()=>{});
+ScrollTrigger.create({trigger:'#studio',start:'top 15%',onEnter:()=>{heroLive=false;barTw&&barTw.pause();hm.forEach(v=>v.pause());vPlay(stV)},onLeaveBack:()=>{heroLive=true;barTw&&barTw.resume();stV.pause();vPlay(hm[hIdx])}});
+/* the Studio film hands over when the reveal curtain has turned the screen fully black (see GRADIENT REVEAL) */
+
+/* =========================================================
+   WORKS — huyml.co "webgl-magazine" deck (v18), ported from the reference's own vertex shader.
+   Orthographic camera at (20, 12.1, 16.6) looking at (−7, −2.1, 1.3), frustum 10.8 units tall; 32 pages
+   (8 films × 4) on one stacking axis. Page k sits at flat = wrap(p − k); everything but the centre page is
+   pushed 7 units away (smoothstep .1→.9), the centre page turns to face the camera (focus rotation
+   .067 / −.363 / −.513 rad), and while the deck moves every page bows along its height
+   (sin(2v)·.4 · clamp(2·speed) · 2.25). Scroll steps behave like wheel notches: pending → target
+   (7.5 %/frame), target → current (4.7 %/frame), speed ×.829/frame, snap 150 ms after; all at 60 fps rates.
+   Pages are 16:9 (= the films and the stills), so nothing is cropped.
+   ========================================================= */
+const wk=$('#wk'),NW=P.length,WN=NW*Math.ceil(30/NW);
+const PW=4.6,PH=3.45,SPACE=7,FOC=[.06681,-.36331,-.51318],CURVE=2.25,FRU=10.8,MAXZ=WN*.5;
+const ds={cur:0,tgt:0,spd:0,pend:0,snap:0,sp:0,fx:0,fy:0,fz:0,par:0,parT:0,intro:false,ready:false};
+const lift={i:-1,v:0,o:-1,ov:0},vidMix={v:0};
+let wkIdx=-1,wkCen=0,wkLive=false,wkVis=false,wkCov=false,wkDirty=true,introDone=false,introTw=null,wkMouse=null,wkPickDue=false,wkFrame=0,vidOn=-1,vidReady=false;
+const modN=(v,n)=>((v%n)+n)%n;
+const wrapF=x=>{x=(x+MAXZ)%(2*MAXZ);if(x<0)x+=2*MAXZ;return x-MAXZ};
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---- matrices (column-major, three.js conventions) ---- */
+const m4={
+  mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let v=0;for(let k=0;k<4;k++)v+=a[k*4+r]*b[c*4+k];o[c*4+r]=v}return o},
+  rx(t){const c=Math.cos(t),s=Math.sin(t);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])},
+  ry(t){const c=Math.cos(t),s=Math.sin(t);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])},
+  rz(t){const c=Math.cos(t),s=Math.sin(t);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1])},
+  tr(x,y,z){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1])},
+  look(e,t){const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+    const z=nrm(sub(e,t)),x=nrm(crs([0,1,0],z)),y=crs(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1])},
+  ortho(l,r,t,b,n,f){const w=1/(r-l),h=1/(t-b),p=1/(f-n);return new Float32Array([2*w,0,0,0,0,2*h,0,0,0,0,-2*p,0,-(r+l)*w,-(t+b)*h,-(f+n)*p,1])}
+};
+const VIEW=m4.look([20,12.1,16.6],[-7,-2.1,1.3]);
+const MESH=m4.mul(m4.tr(4.3,2.1,5.1),m4.mul(m4.rx(-.0215),m4.mul(m4.ry(2.2884),m4.rz(.2884))));
+let PROJ=null,MVP=null;
+const wkMVP=()=>MVP=m4.mul(PROJ,m4.mul(VIEW,m4.mul(m4.ry(ds.par*.05),MESH)));
+
+/* ---- GL ---- */
+const wkCv=$('#wkGl'),gl=wkCv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,depth:true});
+const VS=`attribute vec2 aP;attribute vec2 aU;
+uniform mat4 uM;uniform float uW,uH,uF,uS,uSp,uC,uL,uBS;uniform vec3 uR;uniform vec2 uK;
+varying vec2 vU;varying float vF;
+mat3 RX(float a){return mat3(1.,0.,0.,0.,cos(a),-sin(a),0.,sin(a),cos(a));}
+mat3 RY(float a){return mat3(cos(a),0.,sin(a),0.,1.,0.,-sin(a),0.,cos(a));}
+mat3 RZ(float a){return mat3(cos(a),sin(a),0.,-sin(a),cos(a),0.,0.,0.,1.);}
+vec3 nv(vec2 p,float ff){
+  float d=abs(uF),dir=uF<0.?-1.:1.;
+  float wc=uF+dir*smoothstep(.1,.9,d)*uS+sin(2.*((p.y+uH*.5)/uH))*.4*clamp(uSp*2.,-2.,2.)*uC;
+  vec3 n=vec3(wc-uW*.5,p.y,-(p.x+uW*.5)-1.);
+  n=RX(uR.x*ff)*n;n=RY(uR.y*ff)*n;n=RZ(uR.z*ff)*n;
+  n.x+=uW*.5;
+  n.y+=uL*smoothstep(.05,.4,1.-ff)*.25;return n;}
+void main(){
+  float ff=smoothstep(0.,1.,1.-smoothstep(0.,.8,abs(uF)));
+  vec4 c=uM*vec4(nv(aP,ff),1.),c0=uM*vec4(nv(vec2(0.),ff),1.);
+  /* v18.1: the centre page is straight — it blends into a flat, screen-aligned 4:3 frame (no tilt, no bow) */
+  vec2 b=c0.xy+vec2(aP.x*uK.x*uBS,aP.y*uK.y);
+  gl_Position=vec4(mix(c.xy,b,ff),c.z,c.w);vU=aU;vF=ff;}`;
+const FS=`precision highp float;uniform sampler2D uT,uV;uniform float uVM,uL,uRd;uniform vec2 uSz;varying vec2 vU;varying float vF;
+void main(){vec2 u=vU;if(!gl_FrontFacing)u.x=1.-u.x;
+  vec2 qq=abs((vU-.5)*uSz)-(uSz*.5-uRd);float ad=clamp(.5-(length(max(qq,0.))-uRd),0.,1.);if(ad<.01)discard;
+  float z=uL*smoothstep(.65,.95,vF);u=(u-.5)*(1.-z*.156)+.5;
+  vec3 c=texture2D(uT,u).rgb;if(uVM>0.)c=mix(c,texture2D(uV,vec2((u.x-.5)*.75+.5,u.y)).rgb,uVM);
+  gl_FragColor=vec4(c*ad,ad);}`;
+const shd=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const prg=gl.createProgram();gl.attachShader(prg,shd(gl.VERTEX_SHADER,VS));gl.attachShader(prg,shd(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prg);gl.useProgram(prg);
+const UL={};['uM','uW','uH','uF','uS','uSp','uC','uL','uR','uT','uV','uVM','uK','uBS','uSz','uRd'].forEach(n=>UL[n]=gl.getUniformLocation(prg,n));
+/* page grid: 2 × 40 segments (the bow runs along the height) */
+const GX=2,GY=40,vb=[],ib=[];
+for(let iy=0;iy<=GY;iy++)for(let ix=0;ix<=GX;ix++)vb.push(-PW/2+ix/GX*PW,PH/2-iy/GY*PH,ix/GX,1-iy/GY);
+for(let iy=0;iy<GY;iy++)for(let ix=0;ix<GX;ix++){const a=iy*(GX+1)+ix,b=a+GX+1,c=b+1,d=a+1;ib.push(a,b,d,b,c,d)}
+const IC=ib.length;
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vb),gl.STATIC_DRAW);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ib),gl.STATIC_DRAW);
+const aP=gl.getAttribLocation(prg,'aP'),aU=gl.getAttribLocation(prg,'aU');
+gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,2,gl.FLOAT,false,16,0);
+gl.enableVertexAttribArray(aU);gl.vertexAttribPointer(aU,2,gl.FLOAT,false,16,8);
+gl.uniform1f(UL.uW,PW);gl.uniform1f(UL.uH,PH);gl.uniform1f(UL.uC,CURVE);gl.uniform1i(UL.uT,0);gl.uniform1i(UL.uV,1);
+gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+const mkTex=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([233,226,214,255]));return t};
+/* stills requested at 4:3 (960 × 720) = the page ratio */
+const wkTex=P.map(p=>{const t=mkTex(),im=new Image();im.crossOrigin='anonymous';im.decoding='async';
+  im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);wkDirty=true};im.src=MD+p.m+'-43.jpg';return t});
+const vidTex=mkTex();
+/* one film at a time: the centre page plays its 720p film as a texture once the deck settles */
+const wkVids=P.map(p=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.crossOrigin='anonymous';v.dataset.src=MD+p.m+'-720.mp4';$('#wkVids').appendChild(v);
+  v.addEventListener('playing',()=>{if(wkVids[vidOn]===v&&!vidReady){vidReady=true;gsap.to(vidMix,{v:1,duration:.6,ease:'power2.out',overwrite:true})}});return v});
+function stopVid(){if(vidOn>=0)wkVids[vidOn].pause();vidOn=-1;vidReady=false;gsap.killTweensOf(vidMix);vidMix.v=0;wkDirty=true}
+function startVid(i){stopVid();vidOn=i;const v=wkVids[i];if(!v.src)v.src=v.dataset.src;vPlay(v)}
+function wkPlay(){if(!wkLive)stopVid();else{if(vidOn>=0)vPlay(wkVids[vidOn]);wkDirty=true}}
+
+function wkResize(){const r=wk.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
+  wkCv.width=Math.round(r.width*dpr);wkCv.height=Math.round(r.height*dpr);
+  const hw=FRU*(r.width/r.height)/2;PROJ=m4.ortho(-hw,hw,FRU/2,-FRU/2,.1,1000);
+  gl.uniform2f(UL.uK,1/hw,2/FRU);{const ppu=r.height/FRU;gl.uniform2f(UL.uSz,PW*ppu,PH*ppu);gl.uniform1f(UL.uRd,8)}
+  /* settled centre page: where it sits on screen + whether the mesh is seen mirrored (then mirror the flat frame too, so the blend never folds) */
+  const keep={sp:ds.sp,fx:ds.fx,fy:ds.fy,fz:ds.fz,par:ds.par,spd:ds.spd};Object.assign(ds,{sp:SPACE,fx:FOC[0],fy:FOC[1],fz:FOC[2],par:0,spd:0});wkMVP();
+  const q=[[-PW/2,PH/2],[PW/2,PH/2],[PW/2,-PH/2],[-PW/2,-PH/2]].map(([a,b])=>wkRaw(0,a,b,-1));let A=0;for(let i=0;i<4;i++){const P1=q[i],P2=q[(i+1)%4];A+=P1[0]*P2[1]-P2[0]*P1[1]}
+  wkBS=A>0?1:-1;gl.uniform1f(UL.uBS,wkBS);
+  const c0=wkRaw(0,0,0,-1),ppu=r.height/FRU;
+  wk.style.setProperty('--cardT',Math.round(c0[1]-PH/2*ppu)+'px');wk.style.setProperty('--cardC',Math.round(c0[1])+'px');
+  Object.assign(ds,keep);wkMVP();wkDirty=true}
+function wkDraw(){
+  gl.viewport(0,0,wkCv.width,wkCv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(UL.uM,false,wkMVP());gl.uniform1f(UL.uS,ds.sp);gl.uniform3f(UL.uR,ds.fx,ds.fy,ds.fz);gl.uniform1f(UL.uSp,ds.spd);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,vidTex);gl.activeTexture(gl.TEXTURE0);
+  const cp=modN(Math.round(ds.cur),WN);
+  for(let k=0;k<WN;k++){gl.uniform1f(UL.uF,wrapF(ds.cur-k));gl.uniform1f(UL.uL,k===lift.i?lift.v:k===lift.o?lift.ov:0);
+    gl.uniform1f(UL.uVM,k===cp&&vidOn===k%NW&&vidReady?vidMix.v:0);
+    gl.bindTexture(gl.TEXTURE_2D,wkTex[k%NW]);gl.drawElements(gl.TRIANGLES,IC,gl.UNSIGNED_SHORT,0)}}
+
+/* ---- picking on the CPU: the same vertex maths on the four corners, nearest page wins ---- */
+const rx3=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return[v[0],c*v[1]+s*v[2],-s*v[1]+c*v[2]]};
+const ry3=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return[c*v[0]-s*v[2],v[1],s*v[0]+c*v[2]]};
+const rz3=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return[c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]]};
+let wkBS=1;
+/* raw (un-straightened) vertex → [screen x, screen y, depth] */
+function wkRaw(f,x,y,k){const d=Math.abs(f),dir=f<0?-1:1,ff=ss(0,1,1-ss(0,.8,d));
+  const wc=f+dir*ss(.1,.9,d)*ds.sp+Math.sin(2*((y+PH/2)/PH))*.4*clampN(ds.spd*2,-2,2)*CURVE;
+  let n=[wc-PW/2,y,-(x+PW/2)-1];n=rx3(n,ds.fx*ff);n=ry3(n,ds.fy*ff);n=rz3(n,ds.fz*ff);n[0]+=PW/2;
+  n[1]+=(k===lift.i?lift.v:k===lift.o?lift.ov:0)*ss(.05,.4,1-ff)*.25;
+  const M=MVP,o=[0,0,0,0];for(let r=0;r<4;r++)o[r]=M[r]*n[0]+M[4+r]*n[1]+M[8+r]*n[2]+M[12+r];
+  return[(o[0]/o[3]*.5+.5)*wkCv.clientWidth,(.5-o[1]/o[3]*.5)*wkCv.clientHeight,o[2]/o[3]]}
+function wkVtx(f,x,y,k){const ff=ss(0,1,1-ss(0,.8,Math.abs(f))),v=wkRaw(f,x,y,k);if(ff<=0)return v;
+  const c=wkRaw(f,0,0,k),ppu=wkCv.clientHeight/FRU,bx=c[0]+x*ppu*wkBS,by=c[1]-y*ppu;
+  return[v[0]+(bx-v[0])*ff,v[1]+(by-v[1])*ff,v[2]]}
+function wkPick(x,y){if(!MVP)return-1;let best=-1,bz=1e9;
+  for(let k=0;k<WN;k++){const f=wrapF(ds.cur-k);const q=[[-PW/2,PH/2],[PW/2,PH/2],[PW/2,-PH/2],[-PW/2,-PH/2]].map(([a,b])=>wkVtx(f,a,b,k));
+    let pos=0,neg=0;for(let i=0;i<4;i++){const A=q[i],B=q[(i+1)%4],cr=(B[0]-A[0])*(y-A[1])-(B[1]-A[1])*(x-A[0]);cr>0?pos++:neg++}
+    if(pos===4||neg===4){const z=(q[0][2]+q[2][2])/2;if(z<bz){bz=z;best=k}}}
+  return best}
+const wkCenterPage=()=>modN(Math.round(ds.cur),WN);
+function wkHover(k){
+  if(k!==lift.i){
+    if(lift.i>=0){gsap.killTweensOf(lift);lift.o=lift.i;lift.ov=lift.v;const o=lift.o;gsap.to(lift,{ov:0,duration:1,ease:'power4.out',onUpdate:()=>wkDirty=true,onComplete:()=>{if(lift.o===o)lift.o=-1}})}
+    lift.i=k;lift.v=0;if(k>=0)gsap.to(lift,{v:1,duration:1,ease:'power4.out',onUpdate:()=>wkDirty=true})}
+  const c=k>=0&&k===wkCenterPage();
+  if(c){curLabel.textContent='Play';cur.classList.add('is-label');cur.classList.remove('is-hover')}
+  else if(k>=0){cur.classList.add('is-hover');cur.classList.remove('is-label')}
+  else cur.classList.remove('is-label','is-hover')}
+wk.addEventListener('pointermove',e=>{const r=wkCv.getBoundingClientRect();wkMouse={x:e.clientX-r.left,y:e.clientY-r.top};ds.parT=wkMouse.x/r.width*2-1;wkPickDue=true;wkDirty=true},{passive:true});
+wk.addEventListener('pointerleave',()=>{wkMouse=null;wkHover(-1)});
+wkCv.addEventListener('click',e=>{if(!ds.ready)return;const r=wkCv.getBoundingClientRect(),k=wkPick(e.clientX-r.left,e.clientY-r.top);if(k<0)return;
+  if(k===wkCenterPage())openProj(wkIdx);else{ds.tgt+=-Math.round(wrapF(ds.tgt-k));ds.snap=0;wkDirty=true}});
+
+/* ---- text: counter + meta blur-swap (blur 10/8 px in .2 s, sharpen over .85 s after 140 ms), list slides, swatches fade ---- */
+const wkNum=$('#wkNum'),wkMA1=$('#wkMA1'),wkMA2=$('#wkMA2'),wkMB1=$('#wkMB1'),wkMB2=$('#wkMB2'),wkCol=$('#wkListCol');
+function blurPulse(el,px){gsap.killTweensOf(el);clearTimeout(el._bt);gsap.to(el,{filter:`blur(${px}px)`,duration:.2,ease:'power2.out'});
+  el._bt=setTimeout(()=>gsap.to(el,{filter:'blur(0px)',duration:.85,ease:'power2.out'}),140)}
+wkCol.innerHTML=Array.from({length:NW*3},(_,j)=>{const p=P[j%NW];return`<div class="wk-it"><span class="mono">${p.cat}</span><b>${p.t}</b><i></i><p>${p.desc.split('. ')[0].replace(/\.$/,'')}.</p></div>`}).join('');
+const wkIts=$$('.wk-it',wkCol);let wkCtr=null,lv={v:NW},lvOn=-1;
+const wkMeasure=()=>{wkCtr=wkIts.map(el=>el.offsetTop)};   /* v21.2: top-aligned to the centre page */
+function listRender(){if(!wkCtr)wkMeasure();const j=Math.floor(lv.v),t=lv.v-j,a=wkCtr[clampN(j,0,wkIts.length-1)],b=wkCtr[clampN(j+1,0,wkIts.length-1)];
+  wkCol.style.transform=`translate3d(0,${(-(a+(b-a)*t)).toFixed(1)}px,0)`;
+  const on=Math.round(lv.v);if(on!==lvOn){wkIts[lvOn]&&wkIts[lvOn].classList.remove('on');wkIts[on]&&wkIts[on].classList.add('on');lvOn=on}
+  wkIts.forEach((el,j)=>{const a=Math.abs(j-lv.v),b=a>3.2?-1:Math.round(clampN((a-.6)*3,0,6)*2)/2;if(el._b!==b){el._b=b;el.style.visibility=b<0?'hidden':'';el.style.filter=b>0?`blur(${b}px)`:''}})}
+function listGo(i,instant){gsap.killTweensOf(lv);
+  if(instant){lv.v=NW+i;listRender();return}
+  let d=modN(i-lv.v,NW);if(d>NW/2)d-=NW;const to=lv.v+d;
+  gsap.to(lv,{v:to,duration:clampN(.22+Math.abs(d)*.06,.26,.46),ease:'power2.out',onUpdate:listRender,
+    onComplete:()=>{lv.v=NW+modN(Math.round(lv.v),NW);listRender()}})}
+function wkFill(i,instant){const p=P[i];
+  wkNum.textContent=`${pad(i+1)} / ${pad(NW)}`;wkMA1.textContent=p.c;wkMA2.textContent=p.cat;wkMB1.textContent=p.y;wkMB2.textContent=`Dir. ${p.d}\nDOP ${p.dop}\nEP ${p.ep}`;
+  listGo(i,instant);
+  if(!instant)[wkNum,wkMA1,wkMA2,wkMB1,wkMB2].forEach(el=>blurPulse(el,8))}
+function wkCenter(c,force){wkCen=c;const i=modN(c,NW);if(i===wkIdx&&!force)return;
+  if(ds.intro&&!force)return;           /* the reference ignores centre changes while the intro spins */
+  const first=wkIdx<0;wkIdx=i;stopVid();wkFill(i,first||force)}
+const wkMetaEls=$$('.wk-mA > :not(#wkLab), .wk-mB > *'),wkUI=[...wkMetaEls,$('#wkList')];
+gsap.set(wkUI,{autoAlpha:0});
+function wkShowUI(){gsap.timeline()
+  .to(wkMetaEls,{autoAlpha:1,duration:.22,ease:'none'},0)
+  .fromTo('#wkList',{autoAlpha:0},{autoAlpha:1,duration:.62,ease:'power2.out'},0)}
+
+/* ---- intro (reference cp()): the deck spins 24 pages back over 2 s (power4.out, speed accumulates = big bow),
+   neighbour gap + focus rotation open at 1.06 s over 1.1 s, then it settles on 01 and the info fades in ---- */
+/* v20: smoother — two laps (16 pages) over 3.2 s on power3.inOut (eases in and settles softly), half the bow,
+   gap + focus open at 1.6 s over 1.6 s */
+const introEase=gsap.parseEase('power3.inOut');
+function wkIntro(){if(introDone)return;introDone=true;ds.intro=true;const o={t:0};let prev=0;
+  introTw=gsap.timeline()
+    .to(o,{t:1,duration:3.2,ease:'none',onUpdate:()=>{const a=introEase(o.t),d=(a-prev)*-16;prev=a;ds.tgt+=d;ds.spd+=d*.5;wkDirty=true},
+      onComplete:()=>{ds.intro=false;ds.ready=true;wkCenter(Math.round(ds.cur),true);wkShowUI()}},0)
+    .to(ds,{sp:SPACE,fx:FOC[0],fy:FOC[1],fz:FOC[2],duration:1.6,ease:'power2.out',onUpdate:()=>wkDirty=true},1.6)}
+function wkReset(){introTw&&introTw.kill();introTw=null;gsap.killTweensOf(ds);introDone=false;
+  Object.assign(ds,{cur:0,tgt:0,spd:0,pend:0,snap:0,sp:0,fx:0,fy:0,fz:0,intro:false,ready:false});wkScroll=0;
+  gsap.set(wkUI,{autoAlpha:0});stopVid();wkIdx=-1;wkCenter(0,true);wkDirty=true}
+
+/* ---- frame loop (renders only when something moved) ---- */
+gsap.ticker.add((t,dtMs)=>{
+  if(!wkVis||wkCov||document.hidden)return;
+  const dt=Math.min(.05,dtMs/1000),f=dt*60,now=performance.now();
+  if(!ds.intro&&ds.pend){let e=ds.pend*(1-Math.pow(1-.075,f));if(Math.abs(ds.pend-e)<.001)e=ds.pend;ds.pend-=e;ds.tgt+=e;ds.spd+=e;if(!ds.pend)ds.snap=now+150;wkDirty=true}
+  if(ds.snap&&now>ds.snap){ds.snap=0;ds.tgt=Math.round(ds.tgt)}
+  const gap=ds.tgt-ds.cur;
+  if(Math.abs(gap)>1e-4){ds.cur+=gap*(1-Math.pow(1-.047,f));if(ds.ready&&!ds.pend&&!ds.snap&&Math.abs(ds.tgt-ds.cur)<.01)ds.cur=ds.tgt;wkDirty=true}
+  if(Math.abs(ds.spd)>1e-4){ds.spd*=Math.pow(.829,f);wkDirty=true}else ds.spd=0;
+  if(Math.abs(ds.parT-ds.par)>1e-4){ds.par+=(ds.parT-ds.par)*(1-Math.pow(.95,f));wkDirty=true}
+  const c=Math.round(ds.cur);if(c!==wkCen)wkCenter(c);
+  /* film: only once settled, only while Works holds the screen, never under the project overlay */
+  const settled=ds.ready&&!ds.pend&&Math.abs(ds.tgt-ds.cur)<.01;
+  if(wkLive&&settled&&vidOn!==wkIdx&&wkIdx>=0&&!$('#proj').classList.contains('open'))startVid(wkIdx);
+  if(vidOn>=0&&vidReady){const v=wkVids[vidOn];if(v.readyState>=2&&!v.paused){gl.bindTexture(gl.TEXTURE_2D,vidTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);wkDirty=true}}
+  if(wkDirty){wkDirty=false;wkDraw();if(wkMouse&&(wkPickDue||++wkFrame%3===0)){wkPickDue=false;wkHover(wkPick(wkMouse.x,wkMouse.y))}}
+});
+wkResize();addEventListener('resize',wkResize);wkCenter(0,true);
+
+/* scroll steps the deck: 420px = one notch; NW steps = one lap of the reel, then 100vh hold for the Directors slide-over */
+const WSTEP=420;let wkScroll=0;
+const RV_A=()=>innerHeight*.6, RV_B=()=>innerHeight*1.2;
+const wkST=window.wkST=ScrollTrigger.create({trigger:wk,start:'top top',end:()=>'+='+(RV_B()+NW*WSTEP+innerHeight),pin:true,pinSpacing:true,
+  onUpdate:s=>{const st=gsap.utils.clamp(0,NW,Math.round((s.scroll()-s.start-RV_B())/WSTEP));if(st!==wkScroll){ds.pend+=st-wkScroll;wkScroll=st;wkDirty=true}},
+  onRefresh:()=>{wkResize();wkCtr=null;listRender()}});
+/* film plays only while Works holds the screen (Studio film hands over at the same point) */
+ScrollTrigger.create({trigger:wk,start:()=>wkST.start+RV_B()*.7,end:()=>wkST.end-innerHeight*.85,onToggle:s=>{wkLive=s.isActive;wkPlay()}});
+/* stop rendering once Directors covers the stage */
+ScrollTrigger.create({trigger:'#directors',start:'top top',onEnter:()=>{wkCov=true;stopVid()},onLeaveBack:()=>{wkCov=false;wkDirty=true}});
+
+/* =========================================================
+   GRADIENT REVEAL — Studio → Works (storyboard-reveal.html)
+   A: Studio held, the ink curtain fades in over it (60vh). Works is parked underneath (margin-top:-40vh), hidden until black.
+   B: Works pinned; the curtain rises its own height and widens x1.8 so the bowl flattens as it climbs (120vh of scroll).
+   ========================================================= */
+const rvEl=$('.reveal'),worksEl=$('#work');
+let rvB=0,dirOver=false;
+const setLight=()=>document.body.classList.toggle('on-light',rvB>.88&&!dirOver);
+/* curtain field — same code as storyboard-reveal-v2.html (fitted to the reference bell, blur +25% per review) */
+const RV={
+  /* progress, c (base line), a (bell height), s (bell width), W (band width in viewport heights; grows 45% toward the tip) */
+  K:[[0.00,1.35,.28,.30,.52],[0.15,0.80,.30,.28,.48],[0.35,0.50,.32,.28,.46],[0.55,0.22,.32,.28,.46],[0.72,-0.04,.30,.29,.46],[0.86,-0.27,.20,.32,.46],[1.00,-0.75,.02,.35,.46]],
+  STOPS:[[0,'#0B0907'],[.06,'#140E0A'],[.14,'#2A190F'],[.22,'#4A2A19'],[.30,'#6F3E26'],[.38,'#93573A'],[.47,'#B27257'],[.57,'#C99079'],[.67,'#DCAF9C'],[.77,'#EAC9BB'],[.87,'#F3E3D9'],[1,'#FAF7F2']]
+};
+const cr=(p0,p1,p2,p3,t)=>.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t); /* catmull-rom */
+RV.lut=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),S=RV.STOPS.map(([t,h])=>[t,hex(h)]),L=new Uint8ClampedArray(512*4);
+  for(let i=0;i<512;i++){const u=i/511;let k=0;while(k<S.length-2&&u>S[k+1][0])k++;const t=(u-S[k][0])/(S[k+1][0]-S[k][0]);
+    for(let c=0;c<3;c++)L[i*4+c]=cr(S[Math.max(0,k-1)][1][c],S[k][1][c],S[k+1][1][c],S[Math.min(S.length-1,k+2)][1][c],t);
+    const al=u<.72?1:1-(u-.72)/.28;L[i*4+3]=255*al*al*(3-2*al)}return L})();
+RV.params=p=>{const K=RV.K;p=Math.min(1,Math.max(0,p));let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const t=(p-K[i][0])/(K[i+1][0]-K[i][0]),o=[];
+  for(let j=1;j<5;j++)o.push(cr(K[Math.max(0,i-1)][j],K[i][j],K[i+1][j],K[Math.min(K.length-1,i+2)][j],t));o[1]=Math.max(0,o[1]);o[2]=Math.max(.05,o[2]);return o};
+const rvCtx=rvEl.getContext('2d');let rvImg=null,rvLast=-1;
+function rvSize(){const w=240,h=Math.max(90,Math.round(w*(innerHeight||1)/(innerWidth||1))||90);rvEl.width=w;rvEl.height=h;rvImg=rvCtx.createImageData(w,h);rvLast=-1;rvDraw(rvB)}
+function rvDraw(p){if(p===rvLast)return;rvLast=p;const w=rvEl.width,h=rvEl.height,D=rvImg.data,L=RV.lut,A=(innerWidth||1)/(innerHeight||1),[c,a,s,W]=RV.params(p);
+  for(let x=0;x<w;x++){const X=(x+.5)/w-.5,g=Math.exp(-X*X/(2*s*s)),e=c+a*g,de=a*g*(-X/(s*s)),k=1/Math.sqrt(1+(de/A)*(de/A)),inv=k/(W*(1+.45*g));
+    for(let y=0;y<h;y++){let u=.5+((y+.5)/h-e)*inv;u=u<0?0:u>1?1:u;const li=(u*511|0)*4,o=(y*w+x)*4;D[o]=L[li];D[o+1]=L[li+1];D[o+2]=L[li+2];D[o+3]=L[li+3]}}
+  rvCtx.putImageData(rvImg,0,0)}
+rvSize();addEventListener('resize',rvSize);
+gsap.timeline({scrollTrigger:{trigger:'#studio',start:'top top',end:()=>'+='+RV_A(),scrub:true,
+    onLeave:()=>{gsap.set(worksEl,{visibility:'visible'});wkVis=true;wkDirty=true;stV.pause()},
+    onEnterBack:()=>{gsap.set(worksEl,{visibility:'hidden'});wkVis=false;vPlay(stV)}}})
+  .fromTo(rvEl,{autoAlpha:0},{autoAlpha:1,ease:'none'});
+/* title: marker staircase once the arc passes it */
+const wkH2Tl=markTl(markify($('#wkLab')));wkH2Tl.pause();let wkH2Done=false;
+/* B: Works pinned, scroll drives the field 0 → 1 (bowl → hanging bell → lift-off) */
+const rvP={p:0};
+gsap.timeline({scrollTrigger:{trigger:wk,start:'top top',end:()=>'+='+RV_B(),scrub:true,
+    onUpdate:s=>{rvB=s.progress;setLight();if(!wkH2Done&&s.progress>.76){wkH2Done=true;wkH2Tl.play()}if(!introDone&&s.progress>.5)wkIntro()},
+    onLeave:()=>{rvB=1;setLight();gsap.set(rvEl,{autoAlpha:0});wkIntro()},
+    onEnterBack:()=>gsap.set(rvEl,{autoAlpha:1}),
+    onLeaveBack:()=>wkReset()}})
+  .fromTo(rvP,{p:0},{p:1,ease:'none',duration:1,onUpdate:()=>rvDraw(rvP.p)},0);
+ScrollTrigger.create({trigger:'#directors',start:'top 5%',onEnter:()=>{dirOver=true;setLight()},onLeaveBack:()=>{dirOver=false;setLight()}});
+
+/* =========================================================
+   PROJECT OVERLAY
+   ========================================================= */
+let pjI=0;
+function wipe(mid){const tl=gsap.timeline();tl.set('.wipe i',{transformOrigin:'bottom'}).to('.wipe i',{scaleY:1,duration:.6,ease:'expo.in',stagger:.04}).add(mid).set('.wipe i',{transformOrigin:'top'}).to('.wipe i',{scaleY:0,duration:.7,ease:'expo.out',stagger:.04});return tl}
+function fillProj(i){pjI=i;const p=P[i],n=P[(i+1)%P.length];
+  $('#pjNo').textContent=pad(i+1);$('#pjCat').textContent=p.cat;$('#pjDesc').textContent=p.desc;$('#pjKick').textContent=p.k+' '+p.d;
+  const tEl=$('#pjTitle');tEl.textContent=p.t;
+  const v=$('#pjVideo');v.poster=MD+p.m+'.jpg';v.src=MD+p.m+'.mp4';v.muted=true;v.play().catch(()=>{});gsap.set('#pjPlay',{opacity:1,scale:1});
+  $('#pjNextImg').src=MD+n.m+'-43.jpg';$('#pjNextT').textContent=n.t;
+  $('#pjCreds').innerHTML=[['Client',p.c],['Director',p.d],['Executive producer',p.ep],['Agency',p.ag],['DOP',p.dop],['Industry',p.ind]].map(([a,b])=>`<div class="cred"><b>${a}</b><span class="ln"></span><span>${b}</span></div>`).join('');
+  gsap.delayedCall(.65,()=>markTl(markify(tEl)));
+}
+function openProj(i){lenis.stop();wkVids.forEach(v=>v.pause());wipe(()=>{fillProj(i);$('#proj').classList.add('open')});
+  gsap.from(['.proj-left p','.proj-media','.proj-next','.proj-creds .cred'],{y:40,opacity:0,duration:1,ease:'expo.out',stagger:.05,delay:.75})}
+function closeProj(){if(!$('#proj').classList.contains('open'))return;wipe(()=>{$('#proj').classList.remove('open');$('#pjVideo').pause();wkPlay()}).add(()=>lenis.start())}
+$('#pjClose').onclick=closeProj;
+$('#pjNext').onclick=()=>wipe(()=>fillProj((pjI+1)%P.length));
+$('#pjPlay').onclick=()=>{const v=$('#pjVideo');v.muted=!v.muted;gsap.to('#pjPlay',{opacity:v.muted?1:0,scale:v.muted?1:.6,duration:.5,ease:'expo.out'})};
+$('.proj-media').addEventListener('click',e=>{if(e.target.closest('#pjPlay'))return;const v=$('#pjVideo');v.paused?v.play():v.pause()});
+
+/* =========================================================
+   TWO VIBRANT SECTIONS — section 1 holds once its film card is fully in view (bottom bottom) and sinks back
+   (scale .92 from the bottom, dim .3) while section 2 rises over it; section 2 and Services scroll normally.
+   Each film card plays only while its section is the one on screen (one film at a time); "Play" follows the
+   cursor over the film and opens that film's project overlay.
+   ========================================================= */
+const dcA=$('.dc-a'),dcB=$('.dc-b');
+gsap.timeline({scrollTrigger:{trigger:dcA,start:'bottom bottom',end:()=>'+='+innerHeight,scrub:true,invalidateOnRefresh:true}})
+  .to(dcA,{y:()=>innerHeight,scale:.92,ease:'none'},0)
+  .to($('.dc-dim',dcA),{opacity:.3,ease:'none'},0);
+const dcV=[$('.dc-a video'),$('.dc-b video')];
+/* start is deferred 200 ms so it never lands on the same frame as the other film's pause */
+const dcPlay=(v,on)=>{gsap.killTweensOf(v);if(on)gsap.delayedCall(.2,()=>{if(!v.src)v.src=v.dataset.src;vPlay(v)}).data=v;else v.pause()};
+ScrollTrigger.create({trigger:'#directors',start:'top 40%',endTrigger:dcB,end:'top 50%',onToggle:s=>dcPlay(dcV[0],s.isActive)});
+ScrollTrigger.create({trigger:dcB,start:'top 50%',end:'bottom 30%',onToggle:s=>dcPlay(dcV[1],s.isActive)});
+ScrollTrigger.create({trigger:'#directors',start:'top 5%',endTrigger:'#services',end:'top 5%',onToggle:s=>document.body.classList.toggle('on-card',s.isActive)});
+$$('.dc-media').forEach(m=>{const b=$('.dc-play',m),qx=gsap.quickTo(b,'x',{duration:.5,ease:'power3'}),qy=gsap.quickTo(b,'y',{duration:.5,ease:'power3'});
+  const home=()=>{qx(m.clientWidth*.25);qy(m.clientHeight/2-20)};gsap.set(b,{x:m.clientWidth*.25,y:m.clientHeight/2-20});
+  m.addEventListener('mousemove',e=>{const r=m.getBoundingClientRect();qx(e.clientX-r.left+16);qy(e.clientY-r.top-20)});
+  m.addEventListener('mouseleave',home);addEventListener('resize',home);
+  m.addEventListener('click',()=>openProj(+m.dataset.film))});
+
+/* =========================================================
+   SERVICES — rows fill from the top on hover, caption + still swap in the left column
+   ========================================================= */
+const SVC=[
+ {t:'Commercials & branded content',i:I.flare},
+ {t:'Music videos',i:I.stage},
+ {t:'Documentary & long form',i:I.forestSun},
+ {t:'Stills & campaign photography',i:I.backlit},
+ {t:'Production service, Portugal & Spain',i:I.setLow},
+ {t:'Location scouting & permits',i:I.hills},
+ {t:'Post-production & colour',i:I.camGold}];
+$('#svcList').innerHTML=SVC.map((v,i)=>`<a class="svc-row" href="#contact" data-i="${i}" data-hover><b>${pad(i+1)}</b><h3><span class="svc-t">${v.t}</span></h3><span class="svc-ic"><i data-lucide="arrow-up-right"></i></span></a>`).join('');
+SVC.forEach(v=>{const im=new Image();im.src=U(v.i,640)+'&h=480'});   /* warm the 4:3 stills */
+const svcPrev=$('#svcPrev');
+$$('.svc-row').forEach(r=>{r.addEventListener('mouseenter',()=>{const i=+r.dataset.i;$('#svcCap').textContent=SVC[i].t;$('#svcImg').src=U(SVC[i].i,640)+'&h=480';svcPrev.classList.add('on')})});
+$('#svcList').addEventListener('mouseleave',()=>svcPrev.classList.remove('on'));
+
+/* =========================================================
+   CTA + FOOTER — the film on the left cuts to the next clip every 4s (only one decoding),
+   the small card's thumbnail follows the cut
+   ========================================================= */
+const CF=['p5','p4','p7','p1'];
+const cfFilm=$('#cfFilm');
+const cfV=CF.map(c=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.preload='none';v.dataset.src=MD+c+'.mp4';v.poster=MD+c+'.jpg';cfFilm.prepend(v);return v});
+let cfI=0,cfOn=false,cfT=null;
+function cfShow(i){cfV.forEach((v,k)=>{if(k!==i){v.pause();v.classList.remove('on')}});const v=cfV[i];if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.classList.add('on');if(cfOn)vPlay(v);$('#cfThumb').src=MD+CF[(i+1)%CF.length]+'-43.jpg'}
+function cfLoop(on){cfOn=on;clearInterval(cfT);if(on){cfShow(cfI);cfT=setInterval(()=>{cfI=(cfI+1)%CF.length;cfShow(cfI)},4000)}else cfV.forEach(v=>v.pause())}
+cfShow(0);
+ScrollTrigger.create({trigger:'#contact',start:'top 60%',end:'bottom top',onToggle:s=>cfLoop(s.isActive)});
+ScrollTrigger.create({trigger:'#contact',start:'top 10%',onEnter:()=>document.body.classList.add('on-foot'),onLeaveBack:()=>document.body.classList.remove('on-foot')});
+
+/* =========================================================
+   SHARP STACKED TRANSITIONS (Production Portugal): each section holds, the next slides over it.
+   Colour sections → Services → CTA/footer scroll normally (v19.1).
+   ========================================================= */
+const stackSel=['#hero','#studio']; /* #work holds via its own stage pin; the colour sections, Services and the footer just scroll */
+['#hero','#studio','#work','#directors','#services','#contact'].forEach((sel,i)=>{const s=$(sel);s.classList.add('stack');s.style.zIndex=i+2});
+stackSel.forEach(sel=>{const s=$(sel);
+  ScrollTrigger.create({trigger:s,start:()=>s.offsetHeight>innerHeight?'bottom bottom':'top top',end:()=>'+='+innerHeight,pin:true,pinSpacing:false})});
+
+icons();
+
+/* =========================================================
+   PRELOADER → intro
+   ========================================================= */
+(()=>{const cnt=$('.loader-count'),o={v:0};
+ const tl=gsap.timeline();
+ tl.to('.loader-word span',{y:0,duration:.9,ease:'expo.out'})
+   .to(o,{v:100,duration:2,ease:'power2.inOut',onUpdate:()=>cnt.textContent=pad(Math.round(o.v),3)},0);
+ Promise.all([document.fonts.ready,new Promise(r=>tl.eventCallback('onComplete',r))]).then(()=>{
+   initMarkers();
+   gsap.timeline()
+     .set('.wipe i',{transformOrigin:'bottom'}).to('.wipe i',{scaleY:1,duration:.7,ease:'expo.in',stagger:.05})
+     .add(()=>{$('.loader').remove();document.body.classList.remove('is-loading');hm[0].play().catch(()=>{})})
+     .set('.wipe i',{transformOrigin:'top'}).to('.wipe i',{scaleY:0,duration:.9,ease:'expo.out',stagger:.05})
+     .fromTo('.hero-bgs',{scale:1.15},{scale:1,duration:2.2,ease:'expo.out'},'-=.9')
+     .add(()=>{const w=ht[0];$('.mk-t',w).style.opacity=0;markTl([w],0,1.2)},'<.2')
+     .from(['.hero-count','.hero-arrows','.hero-meta','.nav'],{opacity:0,y:-16,duration:1,ease:'expo.out',stagger:.08},'<')
+     .from('.hero-mask',{yPercent:60,opacity:0,duration:1.2,ease:'expo.out'},'<.2')
+     .add(()=>{lenis.start();startBar();ScrollTrigger.refresh()});
+ });
+})();
+</script>
+</body>
+</html>

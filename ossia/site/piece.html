@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ossia — Piece</title>
+  <meta name="description" content="Ossia, Milano. Details of a piece for the wrist and the hand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" />
+  <link rel="stylesheet" href="css/style.css?v=32" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23030303'/%3E%3Cpath fill='%23f4f3eb' fill-rule='evenodd' d='M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84zm-5 16a22 22 0 1 0 0 44a22 22 0 1 0 0-44z'/%3E%3C/svg%3E" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="is-piece">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="o" viewBox="0 0 100 100">
+      <path fill="currentColor" fill-rule="evenodd" d="M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84zm-5 16a22 22 0 1 0 0 44a22 22 0 1 0 0-44z"/>
+    </symbol>
+  </svg>
+
+  <header class="nav mono is-scrolled">
+    <a href="index.html" class="link pd-back"><i class="ri-arrow-left-line" aria-hidden="true"></i> Back</a>
+    <a href="index.html" class="nav__logo" aria-label="Ossia home"><svg><use href="#o"/></svg></a>
+    <div class="nav__right"><a href="index.html#footer" class="link">Contact</a><a href="#bag" class="link nav__bag" aria-label="Bag, 0 pieces"><i class="ri-shopping-bag-3-line" aria-hidden="true"></i> Bag <span class="chip chip--sm nav__count">0</span></a></div>
+  </header>
+
+  <main class="pd">
+    <!-- the piece: every size in stock standing on the page, and the sizes beneath -->
+    <section class="pd__show" aria-label="The piece">
+      <canvas class="pd__canvas" tabindex="0"></canvas>
+      <div class="pd__sizerow" role="radiogroup" aria-label="Size"></div>
+      <p class="mono pd__soldout" hidden></p>
+    </section>
+
+    <article class="pd__info">
+      <header class="pd__head">
+        <p class="mono pd__crumb"><a class="link pd__from" href="index.html">Stories</a><span class="chip chip--sm pd__n">01 / 06</span></p>
+        <h1 class="pd__name">Piece</h1>
+        <p class="mono pd__mat"></p>
+      </header>
+
+      <div class="pd__buy">
+        <p class="pd__price"></p>
+        <p class="pd__long"></p>
+        <fieldset class="pd__finish">
+          <legend class="mono"><span class="pd__paltitle">Metal</span><span class="pd__finishname"></span></legend>
+          <div class="pd__swatches" role="radiogroup"></div>
+        </fieldset>
+        <div class="pd__actions">
+          <button type="button" class="pd__add"><span class="pd__addlabel">Add to bag</span><span class="pd__added" aria-hidden="true"><i class="ri-check-line"></i> Added to bag</span></button>
+          <a class="pd__checkout mono" href="#checkout">Checkout <span aria-hidden="true"><i class="ri-arrow-right-line" aria-hidden="true"></i></span></a>
+        </div>
+        <p class="mono pd__note" aria-live="polite"></p>
+        <ul class="pd__promise mono">
+          <li><i class="ri-check-line" aria-hidden="true"></i> Free insured shipping</li><li><i class="ri-check-line" aria-hidden="true"></i> Polished free, for life</li><li><i class="ri-check-line" aria-hidden="true"></i> 30 day returns</li>
+        </ul>
+      </div>
+
+      <section class="pd__details">
+        <h2 class="mono">Details</h2>
+        <dl class="pd__specs"></dl>
+        <details class="pd__more"><summary class="mono">Care<i class="ri-add-line" aria-hidden="true"></i></summary><p>Wipe with the cloth in the box; keep away from perfume and pools. Bring it back to the atelier and we will polish it, free, for as long as you wear it.</p></details>
+        <details class="pd__more"><summary class="mono">Shipping &amp; returns<i class="ri-add-line" aria-hidden="true"></i></summary><p>Complimentary insured shipping in two to four days, in our linen box. Returns within 30 days, unworn.</p></details>
+        <details class="pd__more"><summary class="mono">Sizing<i class="ri-add-line" aria-hidden="true"></i></summary><p>Not sure of the size? Order the one you think, and we will exchange it for free within 30 days — or visit Via Solferino 11 and we will measure you.</p></details>
+      </section>
+    </article>
+  </main>
+
+  <section class="pd-related">
+    <header class="pd-related__head"><p><span class="chip">More pieces</span></p><a class="mono link" href="index.html#everyday">View all</a></header>
+    <ul class="pd-related__list"></ul>
+  </section>
+
+  <footer class="footer footer--slim" data-theme="dark">
+    <div class="footer__base mono">
+      <span>© 2026 Ossia S.r.l.</span>
+      <a class="link" href="index.html#everyday">All everyday pieces</a>
+      <a class="link" href="index.html">Back to Ossia <i class="ri-arrow-up-line" aria-hidden="true"></i></a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/piece.js?v=7"></script>
+</body>
+</html>

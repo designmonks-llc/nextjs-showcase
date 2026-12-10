@@ -1,0 +1,13 @@
+{
+  "name": "dm-corevia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page concept for Corevia, AI for modern healthcare.",
+  "scripts": {
+    "dev": "npx --yes serve site",
+    "build:cf": "rm -rf out && cp -r site out"
+  },
+  "devDependencies": {
+    "wrangler": "4.155.0"
+  }
+}

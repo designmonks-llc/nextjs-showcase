@@ -1,0 +1,13 @@
+{
+  "name": "dm-airborne",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page concept for Airborne and its Cloud Drift running shoes.",
+  "scripts": {
+    "dev": "npx --yes serve site",
+    "build:cf": "rm -rf out && cp -r site out"
+  },
+  "devDependencies": {
+    "wrangler": "4.155.0"
+  }
+}
