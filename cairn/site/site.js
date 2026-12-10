@@ -131,10 +131,10 @@ function nextFrame(){
 }
 if (HERO === 5){
   /* the film plays on its own, so no frames to scrub: it only has to be ready to play */
-  /* the hero is now a still photo of the jeep on the rocks at dusk (the film is no longer loaded) */
-  const ph = $("hph"); cv.style.display = "none";
-  const go = () => { if (!started){ started = true; $("load").classList.add("done"); } };
-  ph.decode().then(go, go); setTimeout(go, 6000);
+  const hv = $("hv"); cv.style.display = "none"; hv.style.display = "block";
+  hv.src = "hero-film.mp4?v=3"; hv.muted = true;
+  const go = () => { if (!started){ started = true; $("load").classList.add("done"); hv.play().catch(() => {}); } };
+  hv.addEventListener("canplay", go, { once: true }); setTimeout(go, 6000);
 } else for (let k = 0; k < 8; k++) nextFrame();
 
 function block(el, p, a, b, c, d){
@@ -145,7 +145,7 @@ function block(el, p, a, b, c, d){
   return o;
 }
 const seq = $("seq"), dkLines = $$("#dkt .ln > span");
-const hhH = $$(".hh-h:not(.hh-echo)"), hpP = $$("#hp p");
+const hhH = $$(".hh-h"), hpP = $$("#hp p");
 function splitWords(el){
   const lines = el.querySelectorAll(".hl, .ml > span, .ln > span");
   const groups = lines.length ? [...lines] : [el];
@@ -227,10 +227,9 @@ function heroTick(){
     p.style.opacity = u >= 0 && u < 1 ? 1 : 0;   /* on from the start of its heading until the heading has gone */
   });
   $("sLeft").style.opacity = 0;
-  $("hEcho").style.opacity = (.5 * (1 - ss(0, .12, cur))).toFixed(3);   /* the faint second title shows only while the page is near the top */
   const fA = HERO === 4 ? .82 : .7, fB = HERO === 4 ? .96 : .95;
   $("fade").style.opacity = ss(fA, fB, cur).toFixed(3);
-  cv.style.filter = cvf.style.filter = $("hph").style.filter = $("hv").style.filter = `brightness(${(1 - ss(HERO >= 4 ? .6 : .55, .9, cur) * (HERO >= 4 ? .3 : .35)).toFixed(3)})`;
+  cv.style.filter = cvf.style.filter = $("hv").style.filter = `brightness(${(1 - ss(HERO >= 4 ? .6 : .55, .9, cur) * (HERO >= 4 ? .3 : .35)).toFixed(3)})`;
   /* the dark moment: lines sit mid-screen and drift upward as you scroll */
   /* one big centred block rises the whole way, from below the screen to above it */
   /* the dark screen is exactly ONE viewport: it is the last screen of scrolling inside the hero. Title at the top, copy and button at the bottom, both drifting up while you scroll. */
@@ -1213,12 +1212,7 @@ function placeTitle(){
   t0.style.left = Math.min(1285 * k - ox, innerWidth - 32 - maxW).toFixed(1) + "px";
   t0.style.top = (128 * k - oy).toFixed(1) + "px";
 }
-/* the faint "Take the long way home." sits 36px from the top of the screen, lined up with the main title */
-function placeEcho(){
-  const e = $("hEcho"); e.style.translate = "0 0";
-  e.style.translate = `0 ${(36 * Math.min(1, innerWidth / 1440) - e.getBoundingClientRect().top).toFixed(1)}px`;
-}
-function layout(){ document.documentElement.style.setProperty("--k", clamp(innerWidth / 1440, .82, 1.25).toFixed(3)); size(); hzSize(); placeTitle(); placeEcho();  }
+function layout(){ document.documentElement.style.setProperty("--k", clamp(innerWidth / 1440, .82, 1.25).toFixed(3)); size(); hzSize(); placeTitle();  }
 addEventListener("resize", layout);
 addEventListener("load", layout);
 if (document.fonts) document.fonts.ready.then(layout);   /* Founded is as wide as its heading, so measure again once the fonts are in */
