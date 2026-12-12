@@ -1,0 +1,1243 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
+<title>Baseline Estimator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+/* Layout: one continuous canvas. Brief input is the only surface; the estimate opens with its claim, range and where the hours go, then the audit path (plan, scope table, open questions). 12-col thinking, monochrome, Geist. */
+:root {
+  --bg: #FFFFFF; --bg-2: #FAFAFA; --ink: #171717; --ink-2: #4D4D4D; --muted: #666666; --placeholder: #8F8F8F;
+  --line: #EBEBEB; --line-strong: #C9C9C9; --fill: #171717; --on-fill: #FFFFFF; --fill-hover: #383838;
+  --chart-1: #171717; --chart-2: #A8A8A8; --track: #F2F2F2;
+  --warn: #A35200; --error: #CB2A2F;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --t-display: 40px; --l-display: 44px; --t-title: 24px; --l-title: 32px;
+  --t-h20: 20px; --l-h20: 28px; --t-h16: 16px; --l-h16: 24px;
+  --t-lede: 18px; --l-lede: 28px; --t-body: 16px; --l-body: 24px; --t-compact: 14px; --l-compact: 20px;
+  --t-caption: 13px; --l-caption: 18px; --t-meta: 12px; --l-meta: 16px;
+  --w-regular: 400; --w-medium: 500; --w-semibold: 600;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+  --r-small: 6px; --r: 8px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A0A0A; --bg-2: #141414; --ink: #EDEDED; --ink-2: #C7C7C7; --muted: #A1A1A1; --placeholder: #7A7A7A;
+  --line: #242424; --line-strong: #3D3D3D; --fill: #EDEDED; --on-fill: #0A0A0A; --fill-hover: #D4D4D4;
+  --chart-1: #EDEDED; --chart-2: #5C5C5C; --track: #1C1C1C;
+  --warn: #F5A524; --error: #FF6166;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0A0A0A; --bg-2: #141414; --ink: #EDEDED; --ink-2: #C7C7C7; --muted: #A1A1A1; --placeholder: #7A7A7A;
+  --line: #242424; --line-strong: #3D3D3D; --fill: #EDEDED; --on-fill: #0A0A0A; --fill-hover: #D4D4D4;
+  --chart-1: #EDEDED; --chart-2: #5C5C5C; --track: #1C1C1C;
+  --warn: #F5A524; --error: #FF6166;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: var(--w-regular) var(--t-body)/var(--l-body) var(--font); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 0; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: var(--s8) var(--s10);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; font-weight: var(--w-semibold); letter-spacing: -0.02em; }
+h1 { font-size: var(--t-title); line-height: var(--l-title); }
+h2 { font-size: var(--t-h20); line-height: var(--l-h20); }
+h3 { font-size: var(--t-h16); line-height: var(--l-h16); letter-spacing: -0.01em; }
+.display { font-size: var(--t-display); line-height: var(--l-display); letter-spacing: -0.035em; font-weight: var(--w-semibold); }
+.lede { font-size: var(--t-lede); line-height: var(--l-lede); color: var(--ink-2); max-width: 64ch; }
+.caption { font-size: var(--t-caption); line-height: var(--l-caption); color: var(--muted); }
+.muted { color: var(--muted); }
+.num, table, .kpi, .bars, .range { font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+::placeholder { color: var(--placeholder); }
+strong, b { font-weight: var(--w-semibold); }
+
+/* Shell */
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s3) var(--s8); padding-bottom: var(--s8); }
+.brand { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.brand p { font-size: var(--t-compact); line-height: var(--l-compact); color: var(--muted); }
+.status { display: flex; align-items: baseline; gap: var(--s2) var(--s4); flex-wrap: wrap; font-size: var(--t-compact); line-height: var(--l-compact); }
+.pill { display: inline-flex; align-items: center; gap: var(--s2); color: var(--muted); white-space: nowrap; }
+.pill .dot { display: none; }
+.pill.good { color: var(--ink); }
+.pill.warn, .pill.bad { color: var(--ink); }
+.pill.warn .dot, .pill.bad .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.pill.warn .dot { background: var(--warn); }
+.pill.bad .dot { background: var(--error); }
+footer.shell-foot { display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; padding-top: var(--s16); font-size: var(--t-caption); line-height: var(--l-caption); color: var(--muted); }
+
+/* Controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 40px; padding: 0 var(--s4); border-radius: var(--r-small);
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font-size: var(--t-compact); font-weight: var(--w-medium); cursor: pointer; white-space: nowrap; transition: background .12s, border-color .12s; }
+.btn:hover { background: var(--bg-2); border-color: var(--muted); }
+.btn.primary { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+.btn.primary:hover { background: var(--fill-hover); border-color: var(--fill-hover); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.small { height: 32px; padding: 0 var(--s3); }
+.btn.is-loading::before { content: ""; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+.linkbtn { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0; font-size: inherit; font-weight: var(--w-medium); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.linkbtn:hover { text-decoration-color: currentColor; }
+
+nav.tabs { display: flex; gap: var(--s6); border-bottom: 1px solid var(--line); margin-bottom: var(--s8); overflow-x: auto; }
+nav.tabs button { background: none; border: 0; padding: var(--s3) 0; cursor: pointer; font-size: var(--t-compact); font-weight: var(--w-medium); color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+nav.tabs button:hover { color: var(--ink); }
+nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Estimate layout: input 4 of 12, estimate 8 of 12 */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s8) var(--s6); align-items: start; }
+.grid > .stack { grid-column: span 4; }
+.grid > #result { grid-column: span 8; }
+@media (max-width: 1000px) { .grid > .stack, .grid > #result { grid-column: 1 / -1; } }
+.panel { background: var(--bg-2); border-radius: var(--r); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+#result { display: flex; flex-direction: column; gap: var(--s12); min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+textarea#brief { width: 100%; min-height: 280px; resize: vertical; border: 1px solid var(--line-strong); border-radius: var(--r-small); padding: var(--s3); background: var(--bg); font-size: var(--t-compact); line-height: var(--l-compact); }
+textarea#brief:focus, .field input:focus, .field select:focus, .cat-tools input:focus, table.scope input[type="number"]:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.row { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+#runNote { font-size: var(--t-caption); line-height: var(--l-caption); color: var(--muted); }
+details.settings { border-top: 1px solid var(--line); padding-top: var(--s4); }
+details.settings summary { cursor: pointer; font-size: var(--t-compact); font-weight: var(--w-medium); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.settings summary::-webkit-details-marker { display: none; }
+details.settings summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); margin-right: 4px; }
+details.settings[open] summary::after { transform: rotate(-135deg); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s4); }
+.fields .full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.field label { font-size: var(--t-caption); line-height: var(--l-caption); color: var(--ink-2); font-weight: var(--w-medium); }
+.field input, .field select { height: 36px; border: 1px solid var(--line-strong); border-radius: var(--r-small); padding: 0 var(--s2); background: var(--bg); width: 100%; min-width: 0; font-size: var(--t-compact); }
+.hint { font-size: var(--t-caption); line-height: var(--l-caption); color: var(--muted); }
+.notice { border-radius: var(--r-small); padding: var(--s3); font-size: var(--t-compact); line-height: var(--l-compact); background: var(--bg); border: 1px solid var(--line-strong); }
+.notice strong { font-weight: var(--w-semibold); }
+
+/* Empty + loading */
+.empty { display: flex; flex-direction: column; gap: var(--s4); padding-top: var(--s2); }
+.empty ol { margin: var(--s4) 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--s2); color: var(--ink-2); max-width: 60ch; }
+.thinking { display: flex; align-items: center; gap: var(--s3); color: var(--muted); font-size: var(--t-compact); }
+.spinner { width: 14px; height: 14px; border: 1.5px solid var(--line-strong); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sk { background: var(--track); border-radius: var(--r-small); }
+@media (prefers-reduced-motion: reduce) { .spinner, .btn.is-loading::before { animation: none; } }
+
+/* Opening: claim + range + package | where the hours go */
+.opening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s8) var(--s10); align-items: start; }
+@media (max-width: 1240px) { .opening { grid-template-columns: minmax(0, 1fr); } }
+.claim { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.claim .context { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.claim .facts { font-size: var(--t-compact); line-height: var(--l-compact); color: var(--muted); }
+.claim .summary { font-size: var(--t-lede); line-height: var(--l-lede); color: var(--ink-2); max-width: 60ch; }
+.claim .pkgline { font-size: var(--t-body); line-height: var(--l-body); max-width: 62ch; }
+
+.range { position: relative; padding: 26px 0 34px; margin-top: var(--s2); }
+.range-track { position: relative; height: 8px; background: var(--track); border-radius: 4px; }
+.range-span { position: absolute; top: 0; bottom: 0; background: var(--chart-2); border-radius: 4px; }
+.range-mark { position: absolute; top: -6px; width: 2px; height: 20px; background: var(--chart-1); transform: translateX(-1px); }
+.range-lab { position: absolute; font-size: var(--t-caption); line-height: var(--l-caption); color: var(--muted); white-space: nowrap; }
+.range-lab b { color: var(--ink); font-weight: var(--w-medium); }
+.range-lab.top { top: 0; transform: translateX(-50%); }
+.range-lab.top b { font-weight: var(--w-semibold); }
+.range-lab.lo { bottom: 0; }
+.range-lab.hi { bottom: 0; transform: translateX(-100%); }
+
+.bars { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.bars-row { display: grid; grid-template-columns: minmax(0, 1fr) 56px; grid-template-areas: "name val" "bar bar"; gap: 6px var(--s3); font-size: var(--t-compact); line-height: var(--l-compact); }
+.bars-row .name { grid-area: name; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.bars-row .val { grid-area: val; text-align: right; }
+.bars-row .bar { grid-area: bar; height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.bars-row .bar i { display: block; height: 100%; background: var(--chart-1); border-radius: 3px; }
+.bars-row.rest .bar i { background: var(--chart-2); }
+
+.price-break { margin: 0; display: flex; flex-direction: column; max-width: 420px; font-size: var(--t-compact); line-height: var(--l-compact); }
+.price-break > div { display: flex; justify-content: space-between; gap: var(--s4); padding: 6px 0; border-bottom: 1px solid var(--line); }
+.price-break dt { color: var(--muted); }
+.price-break dd { margin: 0; font-variant-numeric: tabular-nums; }
+.price-break .sub dt, .price-break .sub dd { color: var(--ink); }
+.price-break .total { border-bottom: 0; border-top: 1px solid var(--line-strong); font-weight: var(--w-semibold); }
+.price-break .total dt { color: var(--ink); }
+.pkg-row { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 4fr) auto; }
+.pkg-row .pkg-price { font-size: var(--t-h20); line-height: var(--l-h20); font-weight: var(--w-semibold); letter-spacing: -0.02em; margin-top: 2px; }
+.pkg-row .pkg-fit p { font-size: var(--t-compact); line-height: var(--l-compact); color: var(--ink-2); }
+.pkg-row .pkg-fit p.caption { font-size: var(--t-caption); line-height: var(--l-caption); color: var(--muted); }
+.pkg-incl { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px; font-size: var(--t-caption); line-height: var(--l-caption); color: var(--ink-2); }
+.pkg-act { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2); }
+@media (max-width: 900px) { .pkg-row .pkg-incl { grid-column: 1 / -1; } .pkg-act { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; grid-column: 1 / -1 !important; grid-row: auto !important; } }
+.price-break .pkgline-row dt { display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+.price-break .pkgline-row label { display: inline-flex; align-items: center; gap: var(--s2); cursor: pointer; }
+.price-break .pkgline-row .caption { padding-left: 24px; }
+.price-break .pkgline-row.off dt label, .price-break .pkgline-row.off dd { color: var(--placeholder); }
+.price-break { max-width: 480px; }
+.note { font-size: var(--t-compact); line-height: var(--l-compact); color: var(--ink-2); padding: var(--s3) var(--s4); background: var(--bg-2); border-radius: var(--r-small); max-width: 72ch; }
+
+/* Sections */
+.sec { display: flex; flex-direction: column; gap: var(--s5); min-width: 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2) var(--s6); flex-wrap: wrap; }
+
+.timeline { display: flex; flex-direction: column; gap: var(--s2); }
+.tl-row { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: var(--s4); align-items: center; font-size: var(--t-compact); line-height: var(--l-compact); }
+.tl-track { position: relative; height: 24px; border-left: 1px solid var(--line); }
+.tl-bar { position: absolute; top: 2px; bottom: 2px; background: var(--chart-1); border-radius: 3px; min-width: 6px; }
+.tl-bar span { position: absolute; left: 8px; top: 2px; font-size: var(--t-meta); line-height: var(--l-meta); font-weight: var(--w-medium); color: var(--on-fill); white-space: nowrap; }
+.tl-axis { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: var(--s4); font-size: var(--t-meta); line-height: var(--l-meta); color: var(--muted); border-top: 1px solid var(--line); padding-top: var(--s2); }
+.tl-axis .ticks { display: flex; justify-content: space-between; min-width: 0; }
+.tl-track { min-width: 0; }
+@media (max-width: 560px) { .tl-row, .tl-axis { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s3); } .tl-axis .ticks span:nth-child(even) { visibility: hidden; } }
+
+.scroll { overflow-x: auto; }
+table.scope { width: 100%; border-collapse: collapse; font-size: var(--t-compact); line-height: var(--l-compact); min-width: 720px; }
+table.scope caption { text-align: left; caption-side: top; padding-bottom: var(--s3); font-size: var(--t-caption); line-height: var(--l-caption); color: var(--muted); }
+table.scope th { text-align: left; vertical-align: bottom; font-size: var(--t-caption); font-weight: var(--w-medium); color: var(--muted); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line-strong); }
+table.scope td { padding: var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+table.scope td.r, table.scope th.r { text-align: right; }
+table.scope td.c, table.scope th.c { width: 36px; padding-right: 0; }
+table.scope tr.svc th { font-size: var(--t-h16); line-height: var(--l-h16); font-weight: var(--w-semibold); color: var(--ink); padding-top: var(--s8); border-bottom: 1px solid var(--line-strong); }
+table.scope tbody tr.svc:first-child th { padding-top: var(--s4); }
+table.scope tr.comp th { font-size: var(--t-caption); font-weight: var(--w-medium); color: var(--muted); padding-top: var(--s4); padding-bottom: var(--s1); border-bottom: 0; }
+table.scope tr.off td { color: var(--placeholder); }
+table.scope tr.off td .why { color: var(--placeholder); }
+table.scope tfoot td { font-weight: var(--w-semibold); border-bottom: 0; border-top: 1px solid var(--line-strong); }
+table.scope input[type="number"] { width: 64px; height: 30px; border: 1px solid var(--line-strong); border-radius: var(--r-small); padding: 0 var(--s2); background: var(--bg); text-align: right; font-size: var(--t-compact); }
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--fill); margin: 2px 0 0; }
+.why { color: var(--muted); font-size: var(--t-caption); line-height: var(--l-caption); margin-top: 2px; }
+.srcv { color: var(--muted); }
+.srcv.sheet { color: var(--ink); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8); }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--s2); color: var(--ink-2); max-width: 60ch; }
+.addon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: center; padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: var(--t-compact); line-height: var(--l-compact); }
+.addon:first-child { border-top: 1px solid var(--line); }
+
+/* Packages: aligned rows grouped by service */
+.pkg-intro { margin-bottom: var(--s8); max-width: 64ch; color: var(--ink-2); }
+.pkg-group { margin-bottom: var(--s12); }
+.pkg-group > h2 { padding-bottom: var(--s3); border-bottom: 1px solid var(--line-strong); }
+.pkg-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr) auto; gap: var(--s3) var(--s6); padding: var(--s5) 0; border-bottom: 1px solid var(--line); align-items: start; }
+@media (max-width: 900px) { .pkg-row { grid-template-columns: minmax(0, 1fr) auto; } .pkg-row .pkg-fit, .pkg-row .pkg-comps { grid-column: 1 / -1; } .pkg-row .pkg-act { grid-column: 2; grid-row: 1; } }
+.pkg-row .pkg-name { display: flex; flex-direction: column; gap: 2px; }
+.pkg-row .pkg-fit { font-size: var(--t-compact); line-height: var(--l-compact); color: var(--ink-2); }
+.pkg-row .pkg-comps { font-size: var(--t-caption); line-height: var(--l-caption); color: var(--muted); }
+.pkg-row .matched { font-size: var(--t-caption); line-height: var(--l-caption); font-weight: var(--w-semibold); color: var(--ink); margin-top: var(--s1); }
+.pkg-row.picked .pkg-name h3::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); margin-left: var(--s2); vertical-align: middle; }
+
+/* Catalogue */
+.cat-tools { display: flex; gap: var(--s4); flex-wrap: wrap; align-items: center; margin-bottom: var(--s6); }
+.cat-tools input { height: 40px; border: 1px solid var(--line-strong); border-radius: var(--r-small); padding: 0 var(--s3); background: var(--bg); min-width: 0; flex: 1 1 280px; max-width: 520px; font-size: var(--t-compact); }
+.cat-svc { margin-bottom: var(--s10); }
+.cat-svc > h2 { padding-bottom: var(--s3); border-bottom: 1px solid var(--line-strong); }
+.cat-comp { border-bottom: 1px solid var(--line); }
+.cat-comp summary { cursor: pointer; padding: var(--s3) 0; display: flex; justify-content: space-between; gap: var(--s3); font-size: var(--t-compact); font-weight: var(--w-medium); }
+.cat-comp summary .hint { font-weight: var(--w-regular); }
+.cat-comp ul { list-style: none; margin: 0; padding: 0 0 var(--s3) var(--s4); }
+.cat-comp li { display: flex; justify-content: space-between; gap: var(--s3); padding: 6px 0; font-size: var(--t-compact); line-height: var(--l-compact); color: var(--ink-2); }
+#pasteWrap { margin-top: var(--s8); }
+#pasteWrap summary { cursor: pointer; font-size: var(--t-compact); font-weight: var(--w-medium); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+textarea#pasteBox { width: 100%; min-height: 120px; border: 1px solid var(--line-strong); border-radius: var(--r-small); padding: var(--s3); background: var(--bg); font-family: var(--mono); font-size: var(--t-meta); }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Baseline Estimator</h1>
+      <p>Paste a client brief. Get the scope, timeline and baseline price.</p>
+    </div>
+    <div class="status" hidden>
+      <span id="srcPill" class="pill"><span class="dot"></span>Connecting to sheet</span>
+      <span id="hoursPill" class="pill" hidden></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-estimate" aria-selected="true" data-view="estimate">Estimate</button>
+    <button role="tab" id="tab-packages" aria-selected="false" data-view="packages">Packages</button>
+    <button role="tab" id="tab-catalogue" aria-selected="false" data-view="catalogue">Catalogue</button>
+  </nav>
+
+  <!-- ESTIMATE -->
+  <section id="view-estimate" class="grid">
+    <div class="stack">
+      <div class="panel">
+        <div class="row between">
+          <h2>Client brief</h2>
+          <button class="linkbtn" id="exampleBtn" type="button">Load example</button>
+        </div>
+        <textarea id="brief" placeholder="Paste the client's brief, email or call notes here."></textarea>
+        <div class="row">
+          <button class="btn primary" id="runBtn" type="button">Estimate this brief</button>
+          <button class="btn" id="stopBtn" type="button" hidden>Stop</button>
+          <span id="runNote" class="hint"></span>
+        </div>
+        <div id="connNotice" class="notice" hidden></div>
+
+        <details class="settings" id="settingsBox">
+          <summary>Rates &amp; assumptions</summary>
+          <div class="fields">
+            <div class="field"><label for="s-rate">Blended hourly rate</label><input id="s-rate" type="number" min="0" step="1" placeholder="Not set"></div>
+            <div class="field"><label for="s-currency">Currency</label>
+              <select id="s-currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>CAD</option><option>AED</option><option>INR</option><option>BDT</option></select></div>
+            <div class="field"><label for="s-pm">Project management %</label><input id="s-pm" type="number" min="0" max="100" step="1"></div>
+            <div class="field"><label for="s-revisions">Revisions %</label><input id="s-revisions" type="number" min="0" max="100" step="1"></div>
+            <div class="field"><label for="s-contingency">Contingency %</label><input id="s-contingency" type="number" min="0" max="100" step="1"></div>
+            <div class="field full"><label for="s-discount">Discount %</label><input id="s-discount" type="number" min="0" max="100" step="0.5" placeholder="0" aria-describedby="s-discount-help"><p class="hint" id="s-discount-help">Flat discount off the final price. Hours stay the same.</p></div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="view-packages" hidden>
+    <p class="pkg-intro">Your 26 packages from Dribbble, at your listed prices: <a class="linkbtn" href="https://dribbble.com/designmonksbranding/services" target="_blank" rel="noopener">Design Monks Branding</a> and <a class="linkbtn" href="https://dribbble.com/design_monks/services" target="_blank" rel="noopener">Design Monks</a>. Every brief is matched to them, and a matched package is charged at its own price.</p>
+    <div id="pkgList"></div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section id="view-catalogue" hidden>
+    <div class="cat-tools">
+      <input id="catSearch" type="search" placeholder="Search services, components, micro-services">
+      <span id="catStats" class="hint"></span>
+      <button class="linkbtn hint" id="refreshBtn" type="button">Refresh from sheet</button>
+    </div>
+    <div id="catList"></div>
+    <details id="pasteWrap">
+      <summary>Can't reach the sheet? Paste the rows instead</summary>
+      <p class="hint" style="margin:12px 0 8px">Select all used columns in the sheet (header row included), copy, and paste below.</p>
+      <textarea id="pasteBox"></textarea>
+      <div><button class="btn" id="pasteBtn" type="button">Use pasted rows</button></div>
+    </details>
+  </section>
+
+  <footer class="shell-foot">
+    <span>Reads the Design Monks service list live from Google Sheets.</span>
+    <span>Baselines for scoping, not client quotes.</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+const DEFAULT_SHEET = "1-oyW8lJO0uBrPHTp61cx5mNrEhhYUkUShm0-9umnxdQ";
+const SERVER = "Google Sheets", TOOL = "get_values";
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const DEFAULTS = { sheetId: DEFAULT_SHEET, rate: "", currency: "USD", pm: 10, revisions: 10, contingency: 10, discount: 0, team: 2, hpw: 40, util: 80 };
+let settings = Object.assign({}, DEFAULTS, store.get("be.settings", {}));
+const LOW_F = 0.85, HIGH_F = 1.3;
+
+const $ = (s) => document.querySelector(s);
+const use = (n) => (window.claude && typeof window.claude.use === "function" ? window.claude.use(n) : Promise.resolve(null));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const r1 = (n) => Math.round(n * 2) / 2;
+
+/* ---------- Packages: Design Monks Branding services on Dribbble (prices are starting prices, USD) ---------- */
+const PACKAGE_SOURCE = "https://dribbble.com/designmonksbranding/services";
+const PACKAGE_GROUPS = ["Logos", "Brand identity", "Brand assets", "Presentations", "Websites", "Landing pages", "Apps & products"];
+const PACKAGES = [
+  { id: "custom-logo", group: "Logos", name: "Custom Logo Design", price: 1500, weeks: "1 week", rev: "1 concept, 1 revision",
+    tagline: "A great logo is more than just an icon; it’s the first impression of your brand.",
+    included: ["Primary Logo Design + Variations", "Color Palette & Typography Recommendations", "Iconography or Symbol Design", "Logo Mockups (Digital, Print & Merchandise)", "Export-Ready Files (SVG, PNG, JPG, PDF)", "Brand Guidelines Overview"],
+    fit: [], components: ["Logo Design", "Brand Color System", "Brand Typography System"],
+    url: "https://dribbble.com/services/168607-Custom-Logo-Design" },
+  { id: "minimalist-logo", group: "Logos", name: "Minimalist Logo Design", price: 200, weeks: "2 weeks", rev: "1 concept, 1 revision",
+    tagline: "We design minimalist logos that say more with less.",
+    included: ["Primary Logo Design (Clean, scalable concept)", "Secondary & Icon Variations", "Typography Selection & Refinement", "Strategic Color Palette", "Black & White / Monochrome Versions", "Logo Usage Guidelines", "Social Media Profile Adaptations", "Source & Vector Files (AI, SVG, PNG, JPG)"],
+    fit: ["Startups & Founders", "Personal Brands", "Tech & SaaS Companies", "Luxury & Fashion Brands", "Modern Ecommerce Stores", "Creative Professionals"],
+    components: ["Logo Design", "Brand Color System", "Brand Typography System"],
+    url: "https://dribbble.com/services/172133-Minimalist-Logo-Design" },
+  { id: "wordmark-logo", group: "Logos", name: "Typography & Wordmark Logo Design", price: 200, weeks: "2 weeks", rev: "1 concept, 1 revision",
+    tagline: "We design typography-driven logos that turn your brand name into a powerful visual identity.",
+    included: ["Custom Wordmark Logo Design", "Typography Exploration & Refinement", "Primary Logo & Alternative Variations", "Custom Letter Spacing & Alignment", "Black & White / Monochrome Versions", "Brand-Aligned Color Application", "Social Media Logo Adaptations", "Source & Vector Files (AI, SVG, PNG, JPG)"],
+    fit: ["Startups & Modern Brands", "Personal Brands & Founders", "SaaS & Tech Companies", "Fashion & Lifestyle Brands", "Creative Agencies & Studios"],
+    components: ["Logo Design", "Brand Typography System"],
+    url: "https://dribbble.com/services/174488-Typography-Wordmark-Logo-Design" },
+  { id: "mascot-logo", group: "Logos", name: "Custom Mascot Logo Design", price: 600, weeks: "2 weeks", rev: "1 concept, 1 revision",
+    tagline: "We design mascot logos that give your brand a face, a voice, and a personality people remember.",
+    included: ["Custom Mascot Character Design", "Primary Logo Composition", "Alternative Poses & Expressions", "Color & Style Exploration", "Clean Linework & Scalable Vector Design", "Brand-Aligned Typography (if needed)", "Social Media & Merchandise Adaptations", "Source & Vector Files (AI, SVG, PNG, JPG)"],
+    fit: ["Gaming & Esports Brands", "Sports Teams & Communities", "Kids & Entertainment Brands", "Food & Beverage Businesses", "Startups with a Fun Brand Personality"],
+    components: ["Mascot & Character Design", "Logo Design"],
+    url: "https://dribbble.com/services/181910-Custom-Mascot-Logo-Design" },
+  { id: "brand-identity", group: "Brand identity", name: "Logo & Brand Identity Design", price: 4500, weeks: "3 weeks", rev: "1 concept, 1 revision",
+    tagline: "When people see your brand, they should feel something and immediately know who you are.",
+    included: ["Complete Visual Identity Package (Colors, Typography, Patterns, Icons)", "Logo Variations & Submarks", "Brand Guidelines for Digital & Print", "Templates for Social Media and Marketing Materials", "Mockups for Real-World Applications", "Ready-to-Use Files & Style Guide"],
+    fit: [], components: ["Brand Research & Discovery", "Brand Concept & Creative Direction", "Logo Design", "Brand Color System", "Brand Typography System", "Visual Language & Graphic System", "Brand Guidelines / Brand Style Guide", "Social Media Brand Kit", "Marketing & Campaign Assets"],
+    url: "https://dribbble.com/services/169888-Logo-Brand-Identity-Design" },
+  { id: "rebrand", group: "Brand identity", name: "Logo Redesign & Rebranding", price: 1200, weeks: "2 weeks", rev: "1 concept, 1 revision",
+    tagline: "We redesign brands that have outgrown their old identity.",
+    included: ["Logo Redesign (Primary, Secondary & Icon Variations)", "Brand Strategy & Positioning Clarity", "Typography & Color System Selection", "Visual Identity System (Patterns, Icons, Brand Elements)", "Brand Guidelines Document", "Social Media & Marketing Asset Templates"],
+    fit: ["Growing Startups", "Scaling SaaS Brands", "Ecommerce Businesses", "Corporate Repositioning", "Personal Brands & Founders", "Companies Preparing for Funding"],
+    components: ["Brand Strategy & Positioning", "Logo Design", "Brand Color System", "Brand Typography System", "Visual Language & Graphic System", "Brand Guidelines / Brand Style Guide", "Social Media Brand Kit", "Marketing & Campaign Assets"],
+    url: "https://dribbble.com/services/172131-Logo-Redesign-Rebranding" },
+  { id: "social-kit", group: "Brand assets", name: "Social Media Branding Kit", price: 400, weeks: "2 weeks", rev: "1 concept, 1 revision",
+    tagline: "We design social media branding systems that make your brand instantly recognizable across every platform.",
+    included: ["Profile Picture & Cover Design", "Branded Post Templates (Feed Posts)", "Story & Highlight Templates", "Social Media Banner Designs", "Branded Color & Typography System", "Icon & Graphic Element Set", "Editable Templates for Future Content", "Real-World Mockups for Presentation"],
+    fit: ["Startups & New Brands", "Personal Brands & Creators", "SaaS & Tech Companies", "Ecommerce Brands", "Agencies & Online Businesses"],
+    components: ["Social Media Brand Kit"],
+    url: "https://dribbble.com/services/174487-Social-Media-Branding-Kit" },
+  { id: "stationery", group: "Brand assets", name: "Business Stationery Design", price: 200, weeks: "2 weeks", rev: "1 concept, 1 revision",
+    tagline: "We design professional business stationery that strengthens your brand at every touchpoint.",
+    included: ["Business Card Design (Front & Back)", "Letterhead Design", "Envelope Design", "Email Signature Design", "Invoice / Document Template Design", "Brand-Aligned Layout & Typography", "Print-Ready Files & Digital Versions", "Mockups for Real-World Presentation"],
+    fit: ["Startups & Growing Businesses", "Corporate & Professional Firms", "Consultants & Agencies", "Personal Brands & Entrepreneurs", "Companies Building a Strong Brand Identity"],
+    components: ["Brand Collateral & Stationery"],
+    url: "https://dribbble.com/services/174485-Business-Stationery-Design" },
+  { id: "packaging", group: "Brand assets", name: "Packaging & Label Design", price: 800, weeks: "2 weeks", rev: "1 concept, 1 revision",
+    tagline: "Packaging is your product’s first handshake with customers.",
+    included: ["Concept Development: Personalized ideas reflecting your brand and target audience.", "Structural Design: Functional layouts optimized for production and usability.", "Visual Graphics: Custom artwork, typography, and color systems included.", "Mockups & Prototypes: Realistic presentations showing final packaging in context.", "Export-Ready Files: Production-ready formats for print or digital use."],
+    fit: [], components: ["Packaging Design"],
+    url: "https://dribbble.com/services/170318-Packaging-Label-Design" },
+  { id: "pitch-deck", group: "Presentations", name: "Pitch Deck Design", price: 2000, weeks: "2 weeks", rev: "1 concept, 1 revision",
+    tagline: "We design pitch decks that don’t just present — they persuade.",
+    included: ["10–20 High-Impact Slides (Intro, Problem, Solution, Product, Market, Business Model, Traction, Team, Financials, etc.)", "Storytelling & Slide Flow Structuring", "Clean, Persuasive Visual Design", "Data Visualization (Charts, Graphs, Infographics)", "Brand-Aligned Layout & Typography", "Custom Icons & Visual Elements", "Presentation-Ready Files (PDF / PPT / Google Slides)", "Editable Source Files"],
+    fit: ["Startups & Founders", "Fundraising Rounds (Seed, Series A, etc.)", "SaaS & Tech Companies", "Agencies & Consultants", "Corporate Presentations"],
+    components: ["Presentation Design", "Data Visualization & Infographics"],
+    url: "https://dribbble.com/services/181906-Pitch-Deck-Design" },
+  { id: "presentation-template", group: "Presentations", name: "Presentation Template Design", price: 500, weeks: "2 weeks", rev: "2 concepts, 1 revision",
+    tagline: "We design presentation templates that make every slide look sharp, consistent, and impactful.",
+    included: ["15–30 Master Slide Templates (Title, Content, Charts, Case Studies, etc.)", "Fully Editable Layout System", "Brand-Aligned Typography & Color Styles", "Clean, Structured Grid & Spacing System", "Data Visualization Slides (Charts, Graphs, Tables)", "Icon Set & Visual Elements", "Light & Dark Theme Variations (Optional)", "Ready-to-Use Files (PowerPoint / Google Slides)"],
+    fit: ["Startups & Growing Businesses", "Corporate Teams & Enterprises", "Agencies & Consultants", "Sales & Marketing Teams", "Personal Brands & Professionals"],
+    components: ["Presentation Design"],
+    url: "https://dribbble.com/services/181909-Presentation-Template-Design" },
+  { id: "startup-branding", group: "Brand identity", source: "Design Monks", fixed: true, name: "Startup Branding And Logo Package", price: 1200, weeks: "2 weeks", rev: "2 concepts, 2 revisions",
+    tagline: "Your logo gets you noticed. Your brand makes people remember, trust, and choose you.",
+    included: ["Logo Design: Unique logo concepts designed for recognition and flexibility.", "Logo Variations: Primary, secondary, icon, and responsive versions for different uses.", "Color System: Primary and secondary colors that fit your brand personality.", "Typography System: Font pairings and hierarchy that keep your communication consistent.", "Visual Assets: Icons, patterns, shapes, illustrations, and other brand elements.", "Brand Guidelines: Simple rules for using your logo, colors, typography, and visual assets.", "Social Media Branding: Profile assets, post templates, and social-ready brand elements.", "Stationery Design: Business cards, letterheads, and other essential brand materials.", "Digital-Ready Assets: Properly prepared files for websites, apps, social media, and marketing.", "Brand Applications: See how the identity works across real-world digital and print touchpoints."],
+    fit: [], components: ["Brand Research & Discovery", "Brand Concept & Creative Direction", "Logo Design", "Brand Color System", "Brand Typography System", "Visual Language & Graphic System", "Brand Guidelines / Brand Style Guide", "Social Media Brand Kit", "Brand Collateral & Stationery", "Digital Brand Assets"],
+    url: "https://dribbble.com/services/248426-Startup-Branding-and-Logo-Package" },
+  { id: "premium-brand-identity", group: "Brand identity", source: "Design Monks", fixed: true, name: "Premium Brand Identity Design Package", price: 1250, weeks: "1 week", rev: "3 concepts, 5 revisions",
+    tagline: "Every brand identity we craft is rooted in strategy, shaped by storytelling, and designed to work beautifully across digital and print.",
+    included: ["Logo Design (Primary + Variations)", "Color Palette & Typography System", "Brand Style Guide (Usage Rules, Tone, and Visual Systems)", "Iconography or Supporting Graphics", "Business Cards, Social Templates & Brand Assets (Optional)", "Presentation of Brand Direction & Mockups"],
+    fit: [], components: ["Brand Research & Discovery", "Brand Strategy & Positioning", "Brand Concept & Creative Direction", "Logo Design", "Brand Color System", "Brand Typography System", "Visual Language & Graphic System", "Brand Guidelines / Brand Style Guide"],
+    url: "https://dribbble.com/services/88014-Premium-Brand-Identity-Design-Package" },
+  { id: "shopify-high-converting", group: "Websites", source: "Design Monks", fixed: true, name: "High Converting Shopify Website", price: 2200, weeks: "4 weeks", rev: "3 concepts, 3 revisions",
+    tagline: "Got great products but your Shopify store isn’t making people stop, explore, and buy? That’s a design problem worth fixing.",
+    included: ["UX & CRO-Focused Shopify Design: User-friendly layouts and conversion-focused flows built to reduce friction and increase sales.", "Custom Shopify Store Design: Homepage, Collections, Product Pages, Cart/Checkout, and essential pages tailored to your brand.", "Shopify Development: Pixel-perfect, responsive implementation of the approved design with Shopify theme customization and essential ecommerce functionality.", "Research & Competitor Analysis: UX research, competitor insights, and ecommerce best practices to guide the design.", "Conversion-Focused Product Pages: Strong CTAs, product storytelling, reviews, trust elements, and strategic Add to Cart placement.", "Intuitive Navigation: Simple menus and product discovery that help shoppers find what they need quickly.", "Modern UI & Micro-Interactions: Clean visuals, engaging interactions, and polished ecommerce experiences.", "Responsive Shopify Store: Optimized for desktop, tablet, and mobile devices.", "Complete Design System: Colors, typography, spacing, grids, and reusable UI components.", "Developer-Ready Handoff: Organized Figma files, specifications, annotations, and assets for smooth implementation."],
+    fit: [], components: ["Discovery & Requirements", "User Research", "Page Strategy & Conversion UX", "Information Architecture", "User Flows & Journey Mapping", "UI Design", "Responsive & Adaptive Design", "Interaction Design & Microinteractions", "Design System & UI Kit", "Developer Handoff & Documentation"],
+    url: "https://dribbble.com/services/250504-High-Converting-Shopify-Website" },
+  { id: "shopify-premium", group: "Websites", source: "Design Monks", fixed: true, name: "Premium Shopify Website Design", price: 2500, weeks: "2 weeks", rev: "2 concepts, 3 revisions",
+    tagline: "We design Shopify websites that do more than just sell.",
+    included: ["6–10 Key Storefront Pages: Homepage, Collection, Product Pages, About, Cart, Checkout, Contact, and any custom features your brand needs.", "Customer Journey & UX Strategy: Mapped with care, from discovery to purchase.", "High-Impact Visual Design: Pixel-perfect, conversion-driven UI built to match your brand aesthetic and boost buyer confidence.", "Mobile-First, Always: Smooth performance across all devices.", "Shopify-Ready Layouts: Designed with Shopify in mind, whether custom-coded or built with Online Store 2.0."],
+    fit: [], components: ["Discovery & Requirements", "Page Strategy & Conversion UX", "User Flows & Journey Mapping", "Wireframing", "UI Design", "Responsive & Adaptive Design", "Developer Handoff & Documentation"],
+    url: "https://dribbble.com/services/87581-Premium-Shopify-Website-Design" },
+  { id: "webflow-design-dev", group: "Websites", source: "Design Monks", fixed: true, name: "Webflow Website Design & Development", price: 1800, weeks: "4 weeks", rev: "2 concepts, 5 revisions",
+    tagline: "Still using a Webflow site that looks good but feels like every other website? Let’s fix that.",
+    included: ["Custom Figma Design: Brand-focused UI/UX designed before Webflow development.", "Pixel-Perfect Webflow Development: Clean, custom builds without unnecessary templates.", "Responsive & Mobile-First Design: Smooth experiences across desktop, tablet, and mobile.", "CMS Setup: Easy-to-manage blogs, case studies, portfolios, and dynamic content.", "Ecommerce-Ready Design: Product pages, shopping flows, and conversion-focused layouts.", "Interactions & Animations: Smooth hover effects, transitions, and micro-interactions.", "SEO-Friendly Structure: Clean page structure, metadata-ready layouts, and Webflow SEO setup.", "Performance-Focused Build: Lightweight, fast-loading pages built with usability in mind.", "Reusable Components: Flexible sections that make future updates and new pages easier.", "Easy-to-Manage Website: Your team can update content without depending on developers."],
+    fit: [], components: ["Discovery & Requirements", "Page Strategy & Conversion UX", "Information Architecture", "Wireframing", "UI Design", "Responsive & Adaptive Design", "Interaction Design & Microinteractions", "Design System & UI Kit"],
+    url: "https://dribbble.com/services/250472-Webflow-Website-Design-Development" },
+  { id: "webflow-premium", group: "Websites", source: "Design Monks", fixed: true, name: "Premium Webflow Website Development", price: 2500, weeks: "2 weeks", rev: "2 concepts, 3 revisions",
+    tagline: "We create powerful digital experiences that inspire trust, drive action, and reflect your brand’s true identity.",
+    included: ["5–10 Core Pages: Homepage, About, Services, Product, Contact, or any custom page your business needs.", "User Flow & Content Architecture: An intuitive structure where content flows naturally and actions are easy to take.", "High-Fidelity UI Design: Pixel-perfect designs tailored to your brand style.", "Fully Responsive Design: Optimized for desktop, tablet, and mobile.", "UX That Converts: Strategic CTAs, smart layout choices, and smooth scrolling experiences.", "Webflow Development (Optional): SEO-friendly, fast-loading, and CMS-integrated for easy updates."],
+    fit: [], components: ["Discovery & Requirements", "Page Strategy & Conversion UX", "Information Architecture", "User Flows & Journey Mapping", "Wireframing", "UI Design", "Responsive & Adaptive Design"],
+    url: "https://dribbble.com/services/87567-Premium-Webflow-Website-Development" },
+  { id: "framer-dev", group: "Websites", source: "Design Monks", fixed: true, name: "Framer Website Development", price: 1500, weeks: "4 weeks", rev: "2 concepts, 5 revisions",
+    tagline: "Another mediocre Framer template? Nope. Let’s make yours feel like it was built for your brand.",
+    included: ["Custom Figma-to-Framer Design: Brand-focused designs created in Figma and brought to life in Framer.", "Framer Website Development: Pixel-perfect builds without unnecessary templates or bloated code.", "Responsive & Mobile-First Design: Smooth experiences across desktop, tablet, and mobile.", "Motion & Interaction Design: Scroll effects, transitions, hover states, and micro-interactions.", "Framer CMS Setup: Flexible CMS for blogs, case studies, products, and other dynamic content.", "Reusable Components: Flexible sections and components your team can easily reuse and update.", "SEO & Performance Ready: Clean structure, metadata-ready pages, sitemap setup, and performance-focused layouts.", "Analytics Integration: Support for tools like Google Analytics and other tracking platforms.", "Easy Content Editing: Update your website content in Framer without depending on a developer."],
+    fit: [], components: ["Discovery & Requirements", "Page Strategy & Conversion UX", "Information Architecture", "Wireframing", "UI Design", "Responsive & Adaptive Design", "Interaction Design & Microinteractions", "Design System & UI Kit"],
+    url: "https://dribbble.com/services/249516-Framer-Website-Development" },
+  { id: "framer-premium", group: "Websites", source: "Design Monks", fixed: true, name: "Premium Framer Website Design", price: 2000, weeks: "6 weeks", rev: "2 concepts, 3 revisions",
+    tagline: "We specialize in crafting high-impact websites using Framer, where design meets motion and performance.",
+    included: ["5–10 Core Website Pages: Landing pages, About, Services, Features, Blog, and Contact.", "User Flow & Site Structure: User journeys and content structured so visitors find what they need.", "High-Fidelity UI Design: Clean, bold, and on-brand visuals designed to convert.", "Responsive Design for All Devices: Layouts that adapt across desktop, tablet, and mobile.", "Framer-Ready Design: Screens, components, and interactions designed with Framer in mind."],
+    fit: [], components: ["Discovery & Requirements", "Information Architecture", "User Flows & Journey Mapping", "Wireframing", "UI Design", "Responsive & Adaptive Design", "Interaction Design & Microinteractions"],
+    url: "https://dribbble.com/services/87570-Premium-Framer-Website-Design" },
+  { id: "wordpress-design-dev", group: "Websites", source: "Design Monks", fixed: true, name: "WordPress Website Design & Development", price: 3500, weeks: "5 weeks", rev: "2 concepts, 5 revisions",
+    tagline: "WordPress websites built around modern UI/UX, CRO-driven layouts, mobile-first responsiveness, and SEO/plugin compatibility.",
+    included: ["Discovery & Strategy: Understand your brand, audience, goals, competitors, and website requirements.", "UX & CRO Planning: Map user journeys, navigation, content structure, and key conversion points.", "UI Design in Figma: A modern, responsive design with a clear visual system.", "WordPress Development: Build the approved design in WordPress using Elementor or a suitable theme, with custom functionality where needed.", "Optimization & Testing: Speed, responsiveness, SEO basics, usability, and conversion elements across devices.", "Launch & Handover: Final testing and a ready-to-launch WordPress website."],
+    fit: ["Real Estate", "Hotel & Travel", "Healthcare & Wellness", "Ecommerce & WooCommerce", "SaaS & Technology", "Corporate & Business", "Edtech & LMS"],
+    components: ["Discovery & Requirements", "Page Strategy & Conversion UX", "Information Architecture", "User Flows & Journey Mapping", "UI Design", "Responsive & Adaptive Design"],
+    url: "https://dribbble.com/services/246083-WordPress-Website-Design-Development" },
+  { id: "landing-figma", group: "Landing pages", source: "Design Monks", fixed: true, name: "Custom Figma Landing Page UI UX Design", price: 300, weeks: "2 days", rev: "1 concept, 3 revisions",
+    tagline: "Your landing page has seconds to make an impression, and we help to gain this impression.",
+    included: ["Custom Landing Page Design: Unique layouts built around your brand, product, and goals.", "Figma UI/UX Design: Modern, polished, and user-friendly interfaces.", "Conversion-Focused UX: Clear CTAs, strong messaging, trust signals, and better user flow.", "Responsive Design: Desktop, tablet, and mobile-ready layouts.", "Wireframes & Prototypes: Plan the structure and user journey before visual design.", "Design System: Reusable typography, colors, buttons, cards, and components.", "Developer-Ready Figma: Clean files, organized components, prototypes, and export-ready assets."],
+    fit: [], components: ["Page Strategy & Conversion UX", "Wireframing", "UI Design", "Responsive & Adaptive Design", "Prototyping", "Design System & UI Kit", "Developer Handoff & Documentation"],
+    url: "https://dribbble.com/services/247106-Custom-Figma-Landing-Page-UI-UX-Design" },
+  { id: "landing-premium", group: "Landing pages", source: "Design Monks", fixed: true, name: "Premium Landing Page UI UX Design", price: 550, weeks: "4 days", rev: "2 concepts, 3 revisions",
+    tagline: "Every page is designed to not just look premium but to truly perform.",
+    included: ["Custom Landing Page Design: Customised layout structure, clean UI, modern components, and unique visual storytelling aligned with your brand.", "User Experience Strategy: User flows, CTA placements, and visual hierarchy to maximize engagement and conversion.", "Responsive & Adaptive Design: Seamless performance across desktop, tablet, and mobile devices.", "Conversion-Driven Aesthetics: Every pixel placed with intent, from the hero to the footer."],
+    fit: [], components: ["Discovery & Requirements", "Page Strategy & Conversion UX", "Wireframing", "UI Design", "Responsive & Adaptive Design"],
+    url: "https://dribbble.com/services/86956-Premium-Landing-Page-UI-UX-Design" },
+  { id: "mobile-app", group: "Apps & products", source: "Design Monks", fixed: true, name: "Mobile App UI/UX Design", price: 1250, weeks: "3 weeks", rev: "2 concepts, 5 revisions",
+    tagline: "A great app shouldn’t make users think. Every tap, swipe, and scroll should just feel right.",
+    included: ["Custom Figma App Design: High-quality, editable designs built around your product and brand.", "iOS & Android UI/UX: Platform-friendly layouts designed for a natural mobile experience.", "User-Centered Flows: Clear onboarding, navigation, and task flows that make the app easy to use.", "Wireframes & Prototypes: Plan and test important journeys before development.", "Design System: Reusable colors, typography, buttons, components, and UI patterns.", "Microinteractions: Small interaction details that make the experience feel smoother and more engaging.", "Responsive Mobile UI: Flexible layouts that work across different screen sizes.", "Developer-Ready Handoff: Organized Figma files, components, states, and export-ready assets."],
+    fit: ["Fintech & Banking Apps", "Ecommerce Apps", "Healthcare", "SaaS products", "Startup MVPs"],
+    components: ["Discovery & Requirements", "Information Architecture", "User Flows & Journey Mapping", "Wireframing", "UI Design", "Prototyping", "Design System & UI Kit", "Interaction Design & Microinteractions", "Mobile UX & Platform Design", "Responsive & Adaptive Design", "Developer Handoff & Documentation"],
+    url: "https://dribbble.com/services/249515-Mobile-App-UI-UX-Design" },
+  { id: "app-premium", group: "Apps & products", source: "Design Monks", fixed: true, name: "Premium App UI/UX Design", price: 2000, weeks: "15 days", rev: "2 concepts, 5 revisions",
+    tagline: "We don’t just design apps, we design experiences that feel natural and truly useful.",
+    included: ["15–20 Core App Screens: From onboarding to profile, settings to dashboards, customized to your product’s features.", "User Flow & Information Architecture: How users move through your app, structured to feel logical and intuitive.", "High-Fidelity UI Design: Sharp, on-brand visuals that boost clarity and ease of use.", "Responsive Design: iOS, Android, or web-based mobile views.", "UX That Puts Users First: Reduced friction and effortless navigation."],
+    fit: ["SaaS platforms", "Fintech tools", "Productivity apps"],
+    components: ["Discovery & Requirements", "Information Architecture", "User Flows & Journey Mapping", "Wireframing", "UI Design", "Responsive & Adaptive Design", "Mobile UX & Platform Design", "Developer Handoff & Documentation"],
+    url: "https://dribbble.com/services/87559-Premium-App-UI-UX-Design" },
+  { id: "saas-dashboard", group: "Apps & products", source: "Design Monks", fixed: true, name: "Saas & Dashboard Custom UX & UI Design", price: 1500, weeks: "2 weeks", rev: "2 concepts, 5 revisions",
+    tagline: "We design clean, high-impact UI/UX for SaaS platforms, dashboards, and internal tools.",
+    included: ["10–20 Key Screens (Dashboard, Login, Settings, Analytics, User Management, etc.)", "User Flow Mapping & UX Architecture", "High-Fidelity UI Design (Pixel-perfect & dev-ready)", "Component-based Layouts & Design System Setup", "Responsive Design for Web, Tablet, and Mobile", "Real-world Mockups & Interactive Prototypes (optional)"],
+    fit: ["B2B SaaS Platforms", "Internal Admin Panels", "Product Analytics Dashboards", "CRM & Lead Management Tools", "Finance, HealthTech, and EdTech SaaS"],
+    components: ["Information Architecture", "User Flows & Journey Mapping", "UI Design", "Design System & UI Kit", "Dashboard & Data Visualization", "Responsive & Adaptive Design", "Prototyping"],
+    url: "https://dribbble.com/services/88047-Saas-Dashboard-Custom-UX-UI-Design" },
+  { id: "app-store-screens", group: "Apps & products", source: "Design Monks", fixed: true, name: "Appstore/Playstore Screenshot Design", price: 500, weeks: "5 days", rev: "2 concepts, 3 revisions",
+    tagline: "We help your app make a strong first impression, right where it matters most: the App Store and Google Play.",
+    included: ["5–10 Custom App Screenshots (iOS or Android)", "Visual Storytelling Layouts (Intro, Features, Benefits, Call-to-Actions)", "Device Frames & Backgrounds (Styled for your brand)", "Dark & Light Mode (Optional)", "Store-Specific Sizes (iPhone, iPad, Android resolutions)", "Export-Ready Assets for Upload"],
+    fit: [], components: ["App Store Creative"],
+    url: "https://dribbble.com/services/88055-Appstore-Playstore-Screenshot-Design" }
+];
+PACKAGES.forEach((p) => { p.source = p.source || "Design Monks Branding"; p.fixed = !!p.fixed; });
+const pkgById = Object.fromEntries(PACKAGES.map((p) => [p.id, p]));
+function pkgPrice(p) { return (p.fixed ? "" : "From ") + money(p.price); }
+function estPackages() {
+  if (!estimate) return [];
+  const ids = Array.isArray(estimate.packages) ? estimate.packages : [estimate.primaryPackage, estimate.secondaryPackage];
+  return [...new Set(ids)].filter((id) => pkgById[id]);
+}
+function activePackages() { const off = (estimate && estimate.pkgOff) || {}; return estPackages().filter((id) => !off[id]).map((id) => pkgById[id]); }
+function coveredSet() { return new Set(activePackages().flatMap((p) => p.components.map((c) => c.toLowerCase()))); }
+// Turning a package off removes the services only it covered, so they are not re-charged by the hour.
+// Turning it back on restores exactly those services.
+function setPackageOn(id, on) {
+  if (!estimate || !pkgById[id]) return;
+  estimate.pkgOff = Object.assign({}, estimate.pkgOff);
+  if (on) delete estimate.pkgOff[id]; else estimate.pkgOff[id] = true;
+  const stillCovered = coveredSet();
+  const mine = new Set(pkgById[id].components.map((c) => c.toLowerCase()));
+  for (const l of estimate.lines) {
+    const c = String(l.component).toLowerCase();
+    if (!on && l.on && mine.has(c) && !stillCovered.has(c)) { l.on = false; l.offByPkg = id; }
+    if (on && l.offByPkg === id) { l.on = true; delete l.offByPkg; }
+  }
+  store.set("be.estimate", estimate); renderResult(); renderPackages();
+}
+
+/* ---------- Catalogue ---------- */
+let catalogue = { items: [], byKey: {}, groups: {}, filled: 0, source: null, loadedAt: null };
+const keyOf = (s, c, n) => (s + "|" + c + "|" + n).toLowerCase();
+
+// One cell of hours -> number of hours. Reads "5 Mins", "15 Min", "1 hour", "7.5 Hrs", "7.5 Hrs/month", "40+", "4 (Basic)", "2 +-".
+function toHours(s) {
+  const t = String(s || "").toLowerCase();
+  const m = t.match(/\d+(?:\.\d+)?/);
+  if (!m) return null;
+  let n = parseFloat(m[0]);
+  if (/\bmins?\b|minute/.test(t)) n = n / 60;
+  return n > 0 ? n : null;
+}
+// Old single-column format: "6" or "4-8"
+function parseHours(s) {
+  const nums = String(s || "").match(/\d+(?:\.\d+)?/g);
+  if (!nums) return null;
+  const k = /\bmins?\b|minute/i.test(String(s)) ? 1 / 60 : 1;
+  const a = parseFloat(nums[0]) * k;
+  if (nums.length >= 2) { const b = parseFloat(nums[1]) * k; const lo = Math.min(a, b), hi = Math.max(a, b); return { low: lo, typ: (lo + hi) / 2, high: hi }; }
+  return a > 0 ? { typ: a } : null;
+}
+function num(s) { const m = String(s || "").replace(/,/g, "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; }
+// "Name (a long explanatory note)" -> { name, note }. Short brackets such as "(If done with Ai)" stay in the name.
+function splitNote(raw) {
+  let s = String(raw || "").replace(/\s+/g, " ").trim(), note = "";
+  const star = s.match(/^(.*?)\s*\*(.+)$/);
+  if (star) { s = star[1].trim(); note = star[2].trim(); }
+  const m = s.match(/^(.*?)\s*\(([^()]{18,}|.*\(.*\).*)\)\s*(.*)$/);
+  if (m && m[1]) { s = m[1].trim(); note = [m[2].trim(), m[3].trim(), note].filter(Boolean).join(" "); }
+  return { name: s, note };
+}
+
+function parseValues(values) {
+  if (!Array.isArray(values) || values.length < 2) throw new Error("The sheet has no rows under the header.");
+  const header = values[0].map((h) => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
+  const find = (re, not = []) => header.findIndex((h, i) => re.test(h) && !not.includes(i));
+  const cols = { service: find(/^service/), component: find(/^component/), micro: find(/micro/) };
+  cols.low = find(/\blow\b|^min/);
+  cols.high = find(/\bhigh\b|^max/);
+  cols.mid = find(/\bmid\b|typical/, [cols.low, cols.high]);
+  if (cols.mid < 0) cols.mid = find(/avg|hours?|time/, [cols.low, cols.high]);
+  cols.price = find(/price/);
+  cols.rate = find(/rate/);
+  cols.unit = find(/^unit/);
+  if (cols.service < 0) cols.service = 0;
+  if (cols.component < 0) cols.component = 1;
+  if (cols.micro < 0) cols.micro = 2;
+  const threeCol = cols.low >= 0 && cols.high >= 0;
+  const items = [], byKey = {}, compNotes = {};
+  let svc = "", comp = "", compNote = "";
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i] || [];
+    const raw = (c) => (c >= 0 ? String(row[c] ?? "") : "");
+    const cell = (c) => raw(c).replace(/\s+/g, " ").trim();
+    if (cell(cols.service)) svc = cell(cols.service);
+    if (cell(cols.component)) { const sp = splitNote(raw(cols.component)); comp = sp.name; compNote = sp.note; if (compNote) compNotes[svc + "|" + comp] = compNote; }
+    const nm = splitNote(raw(cols.micro));
+    if (!nm.name || !svc || !comp) continue;
+    let hours = null;
+    if (threeCol) {
+      let lo = toHours(cell(cols.low)), mi = toHours(cell(cols.mid)), hi = toHours(cell(cols.high));
+      if (lo != null || mi != null || hi != null) {
+        if (mi == null) mi = lo != null && hi != null ? (lo + hi) / 2 : (lo ?? hi);
+        if (lo != null && lo > mi) lo = lo / 60 <= mi ? lo / 60 : mi;   // "30" next to "1" means 30 minutes
+        if (hi != null && hi < mi) hi = mi;
+        hours = { low: lo ?? mi * LOW_F, typ: mi, high: hi ?? mi * HIGH_F };
+        if (/month/i.test(cell(cols.low) + cell(cols.mid) + cell(cols.high))) hours.perMonth = true;
+      }
+    } else {
+      hours = parseHours(cell(cols.mid));
+      const mn = num(cell(cols.low)), mx = num(cell(cols.high));
+      if (mn != null || mx != null) { hours = hours || {}; if (mn != null) hours.low = mn; if (mx != null) hours.high = mx; if (hours.typ == null) hours.typ = mn != null && mx != null ? (mn + mx) / 2 : (mn ?? mx); }
+      if (hours && hours.typ != null) { hours.low = hours.low ?? hours.typ * LOW_F; hours.high = hours.high ?? hours.typ * HIGH_F; }
+    }
+    const key = keyOf(svc, comp, nm.name);
+    if (byKey[key]) continue;
+    const price = num(cell(cols.price));
+    const it = { id: "m" + (items.length + 1), key, service: svc, component: comp, name: nm.name, note: nm.note, hours,
+      price: price > 0 ? price : null, rate: num(cell(cols.rate)), unit: cell(cols.unit) || (hours && hours.perMonth ? "month" : "") };
+    items.push(it); byKey[key] = it;
+  }
+  if (!items.length) throw new Error("No micro-service rows were found. Check the Service / Component / Micro-Service columns.");
+  // A component whose only hours sit on its first row is one estimate for the whole component.
+  const byComp = {};
+  items.forEach((it) => (byComp[it.service + "|" + it.component] ||= []).push(it));
+  const groups = {};
+  for (const [g, list] of Object.entries(byComp)) {
+    const filled = list.filter((x) => x.hours);
+    if (list.length >= 3 && filled.length === 1 && filled[0] === list[0]) {
+      groups[g] = Object.assign({}, list[0].hours);
+      list.forEach((x, k) => { x.compGroup = g; x.compLead = k === 0; });
+    }
+  }
+  items.forEach((it) => { it.compNote = compNotes[it.service + "|" + it.component] || ""; });
+  return { items, byKey, groups, filled: items.filter((x) => x.hours || x.compGroup).length };
+}
+
+function setCatalogue(values, source, storedAt) {
+  const parsed = parseValues(values);
+  catalogue = Object.assign(parsed, { source, loadedAt: storedAt || Date.now() });
+  renderStatus(); renderCatalogue(); renderPackages(); renderResult();
+}
+
+/* ---------- Sheet connection ---------- */
+let mcp = null, unwatch = null, retried = false;
+function sheetIdFrom(v) { const m = String(v || "").match(/\/d\/([a-zA-Z0-9-_]+)/); return m ? m[1] : String(v || "").trim(); }
+function sheetInput() { return { spreadsheetId: sheetIdFrom(settings.sheetId) || DEFAULT_SHEET, range: "A1:Z3000" }; }
+
+function setSrc(kind, text) { const p = $("#srcPill"); p.className = "pill " + kind; p.innerHTML = '<span class="dot"></span>' + esc(text); }
+function connNotice(html) { const n = $("#connNotice"); if (!html) { n.hidden = true; n.innerHTML = ""; return; } n.hidden = false; n.innerHTML = html; }
+
+function handleSheetError(err) {
+  const code = err && err.code;
+  const retract = ["needs_reauth", "server_not_connected", "blocked_by_policy", "approval_required", "not_in_manifest", "selection_required"].includes(code);
+  if (retract && catalogue.source === "sheet") { catalogue = { items: [], byKey: {}, filled: 0, source: null }; renderCatalogue(); renderPackages(); }
+  switch (code) {
+    case "needs_reauth": setSrc("bad", "Sheet disconnected"); connNotice("<strong>Google Sheets needs reconnecting.</strong> Reconnect it in claude.ai Settings → Connectors, then press Refresh sheet."); break;
+    case "server_not_connected": setSrc("bad", "Google Sheets not connected"); connNotice("<strong>Google Sheets isn't connected.</strong> Add it in claude.ai Settings → Connectors, or paste the rows on the Catalogue tab."); break;
+    case "selection_required": setSrc("warn", "Choose a Google account"); connNotice("You have more than one Google Sheets connection. Choose which one this page should use when claude.ai asks, then press Refresh sheet."); break;
+    case "not_in_manifest": setSrc("bad", "Sheet access off"); connNotice('Google Sheets access is turned off for this page. <button class="linkbtn" type="button" data-act="perms">Open permissions</button>'); break;
+    case "blocked_by_policy": setSrc("bad", "Blocked by your organization"); connNotice("Your organization blocks this Google Sheets tool. Paste the rows on the Catalogue tab instead."); break;
+    case "approval_required": setSrc("warn", "Needs your approval"); connNotice('This page needs your OK to read the sheet. <button class="btn small" type="button" data-act="approve">Allow and load sheet</button>'); break;
+    case "tool_error": setSrc("bad", "Sheet couldn't be read"); connNotice("<strong>Google Sheets answered with an error:</strong> " + esc(err.message || "") + "<br>Check the sheet link in Rates &amp; assumptions and that your Google account can open it."); break;
+    case "server_unavailable": case "rate_limited":
+      setSrc("warn", "Sheet temporarily unreachable");
+      if (!retried && err.retryable) { retried = true; setTimeout(loadNow, Math.max(err.retryAfterMs || 0, 1500 + Math.random() * 2000)); }
+      else connNotice("Google Sheets isn't answering right now. Press Refresh sheet to try again.");
+      break;
+    case "not_granted": case "capability_disabled": case "capability_removed":
+      setSrc("bad", "Live sheet unavailable here"); connNotice("This view can't read your Google Sheet. Open the page on claude.ai, or paste the rows on the Catalogue tab."); break;
+    default: setSrc("bad", "Sheet couldn't load"); connNotice("Something went wrong reading the sheet (" + esc(code || "unknown") + "). Press Refresh sheet to try again.");
+  }
+}
+
+function onSheetEvent(ev) {
+  if (ev.type === "error") return handleSheetError(ev.error);
+  const p = ev.result && ev.result.payload;
+  const values = p && (p.values || (p.valueRanges && p.valueRanges[0] && p.valueRanges[0].values));
+  try {
+    setCatalogue(values, "sheet", ev.result.cache && ev.result.cache.storedAt);
+    retried = false; connNotice("");
+  } catch (e) { setSrc("bad", "Sheet format not recognised"); connNotice(esc(e.message)); }
+}
+
+function watchSheet() {
+  if (!mcp) return;
+  if (unwatch) { try { unwatch(); } catch {} }
+  setSrc("", "Reading sheet…");
+  unwatch = mcp.watchTool(SERVER, TOOL, sheetInput(), onSheetEvent, { cache: { staleTime: 60000, gcTime: 3600000 } });
+}
+async function loadNow() {
+  if (!mcp) return;
+  setSrc("", "Reading sheet…");
+  try { const res = await mcp.callTool(SERVER, TOOL, sheetInput(), { cache: { staleTime: 0, gcTime: 3600000, refresh: true } }); onSheetEvent({ type: "data", result: res }); }
+  catch (e) { handleSheetError(e); }
+}
+
+document.addEventListener("click", async (e) => {
+  const act = e.target.closest("[data-act]")?.dataset.act;
+  if (act === "approve") loadNow();
+  if (act === "perms") { try { const p = await use("permissions"); await p?.manage(); } catch { connNotice("Open the artifact's Permissions menu to turn Google Sheets back on."); } }
+});
+$("#refreshBtn").addEventListener("click", () => { retried = false; loadNow(); });
+
+/* ---------- Status / settings ---------- */
+function renderStatus() {
+  const n = catalogue.items.length;
+  if (!n) return;
+  const when = catalogue.loadedAt ? new Date(catalogue.loadedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  setSrc("good", (catalogue.source === "sheet" ? "Live sheet" : "Pasted rows") + " · " + n + " micro-services" + (when ? " · " + when : ""));
+  const hp = $("#hoursPill"); hp.hidden = false;
+  hp.className = "pill " + (catalogue.filled === n ? "good" : catalogue.filled ? "accent" : "warn");
+  hp.textContent = catalogue.filled + " / " + n + " have hours";
+}
+
+const SFIELDS = ["rate", "currency", "discount", "pm", "revisions", "contingency"];
+function fillSettings() { SFIELDS.forEach((f) => { const el = $("#s-" + f); el.value = f === "sheet" ? settings.sheetId : settings[f]; }); }
+SFIELDS.forEach((f) => $("#s-" + f).addEventListener("change", (e) => {
+  const v = e.target.value;
+  if (f === "sheet") { settings.sheetId = sheetIdFrom(v) || DEFAULT_SHEET; store.set("be.settings", settings); watchSheet(); return; }
+  if (f === "discount") {
+    const help = $("#s-discount-help"), n = v === "" ? 0 : Number(v);
+    if (!Number.isFinite(n) || n < 0 || n > 100) {
+      help.textContent = "Enter a discount from 0 to 100. Prices still use " + discountPct() + "%.";
+      help.style.color = "var(--error)"; e.target.setAttribute("aria-invalid", "true");
+      return;
+    }
+    help.textContent = "Flat discount off the final price. Hours stay the same.";
+    help.style.color = ""; e.target.removeAttribute("aria-invalid");
+    settings.discount = n; store.set("be.settings", settings); renderResult(); return;
+  }
+  settings[f] = f === "currency" ? v : (v === "" ? "" : Number(v));
+  store.set("be.settings", settings); renderResult();
+}));
+
+function discountPct() { const d = Number(settings.discount); return Number.isFinite(d) && d > 0 && d <= 100 ? d : 0; }
+function money(n) {
+  try { return new Intl.NumberFormat(undefined, { style: "currency", currency: settings.currency, maximumFractionDigits: 0 }).format(n); }
+  catch { return settings.currency + " " + Math.round(n).toLocaleString(); }
+}
+
+/* ---------- Estimate ---------- */
+let estimate = store.get("be.estimate", null);
+let sample = null, ctl = null;
+
+function catalogueText() {
+  const hrs = (h) => fmtH(h.low) + "–" + fmtH(h.typ) + "–" + fmtH(h.high) + "h" + (h.perMonth ? " per month" : "");
+  let out = "", s = "", c = "";
+  for (const it of catalogue.items) {
+    if (it.service !== s) { out += "\n## " + it.service + "\n"; s = it.service; c = ""; }
+    if (it.component !== c) {
+      c = it.component;
+      const g = it.compGroup && catalogue.groups[it.compGroup];
+      out += "### " + c + (g ? " [ONE estimate for the whole component: " + hrs(g) + ". Hours count once, however many of its items you pick. Use q=1.]" : "") + "\n";
+      if (it.compNote) out += "Agency note: " + it.compNote.slice(0, 400) + "\n";
+    }
+    const own = !it.compGroup && it.hours ? " [" + hrs(it.hours) + "]" : "";
+    const price = it.price ? " [fixed price $" + it.price + " per unit]" : "";
+    out += it.id + " " + it.name + own + price + (it.note ? " (note: " + it.note.slice(0, 200) + ")" : "") + "\n";
+  }
+  return out;
+}
+function packagesText() {
+  return PACKAGES.map((p) => "- " + p.id + ": " + p.name + ". " + (p.fixed ? "$" : "From $") + p.price + ", " + p.weeks + ", " + p.rev + ". Includes: " + p.included.join("; ") + (p.fit.length ? ". For: " + p.fit.join(", ") : "") + ". Covers catalogue components: " + p.components.join("; ")).join("\n");
+}
+
+function buildPrompt(brief) {
+  return `You are the estimating lead at a design agency (Branding, Graphic Design, UI/UX Design). Read the client brief, pick the catalogue micro-services the project needs, match the agency's packages and plan a timeline.
+
+Rules:
+- Use only catalogue ids. Pick what the brief needs, not every item in a component. 12–40 items.
+- q = how many times the listed hours apply. Hours in [brackets] come from the agency sheet and cover the item as listed, so normally q=1. Use q>1 only when the hours are clearly per unit: a note says the estimate is for ONE post, image or carousel (q = number of those), "for 5 images" (q = images / 5), or the hours are per month (q = months). For component-wide estimates always use q=1. Guess typical numbers when vague and list them as assumptions.
+- u = short singular unit noun ("screen", "slide", "deliverable").
+- h = [low, typical, high] hours per unit for an experienced agency designer. Always give it; it is only used for items with no sheet hours.
+- Respect agency notes. If a note says to talk to the client first (for example illustration), add that as a client question.
+- p = "c" core or "r" recommended. w = reason in 8 words or fewer.
+- Packages: put 0–3 package ids in "pkgs" for the agency packages whose deliverables the brief asks for. Choose the smallest set that covers those needs; never pick two packages for the same deliverable (for example two logo packages or two website packages). Use [] when no package fits (for example UI/UX-only work). Still list every micro-service the project needs as "i" lines, including work a package covers.
+- Phases: 3–7, in order, may overlap. s = start week (0-based), d = duration in weeks. Assume a small agency team.
+- Up to 6 upsell add-ons, up to 6 assumptions, up to 6 client questions. Keep all text short.
+
+OUTPUT FORMAT: one JSON object per line, no other text, no code fence, no blank lines. Write lines in this order:
+{"t":"meta","summary":"1–2 sentences","type":"short label","cx":"low|medium|high","pkgs":["custom-logo"],"pkgWhy":"one sentence on why these packages fit"}
+{"t":"i","id":"m12","q":1,"u":"deliverable","h":[2,3,5],"p":"c","w":"short reason"}
+(one "i" line per item)
+{"t":"ph","n":"Discovery","s":0,"d":1}
+{"t":"a","id":"m40","w":"short reason"}
+{"t":"as","x":"assumption"}
+{"t":"qu","x":"question for the client"}
+
+PACKAGES
+${packagesText()}
+
+CATALOGUE (id, micro-service, [sheet hours per unit] when filled)
+${catalogueText()}
+
+CLIENT BRIEF
+"""
+${brief.slice(0, 20000)}
+"""`;
+}
+
+function lineFromAi(x, idMap) {
+  const it = idMap[String(x.id || "").trim()];
+  if (!it) return null;
+  const h = Array.isArray(x.h) ? x.h.map(Number) : [];
+  const typ = h[1] || h[0] || h[2] || 0;
+  return {
+    key: it.key, service: it.service, component: it.component, name: it.name,
+    qty: Math.max(0, Number(x.q) || 1), unit: String(x.u || it.unit || "deliverable").slice(0, 30),
+    bench: typ ? { low: h[0] || typ * LOW_F, typical: typ, high: h[2] || typ * HIGH_F } : null,
+    priority: x.p === "r" ? "recommended" : "core", why: String(x.w || "").slice(0, 200), on: true
+  };
+}
+
+let paintQueued = false;
+function queuePaint() { if (paintQueued) return; paintQueued = true; requestAnimationFrame(() => { paintQueued = false; renderResult(); }); }
+
+async function runEstimate(briefText) {
+  const brief = (briefText ?? $("#brief").value).trim();
+  if (!brief) { $("#runNote").textContent = "Paste a brief first."; return; }
+  if (!catalogue.items.length) { $("#runNote").textContent = "The catalogue hasn't loaded yet."; return; }
+  if (!sample) sample = await use("sample");
+  if (!sample) { $("#runNote").textContent = "Brief analysis needs this page open on claude.ai."; return; }
+
+  ctl = new AbortController();
+  $("#runBtn").disabled = true; $("#runBtn").classList.add("is-loading"); $("#runBtn").textContent = "Estimating…"; $("#stopBtn").hidden = false; $("#runNote").textContent = "";
+  renderThinking();
+  const t0 = performance.now();
+  const idMap = Object.fromEntries(catalogue.items.map((i) => [i.id, i]));
+  const seen = new Set();
+  const est = { live: true, brief, createdAt: Date.now(), summary: "", projectType: "", complexity: "", primaryPackage: null, secondaryPackage: null, packages: [], pkgOff: {}, packageReason: "", lines: [], addons: [], phases: [], assumptions: [], questions: [] };
+  let pending = "", gotAny = false;
+
+  const eat = (raw) => {
+    const line = raw.trim().replace(/^```\w*|```$/g, "").trim().replace(/,$/, "");
+    if (!line.startsWith("{")) return;
+    let o; try { o = JSON.parse(line); } catch { return; }
+    switch (o.t) {
+      case "meta":
+        est.summary = String(o.summary || ""); est.projectType = String(o.type || ""); est.complexity = String(o.cx || "");
+        { const ids = Array.isArray(o.pkgs) ? o.pkgs : [o.pkg, o.pkg2]; est.packages = [...new Set(ids.map(String))].filter((id) => pkgById[id]).slice(0, 3); est.primaryPackage = est.packages[0] || null; est.secondaryPackage = est.packages[1] || null; } est.packageReason = String(o.pkgWhy || ""); break;
+      case "i": { const l = lineFromAi(o, idMap); if (l && !seen.has(l.key)) { seen.add(l.key); est.lines.push(l); } break; }
+      case "ph": if (est.phases.length < 8) est.phases.push({ name: String(o.n || "Phase").slice(0, 60), start: Math.max(0, Number(o.s) || 0), dur: Math.max(0.2, Number(o.d) || 1) }); break;
+      case "a": { const it = idMap[String(o.id || "").trim()]; if (it && !seen.has(it.key) && est.addons.length < 8) est.addons.push({ key: it.key, service: it.service, component: it.component, name: it.name, why: String(o.w || "").slice(0, 200) }); break; }
+      case "as": if (est.assumptions.length < 10) est.assumptions.push(String(o.x || "")); break;
+      case "qu": if (est.questions.length < 8) est.questions.push(String(o.x || "")); break;
+      default: return;
+    }
+    if (!gotAny) { gotAny = true; estimate = est; }
+    queuePaint();
+  };
+
+  try {
+    await sample(buildPrompt(brief), {
+      signal: ctl.signal, modelTier: "quick",
+      onText: ({ delta }) => {
+        const parts = (pending + delta).split("\n");
+        pending = parts.pop();
+        parts.forEach(eat);
+      }
+    });
+    if (pending.trim()) eat(pending);
+    if (!est.lines.length) throw { code: "empty_scope" };
+    est.live = false; estimate = est;
+    store.set("be.estimate", estimate);
+    $("#runNote").textContent = "Done in " + ((performance.now() - t0) / 1000).toFixed(1) + " s";
+  } catch (e) {
+    if (e && e.text && pending.trim()) eat(pending);
+    if (est.lines.length) { est.live = false; estimate = est; store.set("be.estimate", estimate); }
+    $("#runNote").textContent = sampleErrorCopy(e && e.code) + (est.lines.length && e.code !== "empty_scope" ? " Showing what arrived." : "");
+  } finally {
+    $("#runBtn").disabled = false; $("#runBtn").classList.remove("is-loading"); $("#runBtn").textContent = "Estimate this brief"; $("#stopBtn").hidden = true; ctl = null;
+    renderResult(); renderPackages();
+  }
+}
+function sampleErrorCopy(code) {
+  switch (code) {
+    case "cancelled": return "Stopped.";
+    case "not_granted": return "Claude access was declined for this page. Reload the page to be asked again.";
+    case "sampling_disabled": return "Claude isn't available for this account.";
+    case "rate_limited": return "Too many requests just now. Wait a minute and try again.";
+    case "session_expired": return "Your session expired. Sign in to claude.ai again.";
+    case "invalid_json": case "empty_completion": return "The answer came back empty or malformed. Press Estimate again.";
+    case "prompt_too_large": return "The brief is too long. Trim it to the key requirements.";
+    case "refused": return "Claude couldn't work with this brief. Edit it and try again.";
+    case "empty_scope": return "No matching services were found. Add more detail to the brief.";
+    default: return "The estimate didn't finish. Press Estimate again.";
+  }
+}
+$("#runBtn").addEventListener("click", () => runEstimate());
+$("#stopBtn").addEventListener("click", () => ctl && ctl.abort());
+
+const EXAMPLE = `Hi team, we're Ledgerly, a seed-stage fintech startup building a budgeting app for freelancers.
+
+We need:
+- A brand identity: name is final, but we need a logo, colours, typography and basic guidelines.
+- An MVP mobile app design for iOS and Android. Roughly 25 screens: onboarding, bank connection, dashboard, income/expense tracking, invoices, tax-savings goals and settings.
+- A simple marketing landing page for the launch, with a waitlist signup.
+
+Our developers will build in React Native. We'd like to launch a beta in about 3 months. Budget is flexible but we're pre-Series A.`;
+$("#exampleBtn").addEventListener("click", () => { $("#brief").value = EXAMPLE; store.set("be.brief", EXAMPLE); });
+$("#brief").addEventListener("input", (e) => store.set("be.brief", e.target.value));
+
+/* ---------- Calculations ---------- */
+// Hours shown compactly: minutes under an hour, one decimal above.
+function fmtH(h) { if (!h) return "0"; if (h < 1) return Math.round(h * 60) + " min"; return String(Math.round(h * 10) / 10); }
+
+// Component-wide estimates count once. The selected line with the largest quantity carries the hours
+// (its lead row wins a tie), so removing or reducing any other line can never raise the total.
+let hctx = { carrier: new Map() };
+function buildHoursCtx() {
+  const carrier = new Map();
+  if (estimate) for (const l of estimate.lines) {
+    if (!l.on) continue;
+    const it = catalogue.byKey[l.key];
+    if (!it || !it.compGroup) continue;
+    const cur = carrier.get(it.compGroup);
+    const better = !cur || (l.qty || 0) > (cur.qty || 0) || ((l.qty || 0) === (cur.qty || 0) && it.compLead && !(catalogue.byKey[cur.key] || {}).compLead);
+    if (better) carrier.set(it.compGroup, l);
+  }
+  hctx = { carrier };
+}
+function hoursFor(line) {
+  const it = catalogue.byKey[line.key];
+  const extra = { rate: it && it.rate, price: it && it.price };
+  if (it && it.compGroup && catalogue.groups[it.compGroup]) {
+    const g = catalogue.groups[it.compGroup];
+    if (!line.on || hctx.carrier.get(it.compGroup) === line) return Object.assign({ low: g.low, typ: g.typ, high: g.high, src: "component" }, extra);
+    return Object.assign({ low: 0, typ: 0, high: 0, src: "included" }, extra);
+  }
+  const h = it && it.hours;
+  if (h) return Object.assign({ low: h.low ?? h.typ * LOW_F, typ: h.typ, high: h.high ?? h.typ * HIGH_F, src: "sheet" }, extra);
+  if (line.bench) return Object.assign({ low: line.bench.low, typ: line.bench.typical, high: line.bench.high, src: "bench" }, extra);
+  return null;
+}
+function totals() {
+  buildHoursCtx();
+  const t = { low: 0, typ: 0, high: 0, xLow: 0, xTyp: 0, xHigh: 0, xHours: 0, xFixed: 0, fixedCount: 0, bench: 0, sheet: 0, count: 0, covCount: 0, xCount: 0, priced: true };
+  const cov = coveredSet();
+  t.pkgs = activePackages();
+  t.pkgSum = t.pkgs.reduce((a, p) => a + p.price, 0);
+  t.anyFrom = t.pkgs.some((p) => !p.fixed);
+  for (const l of estimate.lines) {
+    if (!l.on) continue;
+    const h = hoursFor(l); if (!h) continue;
+    t.count++; h.src === "bench" ? t.bench++ : t.sheet++;
+    const q = l.qty || 0;
+    t.low += h.low * q; t.typ += h.typ * q; t.high += h.high * q;
+    if (cov.has(String(l.component).toLowerCase())) { t.covCount++; continue; }
+    t.xCount++;
+    if (h.price) { t.xFixed += h.price * q; t.fixedCount++; continue; }   // a custom price from the sheet replaces hours x rate
+    const rate = Number(h.rate) || Number(settings.rate) || 0;
+    t.xHours += h.typ * q;
+    if (!rate && h.typ * q > 0) t.priced = false;
+    t.xLow += h.low * q * rate; t.xTyp += h.typ * q * rate; t.xHigh += h.high * q * rate;
+  }
+  const over = 1 + ((Number(settings.pm) || 0) + (Number(settings.revisions) || 0) + (Number(settings.contingency) || 0)) / 100;
+  t.base = { low: t.low, typ: t.typ, high: t.high };
+  ["low", "typ", "high"].forEach((k) => (t[k] *= over));
+  t.over = over;
+  // Hourly work outside packages gets overhead. Package and custom prices are used as they are.
+  t.xBase = t.xTyp;
+  t.xLow *= over; t.xTyp *= over; t.xHigh *= over;
+  t.listLow = t.pkgSum + t.xFixed + t.xLow; t.listTyp = t.pkgSum + t.xFixed + t.xTyp; t.listHigh = t.pkgSum + t.xFixed + t.xHigh;
+  // Discount applies to the whole price, last
+  t.discPct = discountPct();
+  const keep = 1 - t.discPct / 100;
+  t.costLow = t.listLow * keep; t.costTyp = t.listTyp * keep; t.costHigh = t.listHigh * keep;
+  t.discAmt = t.listTyp - t.costTyp;
+  t.hasPrice = t.priced && (t.pkgSum > 0 || t.xCount > 0);
+  return t;
+}
+
+/* ---------- Rendering ---------- */
+function renderThinking() {
+  const bar = (w, h) => `<div class="sk" style="width:${w};height:${h}px"></div>`;
+  $("#result").innerHTML = `<div class="thinking"><span class="spinner"></span>Reading the brief</div>
+    <div class="opening"><div class="claim">${bar("70%", 40)}${bar("90%", 18)}${bar("60%", 18)}${bar("100%", 8)}</div>
+    <div class="bars">${[1,2,3,4,5].map(() => bar("100%", 26)).join("")}</div></div>
+    <div class="stack">${[1,2,3,4,5,6].map(() => bar("100%", 36)).join("")}</div>`;
+}
+
+function renderResult() {
+  const el = $("#result");
+  if (ctl && !(estimate && estimate.live)) return;
+  if (!estimate) {
+    el.innerHTML = `<div class="empty"><h2 class="display">What will this brief cost?</h2>
+      <p class="lede">Paste a client brief on the left. You get the services to offer, your matching packages, a phased plan and a baseline price within seconds.</p>
+      <ol><li><b>Paste the brief.</b> An email, call notes or an RFP.</li>
+      <li><b>Read the scope.</b> Services come from your sheet and are matched to your packages.</li>
+      <li><b>Adjust and copy.</b> Untick lines or packages, change quantities, then copy the summary.</li></ol></div>`;
+    return;
+  }
+  const t = totals();
+  const cov = coveredSet();
+  const pkgIds = estPackages();
+  const end = estimate.phases.reduce((m, p) => Math.max(m, p.start + p.dur), 0);
+  const weeks = end ? r1(end) : 0;
+  const priced = t.hasPrice;
+  const overheadPct = Math.round((t.over - 1) * 100);
+  const from = t.anyFrom ? "From " : "";
+
+  const claim = !t.count && !t.pkgSum ? "No lines selected"
+    : (priced ? from + money(t.costTyp) : Math.round(t.typ).toLocaleString() + " hours") + (weeks ? " over " + weeks + " weeks" : "");
+  const facts = [
+    estimate.projectType, estimate.complexity ? estimate.complexity.charAt(0).toUpperCase() + estimate.complexity.slice(1) + " complexity" : "",
+    Math.round(t.typ).toLocaleString() + " h including " + overheadPct + "% overhead", t.count + " services"
+  ].filter(Boolean).join(" · ");
+
+  // Range: only meaningful when hours-priced work varies
+  const fmtV = (v) => (priced ? money(v) : Math.round(v).toLocaleString() + " h");
+  const lo = priced ? t.costLow : t.low, ty = priced ? t.costTyp : t.typ, hi = priced ? t.costHigh : t.high;
+  const scale = hi > 0 ? hi * 1.06 : 1;
+  const pct = (v) => Math.max(0, Math.min(100, (v / scale) * 100)).toFixed(2) + "%";
+  const range = t.count && hi - lo >= 1 ? `<div class="range" role="img" aria-label="Likely range from ${esc(fmtV(lo))} to ${esc(fmtV(hi))}, typical ${esc(fmtV(ty))}">
+      <span class="range-lab top" style="left:${pct(ty)}">Typical <b>${esc(fmtV(ty))}</b></span>
+      <div class="range-track"><div class="range-span" style="left:${pct(lo)};width:calc(${pct(hi)} - ${pct(lo)})"></div><div class="range-mark" style="left:${pct(ty)}"></div></div>
+      <span class="range-lab lo" style="left:${pct(lo)}">Low <b>${esc(fmtV(lo))}</b></span>
+      <span class="range-lab hi" style="left:${pct(hi)}">High <b>${esc(fmtV(hi))}</b></span>
+    </div>` : "";
+
+  // Price breakdown: packages (toggleable), hours-priced work, discount
+  const off = estimate.pkgOff || {};
+  const pkgRows = pkgIds.map((id) => { const p = pkgById[id], on = !off[id];
+    return `<div class="pkgline-row ${on ? "" : "off"}"><dt><label><input type="checkbox" data-pkg-toggle="${id}" ${on ? "checked" : ""}> ${esc(p.name)}</label><span class="caption">${esc(p.weeks)} · ${esc(p.rev)}</span></dt><dd>${on ? "" : "<s>"}${pkgPrice(p)}${on ? "" : "</s>"}</dd></div>`; }).join("");
+  const xRows = t.xCount ? (t.priced
+      ? (t.xHours > 0 ? `<div><dt>Hourly work outside packages, ${fmtH(t.xHours)} h</dt><dd>+ ${money(t.xBase)}</dd></div>
+         <div><dt>Overhead ${overheadPct}% on that work</dt><dd>+ ${money(t.xTyp - t.xBase)}</dd></div>` : "")
+        + (t.fixedCount ? `<div><dt>Custom-priced items from the sheet (${t.fixedCount})</dt><dd>+ ${money(t.xFixed)}</dd></div>` : "")
+      : `<div><dt>Hourly work outside packages, ${fmtH(t.xHours)} h</dt><dd><button class="linkbtn" type="button" data-open-rates>Add an hourly rate</button></dd></div>`) : "";
+  const breakdown = pkgRows || t.xCount ? `<dl class="price-break">
+      ${pkgRows}${xRows}
+      ${priced && t.discPct ? `<div class="sub"><dt>List price</dt><dd>${from}${money(t.listTyp)}</dd></div>
+      <div><dt>Discount ${t.discPct}%</dt><dd>− ${money(t.discAmt)}</dd></div>` : ""}
+      ${priced ? `<div class="total"><dt>${t.discPct ? "Price after discount" : t.pkgSum ? "Starting price" : "Baseline price"}</dt><dd>${from}${money(t.costTyp)}</dd></div>` : ""}
+    </dl>
+    ${pkgIds.length ? `<p class="caption">Package prices are your Dribbble prices in USD, and "From" marks a starting price${settings.currency !== "USD" ? ". They are not converted to " + esc(settings.currency) : ""}. Services a package covers are not charged again by the hour.</p>` : ""}` : "";
+
+  const pkgReason = pkgIds.length
+    ? `<p class="pkgline">${esc(estimate.packageReason)}</p>`
+    : `<p class="pkgline">None of your packages covers this brief, so the price comes from hours.</p>`;
+
+  // Where the hours go
+  const byComp = {};
+  for (const l of estimate.lines) { if (!l.on) continue; const h = hoursFor(l); if (!h) continue; byComp[l.component] = (byComp[l.component] || 0) + h.typ * l.qty; }
+  const comps = Object.entries(byComp).sort((a, b) => b[1] - a[1]);
+  const top = comps.slice(0, 6), rest = comps.slice(6);
+  const restSum = rest.reduce((a, c) => a + c[1], 0);
+  const maxH = Math.max(1, ...top.map((c) => c[1]), restSum);
+  const barRow = (name, v, cls) => `<div class="bars-row ${cls || ""}"><span class="name" title="${esc(name)}">${esc(name)}</span><span class="val">${fmtH(v)} h</span><span class="bar"><i style="width:${((v / maxH) * 100).toFixed(1)}%"></i></span></div>`;
+  const bars = comps.length ? `<figure class="stack" style="margin:0">
+      <h3>Where the hours go</h3>
+      <div class="bars">${top.map((c) => barRow(c[0], c[1])).join("")}${rest.length ? barRow(rest.length + " other components", restSum, "rest") : ""}</div>
+      <figcaption class="caption">Base hours by component before overhead, on one scale.</figcaption>
+    </figure>` : "";
+
+  const rateHint = priced || !t.xCount ? "" : ` <button class="linkbtn" type="button" data-open-rates>Add an hourly rate</button> to price the work outside packages.`;
+  let html = `<div class="opening">
+      <div class="claim">
+        <div class="context"><span class="caption">${esc(facts)}</span>
+          <span class="row"><button class="btn small" id="copyBtn" type="button">Copy summary</button><button class="btn small" id="rerunBtn" type="button">Re-run</button></span></div>
+        <h2 class="display">${esc(claim)}</h2>
+        <p class="summary">${esc(estimate.summary)}${rateHint}</p>
+        ${range}
+        ${pkgReason}
+        ${breakdown}
+      </div>
+      ${bars}
+    </div>`;
+
+  if (t.bench) html += `<p class="note">${t.bench} of ${t.count} lines use benchmark hours from Claude because the sheet has none for them yet. They switch to your numbers as you fill the sheet.</p>`;
+
+  if (estimate.phases.length) {
+    const span = Math.max(1, Math.ceil(end));
+    const ticks = []; const step = span <= 8 ? 1 : span <= 16 ? 2 : 4;
+    for (let w = 0; w <= span; w += step) ticks.push("<span>W" + w + "</span>");
+    html += `<section class="sec"><div class="sec-head"><h2>${weeks} weeks across ${estimate.phases.length} phases</h2></div>
+      <div class="timeline">
+      ${estimate.phases.map((p) => `<div class="tl-row"><span>${esc(p.name)}</span><div class="tl-track"><div class="tl-bar" style="left:${(p.start / span) * 100}%;width:${(p.dur / span) * 100}%"><span>${r1(p.dur)} wk</span></div></div></div>`).join("")}
+      <div class="tl-axis"><span>Week</span><div class="ticks">${ticks.join("")}</div></div></div></section>`;
+  }
+
+  // Scope table
+  const order = {}; catalogue.items.forEach((it, i) => (order[it.key] = i));
+  const lines = estimate.lines.map((l, i) => ({ l, i })).sort((a, b) => (order[a.l.key] ?? 1e9) - (order[b.l.key] ?? 1e9));
+  const showCost = (t.priced && t.xCount > 0) || t.pkgSum > 0;
+  const cols = showCost ? 8 : 7;
+  let rows = "", sv = "", cp = "", baseCost = 0;
+  for (const { l, i } of lines) {
+    if (l.service !== sv) { rows += `<tr class="svc"><th colspan="${cols}" scope="rowgroup">${esc(l.service)}</th></tr>`; sv = l.service; cp = ""; }
+    if (l.component !== cp) { rows += `<tr class="comp"><th colspan="${cols}" scope="rowgroup">${esc(l.component)}</th></tr>`; cp = l.component; }
+    const h = hoursFor(l);
+    const inPkg = cov.has(String(l.component).toLowerCase());
+    const rate = h ? (Number(h.rate) || Number(settings.rate) || 0) : 0;
+    const tot = h ? h.typ * l.qty : 0;
+    if (l.on && !inPkg) baseCost += h && h.price ? h.price * l.qty : tot * rate;
+    const costCell = inPkg ? '<span class="srcv">In package</span>'
+      : h && h.price ? money(h.price * l.qty)
+      : h && h.src === "included" ? '<span class="srcv">In component</span>'
+      : (h && rate ? money(tot * rate) : "–");
+    rows += `<tr class="${l.on ? "" : "off"}">
+      <td class="c"><input type="checkbox" data-i="${i}" data-f="on" ${l.on ? "checked" : ""} aria-label="Include ${esc(l.name)}"></td>
+      <td>${esc(l.name)}<div class="why">${l.offByPkg && pkgById[l.offByPkg] ? "Removed with " + esc(pkgById[l.offByPkg].name) + ". Tick to charge it by the hour. " : ""}${l.priority === "recommended" ? "Recommended. " : ""}${esc(l.why)}</div></td>
+      <td class="r"><input type="number" min="0" step="1" value="${l.qty}" data-i="${i}" data-f="qty" aria-label="Quantity for ${esc(l.name)}"></td>
+      <td>${esc(l.unit)}</td>
+      <td class="r">${!h ? "–" : h.src === "included" ? "–" : fmtH(h.typ)}</td>
+      <td><span class="srcv ${h ? (h.src === "bench" ? "bench" : "sheet") : ""}">${!h ? "–" : h.price ? "Sheet, custom price" : h.src === "sheet" ? "Sheet" : h.src === "component" ? "Sheet, whole component" : h.src === "included" ? "In component estimate" : "Benchmark"}</span></td>
+      <td class="r">${!h ? "–" : h.src === "included" ? "0" : fmtH(tot)}</td>
+      ${showCost ? `<td class="r">${costCell}</td>` : ""}
+    </tr>`;
+  }
+  html += `<section class="sec"><div class="sec-head"><h2>Scope, line by line</h2><span class="caption">Untick a line or change its quantity to update every figure above.</span></div>
+    <div class="scroll"><table class="scope">
+      <caption>Hours come from your sheet where filled, otherwise from Claude's benchmark. A component with one estimate for the whole component counts it once. Lines a package covers are priced by the package.</caption>
+      <thead><tr><th class="c"><span class="visually-hidden">Include</span></th><th>Micro-service</th><th class="r">Qty</th><th>Unit</th><th class="r">Hours per unit</th><th>Hours source</th><th class="r">Hours</th>${showCost ? '<th class="r">Cost before overhead</th>' : ""}</tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td></td><td>Base total before ${overheadPct}% overhead</td><td></td><td></td><td></td><td></td><td class="r">${fmtH(t.base.typ)}</td>${showCost ? `<td class="r">${t.priced && t.xCount ? money(baseCost) + (t.pkgSum ? " + packages" : "") : "Packages only"}</td>` : ""}</tr></tfoot>
+    </table></div></section>`;
+
+  html += `<section class="two">
+    <div class="stack"><h2>Ask the client before quoting</h2>${estimate.questions.length ? `<ul class="plain">${estimate.questions.map((q) => "<li>" + esc(q) + "</li>").join("")}</ul>` : '<p class="muted">No open questions.</p>'}</div>
+    <div class="stack"><h2>Assumptions in this estimate</h2>${estimate.assumptions.length ? `<ul class="plain">${estimate.assumptions.map((q) => "<li>" + esc(q) + "</li>").join("")}</ul>` : '<p class="muted">None stated.</p>'}</div>
+  </section>`;
+
+  if (estimate.addons.length) {
+    html += `<section class="sec"><h2>Worth offering as add-ons</h2><div>${estimate.addons.map((a, i) => `<div class="addon"><div><strong>${esc(a.name)}</strong> <span class="caption">${esc(a.component)}</span><div class="why">${esc(a.why)}</div></div><button class="btn small" type="button" data-addon="${i}">Add to scope</button></div>`).join("")}</div></section>`;
+  }
+  el.innerHTML = (estimate.live ? `<div class="thinking"><span class="spinner"></span>Building the estimate. ${estimate.lines.length} services so far.</div>` : "") + html;
+
+  el.querySelectorAll("input[data-i]").forEach((inp) => inp.addEventListener("change", (e) => {
+    const l = estimate.lines[+e.target.dataset.i];
+    if (e.target.dataset.f === "on") { l.on = e.target.checked; delete l.offByPkg; }
+    else { const q = Number(e.target.value); l.qty = Number.isFinite(q) && q > 0 ? q : 0; }
+    store.set("be.estimate", estimate); renderResult();
+  }));
+  el.querySelectorAll("[data-pkg-toggle]").forEach((inp) => inp.addEventListener("change", (e) => setPackageOn(e.target.dataset.pkgToggle, e.target.checked)));
+  el.querySelectorAll("[data-addon]").forEach((b) => b.addEventListener("click", () => {
+    const a = estimate.addons.splice(+b.dataset.addon, 1)[0];
+    estimate.lines.push({ key: a.key, service: a.service, component: a.component, name: a.name, qty: 1, unit: "deliverable", bench: null, priority: "recommended", why: a.why, on: true });
+    store.set("be.estimate", estimate); renderResult();
+  }));
+  el.querySelectorAll("[data-open-rates]").forEach((b) => b.addEventListener("click", () => { $("#settingsBox").open = true; $("#s-rate").focus(); }));
+  $("#rerunBtn").addEventListener("click", () => runEstimate(estimate.brief));
+  $("#copyBtn").addEventListener("click", copySummary);
+}
+
+function summaryText() {
+  const t = totals();
+  const end = estimate.phases.reduce((m, p) => Math.max(m, p.start + p.dur), 0);
+  const from = t.anyFrom ? "from " : "";
+  const out = [];
+  out.push("Baseline estimate: " + (estimate.projectType || "Project"));
+  out.push(estimate.summary, "");
+  out.push("Packages: " + (t.pkgs.length ? t.pkgs.map((p) => p.name + " (" + pkgPrice(p) + ", " + p.weeks + ")").join(", ") : "none, priced from hours"));
+  out.push("Effort: " + Math.round(t.typ) + " h (range " + Math.round(t.low) + "–" + Math.round(t.high) + " h)");
+  if (t.xCount && t.priced) out.push("Work outside packages: " + money(t.xTyp) + " including " + Math.round((t.over - 1) * 100) + "% overhead");
+  if (t.hasPrice && t.discPct) out.push("List price: " + from + money(t.listTyp), "Discount: " + t.discPct + "% (" + money(t.discAmt) + " off)");
+  if (t.hasPrice) out.push((t.discPct ? "Price after discount: " : t.pkgSum ? "Starting price: " : "Price: ") + from + money(t.costTyp) + (t.costHigh - t.costLow >= 1 ? " (range " + money(t.costLow) + "–" + money(t.costHigh) + ")" : ""));
+  out.push("Timeline: ~" + r1(end) + " weeks", "");
+  out.push("TIMELINE"); estimate.phases.forEach((p) => out.push("- " + p.name + ": week " + r1(p.start + 1) + ", " + r1(p.dur) + " wk"));
+  out.push("", "SCOPE");
+  let s = "", c = "";
+  const order = {}; catalogue.items.forEach((it, i) => (order[it.key] = i));
+  [...estimate.lines].filter((l) => l.on).sort((a, b) => (order[a.key] ?? 1e9) - (order[b.key] ?? 1e9)).forEach((l) => {
+    if (l.service !== s) { out.push(l.service.toUpperCase()); s = l.service; c = ""; }
+    if (l.component !== c) { out.push("  " + l.component); c = l.component; }
+    out.push("    - " + l.name + (l.qty !== 1 ? " × " + l.qty + " " + l.unit : ""));
+  });
+  if (estimate.assumptions.length) { out.push("", "ASSUMPTIONS"); estimate.assumptions.forEach((a) => out.push("- " + a)); }
+  if (estimate.questions.length) { out.push("", "OPEN QUESTIONS"); estimate.questions.forEach((a) => out.push("- " + a)); }
+  return out.join("\n");
+}
+async function copySummary() {
+  const text = summaryText(), btn = $("#copyBtn");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); btn.textContent = "Copied"; } catch { btn.textContent = "Select and copy failed"; }
+    ta.remove();
+  }
+  setTimeout(() => { if (btn.isConnected) btn.textContent = "Copy summary"; }, 1800);
+}
+
+/* Packages view */
+function renderPackages() {
+  const comps = new Set(catalogue.items.map((i) => i.component.toLowerCase()));
+  const inEst = estimate ? estPackages() : [];
+  const off = (estimate && estimate.pkgOff) || {};
+  $("#pkgList").innerHTML = PACKAGE_GROUPS.map((g) => {
+    const list = PACKAGES.filter((p) => p.group === g);
+    return `<section class="pkg-group"><h2>${esc(g)}</h2>${list.map((p) => {
+      const missing = catalogue.items.length ? p.components.filter((c) => !comps.has(c.toLowerCase())) : [];
+      const isIn = inEst.includes(p.id) && !off[p.id];
+      return `<article class="pkg-row ${isIn ? "picked" : ""}">
+        <div class="pkg-name"><h3>${esc(p.name)}</h3>
+          <span class="pkg-price">${pkgPrice(p)}</span>
+          <span class="caption">${esc(p.weeks)} · ${esc(p.rev)}</span>
+          <span class="caption">${esc(p.source)}</span>
+          ${isIn ? '<span class="matched">In the current estimate</span>' : ""}</div>
+        <div class="pkg-fit"><p>${esc(p.tagline)}</p>${p.fit.length ? `<p class="caption" style="margin-top:8px">For ${esc(p.fit.join(", "))}</p>` : ""}</div>
+        <ul class="pkg-incl">${p.included.map((x) => `<li>${esc(x)}</li>`).join("")}${missing.length ? `<li class="caption">Not in sheet: ${esc(missing.join(", "))}</li>` : ""}</ul>
+        <div class="pkg-act">
+          ${estimate && !isIn ? `<button class="btn small" type="button" data-pkg-add="${p.id}">Add to estimate</button>` : ""}
+          <button class="btn small" type="button" data-pkg="${p.id}">Scope it</button>
+          <a class="linkbtn caption" href="${esc(p.url)}" target="_blank" rel="noopener">View on Dribbble</a>
+        </div>
+      </article>`;
+    }).join("")}</section>`;
+  }).join("");
+  $("#pkgList").querySelectorAll("[data-pkg]").forEach((b) => b.addEventListener("click", () => {
+    const p = pkgById[b.dataset.pkg];
+    const brief = `Client wants our "${p.name}" package (${pkgPrice(p)}, ${p.weeks}). ${p.tagline} Included: ${p.included.join("; ")}. Scope a standard version of exactly this package and choose typical quantities.`;
+    $("#brief").value = brief; store.set("be.brief", brief);
+    showView("estimate"); runEstimate(brief);
+  }));
+  $("#pkgList").querySelectorAll("[data-pkg-add]").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.pkgAdd;
+    estimate.packages = [...new Set([...estPackages(), id])];
+    setPackageOn(id, true);
+  }));
+}
+
+/* Catalogue view */
+function renderCatalogue() {
+  const q = $("#catSearch").value.trim().toLowerCase();
+  const list = $("#catList");
+  if (!catalogue.items.length) { list.innerHTML = '<p class="muted">The catalogue appears here once the sheet loads.</p>'; $("#catStats").textContent = ""; return; }
+  const items = q ? catalogue.items.filter((i) => (i.service + " " + i.component + " " + i.name).toLowerCase().includes(q)) : catalogue.items;
+  const svcs = {};
+  items.forEach((i) => { ((svcs[i.service] ||= {})[i.component] ||= []).push(i); });
+  const comps = new Set(catalogue.items.map((i) => i.service + "|" + i.component)).size;
+  $("#catStats").textContent = `${new Set(catalogue.items.map((i) => i.service)).size} services · ${comps} components · ${catalogue.items.length} micro-services · ${catalogue.filled} with hours`;
+  const rng = (h) => fmtH(h.low) + " / " + fmtH(h.typ) + " / " + fmtH(h.high) + " h" + (h.perMonth ? " per month" : "");
+  list.innerHTML = Object.entries(svcs).map(([s, cs]) => `<div class="cat-svc"><h2>${esc(s)}</h2>${Object.entries(cs).map(([c, its]) => {
+    const g = its[0].compGroup && catalogue.groups[its[0].compGroup];
+    const filled = its.filter((i) => i.hours).length;
+    const label = g ? "Whole component: " + rng(g) : filled ? filled + " of " + its.length + " with hours" : "No hours yet";
+    return `<details class="cat-comp" ${q ? "open" : ""}><summary><span>${esc(c)}</span><span class="hint num">${esc(label)}</span></summary>
+      ${its[0].compNote ? `<p class="hint" style="margin:0 0 8px 16px;max-width:80ch">${esc(its[0].compNote)}</p>` : ""}
+      <ul>${its.map((i) => `<li><span>${esc(i.name)}${i.note ? `<br><span class="hint">${esc(i.note)}</span>` : ""}</span><span class="num ${i.hours || i.price ? "" : "muted"}">${i.price ? money(i.price) + " fixed" : !g && i.hours ? rng(i.hours) : g ? (i.compLead ? "Low / Mid / High above" : "In component") : "–"}</span></li>`).join("")}</ul></details>`;
+  }).join("")}</div>`).join("") || '<p class="muted">No matches.</p>';
+}
+$("#catSearch").addEventListener("input", renderCatalogue);
+$("#pasteBtn").addEventListener("click", () => {
+  const rows = $("#pasteBox").value.split(/\r?\n/).map((l) => l.split("\t"));
+  try { setCatalogue(rows, "paste"); connNotice(""); showView("estimate"); }
+  catch (e) { connNotice(esc(e.message)); }
+});
+
+/* Tabs */
+function showView(v) {
+  ["estimate", "packages", "catalogue"].forEach((n) => {
+    $("#view-" + n).hidden = n !== v;
+    $("#tab-" + n).setAttribute("aria-selected", String(n === v));
+  });
+}
+document.querySelectorAll("nav.tabs button").forEach((b) => b.addEventListener("click", () => showView(b.dataset.view)));
+
+/* Boot */
+fillSettings();
+$("#brief").value = store.get("be.brief", "") || EXAMPLE;
+renderResult(); renderPackages(); renderCatalogue();
+(async () => {
+  try { mcp = await use("mcp"); } catch { mcp = null; }
+  if (!mcp) { setSrc("bad", "Live sheet unavailable here"); connNotice("This view can't read your Google Sheet. Open the page on claude.ai, or paste the rows on the Catalogue tab."); return; }
+  watchSheet();
+})();
+use("sample").then((s) => { sample = s; if (!s) { $("#runBtn").disabled = true; $("#runNote").textContent = "Brief analysis needs this page open on claude.ai."; } }).catch(() => {});
+})();
+</script>
+
+</body></html>
