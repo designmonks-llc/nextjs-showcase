@@ -21,8 +21,16 @@ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const g = (u, c, s) => Math.exp(-((u - c) * (u - c)) / (2 * s * s));
 
+// narrow / portrait screens: the chapter copy stacks under the dial instead of beside it
+export const isStacked = () => innerWidth < 900 || (innerWidth < 1200 && innerWidth / innerHeight < .8);
+
 export function dialGeometry() {
   const W = innerWidth, H = innerHeight;
+  if (isStacked()) {                          // a smaller dial in the top of the screen, current time on its right edge
+    const reserve = W < 600 ? 440 : 520;     // room kept below the dial for the chapter copy + timeline card
+    const R = Math.max(70, Math.min(.4 * W, (H - reserve - 64) / 2, 300));
+    return { R, cx: .62 * W - R, cy: 64 + R };
+  }
   const R = .62 * H;
   return { R, cx: -.08 * W, cy: H / 2 };     // screen px (cx is off the left edge)
 }
@@ -231,7 +239,8 @@ export function createRibbon(canvas, state) {
     const L = L0 + (L1 - L0) * m;
     const c = m / R;
     const ax = (.10 * W) * (1 - m) + (cx - W / 2 + R) * m;
-    const ay = (-.215 * H) * (1 - m);
+    const { cy: dcy } = dialGeometry();
+    const ay = (-.215 * H) * (1 - m) + (H / 2 - dcy) * m;   // desktop: dcy = H/2, so this term is 0
     const phi = -Math.PI / 2 * m;
     const bend = (s_, off, out) => {
       let x, y, th;
@@ -253,13 +262,14 @@ export function createRibbon(canvas, state) {
       const hb = 1.0 * g(u, 0, .55) - 1.3 * g(u, 1.25, .5) + .5 * g(u, 2.4, .5) - .14 * g(u, -1.2, .5);
       bend(s_, amp * hb + drift(s_), tmp[i]);
     }
-    const rTrunkNow = (.032 * H * (1 - m) + .02 * H * m);
+    const hH = Math.min(H, 1.6 * W), dR = Math.min(.02 * H, .06 * R);   // thinner tube on narrow screens (desktop: hH = H, dR = .02H)
+    const rTrunkNow = (.032 * hH * (1 - m) + dR * m);
     stepField(dt, idle);
     liquify(tmp, idle);
     main.position.y = dayEnd;
     { const np = tmp[Math.round((N - 1) / 2)]; state.needle = { x: np.x + W / 2, y: H / 2 - np.y, r: rTrunkNow }; }
     const breath = 1 + .025 * Math.sin(t * .95) * idle;
-    const rTrunk = (.032 * H * (1 - m) + .02 * H * m) * breath * (1 + .1 * swell);
+    const rTrunk = (.032 * hH * (1 - m) + dR * m) * breath * (1 + .1 * swell);
     setTube(main, tmp, rTrunk);
 
     const zip = 1 - ease(clamp01(heroP / .42));

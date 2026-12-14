@@ -512,9 +512,6 @@ main{position:relative;z-index:3}
 .stats span{grid-column:2;font-size:14px;color:rgba(242,242,242,.5)}
 
 /* ---------- footer ---------- */
-/* glass card, a step lighter than the Join screen above */
-  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);
-  box-shadow:0 0 0 1px rgba(255,255,255,.09) inset,0 1px 0 rgba(255,255,255,.12) inset}
 
 /* nav + cursor on dark */
 .nav,.nav .brand,.nav .links a,.btn-nav{transition:color .5s var(--ease),background .5s var(--ease),box-shadow .5s var(--ease)}
@@ -737,3 +734,231 @@ main{position:relative;z-index:3}
 .ft-legal{display:flex;justify-content:space-between;align-items:center;padding:0 0 40px;font-size:14px;color:rgba(242,242,242,.45)}
 .ft-links{display:flex;gap:24px}
 .ft-links a{text-transform:uppercase;letter-spacing:.06em;color:rgba(242,242,242,.6);transition:color .3s var(--ease)}.ft-links a:hover{color:#fff}
+
+/* =====================================================================================
+   Accessibility (all sizes; the default look is unchanged)
+   ===================================================================================== */
+:root{--ink-3:#6E6E6E}                       /* secondary grey: #8A8A8A was 3.2:1 on paper, this is 4.6:1, same neutral */
+.ft-legal{color:rgba(242,242,242,.62)}        /* legal line on near-black: was 3.9:1 */
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.join-card input:focus-visible{outline:none}
+.join-card .field:focus-within{box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 0 0 2px var(--orange)}
+.nav-toggle{display:none}
+@media (hover:none){
+  .cursor,.ghost{display:none}
+  html,html *{cursor:auto!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .ghost{display:none}
+}
+
+/* =====================================================================================
+   Responsive (desktop >= 1200px is untouched)
+   ===================================================================================== */
+@media (max-width:1199px){
+  .h1{font-size:clamp(32px,11.2vw,96px)}
+  .h2{font-size:clamp(36px,9.4vw,72px)}
+  .h3{font-size:clamp(30px,7.6vw,48px)}
+  .hx{font-size:clamp(44px,10vw,128px)}
+  .hx.one{white-space:normal;text-wrap:balance}
+  .nstats{width:min(900px,100%)}
+  .nglass{width:min(760px,100%)}
+  /* day: side by side, scaled to the space right of the dial */
+  .chapter{width:min(520px,calc(48vw - var(--pad)))}
+  .timeline{width:min(580px,calc(48vw + 24px - var(--pad)))}
+}
+
+/* stacked day layout: dial on top, chapter copy + timeline card below (same test as isStacked() in js/ribbon.js) */
+@media (max-width:899px),(max-width:1199px) and (max-aspect-ratio:4/5){
+  .chapter{left:var(--pad);right:var(--pad);top:auto;bottom:calc(var(--tl-h,112px) + 48px);width:auto;max-width:560px}
+  .timeline{left:var(--pad);right:var(--pad);top:auto;bottom:24px;width:auto;max-width:640px;padding:20px;column-gap:16px;row-gap:14px}
+  .ch-title{margin-top:16px}
+  .ch-body{margin-top:16px}
+  .ch-stat{margin-top:24px;padding-top:14px}
+  .ch-stat .v{font-size:clamp(32px,7vw,48px)}
+}
+
+@media (max-width:899px){
+  :root{--pad:32px}
+  /* nav: pill links collapse into a menu button + dropdown card */
+  .nav{padding:16px var(--pad);justify-content:flex-start}
+  .btn-nav{margin-left:auto;height:44px}
+  .nav-toggle{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #E2E2E2 inset;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+  .nav-toggle i{position:absolute;left:14px;right:14px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .4s var(--ease),background .5s var(--ease)}
+  .nav-toggle i:first-child{transform:translateY(-3.5px)}
+  .nav-toggle i:last-child{transform:translateY(3.5px)}
+  .nav.open .nav-toggle i:first-child{transform:rotate(45deg)}
+  .nav.open .nav-toggle i:last-child{transform:rotate(-45deg)}
+  .nav.dark .nav-toggle{background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.16) inset}
+  .nav.dark .nav-toggle i{background:#F2F2F2}
+  .links{position:absolute;top:calc(100% - 4px);left:var(--pad);right:var(--pad);flex-direction:column;gap:2px;padding:8px;border-radius:24px;background:rgba(242,242,242,.94);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .4s}
+  .nav.open .links{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s}
+  .links a{font-size:20px;letter-spacing:-.02em;padding:14px 18px;border-radius:16px;color:var(--ink)}
+  .nav.dark .links{background:rgba(24,24,26,.94)}
+  .nav.dark .links a{color:#F2F2F2}
+  html.menu-open{overflow:hidden}
+
+  /* hero */
+  .hero-copy{right:var(--pad);top:16vh}
+  .ctas{margin-top:32px}
+
+  /* signals */
+  .signals{padding:12vh var(--pad)}
+  .sbento{margin-top:56px}
+
+  /* night */
+  .nblock.nb2 .hx + .body{margin-top:32px}
+
+  /* ai: the orb diagram becomes a grid: orb, then Learn / Answer columns */
+  .ai{padding:12vh var(--pad)}
+  .core{height:auto;margin-top:56px;padding:32px 24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    grid-template-areas:"orb orb" "tl tr" "l1 r1" "l2 r2" "l3 r3" "bar bar"}
+  .core .tag,.core .ccard,.core .orb-wrap,.core .core-bar{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+  .tag-l{grid-area:tl}.tag-r{grid-area:tr}
+  .l1{grid-area:l1}.l2{grid-area:l2}.l3{grid-area:l3}.r1{grid-area:r1}.r2{grid-area:r2}.r3{grid-area:r3}
+  .core .tag{justify-self:start;margin-top:8px}
+  .core .ccard{width:auto}
+  .core .orb-wrap{grid-area:orb;justify-self:center;margin:16px 0 32px}
+  .core-grad{top:131px}
+  .core .core-bar{grid-area:bar;margin-top:20px}
+  .ai .chat-panel{grid-template-columns:1fr;gap:40px;padding:32px}
+  .chat-copy .kpi{margin-top:40px}
+
+  /* stories */
+  .st-head{padding:0 var(--pad)}
+  .st-stats .v{font-size:56px}
+
+  /* faq */
+  .faq{grid-template-columns:1fr;gap:40px;padding:96px var(--pad) 12vh}
+  .faq-l{position:static}
+  .faq-item button{font-size:20px}
+
+  /* join + footer */
+  .join-l .join-card{width:100%;max-width:520px}
+  .ft-row{gap:40px}
+  .ft-col{min-width:0;gap:0}
+  .ft-col a{padding:9px 0}
+  .ft-social{margin-top:12px}
+  .ft-links a{display:inline-block;padding:13px 0}
+  .ft-legal{padding-bottom:20px}
+}
+
+/* very short stacked screens (landscape phones): chapter copy at the top, the timeline card steps aside */
+@media (max-width:899px) and (max-height:560px){
+  .chapter{top:72px;bottom:auto}
+  .timeline{display:none}
+}
+
+@media (max-width:599px){
+  :root{--pad:24px}
+  .nav{padding:14px var(--pad)}
+  .btn-nav{padding:0 16px}
+  .lead,.body{font-size:17px}
+  .hero .lead{margin-top:20px}
+
+  /* day: the timeline card drops its "Next" label to keep the rail wide */
+  .chapter{--tl-h:96px}
+  .tl-next{display:none}
+
+  /* signals bento: one column */
+  .sbento{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "g" "l" "p";margin-top:48px;gap:12px}
+  .bcard{border-radius:32px}
+  .b-live{height:560px}
+  .b-live-t{margin-top:32px;font-size:22px}
+  .b-sleep{height:580px}
+  .b-sleep-in{padding:28px 28px 0}
+  .b-sleep-img{top:196px;left:12px;right:12px;bottom:12px;border-radius:22px}
+  .hyp{left:20px;right:20px;bottom:20px;padding:12px 16px}
+  .b-src{height:auto;padding:28px;gap:28px}
+  .src{width:48px;height:48px}
+  .b-glu{height:420px;padding:28px}
+  .b-glu-copy{left:28px;right:28px;bottom:28px}
+  .b-glu-v{font-size:40px;margin-bottom:20px}
+  .b-load{height:auto;padding:28px;gap:24px}
+  .load-m{gap:20px}
+  .b-proof{padding:24px;gap:20px}
+  .proof-t p{white-space:normal;font-size:20px}
+  .tp{min-height:120px}
+
+  /* night */
+  .nstats{grid-template-columns:1fr;gap:12px;margin-top:32px}
+  .nstats>div{padding:18px;gap:16px}
+  .nstats .t{font-size:20px}
+  .nglass{padding:20px;margin-top:32px}
+  .ng-head{flex-wrap:wrap;gap:10px;font-size:15px}
+  .ng-row .v{font-size:26px}
+  .ng-row>div{padding-left:12px}
+  .ng-row .k{font-size:12px;letter-spacing:.04em}
+
+  /* ai */
+  .panel{border-radius:32px}
+  .core{grid-template-columns:1fr;padding:28px 16px 24px;grid-template-areas:"orb" "tl" "l1" "l2" "l3" "tr" "r1" "r2" "r3" "bar"}
+  .core .tag-r{margin-top:20px}
+  .core-bar span{display:flex;flex-direction:column;gap:6px;text-align:left!important}
+  .core-bar b{margin:0}
+  .ai .chat-panel{padding:16px 16px 28px;gap:32px}
+  .chat{height:480px;padding:16px}
+  .chat-copy{padding:0 8px}
+  .bub{max-width:86%}
+  .bub.photo img{width:200px;height:142px}
+
+  /* stories: unpinned, one full-width card (photo on top, story below); js/stories.js sizes it */
+  .st-track{height:auto}
+  .st-pin{position:relative;top:auto}
+  .st-head{top:56px}
+  .st-card{border-radius:32px}
+  .st-card .media{border-radius:24px}
+  .st-card.on .media{bottom:auto;height:240px}
+  .st-card .panel-d{top:256px;left:8px;right:8px;width:auto;padding:24px}
+  .panel-d .sc-hero{margin-top:24px}
+  .panel-d .sc-rows{margin-top:20px}
+  .st-card .cap{font-size:20px;bottom:68px}
+  .st-card .flare{display:none}
+  .st-stats{grid-template-columns:1fr;padding:32px var(--pad) 0}
+  .st-stats>div{padding:24px 0}
+  .st-stats>div+div{border-left:0;border-top:1px solid rgba(13,13,13,.12)}
+  .st-stats .v{font-size:48px}
+
+  /* faq */
+  .faq{padding-top:72px}
+  .faq-item button{font-size:18px;padding:14px 16px;gap:16px}
+  .faq-item::after{left:16px;right:16px}
+  .faq-item .ans p{margin:0 12px 12px;padding:16px;font-size:16px}
+
+  /* join */
+  .join-pin{padding-top:12vh}
+  .join-l .join-card{margin-top:32px}
+
+  /* footer: logo row, then two link columns, legal underneath */
+  .footer{--fh:430px}
+  .ft-main{justify-content:flex-start;padding-top:28px}
+  .ft-row{flex-wrap:wrap;gap:16px 24px}
+  .ft-logo{width:100%;margin:0 0 4px;font-size:40px}
+  .ft-row{column-gap:16px}
+  .ft-col{flex:1}
+  nav.ft-col{flex:none;min-width:120px}
+  .ft-legal{flex-direction:column;align-items:flex-start;gap:0}
+  .ft-links{gap:20px}
+}
+
+/* story dots: bigger hit areas on touch screens, same look */
+@media (pointer:coarse){
+  .st-dots{gap:4px;padding:0 8px}
+  .st-dots button{box-sizing:content-box;border:18px solid transparent;border-left-width:10px;border-right-width:10px;border-radius:18px/26px;background-clip:padding-box!important}
+  .st-card .ctrl button{width:44px;height:44px}
+  .brand{padding:8px 0}
+  .links a{padding-top:13px;padding-bottom:13px}
+  .join-card input{height:44px}
+  .ft-col{gap:0}
+  .ft-col a{padding:9px 0}
+  .ft-social{margin-top:12px}
+  .ft-links a{display:inline-block;padding:13px 0}
+}
+@media (max-width:359px){
+  nav.ft-col{min-width:0}
+  .ft-social{gap:4px}
+  .ft-social a{width:44px;height:44px}
+  .ng-row .v{font-size:22px}
+}

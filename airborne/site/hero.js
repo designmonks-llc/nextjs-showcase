@@ -423,7 +423,40 @@ onScroll();
 const toBottom = () => lenis.scrollTo('#shop', { duration: 1.8 });
 document.getElementById('logoBtn').addEventListener('click', () => lenis.scrollTo(0, { duration: 1.4 }));
 document.getElementById('navCta').addEventListener('click', toBottom);
-document.getElementById('menuBtn').addEventListener('click', () => lenis.scrollTo('#foot', { duration: 1.8 }));
+// Menu: on wide screens it runs down to the footer's link columns (as designed); where the nav links
+// no longer fit (≤ 1100 px) it opens the menu panel instead
+const menuBtn = document.getElementById('menuBtn');
+const mnav = document.getElementById('mnav');
+const narrow = matchMedia('(max-width: 1100px)');
+let menuOpen = false;
+const focusables = () => [...mnav.querySelectorAll('a[href], button:not([disabled])')];
+const setMenu = (open, { restore = true } = {}) => {
+  if (open === menuOpen || !mnav) return;
+  menuOpen = open;
+  mnav.hidden = !open;
+  menuBtn.setAttribute('aria-expanded', String(open));
+  document.documentElement.classList.toggle('menu-open', open);
+  if (open) { lenis.stop(); focusables()[0]?.focus(); }
+  else { lenis.start(); if (restore) menuBtn.focus(); }
+};
+menuBtn.addEventListener('click', () => {
+  if (narrow.matches && mnav) setMenu(!menuOpen);
+  else lenis.scrollTo('#foot', { duration: 1.8 });
+});
+if (mnav) {
+  mnav.querySelector('.mnav-close').addEventListener('click', () => setMenu(false));
+  // a link closes the panel before the page scrolls to it (capture: runs before the link's own handler)
+  mnav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false, { restore: false }); }, true);
+  addEventListener('keydown', (e) => {
+    if (!menuOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); setMenu(false); return; }
+    if (e.key !== 'Tab') return;
+    const f = focusables(), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  narrow.addEventListener?.('change', (e) => { if (!e.matches) setMenu(false, { restore: false }); });
+}
 pill?.addEventListener('click', toBottom);
 
 // "About Problem" copy rises in each time the block enters the view

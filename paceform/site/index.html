@@ -3,24 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>Paceform · The AI coach that reads your body</title>
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/AllianceNo2-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/AllianceNo1-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero-man-pad.jpg" as="image">
-<link rel="stylesheet" href="css/style.css?v=43">
+<link rel="stylesheet" href="css/style.css?v=44">
 <script>/* desktop-only 1440 canvas, scaled to the window; --vh = window height in canvas px */
-(function(){const z=()=>{const s=(document.documentElement.clientWidth||innerWidth)/1440;document.documentElement.style.zoom=s;document.documentElement.style.setProperty('--vh',Math.round(innerHeight/s)+'px')};z();addEventListener('resize',z);addEventListener('DOMContentLoaded',z);addEventListener('load',z);
+/* below 1200px the page runs a real fluid layout (no zoom); --vh then only follows real height changes, not the mobile URL bar */
+(function(){const de=document.documentElement;let lw=0,lh=0;const z=()=>{const w=de.clientWidth||innerWidth;
+  if(w>=1200){const s=w/1440;de.style.zoom=s;de.classList.remove('fluid');de.style.setProperty('--vh',Math.round(innerHeight/s)+'px');lw=0;return}
+  de.style.zoom='';de.classList.add('fluid');const h=innerHeight;if(w!==lw||Math.abs(h-lh)>140){lw=w;lh=h;de.style.setProperty('--vh',h+'px')}};z();addEventListener('resize',z);addEventListener('DOMContentLoaded',z);addEventListener('load',z);
   /* never let the page drift sideways (wide layers bleed past the right edge) */
   addEventListener('scroll',()=>{if(scrollX)scrollTo(0,scrollY)},{passive:true})})();</script>
 </head>
 <body>
 
-<template id="btn"><svg class="f" viewBox="0 0 210 66"><ellipse cx="105" cy="33" rx="92" ry="26"/><path class="tk" d="M105 2v9M105 55v9M8 33h9M193 33h9"/></svg></template>
-<template id="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></template>
-<template id="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></template>
-<template id="logo"><svg width="20" height="20" viewBox="0 0 30 30"><circle class="st" cx="15" cy="15" r="13.5" fill="none" stroke-width="1.8"/><circle cx="15" cy="15" r="3" fill="#2FF852"/><path class="st" d="M15 1.5v5M15 23.5v5M1.5 15h5M23.5 15h5" stroke-width="1.8"/></svg></template>
+<template id="btn"><svg class="f" aria-hidden="true" viewBox="0 0 210 66"><ellipse cx="105" cy="33" rx="92" ry="26"/><path class="tk" d="M105 2v9M105 55v9M8 33h9M193 33h9"/></svg></template>
+<template id="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></template>
+<template id="chev"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></template>
+<template id="logo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 30 30"><circle class="st" cx="15" cy="15" r="13.5" fill="none" stroke-width="1.8"/><circle cx="15" cy="15" r="3" fill="#2FF852"/><path class="st" d="M15 1.5v5M15 23.5v5M1.5 15h5M23.5 15h5" stroke-width="1.8"/></svg></template>
 
-<nav class="nav" id="nav">
+<header>
+<nav class="nav" id="nav" aria-label="Main">
   <div class="row l">
     <a class="logo" href="#hero" aria-label="Paceform home" data-logo></a>
     <ul class="list" id="navlinks">
@@ -33,21 +37,24 @@
       <li class="it"><a class="tile" href="#start">Log in</a></li>
     </ul>
     <a class="cta" href="#start">Start training</a>
+    <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg></button>
   </div>
 </nav>
+</header>
+<main>
 
 <!-- 1 · HERO -->
 <section id="hero" class="pin">
   <div class="stick">
-    <div class="media"><canvas id="heroGL" width="1440" height="810"></canvas></div>
+    <div class="media"><canvas id="heroGL" width="1440" height="810" role="img" aria-label="Athlete turning his head while the camera tracks his neck"></canvas></div>
     <div class="shade"></div>
     <div class="grain"></div>
     <div class="hchip rise">AI coach · reads your body</div>
-    <div class="steps">
-      <div class="d split" data-step>Every body is different.<br>So is your plan.</div>
-      <div class="d split" data-step>Your coach should know<br>how your body moves.</div>
-      <div class="d split" data-step>Built layer by layer<br>around how you train.</div>
-    </div>
+    <h1 class="steps">
+      <span class="d split" data-step>Every body is different.<br>So is your plan.</span>
+      <span class="d split" data-step>Your coach should know<br>how your body moves.</span>
+      <span class="d split" data-step>Built layer by layer<br>around how you train.</span>
+    </h1>
     <!-- the logo's crosshair stretched across the hero, broken by the ring on the joint being read -->
     <div class="cl"><i class="seg l hl"></i><i class="seg r hl"></i><i class="ring"></i><i class="dot"></i></div>
     <div class="com l rise"><i></i>Neck rotation</div>
@@ -65,7 +72,7 @@
   <div class="stick">
     <!-- the section's darkness fades in over the finished hero, then the entrance plays on time -->
     <div class="dark"></div>
-    <div class="tag l soft rise">How it reads you</div>
+    <h2 class="tag l soft rise">How it reads you</h2>
     <div class="readout l rise"><span class="soft">Tracking</span>&nbsp; <span id="loadFps">60</span> fps · 17 joints</div>
     <div class="axis"><i class="a"></i><i class="b"></i></div>
     <p class="stmt t split">Lift anything. Paceform reads the load, the rep and the form from your phone camera.</p>
@@ -142,10 +149,10 @@
 <!-- 4 · AI COACH (focus list, liquid image change) -->
 <section id="coach" class="pin">
   <div class="stick">
-    <canvas id="coachGL" width="1440" height="810"></canvas>
+    <canvas id="coachGL" width="1440" height="810" role="img" aria-label="Athlete training, with the joints the coach reads marked"></canvas>
     <svg class="marks" id="marks"></svg>
     <div class="cpanel glass">
-    <div class="tag l soft">How it coaches</div>
+    <h2 class="tag l soft">How it coaches</h2>
     <div class="act" id="act">
       <div><h3 class="t split">Reads you</h3><p class="b soft rise">Your phone camera maps 17 joints and 24 muscle groups in every session, then scores each rep for depth, speed and control.</p></div>
       <div><h3 class="t split">Plans ahead</h3><p class="b soft rise">Each night the model drafts tomorrow from your sleep, heart rate and the last workout. Hit your numbers and it pushes.</p></div>
@@ -163,8 +170,8 @@
 <!-- 5 · PROGRAMS (split: live globe + editorial list) -->
 <section id="programs">
   <div class="left">
-    <div class="tag l soft">Athletes worldwide</div>
-    <canvas id="globe" width="1200" height="1200"></canvas>
+    <h2 class="tag l soft">Athletes worldwide</h2>
+    <canvas id="globe" width="1200" height="1200" role="img" aria-label="Globe with the cities where athletes are training right now"></canvas>
     <div class="live">
       <div><div class="l soft">Training right now</div><div class="t" id="liveN">20,418</div></div>
       <div><div class="l soft">Countries</div><div class="t">112</div></div>
@@ -172,7 +179,7 @@
     </div>
   </div>
   <div class="right">
-    <div class="rhead l"><span class="sname">Programs</span><a href="#start" class="arrow">All 40 programs <i data-arr></i></a></div>
+    <div class="rhead l"><h2 class="sname">Programs</h2><a href="#start" class="arrow">All 40 programs <i data-arr></i></a></div>
     <a class="row" href="#start"><div class="txt"><h3 class="t">Strength, rebuilt</h3><div class="meta"><div class="l pm">Strength · 12 weeks</div><div class="l ds">Loads set from your squat depth</div><div class="facts l"><span>4 sessions a week</span><span class="lvl" title="Intensity"><i class="on"></i><i class="on"></i><i class="on"></i></span></div></div></div><div class="pic"><img src="img/prog-1.jpg" alt="Barbell grip"></div></a>
     <a class="row" href="#start"><div class="txt"><h3 class="t">Endurance, paced</h3><div class="meta"><div class="l pm">Run and ride · 16 weeks</div><div class="l ds">Zones that move with your heart rate</div><div class="facts l"><span>5 sessions a week</span><span class="lvl" title="Intensity"><i class="on"></i><i class="on"></i><i class=""></i></span></div></div></div><div class="pic"><img src="img/prog-2.jpg" alt="Cyclist in motion"></div></a>
     <a class="row" href="#start"><div class="txt"><h3 class="t">Mobility, daily</h3><div class="meta"><div class="l pm">Mobility · 20 min a day</div><div class="l ds">Built around the joints that stiffen</div><div class="facts l"><span>7 sessions a week</span><span class="lvl" title="Intensity"><i class="on"></i><i class=""></i><i class=""></i></span></div></div></div><div class="pic"><img src="img/prog-3.jpg" alt="Lunge stretch"></div></a>
@@ -185,7 +192,7 @@
     <div class="bg" id="whyBg"></div>
     <canvas id="dust" width="1440" height="810"></canvas>
     <div class="shade"></div>
-    <div class="wtag l soft">Why Paceform</div>
+    <h2 class="wtag l soft">Why Paceform</h2>
     <div class="num" id="whyN">1</div>
     <div class="frame"><i></i><i></i><i></i><i></i></div>
     <div class="stmts">
@@ -213,14 +220,14 @@
     </div>
   </div>
   <div class="under l">
-    <div><span class="brand" data-logo style="font-size:16px">Today</span><span style="color:rgba(0,0,0,.5)">Threshold · 50 min · drafted 05:40</span></div>
-    <div style="gap:8px;padding:4px 8px 4px 24px"><span style="color:rgba(0,0,0,.5)">Swap session</span><a class="pbtn k" href="#start" data-btn><span class="tx">Start session <i data-arr></i></span></a></div>
+    <div><span class="brand" data-logo style="font-size:16px">Today</span><span class="sub">Threshold · 50 min · drafted 05:40</span></div>
+    <div class="go"><span class="sub">Swap session</span><a class="pbtn k" href="#start" data-btn><span class="tx">Start session <i data-arr></i></span></a></div>
   </div>
 </section>
 
 <!-- 8 · START + FOOTER -->
 <section id="start" class="scr">
-  <div class="mark" id="mark"><svg viewBox="0 0 340 340"><circle class="ring" cx="170" cy="170" r="152"/><g class="tks" id="tks"><path d="M170 0v52M170 288v52M0 170h52M288 170h52"/></g><circle class="dot" cx="170" cy="170" r="30"/></svg></div>
+  <div class="mark" id="mark" aria-hidden="true"><svg viewBox="0 0 340 340"><circle class="ring" cx="170" cy="170" r="152"/><g class="tks" id="tks"><path d="M170 0v52M170 288v52M0 170h52M288 170h52"/></g><circle class="dot" cx="170" cy="170" r="30"/></svg></div>
   <div class="brk"><svg width="40" height="360" viewBox="0 0 40 360" aria-hidden="true"><path d="M20 0V156M20 204V360M14 0h12M14 360h12" stroke="rgba(255,255,255,.32)" fill="none"/><circle cx="20" cy="180" r="14" stroke="rgba(255,255,255,.32)" fill="none"/><circle cx="20" cy="180" r="3" fill="#2FF852"/></svg></div>
   <div class="copy">
     <div class="l rise"><div>Start today</div><div class="soft">14 days free, no card needed</div></div>
@@ -228,18 +235,19 @@
     <a class="pbtn rise" href="#hero" data-btn><span class="tx">Start training <i data-arr></i></span></a>
   </div>
 </section>
+</main>
 <footer>
   <div class="grid l">
-    <div><h4>Paceform</h4><p class="b" style="width:400px">The AI coach that reads your body and plans every session around it. Built layer by layer.</p></div>
-    <div><h4>Platform</h4><a href="#load">How it reads you</a><a href="#plan">Plans</a><a href="#coach">AI coach</a><a href="#programs">Programs</a></div>
-    <div><h4>Social</h4><a href="#">Instagram</a><a href="#">Strava</a><a href="#">YouTube</a><a href="#">LinkedIn</a></div>
-    <div><h4>Legal</h4><a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Cookie policy</a></div>
+    <div><h2>Paceform</h2><p class="b fdesc" style="width:400px">The AI coach that reads your body and plans every session around it. Built layer by layer.</p></div>
+    <div><h2>Platform</h2><a href="#load">How it reads you</a><a href="#plan">Plans</a><a href="#coach">AI coach</a><a href="#programs">Programs</a></div>
+    <div><h2>Social</h2><a href="#">Instagram</a><a href="#">Strava</a><a href="#">YouTube</a><a href="#">LinkedIn</a></div>
+    <div><h2>Legal</h2><a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Cookie policy</a></div>
   </div>
   <div class="fbot l"><span>© 2026 Paceform</span><span>Made for every body</span></div>
-  <div class="word"><div class="sharp"><div class="run" id="w2"></div></div></div>
+  <div class="word" aria-hidden="true"><div class="sharp"><div class="run" id="w2"></div></div></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/main.js?v=29"></script>
+<script src="js/main.js?v=30"></script>
 </body>
 </html>

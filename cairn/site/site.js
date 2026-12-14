@@ -27,12 +27,26 @@ const prog = el => clamp(-el.getBoundingClientRect().top / Math.max(1, el.offset
 /* ---------- nav pill (Waabi style): opens downward, shows the current section ---------- */
 const navEl = $("nav"), bnDim = $("bnDim"), bnMenu = $("bnMenu"), bnMl = bnMenu.querySelector(".bn-ml");
 function navOpen(v){
+  const was = navEl.classList.contains("open");
   navEl.classList.toggle("open", v); bnDim.classList.toggle("on", v); bnMenu.setAttribute("aria-expanded", v);
+  /* the page underneath stays put while the menu is open; focus moves into the menu and back to the button */
+  if (window.__lenis){ v ? window.__lenis.stop() : window.__lenis.start(); }
+  document.documentElement.style.overflow = v ? "hidden" : "";
+  if (v && !was) setTimeout(() => { const f = $("bnPanel").querySelector("a"); if (f) f.focus({ preventScroll: true }); }, 60);
+  if (!v && was && navEl.contains(document.activeElement)) bnMenu.focus({ preventScroll: true });
   bnMl.style.opacity = 0; setTimeout(() => { bnMl.textContent = v ? "Close" : "Menu"; bnMl.style.opacity = 1; }, 200);
 }
 bnMenu.addEventListener("click", () => navOpen(!navEl.classList.contains("open")));
 bnDim.addEventListener("click", () => navOpen(false));
-addEventListener("keydown", e => { if (e.key === "Escape" && navEl.classList.contains("open")) navOpen(false); });
+addEventListener("keydown", e => {
+  if (!navEl.classList.contains("open")) return;
+  if (e.key === "Escape"){ navOpen(false); bnMenu.focus({ preventScroll: true }); return; }
+  if (e.key === "Tab"){   /* keep Tab inside the open menu and its button */
+    const f = [bnMenu, ...$$("#bnPanel a")].filter(x => x.offsetParent !== null), i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0){ e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (i === f.length - 1 || i < 0)){ e.preventDefault(); f[0].focus(); }
+  }
+});
 const navNames = [["seq", "Departure"], ["origin", "Origin"], ["promise", "Promise"], ["machine2", "Machine"], ["hands", "Hands"], ["proof", "Proof"], ["company", "Company"], ["reserve", "Return"]];
 let navCur = "";
 const NL = $("nlab"); let nlName = "";
@@ -133,7 +147,7 @@ if (HERO === 5){
   /* the film plays on its own, so no frames to scrub: it only has to be ready to play */
   const hv = $("hv"); cv.style.display = "none"; hv.style.display = "block";
   hv.src = "hero-film.mp4?v=3"; hv.muted = true;
-  const go = () => { if (!started){ started = true; $("load").classList.add("done"); hv.play().catch(() => {}); } };
+  const go = () => { if (!started){ started = true; $("load").classList.add("done"); if (!reduce) hv.play().catch(() => {}); } };   /* reduced motion: the film holds its first frame */
   hv.addEventListener("canplay", go, { once: true }); setTimeout(go, 6000);
 } else for (let k = 0; k < 8; k++) nextFrame();
 
@@ -754,7 +768,8 @@ function promiseTick(){
   const m = ss(0, H * .5, run);
   prSec.style.setProperty("--prm", m.toFixed(3));
   const pt = parseFloat(getComputedStyle(prStick).paddingTop) || 60;
-  const W0 = (W - 24) / 2, H0 = H - pt - 98, W1 = Math.min(444, Math.max(344, W * .3 - 16));
+  const phone = W < 768, tall = H > W;   /* phones and portrait tablets: the card starts full width and settles near the top, clear of the photo cards */
+  const W0 = phone ? W - 32 : (W - 24) / 2, H0 = H - pt - (phone ? 94 : 98), W1 = phone ? Math.min(W - 32, 380) : Math.min(444, Math.max(344, W * .3 - 16));
   if (prL._w1 !== W1){ prL._w1 = W1;   /* measure the compact card's natural height once */
     const cl = prL.cloneNode(true); cl.removeAttribute("id"); cl.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
     cl.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;transform:none;width:${W1}px;height:auto;--prm:1`;
@@ -762,8 +777,9 @@ function promiseTick(){
   prL.style.width = (W0 + (W1 - W0) * m).toFixed(1) + "px";
   prL.style.height = (H0 + (prL._h1 - H0) * m).toFixed(1) + "px";
   const k = 1 - Math.exp(-filmDt * 4);   /* soft cursor drift once compact */
-  prDx += (prMx * 46 * m - prDx) * k; prDy += (prMy * 30 * m - prDy) * k;
-  const cy = (pt - 98) / 2 * (1 - m);   /* starts where the old card sat, ends in the middle */
+  const dm = phone ? 0 : m; prDx += (prMx * 46 * dm - prDx) * k; prDy += (prMy * 30 * dm - prDy) * k;
+  const cyEnd = tall ? (pt + (phone ? 8 : 24) + prL._h1 / 2) - H / 2 : 0;
+  const cy = (pt - (phone ? 94 : 98)) / 2 * (1 - m) + cyEnd * m;   /* starts where the old card sat, ends in the middle (near the top on tall screens) */
   prL.style.transform = `translate(-50%,-50%) translate3d(${prDx.toFixed(1)}px,${(cy + prDy + (1 - cin) * 40).toFixed(1)}px,0)`;
   /* the photos: plain pages scrolling up, each picture lagging its page (Fairhollow clubhouse) */
   prStrip.style.transform = `translate3d(0,${(-run).toFixed(1)}px,0)`;
@@ -905,13 +921,27 @@ function companyTick(){
      The photo leaving the middle keeps its top edge, the one arriving keeps its bottom edge, and the frame crops
      the picture as it shrinks, so it reads as a mask closing rather than a picture moving. */
   const sh = Math.round(Math.min(58, Math.max(38, vw * .031))), G = 24;
-  const top = sh + 24, bot = vh - 16 - 58 - 24, H = bot - top, hs = Math.round(vh * .18), ht = Math.round(vh * .09);
-  const wOf = h => h * CO_R, Wb = wOf(H), Lb = Math.round(vw / 2 - Wb / 2), Lp = Lb - G - wOf(hs);
+  const top = sh + 24, bot = vh - 16 - 58 - 24, H = bot - top;
+  let hs = Math.round(vh * .18), ht = Math.round(vh * .09);
+  /* phones and portrait screens: the story goes UNDER the main photo, so the photo is sized to leave room for it */
+  const stack = vw < 768 || vh > vw * 1.05, txt = $("coTxt");
+  if (stack !== coStick.classList.contains("co-stack")) coStick.classList.toggle("co-stack", stack);
+  let Hm = H, botP = bot, tW = 0, tL = 0;
+  if (stack){
+    const pad = vw < 768 ? 20 : 24, k = vw + "x" + vh;
+    let Wt = Math.min(vw - pad * 2, (H - 24 - 160) * CO_R);
+    if (coStick._k !== k){ coStick._k = k; txt.style.width = Wt.toFixed(0) + "px"; coStick._th = Math.max(...coIts.map(e => e.offsetHeight)); }
+    Hm = Math.max(160, Math.min(H - 24 - coStick._th, (vw - pad * 2) / CO_R)); botP = top + Hm;
+    const Wm = Hm * CO_R; tW = Wm >= 300 ? Wm : vw - pad * 2; tL = Wm >= 300 ? vw / 2 - Wm / 2 : pad;
+    if (Math.abs(tW - Wt) > 1 && coStick._k2 !== k){ coStick._k2 = k; txt.style.width = tW.toFixed(0) + "px"; coStick._th = Math.max(...coIts.map(e => e.offsetHeight)); }
+    hs = Math.min(hs, Math.round(Hm * .42)); ht = Math.min(ht, Math.round(hs * .5));
+  }
+  const wOf = h => h * CO_R, Wb = wOf(Hm), Lb = Math.round(vw / 2 - Wb / 2), Lp = Lb - G - wOf(hs);
   const D = coImgs.map((el, i) => i - u);
   const hOf = (d, i) => {
-    if (i < 2 && E[i] < 1 && u <= 0) return i === 0 ? lerp(H * .06, H, E[0]) : lerp(2, hs, E[1]);
-    if (d >= 0 && d <= 1) return lerp(H, hs, d);
-    if (d < 0 && d >= -1) return lerp(H, hs, -d);
+    if (i < 2 && E[i] < 1 && u <= 0) return i === 0 ? lerp(Hm * .06, Hm, E[0]) : lerp(2, hs, E[1]);
+    if (d >= 0 && d <= 1) return lerp(Hm, hs, d);
+    if (d < 0 && d >= -1) return lerp(Hm, hs, -d);
     if (d > 1) return lerp(hs, ht, clamp(d - 1));
     return hs;
   };
@@ -921,7 +951,7 @@ function companyTick(){
   for (let i = k + 1; i < D.length; i++) L[i] = L[i - 1] + w[i - 1] + G;
   for (let i = k - 1; i >= 0; i--) L[i] = L[i + 1] - G - w[i];
   coImgs.forEach((el, i) => {
-    const d = D[i], y = d < 0 ? top : bot - h[i];
+    const d = D[i], y = d < 0 ? top : botP - h[i];
     let o = 1;
     if (d < -1) o = 1 - clamp((-1 - d) / .6);
     if (d > 2) o = 1 - clamp((d - 2) / .5);
@@ -931,13 +961,14 @@ function companyTick(){
     el.style.width = w[i].toFixed(1) + "px"; el.style.height = h[i].toFixed(1) + "px";
     el.style.transform = `translate3d(${L[i].toFixed(1)}px,${y.toFixed(1)}px,0)`;
     /* the picture inside stays nearer the big size, so a shrinking frame crops it */
-    const ih = H * Math.pow(h[i] / H, .55);
+    const ih = Hm * Math.pow(h[i] / Hm, .55);
     const im = el.firstElementChild; im.style.height = ih.toFixed(1) + "px"; im.style.width = (ih * CO_R).toFixed(1) + "px";
     im.style.transform = "translate(-50%,-50%)";
   });
   /* the story beside the main photo */
   const op = [ss(.15, .22, p) * (1 - ss(.28, .36, p)), ss(.41, .46, p) * (1 - ss(.55, .63, p)), ss(.67, .80, p)];
-  { const tl = Lb + Wb + 32; $("coTxt").style.left = tl.toFixed(1) + "px"; $("coTxt").style.width = Math.min(352, vw - tl - 24).toFixed(0) + "px"; $("coTxt").style.top = ((top + bot - hs - 24) / 2).toFixed(0) + "px"; } $("coTxt").style.transform = `translate3d(0,${(-ex).toFixed(1)}px,0)`;
+  if (stack){ txt.style.left = tL.toFixed(1) + "px"; txt.style.width = tW.toFixed(0) + "px"; txt.style.top = (botP + 24).toFixed(0) + "px"; }
+  else { coStick._k = coStick._k2 = ""; const tl = Lb + Wb + 32; txt.style.left = tl.toFixed(1) + "px"; txt.style.width = Math.min(352, vw - tl - 24).toFixed(0) + "px"; txt.style.top = ((top + bot - hs - 24) / 2).toFixed(0) + "px"; } $("coTxt").style.transform = `translate3d(0,${(-ex).toFixed(1)}px,0)`;
   coIts.forEach((e, k) => { e.style.opacity = op[k].toFixed(3); e.style.pointerEvents = op[k] > .5 ? "auto" : "none"; });
   /* depth: line-art drifting at different speeds and turning slowly; the soft ones are out of focus and in front of the photos */
   const show = ss(.08, .2, p) * (1 - clamp((p - .88) / .12));
@@ -981,7 +1012,7 @@ const HD_NOTES = [
   { a: .46, b: .54, t: "winch-ready bumper", x: 1560, y: 250, r: 3, ar: "M1688 280C1700 360 1662 468 1592 514", end: [1592, 514, 145] },
   { a: .52, b: .58, t: "12.1 in of clearance", x: 1262, y: 955, r: 0, ar: "M1232 700V880M1216 700H1248M1216 880H1248", end: null },
   { a: .06, b: .14, t: "Cairn 01  ·  sketch no. 001  ·  1:20", x: 40, y: 60, r: 0, ar: "M38 74C220 82 440 80 660 72", end: null },
-  { a: .66, b: .72, t: "now hover over the sketch", x: 1240, y: 60, r: -3, ar: "M1480 86C1470 130 1400 170 1310 196", end: [1310, 196, 160] }
+  { a: .66, b: .72, t: matchMedia("(hover: none)").matches ? "now touch the sketch" : "now hover over the sketch", x: 1240, y: 60, r: -3, ar: "M1480 86C1470 130 1400 170 1310 196", end: [1310, 196, 160] }
 ];
 (function(){
   let s = "";
@@ -1006,6 +1037,13 @@ hdStick.addEventListener("pointermove", e => {
   if (!PT.moved){ PT.moved = true; PT.ex = PT.tx; PT.ey = PT.ty; }
 });
 hdStick.addEventListener("pointerleave", () => { PT.inside = false; });
+/* touch: a tap or a drag on the sketch paints through it too */
+hdStick.addEventListener("pointerdown", e => {
+  const r = hdArt.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  PT.inside = fx > -.03 && fx < 1.03 && fy > -.06 && fy < 1.06; PT.tx = fx * RW; PT.ty = fy * RH;
+  if (!PT.moved){ PT.moved = true; PT.ex = PT.tx + 1; PT.ey = PT.ty; }
+  if (e.pointerType !== "mouse") setTimeout(() => { PT.inside = false; }, 900);
+});
 function hdStamp(cx, cy, ang, R, st, seed){
   const ca = Math.cos(ang), sa = Math.sin(ang), RM = Math.ceil(R * st * 1.6) + 2, narrow = 1 / (1 + .3 * (st - 1));
   const x0 = Math.max(0, (cx - RM) | 0), x1 = Math.min(RW - 1, (cx + RM) | 0), y0 = Math.max(0, (cy - RM) | 0), y1 = Math.min(RH - 1, (cy + RM) | 0);

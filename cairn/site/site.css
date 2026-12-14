@@ -1411,3 +1411,177 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* hero 5: the looping film sits where the scrubbed canvas was */
 #hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+
+/* =====================================================================
+   RESPONSIVE + ACCESSIBILITY PASS
+   Desktop (1200px and wider) is untouched: everything layout-related below
+   lives in max-width queries. Only focus outlines, reduced motion and two
+   contrast fixes apply at every size.
+   ===================================================================== */
+
+/* focus: a clear orange ring in the brand accent, keyboard only */
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #ff7a2b;outline-offset:3px;border-radius:4px}
+.rt-form label:focus-within{border-bottom-color:#ff7a2b}
+.rt-form input:focus-visible,.rt-form select:focus-visible{outline:0}
+/* contrast: the grey secondary lines in Hands and the footer bar were under 4.5:1 */
+.hd-items span{color:rgba(29,29,29,.66)!important}
+.rt-fbar{color:rgba(255,255,255,.6)}
+/* reduced motion: stop the looping ornaments */
+@media (prefers-reduced-motion:reduce){
+  .ph-map .halo,.ms-hot::after,.dc{animation:none!important}
+  .pc-ic img,.m2-card{animation:none!important}
+}
+
+/* Company on phones and portrait screens: the story hangs under the main photo (placed by script) */
+.co-stack .co-txt .it{transform:none}
+
+/* ---------- touch screens: 44px targets ---------- */
+@media (pointer:coarse){
+  .bn-menu{min-height:44px;padding-top:0;padding-bottom:0}
+  .bn .brand{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  .bn-cta{height:44px!important}
+  .pr-tabs button{padding-bottom:16px;min-height:44px}
+  .co-txt .it a{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
+  .rt-fc a,.rt-fbar a{display:inline-flex;align-items:center;min-height:44px}
+  .rt-fc{gap:0}
+  .bn-links a{min-height:44px;align-items:center}
+  .bn-sub a{padding:13px 0}
+  .snd{width:48px;height:48px}
+}
+
+/* ================= tablet and below (up to 1199px) ================= */
+@media (max-width:1199px){
+  /* hero description: above the nav bar, a readable measure */
+  .hp{left:var(--pad)!important;right:auto;bottom:calc(16px + 58px + 32px)!important;width:min(26rem,calc(100vw - var(--pad) * 2))!important;min-width:0!important}
+  /* Return: the headline may wrap rather than run off */
+  .rt-h{white-space:normal!important;font-size:min(var(--t-7xl),10.5vw)!important}
+  /* Proof heading wraps */
+  .pf-head h2.pf-h{white-space:normal!important}
+}
+
+/* ================= tablet portrait and below (up to 1023px) ================= */
+@media (max-width:1023px){
+  :root{--pad:24px}
+  /* Promise info cards and the Machine card keep clear of the bottom bar */
+  .pr-strip .pr-card-s{bottom:calc(16px + 58px + 24px)!important}
+  /* Proof */
+  .pf-head{flex-direction:column;gap:12px}
+  /* Hands text: one column */
+  .hd-text{padding:96px var(--pad) 112px;grid-template-columns:1fr}
+  .hd-big{grid-column:1;margin-bottom:72px}
+  .hd-list{grid-template-columns:minmax(8rem,22%) 1fr}
+  /* Return: one column */
+  .rt .body{grid-template-columns:minmax(0,1fr)!important;column-gap:0}
+  .rt-p{grid-row:4;grid-column:1}
+  .rt-form{grid-row:5;grid-column:1;max-width:32rem}
+  .rt-foot{grid-row:6;margin-top:80px}
+  .rt-dish{grid-row:7}
+  .rt-p{font-size:min(var(--t-3xl),7vw)!important}
+}
+
+/* ================= phone (up to 767px) ================= */
+@media (max-width:767px){
+  :root{--pad:20px;--fg:16px}
+
+  /* nav: the bar keeps Menu, the logo and Reserve; the section name drops out */
+  .bn{bottom:12px;width:calc(100vw - 24px)}
+  .bn-bar{padding:0 7px 0 14px}
+  .bn-here{display:none!important}
+  .bn-menu{gap:10px}
+  /* the menu panel: one column that scrolls inside the window */
+  .bn-panel{width:calc(100vw - 24px);grid-template-columns:1fr;max-height:calc(100svh - 58px - 12px - 8px - 16px);overflow-y:auto;overscroll-behavior:contain}
+  .bn-c2{display:none}
+  .bn-col{padding:18px}
+  .bn-links a{font-size:24px}
+  .bn-feat{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .bn-feat img{display:none}
+  .bn-feat b{width:100%;font-size:22px}
+  /* sound toggle: top right while in the hero, away from the bar */
+  .snd{top:12px;bottom:auto;right:12px}
+
+  /* hero */
+  .hh-h .hl{font-size:clamp(46px,14.4vw,72px)!important}
+  .hp{bottom:calc(12px + 58px + 24px)!important;width:calc(100vw - var(--pad) * 2)!important}
+  .hp p{font-size:19px!important;line-height:1.3}
+  .dk-t{font-size:clamp(40px,12.4vw,64px)!important;padding:0 12px}
+  .dk-t .ln{white-space:nowrap}
+  .dk-b{bottom:calc(12px + 58px + 32px);padding:0 var(--pad)}
+  .dk-p{font-size:18px!important}
+
+  /* Origin: every slide sized for the phone */
+  .hz-a{width:100vw}
+  .hz-a h2{width:auto;right:var(--pad);font-size:clamp(46px,13.4vw,72px)!important}
+  .hz-a .lower{left:var(--pad);right:var(--pad);display:grid!important;width:auto!important;bottom:calc(12px + 58px + 28px);gap:20px}
+  .hz-a .lower>p{width:auto!important;min-width:0!important}
+  .hz-a .facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  .fk{padding:5px;border-radius:14px}
+  .fk::before{padding:3px}
+  .fk .in{padding:14px 12px;border-radius:10px}
+  .fk .in p{font-size:16px!important;white-space:normal!important;line-height:1.12!important}
+  .hz-b{padding-left:var(--pad);padding-right:0}
+  .gridr{gap:16px}
+  .gw.L{width:88vw}
+  .gw.L .ph{height:auto;aspect-ratio:1.68}
+  .gw.T{width:66vw}
+  .gw.T .ph{height:auto;aspect-ratio:.66}
+  .cap{font-size:16px!important;max-width:none}
+  /* the route phone inside the first photo: larger share of the photo so its type stays legible */
+  .phone{left:auto!important;right:8%;top:10%;width:46%;padding:12px 12px 8px;gap:2px}
+  .phone .u-t{font-size:16px!important}
+  .phone .u-k{font-size:12px!important}
+  .phone .u-row,.ph-note{display:none}
+  .ui-tag{left:10px;top:10px;font-size:13px!important;padding:.45rem .7rem}
+  .hz-c{margin-left:40px;padding-right:var(--pad)}
+  .hz-c .fnd{width:calc(100vw - var(--pad) * 2)}
+  .fl{width:100%}
+  .hz-c .fnd h2{font-size:clamp(46px,13.4vw,72px)!important}
+  .fd{width:100%!important}
+  .fd p{font-size:17px!important}
+  .fsk-box{width:9.5rem}
+
+  /* Promise: the picker card spans the width, words scaled for the phone */
+  .pr-l{padding:22px 16px 18px!important}
+  .pr-words button{font-size:calc(46px - 14px * var(--prm,0))!important}
+  .pr-h{font-size:calc(20px - 2px * var(--prm,0))!important}
+  .pr-desc{font-size:16px!important}
+  .pr-tabs button{font-size:12px!important;letter-spacing:-.01em}
+  .pr-strip .pr-card-s{left:12px!important;bottom:calc(12px + 58px + 16px)!important;width:min(20rem,calc(100vw - 24px))!important}
+  .pr-card .tx{padding:18px!important}
+  .pc-top{margin-bottom:20px!important}
+
+  /* Machine */
+  .m2-h{font-size:clamp(30px,8.6vw,40px)!important;right:var(--pad);max-width:none}
+  .m2-shade{background:linear-gradient(180deg,rgba(12,12,14,.45),rgba(12,12,14,0) 30%,rgba(12,12,14,0) 45%,rgba(12,12,14,.5))!important}
+  .m2-ui{left:12px;right:12px;bottom:calc(12px + 58px + 12px)!important}
+  .m2-pan{width:100%!important}
+  .m2-pan button{padding:.7rem .8rem}
+
+  /* Hands */
+  .hd-title{font-size:clamp(40px,12.2vw,64px)!important;top:calc(var(--seam-h) + 40px)}
+  .hd-art{--aw:calc(100vw - 16px);top:calc(50% - var(--aw) * .485 / 2 + 20px)}
+  #hdNotes text{font-size:78px}
+  .hd-text{padding:72px var(--pad) 96px}
+  .hd-big{font-size:clamp(28px,8vw,40px)!important;margin-bottom:56px}
+  .hd-list{grid-template-columns:1fr;row-gap:16px}
+
+  /* Proof */
+  .pf .body{padding:calc(var(--seam-h) + 36px) var(--pad) calc(var(--seam-h) + 36px)}
+  .pf-head h2.pf-h{font-size:clamp(30px,8.6vw,40px)!important}
+  .pf-num{font-size:clamp(52px,15vw,69px)!important}
+  .pf-row{gap:12px}
+  .pf-lab{max-width:9rem}
+
+  /* Company */
+  .co-title{font-size:12.6vw}
+  .co-txt .it h3{font-size:clamp(26px,7.4vw,34px)!important;margin-bottom:10px}
+  .co-txt .it p{font-size:16px!important}
+
+  /* Return */
+  .rt .body{padding:calc(var(--seam-h) + 40px) var(--pad) calc(12px + 58px + 24px)}
+  .rt-h{font-size:clamp(44px,13vw,72px)!important}
+  .rt-band{margin-top:32px}
+  .rt-p{font-size:clamp(26px,7.4vw,34px)!important;margin-top:28px}
+  .rt-form label{grid-template-columns:4.2rem 1fr}
+  .rt-foot{grid-template-columns:1fr 1fr!important;gap:28px 20px;margin-top:64px}
+  .rt-fbar{flex-direction:column;gap:6px}
+}

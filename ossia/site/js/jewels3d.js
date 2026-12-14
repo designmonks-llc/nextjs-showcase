@@ -638,6 +638,8 @@ export function createHero(canvas, { onSelect = () => {} } = {}) {
   const _c = new THREE.Vector3(), _n = new THREE.Vector3(), _hit = new THREE.Vector3(), _q = new THREE.Quaternion(), _pl = new THREE.Plane();
 
   // drag: the pointer turns the bundle directly; on release it keeps the throw and eases back to its drift
+  // reduced motion: no idle drift; the bundle still turns when dragged
+  const HRM = matchMedia('(prefers-reduced-motion: reduce)').matches, HIDLE = HRM ? 0 : IDLE;
   let drag = null;
   canvas.addEventListener('pointerdown', (e) => {
     drag = { x: e.clientX, y: e.clientY, last: e.clientX, t: performance.now(), lt: performance.now(), moved: 0 };
@@ -655,7 +657,7 @@ export function createHero(canvas, { onSelect = () => {} } = {}) {
   const release = (e) => {
     if (!drag) return;
     const click = drag.moved < 6 && performance.now() - drag.t < 350;
-    if (performance.now() - drag.lt > 90) state.omega = IDLE; // held still before letting go: no throw
+    if (performance.now() - drag.lt > 90) state.omega = HIDLE; // held still before letting go: no throw
     drag = null; canvas.classList.remove('is-drag');
     if (click && state.intro > 0.85) { const i = pick(e.clientX, e.clientY); if (i >= 0) onSelect(i); }
   };
@@ -676,7 +678,7 @@ export function createHero(canvas, { onSelect = () => {} } = {}) {
     state.my += (state.tmy - state.my) * Math.min(1, dt * 2);
     if (!drag) {
       state.omega = Math.max(-6, Math.min(6, state.omega));
-      state.omega += (IDLE - state.omega) * Math.min(1, dt * 0.9);
+      state.omega += (HIDLE - state.omega) * Math.min(1, dt * 0.9);
       state.rot += dt * state.omega;
     }
     state.rot += dt * (1 - state.intro) * 0.9;
@@ -689,7 +691,7 @@ export function createHero(canvas, { onSelect = () => {} } = {}) {
     root.rotation.x = 0.06 + state.my * 0.05 + state.scroll * 0.35;
     root.rotation.z = -state.mx * 0.03;
     pieces.forEach((p, i) => {
-      p.obj.rotation.z = p.phase + t * 0.05;
+      p.obj.rotation.z = p.phase + (HRM ? 0 : t * 0.05);
       // the chosen piece swells a little and keeps that size as the bundle turns
       p.s += ((i === state.selected ? 1.2 : 1) - p.s) * Math.min(1, dt * 4.5);
       p.holder.scale.setScalar(p.s);
@@ -1120,7 +1122,7 @@ export function createShowcase(canvas, { type, finish, family = 'metal', colour,
 
   // the carousel: pos counts steps; the piece at round(pos) stands in front
   const TAU_N = TAU / Math.max(1, n);
-  const state = { pos: start, running: true, dist: 12, t: 0, front: start, pinned: false, held: 0 };
+  const state = { pos: start, running: true, dist: 12, t: 0, front: start, pinned: matchMedia('(prefers-reduced-motion: reduce)').matches, held: 0 };
   let tween = null;
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const outCubic = (x) => 1 - Math.pow(1 - x, 3);

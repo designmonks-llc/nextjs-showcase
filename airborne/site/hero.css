@@ -396,3 +396,36 @@ button {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---------- smaller screens + touch (responsive pass, 2026-12-14) ---------- */
+/* touch screens where the nav links are folded away: every nav cell is a full 44 px target */
+@media (pointer: coarse) and (max-width: 1100px) {
+  .cell, .logoBtn.cell { height: 44px; }
+}
+/* phones: the nav keeps the logo and Menu; Shop the drop moves into the menu panel */
+@media (max-width: 479px) {
+  #navCta { display: none; }
+}
+.cell:focus-visible { outline: 2px solid #f1efe9; outline-offset: 2px; }
+
+/* menu panel: the nav's boxed cells, stacked, on black */
+html.menu-open, html.menu-open body { overflow: hidden; }
+.mnav {
+  position: fixed; inset: 0; z-index: 55;
+  display: flex; flex-direction: column; gap: 32px;
+  padding: max(20px, env(safe-area-inset-top, 0px)) 20px max(24px, env(safe-area-inset-bottom, 0px));
+  background: #000; color: #f1efe9;
+  overflow-y: auto; overscroll-behavior: contain;
+  animation: mnavIn .35s ease both;
+}
+.mnav[hidden] { display: none; }
+@keyframes mnavIn { from { opacity: 0; } to { opacity: 1; } }
+.mnav-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.mnav .cell { height: 48px; }
+.mnav .logoBtn.cell { height: 48px; padding: 0 14px; gap: 8px; }
+.mnav-links { display: grid; }
+.mnav-links .cell { height: 56px; font-size: 16px; justify-content: space-between; padding: 1px 16px 0; }
+.mnav-links .cell + .cell { margin-top: -1px; }
+.mnav-cta { align-self: stretch; height: 56px !important; font-size: 16px; justify-content: space-between; padding: 1px 16px 0; background: #17150f; color: #f1efe9; border-color: #f1efe9; margin-top: auto; }
+@media (min-width: 641px) { .mnav { padding: 30px 40px 40px; } .mnav-links { max-width: 560px; } .mnav-cta { align-self: start; min-width: 320px; } }
+@media (prefers-reduced-motion: reduce) { .mnav { animation: none; } }

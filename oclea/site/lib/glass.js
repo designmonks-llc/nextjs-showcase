@@ -29,8 +29,8 @@ uniform float uTime; uniform float uAmp; uniform float uFreq;
 float disp(vec3 p){ return snoise(p*uFreq+vec3(uTime*.18,uTime*.13,-uTime*.11))*uAmp + snoise(p*uFreq*2.1-vec3(uTime*.09))*uAmp*.35; }
 `;
 
-export function createGlass() {
-  const geo = new THREE.IcosahedronGeometry(1, 96);
+export function createGlass(detail = 96) {
+  const geo = new THREE.IcosahedronGeometry(1, detail);
   const mat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff, transmission: 1, thickness: .45, roughness: .04, ior: 1.12,
     clearcoat: 1, clearcoatRoughness: .04, iridescence: .35, iridescenceIOR: 1.2,

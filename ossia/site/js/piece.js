@@ -1,6 +1,6 @@
 // OSSIA — a single piece: every size in stock on a slow carousel, a finish, the bag, the details
 import { findPiece, related, pieceUrl, euro } from './catalog.js?v=4';
-import { createShowcase, renderStills } from './jewels3d.js?v=30';
+import { createShowcase, renderStills } from './jewels3d.js?v=31';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

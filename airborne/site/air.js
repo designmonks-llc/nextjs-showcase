@@ -170,7 +170,7 @@ export function initAir(canvas, video) {
   // browsers may pause a muted background video on their own (power saving): resume it when it
   // should be playing and the page is in front again
   const resume = () => {
-    if (videoOn && visible && document.visibilityState === 'visible' && video.paused) video.play().catch(() => {});
+    if (videoOn && visible && document.visibilityState === 'visible' && video.paused && !video.ended) video.play().catch(() => {});
   };
   video.addEventListener('pause', () => setTimeout(resume, 250));
   document.addEventListener('visibilitychange', resume);

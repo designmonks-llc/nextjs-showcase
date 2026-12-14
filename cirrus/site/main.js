@@ -11,6 +11,7 @@
   // background options for review: ?bg=aurora | clouds | cliffs
   { const bg = new URLSearchParams(location.search).get('bg'); if (bg) { document.querySelector('.hero').classList.add('ink-bg'); const im = document.querySelector('.sky img'); im.src = `img/sky-green-${bg}.jpg`; im.style.objectPosition = { aurora: '50% 78%', clouds: '50% 70%', cliffs: '50% 60%', 'gold-dusk': '50% 78%', 'gold-aurora': '50% 78%', 'ember-dusk': '50% 78%' }[bg] || ''; } }
   gsap.registerPlugin(ScrollTrigger);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- dashboard scale ----------
   const stage = document.querySelector('.stage');
@@ -114,9 +115,10 @@
   btns.forEach(b => { const s = document.createElement('span'); s.className = 'bar'; b.appendChild(s); });
   let idx = 0, prog;
   const go = (i, user) => {
-    btns.forEach(b => b.classList.remove('on')); btns[i].classList.add('on'); idx = i;
+    btns.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-selected', 'false'); }); btns[i].classList.add('on'); btns[i].setAttribute('aria-selected', 'true'); idx = i;
     if (prog) prog.kill(); gsap.set('.tabs .bar', { scaleX: 0 });
     show(btns[i].dataset.tab);
+    if (RM) return; // reduced motion: no auto-advance, the chosen tab stays
     prog = gsap.fromTo(btns[i].querySelector('.bar'), { scaleX: 0 }, { scaleX: 1, duration: user ? 9 : 6, ease: 'none', onComplete: () => go((idx + 1) % btns.length) });
   };
   btns.forEach((b, i) => b.addEventListener('click', () => go(i, true)));
@@ -133,7 +135,7 @@
     .add(() => go(0), 1.6);
 
   // the sky drifts very slowly
-  gsap.to('.sky img', { xPercent: -1.5, duration: 40, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  if (!RM) gsap.to('.sky img', { xPercent: -1.5, duration: 40, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
   // ---------- scroll: dashboard flattens, sky parallax, nav fills ----------
   const tilt = document.querySelector('.tilt'), tabs = document.querySelector('.scene .tabs'), scene = document.querySelector('[data-scene]');
@@ -168,7 +170,7 @@
   };
   buildScene();
   let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { buildScene(); ScrollTrigger.refresh(); }, 200); });
-  if (!document.querySelector('.hero.ink-bg')) gsap.to('.sky', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (!RM && !document.querySelector('.hero.ink-bg')) gsap.to('.sky', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // nav hides while scrolling down, comes back on scroll up (Morrow behaviour)
   { const nav = document.querySelector('[data-nav]'); let last = 0;
     addEventListener('scroll', () => { const y = scrollY, d = y - last;
@@ -185,7 +187,7 @@
   ScrollTrigger.create({ trigger: '.fx-grid', start: 'top 75%', once: true, onEnter: () => {
     document.querySelector('.fx-chart')?.classList.add('in');
   } });
-  const skyTw = gsap.fromTo('.ai-sky', { scale: 1.16, xPercent: 0, yPercent: 0 }, { scale: 1.24, xPercent: -7, yPercent: -3, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  const skyTw = RM ? { play() {}, pause() {} } : gsap.fromTo('.ai-sky', { scale: 1.16, xPercent: 0, yPercent: 0 }, { scale: 1.24, xPercent: -7, yPercent: -3, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   if (document.querySelector('.ai-sky')) ScrollTrigger.create({ trigger: '.ai-sky', start: 'top bottom', end: 'bottom top', onToggle: st => st.isActive ? skyTw.play() : skyTw.pause() });
 
   // ---------- deep-dive: pinned, four steps swap the product view; mountains drift slower ----------
@@ -267,12 +269,12 @@
   }
 
   // ---------- final CTA: sky parallax, copy + book rise, wordmark lifts ----------
-  gsap.fromTo('.fsky img', { yPercent: -8, scale: 1.08 }, { yPercent: 6, scale: 1, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  if (!RM) gsap.fromTo('.fsky img', { yPercent: -8, scale: 1.08 }, { yPercent: 6, scale: 1, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   // books: click a spine to open it, the label follows
   const shelf = document.getElementById('shelf');
   if (shelf) {
     const bks = [...shelf.querySelectorAll('.bk')], bt = document.getElementById('bkT'), bd = document.getElementById('bkD');
-    bks.forEach(b => b.addEventListener('click', () => { bks.forEach(x => x.classList.toggle('on', x === b)); bt.textContent = b.dataset.t; bd.textContent = b.dataset.d; }));
+    bks.forEach(b => b.addEventListener('click', () => { bks.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); bt.textContent = b.dataset.t; bd.textContent = b.dataset.d; }));
   }
   // wordmark: sized to fill the footer width exactly
   const wm = document.querySelector('.f23 .wordmark');
@@ -280,6 +282,22 @@
     const fit = () => { wm.style.fontSize = '100px'; const r = wm.clientWidth / wm.scrollWidth; const s = document.createElement('span'); s.textContent = wm.textContent; s.style.cssText = 'display:inline-block;font:inherit;letter-spacing:inherit'; wm.textContent = ''; wm.appendChild(s); const w = s.getBoundingClientRect().width; wm.textContent = s.textContent; wm.style.fontSize = (100 * wm.clientWidth / w) + 'px'; };
     fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
   }
+
+  // ---------- small screens: the cloud sits between the stacked CTA and the footer ----------
+  { const f = document.querySelector('.f23'), fin = f && f.querySelector('.f-in');
+    const place = () => { if (!fin) return; if (innerWidth <= 980) f.style.setProperty('--cl-top', Math.round(fin.offsetTop + fin.offsetHeight - 40) + 'px'); else f.style.removeProperty('--cl-top'); };
+    place(); addEventListener('resize', place); addEventListener('load', place); }
+
+  // ---------- mobile menu: button toggles the links, Esc / link click closes, page scroll locked while open ----------
+  { const nav = document.querySelector('[data-nav]'), btn = nav && nav.querySelector('.nav__menu'), links = document.getElementById('navLinks');
+    if (btn && links) {
+      const set = open => { nav.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); document.documentElement.classList.toggle('menu-lock', open);
+        if (window.lenis) open ? lenis.stop() : lenis.start(); if (open) { nav.classList.remove('is-hidden'); links.querySelector('a').focus(); } };
+      btn.addEventListener('click', () => set(!nav.classList.contains('menu-open')));
+      links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('menu-open')) { set(false); btn.focus(); } });
+      addEventListener('resize', () => { if (innerWidth > 820 && nav.classList.contains('menu-open')) set(false); });
+    } }
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

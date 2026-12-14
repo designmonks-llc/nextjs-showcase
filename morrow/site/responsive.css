@@ -1,0 +1,90 @@
+/* =====================================================================
+   Responsive + accessibility layer (loaded after styles.css).
+   Desktop (>=1200px) is untouched: layout rules sit inside max-width queries.
+   All-size rules: keyboard focus rings and the (desktop-hidden) menu button.
+   ===================================================================== */
+
+/* ---------- keyboard focus ---------- */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #E9A55C;outline-offset:3px;border-radius:6px}
+.foot__news input:focus-visible{outline:none}
+
+/* ---------- mobile menu button: hidden until the links collapse ---------- */
+.nav__menu{display:none}
+
+/* ---------- how it works: the side columns only fit on wide screens (the original <=1180 rule was overridden later) ---------- */
+@media (max-width:1180px){
+  .proto{grid-template-columns:minmax(0,560px)}
+}
+
+/* ---------- tablet and below ---------- */
+@media (max-width:1024px){
+  /* touch targets */
+  .nav__block{height:44px}
+  .nav__links a{height:44px}
+  .foot__cols div{gap:0}
+  .foot__cols a{display:flex;align-items:center;min-height:44px}
+  .foot__cols .foot__h{margin-bottom:4px}
+  .foot__bar a{display:inline-flex;align-items:center;min-height:44px}
+
+  /* hero: the title had no size below 1024 (it inherited 16px); give it a fluid display size */
+  .hero__title{font-size:clamp(40px,10.4vw,104px)}
+
+  /* why morrow: the scaled 1440 stage collapsed to zero height between 721 and 1024; use the stacked layout */
+  .why3{display:block}
+  .why3__fit{height:auto;padding:var(--s-20) var(--gutter) var(--s-24)}
+  .w3{position:relative;left:auto;width:auto;height:auto;margin:0;transform:none;display:grid;gap:var(--s-8);max-width:720px;margin:0 auto}
+  .w3__head,.w3 .list,.w3 .side,.w3 .tt,.w3 .portrait{position:relative;left:auto;top:auto;margin:0;width:auto}
+  .w3 .clock{display:none}
+  .w3 .portrait{height:clamp(420px,60vw,560px);order:2}
+  .w3 .tt{order:3;transform:none;flex-wrap:wrap;white-space:normal;gap:var(--s-4)}
+  .w3 .tt__num{padding-left:0;border-left:0}
+  .w3 .side{order:4}
+  .w3 .list{order:5}
+
+  /* connect your day: the stage kept a fixed 560px height, so the stacked phone ran into the next section */
+  .sync__stage{height:auto}
+
+  /* faq + cta: let the single column shrink below its content width */
+  .faq{grid-template-columns:minmax(0,1fr)}
+  .cta__panel{grid-template-columns:minmax(0,1fr)}
+  .cta__copy{max-width:100%}
+}
+
+/* ---------- phones: mobile menu ---------- */
+@media (max-width:640px){
+  .nav{left:12px;right:12px;transform:none;justify-content:flex-start}
+  .nav.is-hidden{transform:translateY(calc(-100% - 24px))}
+  .nav__brand{margin-right:auto}
+  .nav__menu{display:flex;justify-content:center;width:44px;padding:0;border:0;cursor:pointer;color:var(--text)}
+  .nav__menu svg{width:20px;height:20px}
+  .nav__menu .i-close{display:none}
+  .nav.menu-open .nav__menu .i-open{display:none}
+  .nav.menu-open .nav__menu .i-close{display:block}
+  .nav.menu-open .nav__links{display:flex;position:absolute;left:0;right:0;top:calc(100% + 4px);height:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px;border-radius:4px;opacity:1!important;transform:none!important}
+  .nav.menu-open .nav__links::after{display:none}
+  .nav.menu-open .nav__links a{height:48px;padding:0 12px;font-size:17px}
+  html.menu-lock,html.menu-lock body{overflow:hidden}
+
+  .faq__ask{width:auto;max-width:100%}
+  .cta__panel{padding-left:var(--s-5);padding-right:var(--s-5)}
+}
+
+@media (max-width:400px){
+  .nav__brand{padding:0 12px 0 10px;font-size:20px;gap:6px}
+  .nav__brand .mark{width:26px;height:26px}
+  .nav__cta{padding:0 12px;font-size:13px}
+  .nav__brand::after{display:none}
+}
+
+/* ---------- care cards on phones: the phone mock sits lower so it never covers the card copy; the week row fits the card ---------- */
+@media (max-width:640px){
+  .cg-c .cc-phone{bottom:-150px}
+  .cc-week{right:var(--s-6)}
+  .cc-week__days{gap:6px}
+  .cc-week__days span{width:auto;height:auto;flex:1 1 0;aspect-ratio:1;max-width:36px}
+}
+@media (max-width:400px){
+  .tA__row{grid-template-columns:64px 1fr auto;gap:8px}
+  .tA__row .tA__bar{display:none}
+}
+@media (max-width:1024px){ .faq__go{flex:none;width:44px;height:44px} }

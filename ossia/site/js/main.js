@@ -1,5 +1,5 @@
 // OSSIA — scroll choreography, hero product card, selected pieces, story close-ups, everyday cords
-import { createHero, DECK, renderTurntables } from './jewels3d.js?v=13';
+import { createHero, DECK, renderTurntables } from './jewels3d.js?v=14';
 import { HERO, CHAPTERS, EVERYDAY, pieceUrl } from './catalog.js?v=4';
 
 const { gsap, ScrollTrigger, Lenis } = window;
@@ -40,10 +40,18 @@ function setMenu(open) {
   menu.setAttribute('aria-hidden', String(!open)); menuBtn.setAttribute('aria-expanded', String(open));
   menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   open ? lenis.stop() : lenis.start();
+  // keyboard: the closed overlay is out of the tab order; opening moves focus in, closing hands it back
+  menu.inert = !open;
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+  if (open) { const first = menu.querySelector('a'); if (first) setTimeout(() => first.focus({ preventScroll: true }), 50); }
+  else if (menu.contains(document.activeElement)) menuBtn.focus({ preventScroll: true });
 }
+menu.inert = true;
 menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
 $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); closeCard(); } });
+// touch screens have no click: name the gesture they do have
+if (matchMedia('(hover: none)').matches) { const c = $('.hero__corner'); if (c) c.textContent = 'Drag to turn · Tap a piece'; }
 
 /* ------------------------------ footer: Milano clock, letter sign-up ------------------------------ */
 function initFooter() {

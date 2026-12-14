@@ -110,7 +110,7 @@ const hero = initHero({ finePointer });
 {
   const root = $('[data-why]'), stage = $('[data-why-stage]'), fit = $('[data-why-fit]');
   // fit the 1440 x 960 stage into one viewport, edge to edge
-  const fitScale = () => { const w = fit.clientWidth, hgt = innerHeight - 96; root.style.setProperty('--ws', w > 720 ? Math.min(w / 1440, hgt / 1060, 1.2).toFixed(4) : 1); };
+  const fitScale = () => { const w = fit.clientWidth, hgt = innerHeight - 96; root.style.setProperty('--ws', innerWidth > 1024 ? Math.min(w / 1440, hgt / 1060, 1.2).toFixed(4) : 1); };
   fitScale(); addEventListener('resize', fitScale);
 
   // clock: midnight at the bottom, 6 am left, noon top, 6 pm right; the morning peak lights up
@@ -159,7 +159,7 @@ const hero = initHero({ finePointer });
   show(k);
   lis.forEach((li, i) => { li.addEventListener('click', () => { k = i; show(k); }); li.addEventListener('pointerenter', () => { paused = true; k = i; show(k); }); li.addEventListener('pointerleave', () => { paused = false; }); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .3 }).observe(root);
-  setInterval(() => { if (!seen || paused) return; k = (k + 1) % D.length; show(k); }, 3800);
+  if (!reduce) setInterval(() => { if (!seen || paused) return; k = (k + 1) % D.length; show(k); }, 3800);
   const cnt = $('[data-why-count]', root), tt = $('.w3 .tt', root);
   ScrollTrigger.create({ trigger: tt, start: 'top 98%', once: true, onEnter: () => { const o = { v: 287 }; gsap.to(o, { v: 642, duration: 2.2, ease: 'power3.out', onUpdate: () => (cnt.textContent = Math.round(o.v)) }); } });
 }
@@ -240,7 +240,7 @@ initTreatments({ lenis });
       $('[data-plan-chips]').innerHTML = p.chips.slice(0, 2).map((c) => `<span>${c}</span>`).join('');
             flow.classList.add('has-plan'); card.classList.add('is-on');
     }, 1000 + p.rows.length * 1300 + 300);
-    later(() => play((idx + 1) % people.length), DUR);
+    if (!reduce) later(() => play((idx + 1) % people.length), DUR);
   };
   btns.forEach((b, i) => b.addEventListener('click', () => play(i)));
   new IntersectionObserver(([e]) => {
@@ -259,7 +259,7 @@ initTreatments({ lenis });
   let a = 0, visible = false;
   const spin = () => {
     requestAnimationFrame(spin); if (!visible) return;
-    a += 0.0028;
+    if (!reduce) a += 0.0028;
     items.forEach((el, i) => {
       const ang = a + (i / items.length) * Math.PI * 2;
       el.style.transform = `translate(${Math.cos(ang) * 92}px, ${Math.sin(ang) * 92}px)`;
@@ -327,11 +327,11 @@ initTreatments({ lenis });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .1 }).observe(root);
   // A: what returns, lit one by one
   const moods = $$('[data-cc-mood] li', root); let mi = 0;
-  setInterval(() => { if (!seen) return; moods.forEach((x, i) => x.classList.toggle('is-on', i === mi)); mi = (mi + 1) % moods.length; }, 1400);
+  if (!reduce) setInterval(() => { if (!seen) return; moods.forEach((x, i) => x.classList.toggle('is-on', i === mi)); mi = (mi + 1) % moods.length; }, 1400);
   // C: dose clock + steps
   const clock = $('[data-cc-clock]', root), prog = $('[data-cc-prog]', root), steps = $$('[data-cc-steps] li', root);
   let t = 42;
-  setInterval(() => {
+  if (!reduce) setInterval(() => {
     if (!seen) return;
     t = t <= 0 ? 42 : t - 1;
     clock.textContent = `0:${String(t).padStart(2, '0')}`;
@@ -340,7 +340,7 @@ initTreatments({ lenis });
   }, 1000);
   // D: Saturday lights up, then resets
   const target = $('[data-cc-days] .is-target', root);
-  setInterval(() => { if (seen) target.classList.toggle('is-lit'); }, 2400);
+  if (!reduce) setInterval(() => { if (seen) target.classList.toggle('is-lit'); }, 2400);
 }
 
 /* =========================================================
@@ -373,7 +373,7 @@ initTreatments({ lenis });
   const [C1, C2, C3] = PAL[study] || [[150, 168, 222], [236, 140, 104], [250, 222, 180]];
   const draw = (time) => {
     requestAnimationFrame(draw); if (!on) return;
-    const t = time / 1000;
+    const t = reduce ? 0 : time / 1000; // reduced motion: the ribbon holds still
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     for (let i = 0; i < N; i++) {
@@ -448,4 +448,21 @@ addEventListener('load', () => {
 });
 if (new URLSearchParams(location.search).get('shot') === 'cta') {
   [600, 1600, 2800].forEach((t) => setTimeout(() => { const p = $('.cta__panel'); const y = p.getBoundingClientRect().top + scrollY - 50; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); }, t));
+}
+
+/* mobile menu (<=640px): button toggles the links panel; Esc or a link closes it; page scroll locked while open */
+{
+  const nav = $('[data-nav]'), btn = $('.nav__menu'), links = $('#navLinks');
+  if (nav && btn && links) {
+    const set = (open) => {
+      nav.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.documentElement.classList.toggle('menu-lock', open);
+      if (lenis) open ? lenis.stop() : lenis.start();
+      if (open) { nav.classList.remove('is-hidden'); links.querySelector('a').focus(); }
+    };
+    btn.addEventListener('click', () => set(!nav.classList.contains('menu-open')));
+    links.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('menu-open')) { set(false); btn.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 640 && nav.classList.contains('menu-open')) set(false); });
+  }
 }
