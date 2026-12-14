@@ -8,8 +8,8 @@
   <meta name="description" content="Cloud Drift by Airborne: 212 g running shoes with a cloud of foam under every step. Free shipping, 60-day trial runs." />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/CharlesRosie.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Switzer-Variable.woff2" crossorigin />
-  <link rel="stylesheet" href="hero.css?v=2" />
-  <link rel="stylesheet" href="style.css?v=19" />
+  <link rel="stylesheet" href="hero.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=22" />
   <script type="importmap">
     {
       "imports": {
@@ -41,7 +41,7 @@
       </div>
       <nav class="nav" aria-label="Main">
         <div class="navL">
-          <button class="logoBtn cell" id="logoBtn" aria-label="Airborne, back to top">
+          <button class="logoBtn cell" id="logoBtn" type="button" aria-label="Airborne, back to top">
             <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 94 43 6h14L24 94z"/><path d="M57 6h4l31 88h-9z"/><path d="M15 70 100 41 17 76z"/></svg><span class="wordmark">Airborne</span>
           </button>
           <div class="navRows">
@@ -58,8 +58,8 @@
           </div>
         </div>
         <div class="navR">
-          <button class="cell" id="menuBtn">Menu <i data-lucide="menu"></i></button>
-          <button class="cell cta" id="navCta">Shop the drop <i data-lucide="arrow-right"></i></button>
+          <button class="cell" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav">Menu <i data-lucide="menu"></i></button>
+          <button class="cell cta" id="navCta" type="button">Shop the drop <i data-lucide="arrow-right"></i></button>
         </div>
       </nav>
       <h1 class="headline" id="headline" aria-label="Get airborne"></h1>
@@ -99,6 +99,25 @@
         </figure>
       </div>
     </div>
+  </div>
+
+  <!-- menu panel: opened by Menu where the nav links no longer fit (≤ 1100 px) -->
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="mnav-top">
+      <a class="logoBtn cell" href="#page" aria-label="Airborne, back to top"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 94 43 6h14L24 94z"/><path d="M57 6h4l31 88h-9z"/><path d="M15 70 100 41 17 76z"/></svg><span class="wordmark">Airborne</span></a>
+      <button class="cell mnav-close" type="button">Close <i data-lucide="x"></i></button>
+    </div>
+    <nav class="mnav-links" aria-label="Menu">
+      <a class="cell" href="#sellers">Shop all</a>
+      <a class="cell" href="#sellers">Women</a>
+      <a class="cell" href="#sellers">Men</a>
+      <a class="cell" href="#shop">Cloud Drift</a>
+      <a class="cell" href="#section2">Our story</a>
+      <a class="cell" href="#">Gift cards</a>
+      <a class="cell" href="#help">Help</a>
+      <a class="cell" href="#">Find a store <i data-lucide="map-pin"></i></a>
+    </nav>
+    <a class="cell cta mnav-cta" href="#shop">Shop the drop <i data-lucide="arrow-right"></i></a>
   </div>
 
   <main class="rest">
@@ -251,6 +270,6 @@
     </footer>
   </main>
 
-  <script type="module" src="main.js?v=19"></script>
+  <script type="module" src="main.js?v=22"></script>
 </body>
 </html>

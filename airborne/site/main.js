@@ -1,7 +1,7 @@
 // Airborne landing — one smooth-scroll instance drives the hero spiral, the air reveal and the rest.
 import Lenis from 'lenis';
-import { initHero } from './hero.js?v=2';
-import { initAir } from './air.js';
+import { initHero } from './hero.js?v=3';
+import { initAir } from './air.js?v=2';
 import { initSitUp } from './situp-scene.js';
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -18,6 +18,8 @@ const LIFT = [1.35, 1.75];          // starts the moment the pair is fully uncov
 const REVEAL_IN = 1.5;              // s, heels → full close shot
 const REVEAL_OUT = 0.6;             // s, back again when scrolling up past the tipping point
 let air = null;
+// reduced motion: the swing film plays through once and rests on its last frame instead of looping
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('airVideo').loop = false;
 try { air = initAir(document.getElementById('airCanvas'), document.getElementById('airVideo')); } catch (err) { console.warn('air reveal off:', err); }
 let reveal = 0, revealDir = 0;
 let situp = null;
@@ -71,8 +73,8 @@ const placeCap = () => {
   const s = Math.max(W / 1920, H / 1080), ox = (W - 1920 * s) / 2, oy = (H - 1080 * s) / 2;
   const left = ox + 1340 * s, right = ox + 1720 * s, top = oy + 560 * s;
   const fits = W >= 900 && right - left >= 290;
-  capEl.classList.toggle('foot', !fits);
-  revealEl.classList.toggle('foot', !fits);
+  capEl.classList.toggle('atfoot', !fits);
+  revealEl.classList.toggle('atfoot', !fits);
   if (fits) Object.assign(capEl.style, { left: `${left}px`, top: `${top}px`, width: `${Math.min(320, right - left)}px` });
 };
 placeCap();
@@ -202,8 +204,11 @@ const splitLines = () => {
   // the button: its label / price divide goes on the centre line
   outBtn.style.setProperty('--bx', '0px');
   const pr = outBtn.querySelector('.pt-p').getBoundingClientRect();
-  outBtn.style.setProperty('--bx', `${cx - pr.left}px`);
-  outBtn._lr = cx; outBtn._rl = cx;   // the label / price divide sits exactly on the centre line
+  // on narrow phones the label is wider than half the screen: slide only as far as keeps the button on screen
+  const br = outBtn.getBoundingClientRect(), edge = 20;
+  const bx = Math.min(Math.max(cx - pr.left, edge - br.left), innerWidth - edge - br.right);
+  outBtn.style.setProperty('--bx', `${bx}px`);
+  outBtn._lr = pr.left + bx; outBtn._rl = pr.left + bx;   // the label / price divide (on the centre line when it fits)
 };
 const layoutStudio = () => { placeStudio(); splitLines(); footShoe.style.setProperty('--my', `${footShoe.offsetWidth * (SHOE.bottom - SHOE.top) + 20}px`); };
 requestAnimationFrame(layoutStudio); addEventListener('resize', layoutStudio);   // after the price tags below are built document.fonts?.ready.then(layoutStudio);

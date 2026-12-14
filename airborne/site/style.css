@@ -138,7 +138,7 @@ button { color: inherit; font: inherit; }
 .cap { position: absolute; left: 72%; top: 52%; width: 300px; margin: 0; color: #1b2734; }
 .cap > :not(.cap-btn) { mix-blend-mode: multiply; }   /* the words are printed into the sky; the button stays solid */
 .cap-btn { margin-top: 24px; pointer-events: auto; }
-.cap.foot > * { mix-blend-mode: normal; }
+.cap.atfoot > * { mix-blend-mode: normal; }
 .cap > * { opacity: 0; transition: opacity .6s ease .3s; }   /* appears with the film, no rise */
 .reveal.on .cap > * { opacity: var(--o, 1); transform: none; }
 .cap-k { --o: .62; margin-bottom: 12px; }
@@ -149,8 +149,12 @@ button { color: inherit; font: inherit; }
 .cap-d dd { margin: 0; }
 /* one light CTA: a text link in the same printed ink, underline grows on hover */
 /* no room beside the shoe (narrow or portrait screens): the caption sits at the foot on a soft shade */
-.reveal.foot::before { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(#0000, #000000a6); }
-.cap.foot { left: var(--pad) !important; right: var(--pad); top: auto !important; bottom: 104px; width: auto !important; max-width: 340px; color: #fff; mix-blend-mode: normal; }
+.reveal.atfoot::before { content: ""; position: absolute; inset: 20% 0 0; background: linear-gradient(#0000, #000000b3 55%); opacity: 0; transition: opacity .6s ease; }
+.reveal.atfoot.on::before { opacity: 1; }
+/* the caption (and its button) is out of reach until the film shows it */
+.cap { visibility: hidden; transition: visibility 0s .9s; }
+.reveal.on .cap { visibility: visible; transition-delay: 0s; }
+.cap.atfoot { left: var(--pad) !important; right: var(--pad); top: auto !important; bottom: 104px; width: auto !important; max-width: 340px; color: #fff; mix-blend-mode: normal; }
 
 /* ---------- launch week: two photos, one offer across both ---------- */
 .launch { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 100vh; min-height: 680px; color: #fff; overflow: hidden; background: #000; }
@@ -432,3 +436,47 @@ button { color: inherit; font: inherit; }
   .rv, .cap > * { opacity: 1; transform: none; }
   .grain { animation: none; }
 }
+
+/* ---------- responsive + touch pass (2026-12-14): narrow screens and touch only, desktop untouched ---------- */
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+.rest :focus-visible { outline-color: currentColor; }
+@media (max-width: 640px) {
+  /* colourways: copy and button stack instead of squeezing the title into a sliver */
+  .duo-copy { grid-template-columns: 1fr; }
+  .duo-copy .ptag { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+  .grid { grid-template-columns: 1fr; }
+  .foot-say { font-size: clamp(39.06px, 13vw, 61.04px); }
+  .cols { grid-template-columns: 1fr 1fr; }
+  .foot-bottom { flex-direction: column; gap: 8px; }
+}
+@media (max-width: 479px) {
+  .o-title { font-size: clamp(25px, 8.4vw, 39.06px); }
+  .o-line { transform: translateX(calc(var(--x, 0) * .3)); }
+  .s2body { max-width: none; }
+}
+/* touch: no hover, so quick add sits under the shoe instead of over it, and every control is a 44 px target */
+@media (hover: none) and (max-width: 1100px) {
+  .quick { position: static; margin-top: 8px; box-shadow: none; padding: 0; opacity: 1; transform: none; }
+  .sizes button { height: 44px; }
+  .fav { width: 44px; height: 44px; top: 4px; right: 4px; }
+  .swatches { gap: 22px; margin-top: 10px; margin-left: 11px; }
+  .swatches button { position: relative; width: 22px; height: 22px; }
+  .swatches button::after { content: ""; position: absolute; inset: -11px; }
+  .chip { height: 44px; }
+  .region { height: 44px; }
+  .cols div { gap: 0; }
+  .cols a, .totop, .care > a { min-height: 44px; align-items: center; }
+  .cols b { margin-bottom: 4px; }
+  .news-form button, .news-form input { height: 48px; }
+}
+@media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+/* very narrow phones: a long price-tag label may take two lines rather than run off the screen */
+@media (max-width: 379px) {
+  .ptag { height: auto; min-height: 48px; max-width: 100%; white-space: normal; }
+  .pt-l { padding: 10px 14px; }
+  .pt-w { height: auto; }
+  .pt-t::after { display: none; }
+  .ptag:hover .pt-t, a:hover .ptag .pt-t, .ptag:focus-visible .pt-t { transform: none; }
+  .pt-p { padding: 0 12px; }
+}
+@media (hover: none) and (max-width: 1100px) { .ft-brand { min-height: 44px; } }
