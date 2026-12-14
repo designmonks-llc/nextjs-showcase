@@ -1,0 +1,442 @@
+/* Fairhollow — responsive + accessibility layer.
+   Loads after the built bundle (/_next/static/chunks/*.css). Desktop (1440 and up) is untouched:
+   every layout rule below sits inside a max-width media query. Breakpoints:
+     <= 1439  the 1440 canvas no longer forces a horizontal scroll
+     <= 1199  menu collapses into a menu button; the course is laid out as a flowing spread
+     <= 1023  split scenes stack (picture above, words below)
+     <=  767  phone                                                                       */
+
+/* ------------------------------------------------------------------ all sizes (a11y only) */
+.fh-skip {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 200;
+  padding: 14px 20px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+}
+.fh-skip:focus-visible { transform: none; }
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.nav :where(a, button):focus-visible { outline-offset: -4px; }
+
+/* contrast: the faintest text tints fall under 4.5:1 on the paper and on the green; they are lifted
+   just enough, in the same ink and cream (the one deliberate change at desktop sizes) */
+.text-ink\/50, .text-ink\/55, .text-ink\/60 { color: color-mix(in oklab, var(--ink) 66%, transparent); }
+.text-cream\/40, .text-cream\/50, .text-cream\/55 { color: color-mix(in oklab, var(--cream) 64%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* the hollow's breathing glow and the hero's looping tee shot stand still */
+  [class*="animation:hollow-breathe"] { animation: none !important; }
+  .hero-story .s-ball, .hero-story .s-trail { display: none !important; }
+  /* the evening's rooms stop changing on their own: the first room stays */
+  .club-eve-img:not(:first-child) { display: none !important; }
+  .club-eve-img { transform: none !important; opacity: 1 !important; }
+  .group:hover [class*="group-hover:-translate-y-full"] { transform: none !important; }
+}
+
+/* the menu button and panel only exist below 1200 */
+.fh-menu-btn, .fh-menu { display: none; }
+
+/* ------------------------------------------------------------------ <= 1439 */
+@media (max-width: 1439px) {
+  body { min-width: 0; }
+
+  /* the hero's word keeps to its column: as wide as the room left beside the description */
+  :root { --type-display-hero-size: min(204px, calc((100vw - 568px) / 3.68)); }
+
+  /* the footer was a fixed 1440 strip, centred */
+  .hw-foot { width: 100% !important; }
+}
+
+/* the menu bar's five cells need ~1370px: below 1440 the cells pad a little tighter, and below 1360
+   the "next introductions" note gives way (it stays in the menu used below 1200) */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .nav > div:nth-child(2), .nav > nav, .nav > a:nth-child(4) { padding-left: 16px !important; padding-right: 16px !important; }
+}
+@media (min-width: 1200px) and (max-width: 1359px) {
+  .nav > div:nth-child(2) { display: none !important; }
+  .nav { grid-template-columns: 208px 1fr auto 104px !important; }
+}
+
+/* the course spread is drawn on a 1440 table: between 1200 and 1439 the table is set a little
+   smaller, as a whole, so nothing falls off its right edge */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  #the-course { zoom: var(--fh-course-zoom, 0.9); }
+}
+@media (min-width: 1200px) and (max-width: 1279px) { #the-course { --fh-course-zoom: 0.84; } }
+@media (min-width: 1280px) and (max-width: 1359px) { #the-course { --fh-course-zoom: 0.89; } }
+@media (min-width: 1360px) and (max-width: 1439px) { #the-course { --fh-course-zoom: 0.945; } }
+
+/* ------------------------------------------------------------------ <= 1199 */
+@media (max-width: 1199px) {
+  :root {
+    --fh-pad: 48px;
+    --type-display-l-size: 60px;
+    --type-display-l-line: 68px;
+    --type-display-m-size: 48px;
+    --type-display-m-line: 52px;
+    --type-display-hero-size: min(204px, 12vw);
+  }
+
+  /* ---- menu bar: logo | request an introduction | menu */
+  .nav { grid-template-columns: 1fr auto auto !important; }
+  .nav > div:nth-child(2),
+  .nav > nav,
+  .nav > a:nth-child(5) { display: none !important; }
+  .fh-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    min-width: 64px;
+    padding: 0 24px;
+    border: 0;
+    border-left: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: var(--type-label-size);
+    line-height: var(--type-label-line);
+    letter-spacing: var(--type-label-tracking);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .fh-menu-btn .fh-bars { position: relative; display: block; width: 20px; height: 10px; }
+  .fh-menu-btn .fh-bars::before,
+  .fh-menu-btn .fh-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.25px;
+    background: currentColor;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1), top 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .fh-menu-btn .fh-bars::before { top: 0; }
+  .fh-menu-btn .fh-bars::after { top: calc(100% - 1.25px); }
+  .fh-menu-btn[aria-expanded="true"] .fh-bars::before { top: 4.4px; transform: rotate(45deg); }
+  .fh-menu-btn[aria-expanded="true"] .fh-bars::after { top: 4.4px; transform: rotate(-45deg); }
+
+  .fh-menu {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 64px 0 0 0;
+    z-index: 49;
+    padding: 40px var(--fh-pad) 40px;
+    overflow-y: auto;
+    background: var(--green);
+    color: var(--cream);
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(12px);
+    transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.6s;
+  }
+  .nav[data-surface="cream"] .fh-menu { background: var(--cream); color: var(--ink); }
+  .fh-menu.is-open {
+    visibility: visible;
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+  }
+  .fh-menu ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+  .fh-menu li { border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+  .fh-menu ul a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 12px 0;
+    font-family: var(--font-serif), serif;
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .fh-menu-cta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    height: 48px;
+    margin-top: 32px;
+    padding: 0 24px 0 16px;
+    background: var(--cream);
+    color: var(--green);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: var(--type-label-size);
+    letter-spacing: var(--type-cta-tracking);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .nav[data-surface="cream"] .fh-menu-cta { background: var(--ink); color: var(--cream); }
+  .fh-menu-foot { margin-top: auto; padding-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .fh-menu-when { font-family: var(--font-sans), system-ui, sans-serif; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; font-weight: 500; text-transform: uppercase; }
+  .fh-menu-when span { opacity: 0.7; margin-right: 8px; }
+  .fh-menu-contact {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+  html.fh-menu-open, html.fh-menu-open body { overflow: hidden; }
+
+  /* ---- hero: the word sits above the description, both in the left column */
+  #top .hero-copy:not(.flex) { left: var(--fh-pad) !important; bottom: calc(var(--fh-desc-h, 180px) + 112px + 24px) !important; }
+  #top .hero-copy.flex { left: var(--fh-pad); right: auto !important; bottom: 112px !important; width: min(400px, calc(100vw - 2 * var(--fh-pad))) !important; }
+
+  /* the introduction on the paper */
+  #top .hero-intro > div.absolute.inset-x-0 { top: 136px !important; padding: 0 var(--fh-pad); }
+  #top .hero-intro p.hero-intro-fade.type-body-l { width: auto !important; max-width: 560px; }
+  #top .hero-intro-rule,
+  #top .hero-intro > ul { left: var(--fh-pad) !important; right: var(--fh-pad) !important; }
+  #top .hero-intro > figure { width: 176px !important; height: 220px !important; }
+  #top .hero-intro > figure:nth-of-type(1) { left: 40px !important; top: auto !important; bottom: 220px; }
+  #top .hero-intro > figure:nth-of-type(2) { right: 40px !important; top: auto !important; bottom: 300px; }
+
+  /* ---- the land: words and the step indicator keep to the narrower margin */
+  #the-land [class*="land-block-"] { padding-left: var(--fh-pad) !important; padding-right: var(--fh-pad) !important; }
+  #the-land .sticky > div:nth-child(2) { left: var(--fh-pad) !important; }
+  #the-land .land-panel-c > div { padding-left: 64px !important; padding-right: 64px !important; }
+
+  /* ---- reading the green: the column keeps to the narrower margin */
+  #reading-the-green .sticky > div.z-10:not(.h-\[240px\]) { left: var(--fh-pad) !important; width: min(400px, 40vw) !important; }
+  #reading-the-green .sticky > div.z-10.h-\[240px\] { left: 20px !important; }
+
+  /* ---- the course: the yardage book as a spread that flows down the page */
+  #the-course {
+    height: auto !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    row-gap: 96px;
+    align-items: start;
+    padding: 0 var(--fh-pad) 160px;
+  }
+  #the-course > svg { display: none !important; } /* the walking line and the golfer live in 1440 coordinates */
+  #the-course > .course-head { grid-column: 1 / -1; padding: 160px 0 0 !important; order: 0; }
+  #the-course > .course-piece { order: 2; }
+  #the-course > .course-copy {
+    grid-column: 1 / -1;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    max-width: 560px;
+    justify-self: center;
+    margin-top: -48px;
+    order: 1;
+    text-align: center;
+  }
+  #the-course > .course-piece { position: relative !important; top: auto !important; left: auto !important; }
+  #the-course > .course-piece:not(article) { width: min(384px, 100%) !important; justify-self: center; }
+  #the-course > article.course-piece { justify-self: center; max-width: 100%; }
+  #the-course > article.course-piece .course-piece-inner > div > div[style] { max-width: 100%; }
+  #the-course > article:nth-of-type(1) { margin-top: 120px; }
+  #the-course > article:nth-of-type(2) { margin-top: 40px; }
+  #the-course > article:nth-of-type(3) { margin-top: 160px; }
+  #the-course > article:nth-of-type(4) { grid-column: 1 / -1; margin-top: -24px; }
+
+  /* ---- the clubhouse */
+  #clubhouse .club-beat > div.relative { padding-left: var(--fh-pad) !important; padding-right: var(--fh-pad) !important; }
+  #clubhouse .club-eve-items { gap: 40px !important; }
+
+  /* ---- the close */
+  .hw-info { left: var(--fh-pad) !important; right: var(--fh-pad) !important; }
+  .hw-info > div > nav a, .hw-info > div > a, .hw-info > div > p { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* ------------------------------------------------------------------ <= 1023: stacked scenes */
+@media (max-width: 1023px) {
+  :root {
+    --fh-pad: 40px;
+    --fh-split: 56%; /* where picture ends and words begin in the split scenes */
+    --type-display-hero-size: clamp(64px, 18vw, 204px);
+    --type-display-l-size: clamp(34px, 7vw, 56px);
+    --type-display-l-line: calc(var(--type-display-l-size) * 1.12);
+    --type-display-m-size: clamp(30px, 6vw, 48px);
+    --type-display-m-line: calc(var(--type-display-m-size) * 1.1);
+    --type-display-s-size: clamp(30px, 5vw, 40px);
+    --type-display-s-line: calc(var(--type-display-s-size) * 1.1);
+    --type-display-xs-size: clamp(26px, 5vw, 36px);
+    --type-display-xs-line: calc(var(--type-display-xs-size) * 1.2);
+  }
+
+  /* ---- hero: the hollow, its label and the closing line in their narrow places */
+  #top [style*="calc(50% - 48px)"] { top: calc(36% + 32px) !important; }
+  #top .hero-cup-label { right: auto !important; left: 0; top: 104px !important; width: max-content !important; translate: -50% 0 !important; text-align: center; }
+  #top .hero-rail { right: var(--fh-pad) !important; scale: 0.7; transform-origin: right center; }
+  #top .hero-closing { left: var(--fh-pad) !important; width: auto !important; right: var(--fh-pad); top: 112px !important; translate: 0 0 !important; }
+  #top .hero-copy.flex { width: min(480px, calc(100vw - 2 * var(--fh-pad))) !important; }
+
+  /* the introduction: plates beside the figures, below the words; figure labels may wrap */
+  #top .hero-intro > ul .type-label { white-space: normal; padding-right: 8px; }
+  #top .hero-intro > div.absolute.inset-x-0 { top: 112px !important; }
+  #top .hero-intro > figure { width: 152px !important; height: 190px !important; }
+  #top .hero-intro > figure:nth-of-type(1) { left: var(--fh-pad) !important; bottom: 240px; }
+  #top .hero-intro > figure:nth-of-type(2) { right: var(--fh-pad) !important; bottom: 304px; }
+
+  /* ---- the land: the picture above, the words below */
+  #the-land .sticky > div:nth-child(1) { top: var(--fh-split) !important; right: 0 !important; }
+  #the-land [class*="land-block-"] { padding-top: 32px !important; }
+  #the-land .sticky > div:nth-child(2) { bottom: 32px !important; }
+  #the-land .land-rule-v { top: var(--fh-split) !important; left: 0 !important; right: 0; bottom: auto !important; width: auto !important; height: 1px; }
+  #the-land .sticky > div:nth-child(4) { display: none; }
+  #the-land .sticky > div:nth-child(5) { left: 0 !important; bottom: calc(100% - var(--fh-split)) !important; }
+  #the-land .land-copy { left: var(--fh-pad) !important; right: calc(var(--fh-pad) + 36px); width: auto !important; bottom: 40px !important; translate: 36px 0; }
+  #the-land .land-cap-a, #the-land .land-cap-d { left: 24px !important; right: 24px !important; bottom: 20px !important; }
+  #the-land .land-panel-c > div { padding-left: var(--fh-pad) !important; padding-right: var(--fh-pad) !important; }
+  #the-land .land-fact { padding-bottom: 16px !important; }
+  #the-land .land-fact > div:nth-child(3) { margin-top: 12px !important; }
+
+  /* ---- reading the green: the land above, the story below */
+  #reading-the-green .sticky > div:first-child { bottom: calc(100% - var(--fh-split)) !important; }
+  #reading-the-green .sticky > div.z-10:not(.h-\[240px\]) {
+    left: var(--fh-pad) !important;
+    right: var(--fh-pad);
+    width: auto !important;
+    top: auto !important;
+    bottom: 32px;
+    translate: 0 0 !important;
+  }
+  #reading-the-green .sticky > div.z-10 > .relative { height: 232px !important; }
+  #reading-the-green .rg-b { margin-top: 20px !important; max-width: 560px !important; }
+  #reading-the-green .sticky > div.z-10 > .grid { margin-top: 24px !important; padding-top: 16px !important; }
+  #reading-the-green .sticky > div.z-10.h-\[240px\] { left: 16px !important; top: auto !important; bottom: 40px; translate: 0 0 !important; height: 200px !important; }
+
+  /* ---- the clubhouse */
+  #clubhouse .club-eve-frame { left: 16px !important; right: 16px !important; top: 80px !important; bottom: 16px !important; }
+  #clubhouse .club-beat-2 > div.relative { padding-bottom: 48px !important; }
+  #clubhouse .club-beat-1 > div.relative { padding-top: 64px !important; }
+  #clubhouse .club-beat-3 > div.relative { padding-bottom: 72px !important; }
+  #clubhouse .club-eve-items { gap: 24px !important; }
+
+  /* ---- the close */
+  .hw-words { padding: 0 var(--fh-pad); }
+  .hw-words h2 > span { width: auto !important; }
+  .hw-words p br { display: none; }
+  .hw-words p.hw-soft { max-width: 480px; }
+  /* the hollow's name sits centred over the top of the sighting line, so it never runs off the left edge */
+  .hw-sight-name, .hw-sight-where { text-anchor: middle; transform: translate(16px, -40px); }
+  .hw-info > div { grid-template-columns: 1fr auto !important; row-gap: 8px !important; column-gap: 24px !important; }
+  .hw-info > div > nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; column-gap: 24px !important; row-gap: 0; }
+  .hw-info > div > p { margin: 0; }
+
+  /* the journey mark sits nearer the edge */
+  [data-tone].fixed.w-px { right: 12px !important; }
+}
+
+/* ------------------------------------------------------------------ <= 767: phone */
+@media (max-width: 767px) {
+  :root {
+    --fh-pad: 24px;
+    --fh-split: 52%;
+    --type-display-hero-size: clamp(56px, 21vw, 120px);
+    --type-body-s-size: 15px;
+    --type-body-s-line: 22px;
+    --type-body-xs-size: 13px;
+    --type-body-xs-line: 18px;
+  }
+
+  .nav > a:first-child { padding-left: 20px !important; padding-right: 16px !important; }
+  .nav > a:nth-child(4) { display: none !important; }
+  .fh-menu-btn { padding: 0 20px; }
+
+  /* ---- hero */
+  #top .hero-copy.flex { bottom: 40px !important; }
+  #top .hero-copy:not(.flex) { bottom: calc(var(--fh-desc-h, 144px) + 40px + 16px) !important; }
+  #top .hero-copy.flex .hero-fade.mt-\[32px\] { margin-top: 24px; }
+  #top .hero-rail { scale: 0.55; top: auto !important; bottom: 40px; translate: 0 0 !important; }
+
+  /* the introduction: words, then the four figures as two by two, the plates beside the words' foot */
+  #top .hero-intro > div.absolute.inset-x-0 { top: 96px !important; }
+  #top .hero-intro p.hero-intro-fade.type-body-l { margin-top: 20px !important; font-size: 16px; line-height: 22px; }
+  #top .hero-intro > ul { grid-template-columns: 1fr 1fr !important; row-gap: 16px; bottom: 32px !important; }
+  #top .hero-intro > ul > li:nth-child(3) { padding-left: 0 !important; }
+  #top .hero-intro > ul > li:nth-child(3) > span:first-child { display: none; }
+  #top .hero-intro-rule { bottom: 196px !important; }
+  #top .hero-intro > figure { width: 30vw !important; height: 37vw !important; max-height: 15vh; max-width: 12vh; }
+  #top .hero-intro > figure:nth-of-type(1) { left: var(--fh-pad) !important; bottom: 264px; }
+  #top .hero-intro > figure:nth-of-type(2) { right: var(--fh-pad) !important; bottom: 336px; }
+
+  /* ---- the land */
+  #the-land [class*="land-block-"] { padding-top: 24px !important; }
+  #the-land .land-block-2 p, #the-land .land-block-3 p { margin-top: 16px !important; font-size: 16px; line-height: 22px; }
+  #the-land .sticky > div:nth-child(2) { bottom: 24px !important; }
+  #the-land .land-copy { bottom: 24px !important; }
+  #the-land .land-copy p { font-size: 16px; line-height: 22px; }
+  #the-land .land-cap-a span:last-child { display: none; }
+  #the-land .land-fact { padding-top: 10px !important; padding-bottom: 10px !important; }
+  #the-land .land-fact > div:nth-child(2) { margin-top: 4px !important; gap: 16px !important; }
+  #the-land .land-fact > div:nth-child(2) > p:last-child { width: 150px !important; padding-bottom: 4px !important; }
+  #the-land .land-fact > div:nth-child(3) { display: none; }
+  #the-land .land-fact > div:nth-child(4) { margin-top: 2px !important; }
+
+  /* ---- reading the green */
+  #reading-the-green .sticky > div.z-10:not(.h-\[240px\]) { bottom: 24px; }
+  #reading-the-green .sticky > div.z-10 > .relative { height: 236px !important; }
+  #reading-the-green .rg-b { margin-top: 16px !important; font-size: 16px; line-height: 22px; }
+  #reading-the-green .sticky > div.z-10 > .grid { margin-top: 16px !important; padding-top: 12px !important; }
+  #reading-the-green .sticky > div.z-10 > .grid .type-label { letter-spacing: 0.08em; }
+  #reading-the-green .sticky > div.z-10 > .grid .type-stat { font-size: 20px; line-height: 28px; }
+  #reading-the-green .sticky > div.z-10.h-\[240px\] { left: 10px !important; bottom: 32px; height: 180px !important; }
+
+  /* ---- the course: one column, the pieces still laid at their own angles, left and right */
+  #the-course { grid-template-columns: 1fr; row-gap: 72px; padding-bottom: 120px; }
+  #the-course > .course-head { padding-top: 120px !important; }
+  #the-course > .course-copy { margin-top: -32px; text-align: left; }
+  #the-course > .course-piece:not(article) { width: min(320px, 100%) !important; }
+  #the-course > article.course-piece .course-piece-inner > div > div[style] { max-width: calc(100vw - 72px); }
+  #the-course > article:nth-of-type(n) { margin-top: 0; grid-column: auto; }
+  #the-course > article:nth-of-type(odd) { justify-self: start; }
+  #the-course > article:nth-of-type(even) { justify-self: end; }
+
+  /* ---- the clubhouse */
+  #clubhouse .club-eve-items { grid-template-columns: 1fr !important; gap: 16px !important; margin-top: 20px !important; }
+  #clubhouse .club-eve-rule { margin-top: 20px !important; }
+  #clubhouse .club-eve-line h3 { margin-top: 2px !important; }
+  #clubhouse .club-eve-line p.mt-\[8px\] { margin-top: 2px !important; }
+  #clubhouse .club-beat-2 > div.relative { padding-bottom: 32px !important; }
+  #clubhouse .club-close-copy { font-size: 16px; line-height: 22px; margin-top: 20px !important; }
+
+  /* ---- the close */
+  .hw-words .hw-soft.mt-\[16px\] { font-size: 16px; line-height: 22px; }
+  .hw-foot > div:first-child { top: calc(50% + 96px) !important; }
+  .hw-word { height: auto !important; width: min(300px, 76vw); }
+  .hw-note { display: none; }
+  .hw-quiet { margin-top: 12px !important; font-size: 16px !important; }
+  .hw-info { bottom: 16px !important; padding-top: 8px !important; }
+  .hw-info > div > nav { column-gap: 20px !important; }
+  .hw-info > p { margin-top: 4px !important; }
+
+  /* the journey mark: no room beside a phone's column */
+  [data-tone].fixed.w-px { display: none; }
+}
+
+/* short phones: the close and the hero keep clear of each other */
+@media (max-width: 767px) and (max-height: 700px) {
+  .hw-quiet { display: none; }
+  #top .hero-intro > figure { display: none; }
+}
