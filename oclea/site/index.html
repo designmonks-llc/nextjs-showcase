@@ -14,7 +14,9 @@
   .h2 { font-size: clamp(44px, 4.45vw, 72px); line-height: 1; letter-spacing: -0.035em; }
   svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
+  /* the eye sits under the page-colour layers, so a colour change covers it and the page in one even fade (no band where it ends) */
+  #fluid { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -3; display: block; pointer-events: none; }
+  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -2; display: block; }
   .grain { position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .2; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .6 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
 
@@ -31,11 +33,16 @@
   section { position: relative; z-index: 2; }
   /* hero: type sits in front of the pinned eye and scrolls past it */
   .hero { height: 100vh; pointer-events: none; }
-  .hero .x1 { position: absolute; left: 96px; top: 104px; }
+  .hero .x1 { position: absolute; left: 35.5px; top: 104px; }  /* the f's ink sits on x = 40, the logo and description edge */
   .hero .x2 { position: absolute; right: 40px; bottom: 40px; text-align: right; }
   .hero .info { position: absolute; left: 40px; bottom: 56px; width: 340px; pointer-events: auto; }
-  .hero .info .body { color: var(--muted); margin-top: 8px; }
+  .hero .info .body { color: rgba(17,17,17,.72); margin-top: 12px; }
   .hero .info .cta { margin-top: 24px; }
+  /* the description in two staggered paragraphs: the second starts where the first ends, two lines each */
+  .hero .info { width: 440px; }
+  .hero .info .p1 { width: 190px; }
+  .hero .info .p2 { width: 220px; margin: 16px 0 0 190px; }
+  .hero .info .cta { margin-top: 40px; margin-left: -8.33px; } /* the eye shape's tip (x 8 of 240 in its viewBox) sits on the 40px margin */
   /* primary button: an eye. round inner corner, a tail at the outer corner, the upper lid drawn a shade deeper
      and a fine waterline along the lower lid; flat colour, no glow */
   .cta.eye { position: relative; width: 250px; height: 76px; padding: 0 6px 0 0; background: none; border-radius: 0; justify-content: center; gap: 12px; color: #fff;
@@ -47,10 +54,13 @@
   .cta.eye > span, .cta.eye > svg.i { position: relative; }
   .cta.eye svg.long { width: 22px; height: 22px; stroke-width: 1.4; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
   .cta.eye:hover svg.long { transform: translateX(4px); }
-  .hero .meta { position: absolute; right: 40px; top: 128px; text-align: right; }
+  .hero .meta { position: absolute; right: 40px; top: 128px; width: 300px; text-align: right; display: flex; flex-direction: column; justify-content: space-between; }  /* top on the x-height of "feed your", last line on its baseline (heroBase) */
+  .hero .meta { width: 280px; text-align: left; }
+  .hero .meta .mtop { display: flex; justify-content: space-between; gap: 32px; }
+  .hero .meta .ms { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(17,17,17,.14); text-align: left; }
+  .hero .meta .ms .body { margin-top: 4px; }
 
   /* inside the eye: pinned while the eye peels and opens */
-  .inside { height: 420vh; }
   .inside .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; pointer-events: none; }
   .inside .t { position: absolute; top: 140px; transition: opacity 1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1), filter 1s ease; opacity: 0; transform: translateY(28px); filter: blur(10px); }
   .inside .t.on { opacity: 1; transform: none; filter: none; }
@@ -63,18 +73,39 @@
   .co.on { opacity: 1; filter: none; }
   .co .body { font-weight: 500; margin-top: 2px; }
   .co .s { font-size: 14px; line-height: 18px; color: var(--muted); margin-top: 4px; }
-  .co-panel { position: absolute; right: 40px; top: calc(50% - 150px); width: 260px; /* top row lines up with the legend's first row */ opacity: 0; filter: blur(8px); transition: opacity .8s ease, filter .8s ease; }
-  .co-panel.on { opacity: 1; filter: none; }
-  .co-panel .pd { margin-top: 16px; font-size: 52px; line-height: 48px; letter-spacing: -0.02em; }
-  .co-panel .pn { margin-top: 8px; font-size: 15px; line-height: 18px; }
-  .co-panel .ps { margin-top: 2px; font-size: 15px; line-height: 18px; color: var(--muted); }
-  .co-panel img { display: block; height: 220px; width: auto; margin: 24px 0 0 -20px; }
-  .co-panel .pf { display: inline-flex; gap: 8px; align-items: center; margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(17,17,17,.16); width: 100%; font-size: 15px; }
-  .co-panel .pf svg { margin-left: auto; }
+  /* iv=2 · sofi-style callouts: the eye holds open while three pairs of notes take turns, top-left and bottom-right */
+  .inside { height: 660vh; } /* the eye holds open for 240vh while the three callout pairs take turns */
+  .sc { position: absolute; width: 300px; }
+  .sc.r { text-align: right; }
+  /* the note's badge: a marigold glass bead holding the icon, inside a hairline ring whose arc shows how far through the six parts you are */
+  .sc .ic { position: absolute; top: -34px; width: 68px; height: 68px; display: grid; place-items: center; }
+  .sc.l .ic { left: 0; } .sc.r .ic { right: 0; }
+  .sc .ic::before { content: ""; position: absolute; inset: 9px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #FFD3A3 0%, #FFA448 34%, #FF8A1F 62%, #F07A10 100%); }
+  .sc .ic::after { content: ""; position: absolute; left: 20px; top: 14px; width: 16px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(2px); transform: rotate(-24deg); }
+  .sc .ic .gl { position: relative; z-index: 1; width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .sc .ic .rg { position: absolute; inset: 0; width: 68px; height: 68px; transform: rotate(-90deg); fill: none; }
+  .sc .ic .rg circle { stroke: rgba(17,17,17,.14); stroke-width: 1; }
+  .sc .ic .rg .arc { stroke: #FF8A1F; stroke-width: 1.5; stroke-linecap: round; }
+  .sc .no { margin-top: 54px; color: var(--muted); }
+  .sc .ti { margin-top: 12px; font-size: 52px; line-height: 48px; letter-spacing: -0.02em; }
+  /* the nutrient that feeds this part, as a scannable tag under the note */
+  .sc .dose { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; margin-top: 18px; border-radius: 8px;
+    background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.9); color: var(--ink); font-size: 14px; font-weight: 500; }
+  .sc .dose i { width: 6px; height: 6px; border-radius: 50%; background: #FF8A1F; }
+  /* the spot on the part breathes, so the eye reads as live */
+  #lines .pl { transform-box: fill-box; transform-origin: center; animation: scpulse 2.4s cubic-bezier(.2,.7,.2,1) infinite; }
+  @keyframes scpulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(3.2); opacity: 0; } }
+  .sc .ds { margin-top: 16px; font-size: 15px; line-height: 18px; color: var(--muted); }
+  .sc.r .ds { margin-left: auto; } .sc .ds { width: 260px; }
+  .sc .ic, .sc .no, .sc .ti, .sc .ds, .sc .dose { opacity: 0; transform: translateY(24px); filter: blur(8px); transition: opacity .35s ease, transform .35s ease, filter .35s ease; }
+  .sc.on .ic, .sc.on .no, .sc.on .ti, .sc.on .ds, .sc.on .dose { opacity: 1; transform: none; filter: none; transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
+  .sc.on .no { transition-delay: .05s; } .sc.on .ti { transition-delay: .08s; } .sc.on .ds { transition-delay: .16s; } .sc.on .dose { transition-delay: .24s; }
+  .sc.r.on .ic { transition-delay: .2s; } .sc.r.on .no { transition-delay: .25s; } .sc.r.on .ti { transition-delay: .28s; } .sc.r.on .ds { transition-delay: .36s; } .sc.r.on .dose { transition-delay: .44s; }
 
   /* nav flips to light while it sits over a dark section */
   nav, nav .chip { transition: color .5s ease, background-color .5s ease; }
-  nav.inv { color: #fff; } nav.inv .chip { background: #fff; color: var(--ink); }
+  nav { transition: color .5s cubic-bezier(.25,.46,.45,.94); } nav.inv { color: #fff; } nav.inv .chip { background: #fff; color: var(--ink); }
 
   /* Sofi type scale for the lower page: 104 display, 52 card name, 36 tile copy, 13 editorial description */
   .d104 { font-size: 104px; line-height: .9; letter-spacing: -0.045em; font-weight: 400; }
@@ -83,38 +114,65 @@
   .ed { font-size: 13px; line-height: 16px; letter-spacing: -0.01em; font-weight: 500; }
 
   /* 06 the range: Sofi capsule section, card sizes taken 1:1 from the reference */
-  .range { background: var(--dark); color: #fff; padding: 120px 44px 80px; }
+  .range { color: var(--ink); padding: 120px 44px 80px; transition: color .5s cubic-bezier(.25,.46,.45,.94); }
+  .range.lit { color: #fff; }
   .range .head { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 17px; align-items: last baseline; margin-bottom: 96px; }
   .range .head .d104 { grid-column: 1 / 3; }
   .range .head .ed { grid-column: 3; width: 330px; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; } /* two rows of three */
-  .card { height: 510px; background: #1C1C1C; border-radius: 4px; padding: 29px; display: flex; flex-direction: column; overflow: hidden; color: #fff; }
-  .card .sub { display: flex; justify-content: space-between; margin-top: 14px; }
-  .card .img { flex: 1; position: relative; margin: 20px 0; }
-  .card .par { position: absolute; inset: 0; }
-  .card .img img { position: absolute; height: 128%; top: -12%; left: 50%; translate: -50% 0; width: auto; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
-  .card .foot { border-top: 1px solid rgba(255,255,255,.2); padding: 16px 0 0; /* the footer's .foot padding must not leak into the card */ display: grid; grid-template-columns: 1fr 1fr 18px; align-items: center; }
-  .card .foot .k { opacity: .6; margin-right: 6px; font-weight: 400; }
-  .card .foot svg { width: 16px; height: 16px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-  .card:hover .img img { transform: translateY(-10px) scale(1.03); }
-  .card:hover .foot svg { transform: translateX(4px); }
+  /* range card v2: lit like the jar — sheen down the card, a fine top edge, a faint pool of the jar's colour behind it, a contact shade under the base */
+  .card { --tint: 214,170,110; position: relative; height: 600px; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; padding: 24px; color: #fff;
+    background: linear-gradient(180deg, #262626 0%, #1D1D1D 46%, #181818 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.09); }
+  .card::before { content: ""; position: absolute; left: 50%; top: 44%; width: 120%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(var(--tint), .044), rgba(var(--tint), .014) 55%, transparent 100%); transition: opacity .5s; }
+  .card::after { content: ""; position: absolute; left: 50%; top: 44%; width: 120%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; opacity: 0;
+    background: radial-gradient(closest-side, rgba(var(--tint), .06), rgba(var(--tint), .018) 55%, transparent 100%); transition: opacity .5s; }
+  .card:hover::before { opacity: 0; } .card:hover::after { opacity: 1; }
+  .card .ct { position: relative; display: flex; justify-content: space-between; align-items: center; font-size: 14px; line-height: 14px; color: rgba(255,255,255,.6); }
+  .card .when { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; }
+  .card svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .card .img { flex: 1; position: relative; margin: 8px 0 24px; }
+  .card .par { position: absolute; left: 50%; top: 50%; height: 128%; aspect-ratio: 800 / 1000; translate: -50% -50%; }
+  .card .par::before { content: ""; position: absolute; left: 50%; top: 82.6%; width: 62%; height: 8%; translate: -50% -50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,.35) 55%, transparent); filter: blur(5px); }
+  .card .img img { position: relative; display: block; width: 100%; height: 100%; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .card .ci { position: relative; display: flex; justify-content: space-between; align-items: baseline; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
+  .card .cn { font-size: 36px; line-height: 32px; letter-spacing: -0.02em; }
+  .card .add { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 16px; transition: color .4s; }
+  .card .cm { position: relative; margin-top: 10px; font-size: 16px; line-height: 20px; color: rgba(255,255,255,.6); }
+  .card:hover .img img { transform: translateY(-6px) scale(1.02); }
+  .card:hover .add { color: #FF8A1F; }
 
 
   /* 07b proof: 12-column grid (98px cols, 16px gutters). photo cols 1-4 beside the result cols 6-12;
      the result's figure top sits on the photo's top edge and its last rule on the photo's bottom edge */
-  .proof { padding: 140px 44px 120px; }
+  .proof { padding: 140px 44px 120px; transition: color .5s cubic-bezier(.25,.46,.45,.94); }
+  /* the proof rises over the dark range until its top reaches the top of the screen, so it is light until the page turns grey */
+  .proof.lit { color: #fff; --ink: #fff; --muted: rgba(255,255,255,.6); }
+  .pf-rule, .pf-dots i, .pf-facts .row { transition: border-color .5s cubic-bezier(.25,.46,.45,.94); }
+  .proof.lit .pf-dots i:not(.on) { border-color: rgba(255,255,255,.35); }
+  .proof.lit .pf-facts .row { border-color: rgba(255,255,255,.18); }
   .pf-g12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; }
   .pf-g7 { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 16px; }
   .pf-head { align-items: end; }
   .pf-head .d120 { grid-column: 1 / 10; white-space: nowrap; }
   .pf-head .pf-note { grid-column: 10 / 13; padding-bottom: 4px; }
-  .pf-rule { margin-top: 72px; border-top: 1px solid var(--ink); }
-  .pf-body { margin-top: 48px; align-items: stretch; }
+  .pf-rule { margin-top: 112px; border-top: 1px solid var(--ink); }
+  .pf-body { margin-top: 72px; align-items: stretch; position: sticky; top: var(--pft, 180px); }
+  .pf-run { height: 300vh; } /* the body pins while this scrolls past: twelve weeks, a pause on each */
   .pf-ph { grid-column: 1 / 7; margin: 0 0 0 -44px; }
   .pf-ph .fr { aspect-ratio: 1.254; border-radius: 0 16px 16px 0; overflow: hidden; }
   .pf-ph .fr img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* the measurement globe: a fibonacci dot lattice on a soft white body. the macula patch fills with marigold and grows
+     week by week (0 to 12) while scroll turns it toward you; the reading rides beside the globe at the patch's height */
+  .pf-orb { margin: 0; }
+  .pf-orb .fr { position: relative; aspect-ratio: 1.254; border-radius: 0; overflow: visible; }
+  .pf-orb canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pf-orb .tag { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; line-height: 18px; color: var(--ink); pointer-events: none; transition: color .5s; }
+  .pf-orb .tag::before { content: ""; position: absolute; left: -16px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .pf-orb .tag b { display: block; font-weight: 500; } .pf-orb .tag span { display: block; color: var(--muted); }
   .pf-res { grid-column: 7 / 13; display: flex; flex-direction: column; padding-left: 40px; }
-  .pf-hero { margin-left: -12px; font-size: 280px; line-height: 236px; letter-spacing: -0.035em; }
+  .pf-hero { margin-left: -9px; font-size: 200px; line-height: 170px; letter-spacing: -0.035em; }
   .pf-mean { margin-top: 32px; align-items: start; }
   .pf-dots { grid-column: 1 / 3; display: flex; gap: 6px; padding-top: 5px; }
   .pf-dots i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(17,17,17,.3); }
@@ -123,14 +181,28 @@
   .pf-mean .s20 { max-width: 440px; font-size: 20px; line-height: 22px; letter-spacing: -0.02em; }
   .pf-mean .label { display: block; margin-top: 12px; }
   .pf-facts { margin-top: auto; }
-  .pf-facts .row { padding: 16px 0; border-top: 1px solid rgba(17,17,17,.16); align-items: baseline; }
+  .pf-facts .row { padding: 20px 0; border-top: 1px solid rgba(17,17,17,.16); align-items: center; }
   .pf-facts .row:last-child { border-bottom: 1px solid rgba(17,17,17,.16); }
-  .pf-facts .d36 { grid-column: 1 / 3; white-space: nowrap; }
-  .pf-facts .t { grid-column: 3 / 7; color: var(--muted); }
+  .pf-facts .nm { grid-column: 1 / 3; display: flex; align-items: center; gap: 14px; }
+  .pf-facts .d36 { white-space: nowrap; }
+  /* each fact: a marigold bead with its icon (the callouts' bead), a small category over the line, and a quiet picture of the number */
+  .pf-facts .bd { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 34% 28%, #FFD3A3 0%, #FFA448 34%, #FF8A1F 62%, #F07A10 100%); }
+  .pf-facts .bd::after { content: ""; position: absolute; left: 9px; top: 6px; width: 10px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(1.5px); transform: rotate(-24deg); }
+  .pf-facts .bd svg { position: relative; z-index: 1; width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .pf-facts .t { grid-column: 3 / 6; }
+  .pf-facts .t .label { display: block; margin-bottom: 2px; }
+  .pf-facts .t .body { display: block; color: var(--muted); }
+  .pf-facts .vz { grid-column: 6 / 7; justify-self: end; display: flex; align-items: flex-end; }
+  .pf-facts .av img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid #E1E1E1; margin-left: -8px; }   /* a few of the 18k */
+  .pf-facts .hr { gap: 3px; height: 24px; }  /* review hours building up, week by week */
+  .pf-facts .hr i { width: 3px; border-radius: 2px; background: rgba(17,17,17,.22); } .pf-facts .hr i:last-child { background: var(--accent); }
+  .pf-facts .nu { gap: 6px; } .pf-facts .nu i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }   /* one per nutrient, as the 6-in-10 dots above */
+  .proof.lit .pf-facts .hr i:not(:last-child) { background: rgba(255,255,255,.3); }
 
   /* 07c member stories: the rating up front, then three members. each card's jar rises out of its top edge,
      the middle story leads in dark; every card ends with the member's before -> after eye-check score */
-  .quote { position: relative; padding: 120px 44px 40px; overflow-x: clip; }  /* the waiting cards sit off to the sides */
+  .quote { position: relative; padding: 120px 44px 200px; overflow-x: clip; }  /* the waiting cards sit off to the sides */
   .tv-g12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; align-items: end; }
   .tv-big { grid-column: 1 / 7; display: flex; align-items: flex-end; gap: 28px; }
   .tv-big .d120 { margin-bottom: -12px; }
@@ -167,42 +239,40 @@
   .tv-metric b { font-weight: 500; color: var(--accent); }
   .tv-card.sel .label { color: rgba(243,238,232,.55); opacity: 1; } .tv-card.sel .tv-metric { border-color: rgba(243,238,232,.16); }
 
-  /* 08–09 one continuous brand gradient (Hematogenix-style) carries the specialists section, the CTA and the footer */
-  /* quote → specialists: Kairo gradient reveal, the marigold rises from the bottom on a soft arch */
-  .horizon { position: relative; height: 140vh; margin: -22vh 0 -47vh; } /* starts under the stories, so the colour rises behind their last cards */
-  .quote { z-index: 3; }
-  .hz-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  #hzReveal { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  /* specialists → footer: a living gradient (drifting colour pools) under static grain */
+  /* page colour (Sofi Health method): sections are see-through; one screen-fixed layer per colour sits under the page and
+     crossfades in 0.5s once a section's top reaches the top of the screen (20%), so the section already fills the screen
+     and no edge between the two colours is ever seen. The next section's top reaching the same line hands the screen on.
+     grey (page) → dark (the range) → grey → marigold (specialists, CTA, footer: the live blob shader) */
+  body { background: transparent; }
+  .bgl { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s cubic-bezier(.25,.46,.45,.94); }
+  .bgl.on { opacity: 1; }
+  .bgl.dark { background: var(--dark); }
+  .bgl.warm { background: #FFDDBC; }
   .grad { position: relative; overflow: clip; }
-  .gfwrap { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; z-index: 0; pointer-events: none; }
   #gfield { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   /* one viewport-fixed grain for the warm part of the page: static, its strength follows the scroll, so it never seams */
-  .wgrain { position: fixed; inset: 0; z-index: 49; pointer-events: none; opacity: 0; mix-blend-mode: overlay;
+  .wgrain { position: fixed; inset: 0; z-index: 49; pointer-events: none; opacity: 0; mix-blend-mode: overlay; transition: opacity .5s cubic-bezier(.25,.46,.45,.94);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .grad > section, .grad > footer { z-index: 3; } .gfwrap { z-index: 2; }
+  .wgrain.on { opacity: .5; }
+  .grad > section, .grad > footer { z-index: 3; }
 
-  /* 08 made by eye specialists: bio + the concerns it helps with, each paired with a photo of that moment */
-  .team { position: relative; height: 1180px; }
-  .team .d104 { position: absolute; left: 36.111vw; top: 170px; }
-  .team .col { position: absolute; top: 470px; }
-  .team .bio { left: 44px; width: 320px; } .team .help { left: 36.111vw; width: 440px; }
-  .lab { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
-  .lab span { opacity: .7; } .lab i { flex: 1; height: 1px; background: rgba(17,17,17,.3); }
+  /* 08 made by eye specialists (Hematogenix expertise layout): title + bio/list columns on a 21vw rail, photos float at the edges */
+  .team { position: relative; height: 1100px; }
+  .team .d104 { position: absolute; left: 8.333vw; top: 150px; }
+  .team .col { position: absolute; top: 430px; }
+  .team .bio { left: 8.333vw; width: 25vw; } .team .help { left: 41.667vw; width: 37.5vw; }
+  .lab { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .lab span { opacity: .7; } .lab i { flex: 1; height: 1px; background: rgba(17,17,17,.3); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .35s; }
+  .rv.on .lab i { transform: none; }
   .team .bio .body { color: rgba(17,17,17,.78); }
-  .help a { display: grid; grid-template-columns: 44px 1fr 16px; align-items: center; height: 40px; font-size: 16px; font-weight: 500; transition: opacity .4s ease; }
-  .help a .n { font-size: 13px; opacity: .6; font-weight: 400; }
-  .help a svg { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .help a { display: grid; grid-template-columns: 60px 1fr 16px; align-items: baseline; align-content: center; height: 44px; font-size: 20px; line-height: 22px; letter-spacing: -0.02em; transition: opacity .4s ease; }
+  .help a .n { font-size: 13px; opacity: .6; letter-spacing: -0.01em; }
+  .help a svg { align-self: baseline; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
   .help:hover a { opacity: .45; } .help a:hover, .help a.hi { opacity: 1; } .help a:hover svg, .help a.hi svg { transform: translateX(4px); }
-  .ph { position: absolute; margin: 0; transition: opacity .5s ease; }
-  /* clear-case frame: 3px white edge at 25%, soft radius, a fine inner highlight and a diagonal gloss (no shadow) */
-  .ph .fr { position: relative; display: block; padding: 3px; border-radius: 8px; background: rgba(255,255,255,.25); overflow: hidden; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  .ph .fr::after { content: ""; position: absolute; inset: 3px; border-radius: 5px; pointer-events: none;
-    border: 1px solid rgba(255,255,255,.35);
-    background: linear-gradient(118deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 28%, rgba(255,255,255,0) 42%, rgba(255,255,255,0) 78%, rgba(255,255,255,.1) 100%); }
-  .ph img { display: block; width: 100%; height: auto; border-radius: 5px; }
-  .ph .n { display: block; margin-top: 8px; }
-  .team.bare .ph .fr { padding: 0; background: none; } .team.bare .ph .fr::after { display: none; }
+  /* photos: plain, full frame (box ratio = image ratio), each drifts on its own friction while it crosses the screen */
+  .ph { position: absolute; margin: 0; transition: opacity .5s ease; will-change: transform; }
+  .ph .fr { display: block; overflow: hidden; border-radius: 4px; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .ph img { display: block; width: 100%; height: auto; }
   .team.hov .ph { opacity: .3; } .team.hov .ph.hi { opacity: 1; } .ph.hi .fr { transform: scale(1.04); }
 
   /* 09 footer CTA: a live eye (random-eyes engine in a frame) looks at you; thin rings frame the gaze */
@@ -252,33 +322,41 @@
      Sofi sets Helvetica Now Display Medium; Neue Montreal Medium stands in until that font is installed. ===== */
   html, body { font-family: "Helvetica Now Display", "Neue Montreal", sans-serif; font-weight: 500; text-transform: lowercase; }
   input, button { font-family: inherit; font-weight: 500; text-transform: lowercase; }
-  .xl { font-size: 330px; line-height: 290px; letter-spacing: -0.04em; font-weight: 500; }        /* sofi pod */
+  .xl { font-size: 250px; line-height: 220px; letter-spacing: -0.04em; font-weight: 500; }
   .d104 { font-size: 120px; line-height: 100px; letter-spacing: -0.035em; font-weight: 500; }      /* sofi capsules */
   .d120 { font-size: 120px; line-height: 100px; letter-spacing: -0.035em; font-weight: 500; }      /* section headline, same as .d104 */
   .pf-hero { font-weight: 500; }
   .h2, .inside .t { font-size: 52px; line-height: 48px; letter-spacing: -0.02em; font-weight: 500; } /* long life */
   .d52 { font-size: 52px; line-height: 48px; letter-spacing: -0.02em; font-weight: 500; }
   .d36 { font-size: 36px; line-height: 32px; letter-spacing: -0.02em; font-weight: 500; }
-  .body, .ed, .co .s, .co .body { font-size: 15px; line-height: 18px; letter-spacing: -0.005em; font-weight: 500; }
-  .label, .inside .step span, .help a .n, .team .n, .card .foot .k { font-size: 14px; line-height: 14px; letter-spacing: 0; font-weight: 500; }
+  .body, .ed, .co .s, .co .body, .sc .ds { font-size: 16px; line-height: 20px; letter-spacing: -0.005em; font-weight: 500; } /* every description */
+  .label, .inside .step span, .help a .n, .team .n { font-size: 14px; line-height: 14px; letter-spacing: 0; font-weight: 500; }
   .links, .nav-r { font-size: 16px; }
-  .chip, .cta { font-size: 14px; line-height: 14px; font-weight: 500; }
-  .help a { font-size: 15px; }
+  .chip, .cta { font-size: 16px; line-height: 16px; font-weight: 500; } /* every button */
+  .hero .info .body, .cz-desc { font-size: 20px; line-height: 24px; letter-spacing: -0.02em; } /* hero + cta descriptions match */
+  .team .bio .body { font-size: 20px; line-height: 24px; letter-spacing: -0.02em; }  /* the 20px style, so the bio holds its own beside the photos */
+  .help a { height: 56px; font-size: 36px; line-height: 32px; letter-spacing: -0.02em; }  /* the 36px style */
   .foot h6 { font: 500 14px/14px "Helvetica Now Display", "Neue Montreal", sans-serif; }
-  .foot .top a { font-size: 15px; line-height: 18px; margin-bottom: 10px; }
-  .foot input { font: 500 15px "Helvetica Now Display", "Neue Montreal", sans-serif; }
+  .foot .top a { font-size: 20px; line-height: 24px; letter-spacing: -0.02em; margin-bottom: 4px; } /* link lists sit compact */
+  .foot input { font: 500 20px "Helvetica Now Display", "Neue Montreal", sans-serif; letter-spacing: -0.02em; }
+  .foot .brand .ed { width: 260px; }
+  .foot h6 { margin-bottom: 16px; }
+  .foot .top { grid-template-columns: 360px repeat(3, 1fr) 340px; } /* a wide gap between the brand block and the link columns */
 </style></head><body>
+<canvas id="fluid" aria-hidden="true"></canvas>
 <canvas id="gl"></canvas>
 <nav>
   <div class="logo" id="logo"></div>
   <div class="links"><span>Science</span><span>Formula</span><span>Routine</span><span>Reviews</span></div>
-  <div class="nav-r"><span>Cart (0)</span><span class="chip">Take the eye check <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+  <div class="nav-r"><span>Cart (0)</span><span class="chip">Take the eye check</span></div>
 </nav>
+<div class="bgl dark" id="bgDark" aria-hidden="true"></div>
+<div class="bgl warm" id="bgWarm" aria-hidden="true"><canvas id="gfield"></canvas></div>
 <main>
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="xl x1">Feed your</div>
-    <div class="meta"><div class="label">Look around</div><div class="body">It follows you</div></div>
-    <div class="info"><div class="label">Daily eye nutrition</div><div class="body">Marigold, bilberry and omega-3, dosed for the parts of the eye they feed.</div><span class="cta eye"><svg class="eb" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><path class="eb-body" d="M8 36 C 40 8, 150 2, 222 24 C 228 26, 233 28, 237 30 C 228 31, 221 33, 215 36 C 160 60, 50 62, 8 36 Z"/><path class="eb-lid" d="M9 35 C 42 7, 150 1, 223 24 L 236 30"/><path class="eb-low" d="M28 44 C 74 57, 160 55, 208 39"/></svg><span>Shop the routine</span><svg class="i long" viewBox="0 0 24 24"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg></span></div>
+    <div class="meta"><div class="mtop"><div class="mt"><div class="label">Look around</div><div class="body">It follows you</div></div><div class="mt"><div class="label">Scroll</div><div class="body">To open it</div></div></div><div class="ms"><div><div class="label">Parts fed</div><div class="body">06</div></div><div><div class="label">Nutrients</div><div class="body">08</div></div><div><div class="label">Daily dose</div><div class="body">01</div></div></div></div>
+    <div class="info"><div class="label">Daily eye nutrition</div><div class="body p1">Marigold, bilberry and omega-3,</div><div class="body p2">dosed for the parts of the eye they feed.</div><span class="cta eye"><svg class="eb" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><path class="eb-body" d="M8 36 C 40 8, 150 2, 222 24 C 228 26, 233 28, 237 30 C 228 31, 221 33, 215 36 C 160 60, 50 62, 8 36 Z"/><path class="eb-lid" d="M9 35 C 42 7, 150 1, 223 24 L 236 30"/><path class="eb-low" d="M28 44 C 74 57, 160 55, 208 39"/></svg><span>Shop the routine</span><svg class="i long" viewBox="0 0 24 24"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg></span></div>
     <div class="xl x2">sight.</div>
   </section>
   <section class="inside" id="inside">
@@ -293,25 +371,31 @@
   <section class="range" id="range">
     <div class="head"><div class="d104 rv">the oclea range</div><div class="ed rv">three ways in, the same five nutrients. each form is dosed for the part of the eye it feeds. start with one, or take the full routine for thirty days.</div></div>
     <div class="cards">
-      <a class="card rv"><div class="d52">softgels</div><div class="sub ed"><span>lat.// tagetes erecta</span><span>filter</span></div>
+      <a class="card rv" style="--tint:214,170,110"><div class="ct"><span>01 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>with breakfast</span></div>
         <div class="img"><div class="par"><img src="img/products/softgels.png?v=blender5" alt="Oclea marigold softgels jar"></div></div>
-        <div class="foot ed"><span><span class="k">target:</span>macula</span><span><span class="k">lutein:</span>10 mg</span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div></a>
-      <a class="card rv"><div class="d52">night drops</div><div class="sub ed"><span>lat.// vaccinium myrtillus</span><span>dusk</span></div>
+        <div class="ci"><div class="cn">softgels</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+        <div class="cm">lutein 10 mg · for the macula</div></a>
+      <a class="card rv" style="--tint:150,140,230"><div class="ct"><span>02 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>at dusk</span></div>
         <div class="img"><div class="par"><img src="img/products/drops.png?v=blender5" alt="Oclea bilberry night drops bottle"></div></div>
-        <div class="foot ed"><span><span class="k">target:</span>night vision</span><span><span class="k">anthocyanins:</span>80 mg</span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div></a>
-      <a class="card rv"><div class="d52">tear mist</div><div class="sub ed"><span>omega-3 · dha</span><span>screens</span></div>
+        <div class="ci"><div class="cn">night drops</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+        <div class="cm">bilberry 80 mg · for night vision</div></a>
+      <a class="card rv" style="--tint:170,205,222"><div class="ct"><span>03 / 06</span><span class="when"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>at the screen</span></div>
         <div class="img"><div class="par"><img src="img/products/mist.png?v=blender5" alt="Oclea omega tear mist bottle"></div></div>
-        <div class="foot ed"><span><span class="k">target:</span>tear film</span><span><span class="k">relief in:</span>&lt;2 min</span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div></a>
-          <a class="card rv"><div class="d52">lens tablets</div><div class="sub ed"><span>vitamin c · e</span><span>mornings</span></div>
+        <div class="ci"><div class="cn">tear mist</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+        <div class="cm">omega-3 dha · for the tear film</div></a>
+      <a class="card rv" style="--tint:226,206,170"><div class="ct"><span>04 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>in the morning</span></div>
         <div class="img"><div class="par"><img src="img/products/tablets.png?v=blender5" alt="Oclea lens tablets tube"></div></div>
-        <div class="foot ed"><span><span class="k">target:</span>lens</span><span><span class="k">vitamin c:</span>250 mg</span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div></a>
-      <a class="card rv"><div class="d52">daylight gummies</div><div class="sub ed"><span>lutein · zinc</span><span>daytime</span></div>
+        <div class="ci"><div class="cn">lens tablets</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+        <div class="cm">vitamin c 250 mg · for the lens</div></a>
+      <a class="card rv" style="--tint:236,160,84"><div class="ct"><span>05 / 06</span><span class="when"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>through the day</span></div>
         <div class="img"><div class="par"><img src="img/products/gummies.png?v=blender5" alt="Oclea daylight gummies jar"></div></div>
-        <div class="foot ed"><span><span class="k">target:</span>fovea</span><span><span class="k">zinc:</span>8 mg</span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div></a>
-      <a class="card rv"><div class="d52">the routine</div><div class="sub ed"><span>all five nutrients</span><span>30 days</span></div>
+        <div class="ci"><div class="cn">daylight gummies</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+        <div class="cm">zinc 8 mg · for the fovea</div></a>
+      <a class="card rv" style="--tint:214,190,160"><div class="ct"><span>06 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>for thirty days</span></div>
         <div class="img"><div class="par"><img src="img/products/kit.png?v=blender5" alt="Oclea thirty-day routine box"></div></div>
-        <div class="foot ed"><span><span class="k">target:</span>whole eye</span><span><span class="k">saves:</span>20%</span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div></a>
-</div>
+        <div class="ci"><div class="cn">the routine</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+        <div class="cm">all five nutrients · saves 20%</div></a>
+    </div>
   </section>
 
 
@@ -322,8 +406,8 @@
     </div>
     <div class="pf-rule"></div>
     <div class="pf-g12 pf-body">
-      <figure class="pf-ph rv">
-        <div class="fr"><img src="img/photos/eye-side.jpg" alt="Sunlight across the side of an eye"></div>
+      <figure class="pf-ph pf-orb" id="pfOrb" aria-label="Macular pigment readings, week 0 to week 12: 0.21, 0.26, 0.31, 0.40, 0.50">
+        <div class="fr" id="pfOrbFr"><canvas id="pfGlobe"></canvas><div class="tag" id="pfTag"><b>week 0</b><span>0.21 mpod</span></div></div>
       </figure>
       <div class="pf-res rv">
         <div class="pf-hero" id="pfHero">2.4x</div>
@@ -332,12 +416,11 @@
           <div class="txt"><p class="s20">more macular pigment, measured in six of every ten members</p><span class="label">macular pigment, twelve weeks on the full routine</span></div>
         </div>
         <div class="pf-facts">
-          <div class="pf-g7 row"><span class="d36">18k</span><span class="t body">members on the thirty-day routine</span></div>
-          <div class="pf-g7 row"><span class="d36">3,200 hrs</span><span class="t body">of clinical review behind every dose</span></div>
-          <div class="pf-g7 row"><span class="d36">5</span><span class="t body">nutrients, each dosed for the part of the eye it feeds</span></div>
+          <div class="pf-g7 row"><span class="nm"><span class="bd"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="d36">18k</span></span><span class="t"><span class="label">community</span><span class="body">members on the thirty-day routine</span></span><span class="vz av" aria-hidden="true"><img src="img/photos/portrait-amber.jpg" alt=""><img src="img/photos/face-confident.jpg" alt=""><img src="img/photos/face-calm.jpg" alt=""><img src="img/photos/face-light.jpg" alt=""></span></div><div class="pf-g7 row"><span class="nm"><span class="bd"><svg viewBox="0 0 24 24"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg></span><span class="d36">3,200 hrs</span></span><span class="t"><span class="label">research</span><span class="body">of clinical review behind every dose</span></span><span class="vz hr" aria-hidden="true"><i style="height:6px"></i><i style="height:9px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:11px"></i><i style="height:15px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:17px"></i><i style="height:21px"></i><i style="height:20px"></i><i style="height:24px"></i></span></div><div class="pf-g7 row"><span class="nm"><span class="bd"><svg viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span><span class="d36">5</span></span><span class="t"><span class="label">formula</span><span class="body">nutrients, each dosed for the part of the eye it feeds</span></span><span class="vz nu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
         </div>
       </div>
     </div>
+    <div class="pf-run" id="pfRun" aria-hidden="true"></div>
   </section>
 
   <section class="quote" id="quote">
@@ -349,9 +432,7 @@
     <div class="tv-cards" id="tvCards"></div>
   </section>
 
-  <section class="horizon" id="horizon"><div class="hz-pin"><canvas id="hzReveal" aria-hidden="true"></canvas></div></section>
   <div class="grad" id="grad">
-  <div class="gfwrap" id="gfwrap"><canvas id="gfield" aria-hidden="true"></canvas></div>
   <section class="team" id="team">
     <div class="d104 rv">made by eye<br>specialists</div>
     <div class="col bio rv"><div class="lab ed"><span>Our team</span><i></i></div>
@@ -362,11 +443,11 @@
       <a data-i="2"><span class="n">03</span>Glare after dark<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <a data-i="3"><span class="n">04</span>Bright sun and blue light<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <a data-i="4"><span class="n">05</span>Seeing in low light<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
-    <figure class="ph" data-i="0" data-s=".1" style="left:3.056vw; top:140px; width:25.000vw"><span class="fr"><img src="img/photos/face-calm.jpg" alt="A calm young man looking into the camera"></span><span class="n ed">01</span></figure>
-    <figure class="ph" data-i="1" data-s=".16" style="left:81.250vw; top:470px; width:15.694vw"><span class="fr"><img src="img/photos/face-spectrum.jpg" alt="A calm face with a band of light spectrum falling across the eye" style="aspect-ratio:5 / 6; object-fit:cover"></span><span class="n ed">02</span></figure>
-    <figure class="ph" data-i="2" data-s=".06" style="left:81.944vw; top:96px; width:14.583vw"><span class="fr"><img src="img/photos/eyes-glare.jpg" alt="A streak of cold light across an eye in the dark"></span><span class="n ed">03</span></figure>
-    <figure class="ph" data-i="3" data-s=".12" style="left:9.028vw; top:820px; width:18.056vw"><span class="fr"><img src="img/photos/eyes-sun.jpg" alt="Sunlight in a woman's eye" style="aspect-ratio:1 / 1; object-fit:cover"></span><span class="n ed">04</span></figure>
-    <figure class="ph" data-i="4" data-s=".2" style="left:68.056vw; top:860px; width:15.972vw"><span class="fr"><img src="img/photos/eyes-pupil.jpg" alt="A wide open pupil in black and white"></span><span class="n ed">05</span></figure>
+    <figure class="ph" data-i="2" data-f="1.5" style="right:0; top:-7%; width:11.111vw"><span class="fr"><img src="img/photos/eyes-freckle.jpg" alt="A freckled face with a warm brown eye in soft daylight"></span></figure>
+    <figure class="ph" data-i="1" data-f="-.5" style="right:13%; top:8%; width:12.5vw"><span class="fr"><img src="img/photos/eyes-warm.jpg" alt="Two hazel eyes in warm, even daylight"></span></figure>
+    <figure class="ph" data-i="0" data-f="2" style="right:0; top:52%; width:13.889vw"><span class="fr"><img src="img/photos/face-calm.jpg" alt="A calm young man looking into the camera"></span></figure>
+    <figure class="ph pair" data-i="3" data-f="0" style="left:8.333vw; width:10.933vw"><span class="fr"><img src="img/photos/eyes-sun.jpg" alt="Sunlight in a woman's eye"></span></figure>
+    <figure class="ph pair" data-i="4" data-f="0" style="left:20.378vw; width:12.955vw"><span class="fr"><img src="img/photos/eyes-calm.jpg" alt="A light blue eye in bright daylight"></span></figure>
   </section>
 
   <section class="cz" id="cz">
@@ -402,7 +483,7 @@ import Lenis from './lib/lenis.mjs';
 import { logoSVG } from './lib/fibres.js';
 const { buildScene, buildEye, poseEye, upgradeEye } = await import('./lib/anatomy.js?' + Date.now());
 const { GLTFLoader } = await import('./lib/GLTFLoader.js');
-const { createGlass } = await import('./lib/glass.js?' + Date.now());
+const { createGlass, NOISE } = await import('./lib/glass.js?' + Date.now());
 document.getElementById('logo').innerHTML = logoSVG() + '<span>oclea</span>';
 document.getElementById('logo2').innerHTML = logoSVG() + '<span>oclea</span>';
 const alignLogo = (el) => { const t = el.querySelector('span'), cs = getComputedStyle(t), c = document.createElement('canvas').getContext('2d');
@@ -412,15 +493,363 @@ const alignLogo = (el) => { const t = el.querySelector('span'), cs = getComputed
   sv.style.transform = `translateY(${(base - x.actualBoundingBoxAscent / 2 - (sb.top + sb.height / 2)).toFixed(2)}px)`; };
 document.fonts.ready.then(() => ['logo', 'logo2'].forEach((i) => alignLogo(document.getElementById(i))));
 
-const lenis = new Lenis({ lerp: .075, smoothWheel: true, wheelMultiplier: .9 });
+const lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: 1 });
 window.lenis = lenis;
 
 const canvas = document.getElementById('gl');
 const { renderer, scene, cam } = buildScene(canvas, { w: innerWidth, h: innerHeight });
-scene.background = new THREE.Color('#E3E3E3');
+renderer.setPixelRatio(Math.min(1.5, devicePixelRatio)); // the eye stays crisp at 1.5x; 2x doubled the cost of the glass pass for no visible gain
+// the page under everything: a liquid-glass surface. One slow, viscous sheet of glossy fluid, drawn once into its own
+// screen-fixed canvas at 0.7x resolution (it is soft, so it scales up clean) and kept on under every grey section, from the
+// hero through the proof numbers and reviews. The dark range and the marigold close fade in over it as before.
+// Lit like the eye shell: a studio room reflected in the surface (two long softboxes + a key), so each wave carries a clean
+// gloss streak and a soft grey where it turns away. Neutral grey only, no crease lines. The page dips darker under the shell.
+// the page dust (default, ?bg=dust): thousands of fine dots drifting in slow currents, gathered into soft streams and
+// wisps by a folding flow field, with a few brighter specks; dark grey on the light page. No gathering shape.
+// One vertex function, used by both the page canvas and the eye scene (so the glass shell refracts the same dust).
+const DUST_N = 18000;
+const DUST_CORE = `
+  uniform float uT, uScroll, uDpr; uniform vec2 uRes, uPar, uEC, uER;   // uEC/uER: the eye's centre (ndc) and radii (viewport heights): the dust keeps clear of it
+  vec4 dust(vec3 s){
+    float A = uRes.x / uRes.y, t = uT, z = s.z;                 // z: depth. far dots are fine and slow, near ones larger and quicker
+    vec2 span = vec2(A + .7, 1.7);
+    vec2 p = (s.xy - .5) * span;
+    // about 60% of the dots belong to thin strands (the wisps in the reference); the rest stay scattered
+    float sid = floor(s.x * 140.), su = fract(s.x * 140.);
+    if (fract(sid * .6180339) < .6) {
+      vec3 h = fract(sin(vec3(sid * 12.9898, sid * 78.233, sid * 37.719)) * 43758.5453);
+      float ang = h.z * 6.2832, len = mix(.25, .9, h.x);
+      vec2 dir = vec2(cos(ang), sin(ang)), nrm = vec2(-dir.y, dir.x);
+      float w = (s.y - .5); w = w * w * w * 8. * mix(.02, .07, h.y);          // dots crowd the strand's middle line
+      p = (h.xy - .5) * span + dir * (su - .5) * len + nrm * w + nrm * sin(su * 6.28 + sid) * .04;
+    }
+    p += vec2(.010, .016) * t * (.45 + z) + vec2(uPar.x * .015 * (.3 + z), uPar.y * .015 * (.3 + z) - uScroll * (.12 + .3 * z));
+    p = mod(p + span * .5, span) - span * .5;
+    // the current: a slowly turning field that folds the even spread into streams, clumps and thin wisps
+    for (int i = 0; i < 4; i++) { float fi = float(i), k = 1.7 + fi * 1.3;
+      p += (.15 / (1. + fi * 1.2)) * vec2(sin(p.y * k + t * (.05 + .02 * fi) + fi * 1.7), cos(p.x * k * .9 - t * (.045 + .015 * fi) + fi * 2.3)); }
+    float big = step(.988, fract(s.x * 91.7 + s.y * 37.3));
+    float size = (mix(1.2, 2.8, z * z) + big * 2.4) * uDpr;
+    float tw = .62 + .38 * sin(t * (.5 + s.y * .8) + s.x * 60.);
+    float a = (mix(.28, .75, z) + big * .2) * tw;
+    vec2 n = vec2(p.x / (A * .5), p.y / .5);
+    float e = length(vec2((n.x - uEC.x) * A, n.y - uEC.y) * .5 / max(uER, vec2(1e-3)));
+    a *= smoothstep(.8, 1.2, e);                                 // nothing floats over the eye or its parts
+    return vec4(n, size, a); }`;
+const DUST_SEEDS = (() => { const a = new Float32Array(DUST_N * 3); for (let i = 0; i < a.length; i++) a[i] = Math.random(); return a; })();
+function makeDust(cv, gl) {
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `precision highp float; attribute vec3 a; varying float vA; ${DUST_CORE}
+    void main(){ vec4 d = dust(a); gl_Position = vec4(d.xy, 0., 1.); gl_PointSize = d.z; vA = d.w; }`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float; varying float vA;
+    void main(){ float m = smoothstep(.5, .2, length(gl_PointCoord - .5)); gl_FragColor = vec4(vec3(.14), vA * m); }`));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, DUST_SEEDS, gl.STATIC_DRAW);
+  const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 3, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  const U = {}; ['uT', 'uScroll', 'uDpr', 'uRes', 'uPar', 'uEC', 'uER'].forEach((k) => U[k] = gl.getUniformLocation(pr, k));
+  const sc = Math.min(2, devicePixelRatio);
+  const size = () => { cv.width = Math.round(innerWidth * sc); cv.height = Math.round(innerHeight * sc); gl.viewport(0, 0, cv.width, cv.height); };
+  size(); addEventListener('resize', size);
+  return { cv, BG: 'dust', eye: [.5, .5], r: .001, scroll: 0, par: [0, 0], open: 0, ec: [0, 0], er: [0, 0],
+    draw(t) { gl.clearColor(.882, .882, .882, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(U.uT, t); gl.uniform1f(U.uScroll, this.scroll); gl.uniform1f(U.uDpr, sc); gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uPar, this.par[0], this.par[1]); gl.uniform2f(U.uEC, this.ec[0], this.ec[1]); gl.uniform2f(U.uER, this.er[0], this.er[1]);
+      gl.drawArrays(gl.POINTS, 0, DUST_N); } };
+}
+const FL = (() => {
+  const cv = document.getElementById('fluid'), gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
+  const vs = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }';
+  let fs = `precision highp float; uniform vec2 uRes, uEye; uniform float uT, uR;
+    vec3 h3(vec3 p){ p = vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6)));
+      return -1. + 2. * fract(sin(p) * 43758.5453); }
+    float gn(vec3 p){ vec3 i = floor(p), f = fract(p), u = f * f * (3. - 2. * f);
+      return mix(mix(mix(dot(h3(i), f), dot(h3(i + vec3(1,0,0)), f - vec3(1,0,0)), u.x),
+                     mix(dot(h3(i + vec3(0,1,0)), f - vec3(0,1,0)), dot(h3(i + vec3(1,1,0)), f - vec3(1,1,0)), u.x), u.y),
+                 mix(mix(dot(h3(i + vec3(0,0,1)), f - vec3(0,0,1)), dot(h3(i + vec3(1,0,1)), f - vec3(1,0,1)), u.x),
+                     mix(dot(h3(i + vec3(0,1,1)), f - vec3(0,1,1)), dot(h3(i + vec3(1,1,1)), f - vec3(1,1,1)), u.x), u.y), u.z); }
+    // the sheet: long, flowing folds, pulled sideways by a slow warp so they read as liquid moving, not a cloud
+    float H(vec2 p){ float t = uT * .045;
+      vec2 w = vec2(gn(vec3(p * .38, t)), gn(vec3(p * .38 + 7.1, t * .9)));
+      vec2 q = p + w * 1.1 + vec2(t * .6, 0.);
+      return gn(vec3(q * vec2(.55, .8), t * .5)) * .78 + gn(vec3(q * 1.4, t + 3.)) * .22; }
+    // the room the glass reflects: a bright ceiling, a grey floor, two long softboxes and a key light
+    float env(vec3 r){
+      float c = mix(.70, .94, smoothstep(-.55, .5, r.y));
+      c += .32 * smoothstep(.16, .02, abs(r.y - .46 - r.x * .22));
+      c += .16 * smoothstep(.14, .02, abs(r.x + .58 - r.y * .3));
+      c += .35 * pow(max(dot(r, normalize(vec3(-.4, .55, .73))), 0.), 60.);
+      return c; }
+    void main(){
+      vec2 uv = gl_FragCoord.xy / uRes, p = vec2(uv.x * uRes.x / uRes.y, uv.y) * 2.4;
+      float e = .03, h = H(p), dx = (H(p + vec2(e, 0.)) - h) / e, dy = (H(p + vec2(0., e)) - h) / e;
+      vec3 n = normalize(vec3(-dx * 1.15, -dy * 1.15, 1.));
+      vec3 r = reflect(vec3(0., 0., -1.), n);
+      float fr = .06 + .94 * pow(1. - n.z, 3.);                       // the glancing slopes turn mirror-like
+      float body = .86 + dot(n, normalize(vec3(-.45, .6, .65))) * .08 - .62 * .08 + h * .03;  // the liquid's own soft light
+      float c = mix(body, env(r), .42 + .5 * fr);
+      c -= (1. - n.z) * .18;                                          // the soft grey of a fold turning away
+      vec2 d = (uv - uEye) * vec2(uRes.x / uRes.y, 1.); c -= .05 * exp(-dot(d, d) / (uR * uR));
+      gl_FragColor = vec4(vec3(clamp(c, .75, .985)), 1.); }`;
+  // background concepts drawn from inside the eye (?bg=iris | vitreous | mosaic). Each is centred on the 3D eye, neutral grey, slow.
+  const BG = new URLSearchParams(location.search).get('bg') || 'dust';
+  if (BG === 'dust') return makeDust(cv, gl);
+  const HEAD = fs.slice(0, fs.indexOf('    // the sheet'));
+  const HASH = `vec2 hh(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
+    float sm1(float a, float b, float x){ return smoothstep(a, b, x); }`;
+  const CON = {
+    // A. iris stroma: the page is the iris and the 3D eye sits in its pupil. Fine radial fibres with a wavy collarette ring
+    // and soft crypts, lit in low relief. It breathes: the fibres draw in and out like a pupil adjusting to light.
+    iris: `
+    ${HASH}
+    float I(vec2 P){ float r = length(P); vec2 dir = P / max(r, 1e-4);
+      float br = 1. + .035 * sin(uT * .35); float rr = r * br;
+      float wob = gn(vec3(dir * 2.2, rr * 2.4 + uT * .02));
+      float an = wob * .32 + gn(vec3(dir * 5., rr * 5.)) * .08;
+      vec2 dd = vec2(dir.x * cos(an) - dir.y * sin(an), dir.x * sin(an) + dir.y * cos(an));
+      float f1 = gn(vec3(dd * 16., rr * 1.1 - uT * .015)), f2 = gn(vec3(dd * 40., rr * 2.6 + 3.));
+      float fib = sm1(.55, 1., 1. - abs(f1)) * .7 + sm1(.5, 1., 1. - abs(f2)) * .3;
+      float cr = .56 + .07 * gn(vec3(dir * 4., 2.)) + .02 * gn(vec3(dir * 14., 5.)), col = exp(-pow((rr - cr) / .05, 2.));
+      float cn = gn(vec3(dd * 7., rr * 2.2)); float cry = sm1(.12, .4, cn) * (sm1(.62, .72, rr) * (1. - sm1(.95, 1.15, rr)) + (1. - sm1(.3, .5, rr)) * sm1(.24, .3, rr) * 0.);
+      float limb = sm1(1.05, 1.35, rr);
+      return fib * .5 * (1. - cry * .6) + col * .9 - cry * .7 - limb * .4; }
+    void main(){
+      vec2 uv = gl_FragCoord.xy / uRes, A = vec2(uRes.x / uRes.y, 1.), P = (uv - uEye) * A;
+      float e = 1.5 / uRes.y, h = I(P), dx = (I(P + vec2(e, 0.)) - h) / e, dy = (I(P + vec2(0., e)) - h) / e;
+      vec3 n = normalize(vec3(-dx * .006, -dy * .006, 1.));
+      float dif = dot(n, normalize(vec3(-.45, .6, .65))) - .65;
+      float c = .885 + dif * .45 + h * .03;
+      float r = length(P); c -= .05 * exp(-r * r / (uR * uR)); c += .02 * sm1(.3, 1.2, r);
+      gl_FragColor = vec4(vec3(clamp(c, .76, .97)), 1.); }`,
+    // B. vitreous: the clear jelly that fills the eye. Faint collagen threads drift through it, and a few transparent
+    // floaters (the rings you see against a bright sky) slide slowly past, each a soft lens with a bright rim.
+    vitreous: `
+    ${HASH}
+    void main(){
+      vec2 uv = gl_FragCoord.xy / uRes, A = vec2(uRes.x / uRes.y, 1.), P = uv * A * 2.2; float t = uT;
+      float c = .885 + gn(vec3(P * .35, t * .02)) * .035;
+      vec2 q = P + vec2(gn(vec3(P * .4, t * .03)), gn(vec3(P * .4 + 9., t * .03))) * 1.2 + vec2(t * .015, 0.);
+      float th = 0.;
+      for (int k = 0; k < 3; k++) { float fk = float(k);
+        float g = gn(vec3(q * vec2(.55 + fk * .2, 1.2 + fk * .4) + fk * 4.1, t * .02 + fk));
+        float w = .05 - fk * .012;
+        th += (exp(-pow((g - w * .6) / w, 2.)) - exp(-pow((g + w * .6) / w, 2.)) * .7) * (.9 - fk * .25); }
+      c += th * .05;
+      // floaters: short chains of small clear cells, out of focus, drifting down and across
+      vec2 fp = P * vec2(1.3, .85) + vec2(t * .02, t * .015); vec2 id = floor(fp), f = fract(fp); float fl = 0.;
+      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 o = vec2(float(i), float(j)), hv = hh(id + o);
+        if (hv.x > .38) continue;
+        vec2 base = o + vec2(.2, .3) + .5 * hv + .1 * sin(t * .12 + 6.28 * hv);
+        vec2 dir = normalize(vec2(cos(hv.y * 6.28), sin(hv.y * 6.28) * .6));
+        for (int m = 0; m < 5; m++) { float fm = float(m);
+          vec2 cp = base + dir * fm * .075 + vec2(0., sin(fm * 1.3 + hv.x * 9.) * .03);
+          float rad = .022 + .016 * fract(hv.x * 13. + fm * .37), d = length(f - cp);
+          fl += exp(-pow((d - rad) / .008, 2.)) * .7 - (1. - smoothstep(0., rad * .9, d)) * .35; } }
+      c += fl * .045;
+      vec2 d = (uv - uEye) * A; c -= .05 * exp(-dot(d, d) / (uR * uR));
+      gl_FragColor = vec4(vec3(clamp(c, .78, .975)), 1.); }`,
+  };
+  // C. cone mosaic (the page default): the retina's photoreceptors, packed in near-hex rows that bend in slow curves
+  // like the real mosaic, finest around the eye (the fovea) and wider towards the edges. Each cell is a small jelly dome,
+  // softly lit; the cells sway a touch as if held in liquid, and every 9 s a soft band of light runs outward from the eye.
+  // Written as one function so the eye scene draws the same pattern behind the glass shell (it refracts it).
+  // three tunings, ?mv=1 dew (small, sparse, faint) | 2 beads (the default) | 3 jelly (fewer, larger, softer gloss)
+  const MV = { 1: [48, .12, .30, .35, .85, 70], 2: [38, .15, .38, .2, 1.05, 60], 3: [26, .2, .42, .25, .95, 28] }[new URLSearchParams(location.search).get('mv')] || [38, .15, .38, .2, 1.05, 60];
+  const QP = new URLSearchParams(location.search), DV = QP.get('dv') || 'none', B2 = QP.get('b2') || 'none';
+  const MOS = HEAD + HASH + `
+    #define K ${MV[0].toFixed(2)}
+    #define RMIN ${MV[1].toFixed(3)}
+    #define RMAX ${MV[2].toFixed(3)}
+    #define EMPTY ${MV[3].toFixed(3)}
+    #define S ${MV[4].toFixed(3)}
+    #define SP ${MV[5].toFixed(1)}
+    uniform float uScroll; uniform vec2 uPar;
+    // one layer of glass beads. Each bead is always a perfect circle; it only travels. The cells ride a slow current
+    // (a smooth noise field that turns over time), so neighbours move together in soft swirls rather than each on its own.
+    vec2 LAY(vec2 P, float k, vec2 off, float seed, float rmin, float rmax, float s, float sp, float t, float r){
+      vec2 g = P * k + off;
+      vec2 id = floor(g), f = fract(g); float bq = 9.; vec2 bn = vec2(0.);
+      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 o = vec2(float(i), float(j)), cid = id + o, hv = hh(cid + seed);
+        if (fract(hv.y * 11.3) < EMPTY) continue;
+        vec2 cur = vec2(sin(t * .11 + cid.y * .37 + cid.x * .21 + seed), cos(t * .09 + cid.x * .33 - cid.y * .19 + seed)) * .5
+                 + vec2(sin(t * .07 - cid.x * .17 + 2.), cos(t * .06 + cid.y * .23 + 4.)) * .5;   // smooth currents, cheap (no noise per bead)
+        vec2 cp = o + .5 + .24 * (hv - .5) + .26 * cur + .04 * vec2(sin(t * .3 + 6.28 * hv.x), cos(t * .26 + 6.28 * hv.y));
+        float R = mix(rmin, rmax, fract(hv.x * 7.31 + hv.y * 3.7)) * (1. + .035 * sin(t * .5 + 6.28 * hv.y)) * mix(.75, 1., smoothstep(0., .8, r));
+        vec2 dv = f - cp; float q = length(dv) / R;
+        if (q < bq) { bq = q; bn = dv / R; } }
+      float q = bq, inb = 1. - smoothstep(.96, 1.02, q), z = sqrt(max(0., 1. - q * q));
+      vec3 n = normalize(vec3(bn, z * 1.4)), L = normalize(vec3(-.45, .6, .65));
+      float rv = max(dot(reflect(-L, n), vec3(0., 0., 1.)), 0.);
+      float spec = pow(rv, sp) + pow(rv, 10.) * .2;
+      float fres = pow(min(q, 1.), 5.), edge = exp(-pow((q - .98) / .03, 2.));
+      float caus = smoothstep(.1, .9, dot(normalize(bn + 1e-4), -normalize(L.xy))) * smoothstep(.35, .85, q) * (1. - smoothstep(.85, .97, q));
+      float bead = .882 + s * (-.025 + (dot(n, L) - L.z) * .025 + fres * .06 + caus * .055 + spec * .09 - edge * .045);
+      return vec2(inb, bead); }
+    uniform float uIn;
+    // ideas, behind flags: ?dv=focus|tunnel|lens (depth for the open-eye section, weighted by uIn, the eye's open amount)
+    // and ?b2=caustic|lens (more page-wide pattern ideas)
+    #define DV_${DV}
+    #define B2_${B2}
+    // a big, sparse lens bubble: returns (inside, q, centre.xy) in P space
+    vec4 BIG(vec2 P, float k, vec2 off){
+      vec2 g = P * k + off, id = floor(g), f = fract(g); float bq = 9.; vec2 bc = vec2(0.);
+      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 o = vec2(float(i), float(j)), hv = hh(id + o + 91.);
+        if (hv.y < .55) continue;
+        vec2 cp = o + .5 + .25 * (hv - .5) + .08 * vec2(sin(uT * .2 + 6.28 * hv.x), cos(uT * .17 + 6.28 * hv.y));
+        float R = mix(.3, .42, hv.x), q = length(f - cp) / R;
+        if (q < bq) { bq = q; bc = (id + cp - off) / k; } }
+      return vec4(1. - smoothstep(.97, 1.02, bq), bq, bc); }
+    float MOS(vec2 uv){
+      vec2 A = vec2(uRes.x / uRes.y, 1.), P = (uv - uEye) * A; float r = length(P), t = uT;
+      vec2 offF = vec2(t * .03, t * .05) + vec2(uPar.x * .6, uPar.y * .6 + uScroll * 2.2), offN = vec2(t * .045, t * .07) + vec2(uPar.x * 1.4, uPar.y * 1.4 + uScroll * 4.);
+      vec2 Pn = P; float lensIn = 0., lensQ = 1.;
+      #ifdef B2_lens
+        // a few big clear bubbles drift past and magnify the beads behind them
+        vec4 bb = BIG(P, K * .16, offN * .2); lensIn = bb.x; lensQ = bb.y;
+        Pn = mix(P, bb.zw + (P - bb.zw) * mix(.55, 1., lensQ * lensQ), lensIn);
+      #endif
+      #ifdef DV_lens
+        // the open eye stands in front of a large glass lens that magnifies the bead field behind it
+        float LR = .46, lq = r / LR, li = (1. - smoothstep(.98, 1.01, lq)) * uIn;
+        Pn = mix(Pn, P * mix(.5, .95, lq * lq), li); lensIn = max(lensIn, li); lensQ = mix(lensQ, lq, li);
+      #endif
+      vec2 far = LAY(Pn, K * 1.7, offF, 31., RMIN * .9, RMAX * .8, S * .5, SP * .6, t * .8, r);
+      vec2 near = LAY(Pn, K, offN, 0., RMIN, RMAX, S, SP, t, r);
+      float c = .882;
+      #ifdef B2_caustic
+        // the light those beads focus onto the page: a slow, soft caustic net under them
+        // F2-F1 of a slowly moving cell field: bright where cells meet, the classic water-caustic net, two scales
+        float ca = 0.;
+        for (int m = 0; m < 2; m++) { float sc = m == 0 ? 2.4 : 4.6; vec2 cg = P * sc + vec2(t * .04, t * .06 + uScroll * .6) * (1. + float(m) * .4) + float(m) * 13.;
+          vec2 ci = floor(cg), cf = fract(cg); float f1 = 9., f2 = 9.;
+          for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 o = vec2(float(i), float(j)), hv = hh(ci + o + 71.);
+            vec2 pp = o + .5 + .4 * sin(t * .25 + 6.28 * hv); float d = length(cf - pp);
+            if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d; }
+          ca += exp(-pow((f2 - f1) / .06, 2.)) * (m == 0 ? .7 : .35); }
+        c += ca * .045;
+      #endif
+      #ifdef DV_focus
+        // depth of field: the field around the open eye stays crisp, and a few huge soft out-of-focus beads drift in front
+        vec4 bk = BIG(P, K * .09, vec2(t * .02, t * .035 + uScroll * 1.5));
+        float bmask = smoothstep(.35, .7, r) * uIn;
+        far.x *= mix(1., 1.6, uIn);
+      #endif
+      c = mix(c, far.y, min(1., far.x));
+      c = mix(c, near.y, near.x);
+      #ifdef DV_focus
+        float bo = (1. - smoothstep(.75, 1.02, bk.y)) * bmask;
+        c = mix(c, .91 + .025 * smoothstep(.55, 1., bk.y), bo * .85) + bmask * .035 * exp(-pow((bk.y - .93) / .05, 2.));
+      #endif
+      #ifdef DV_tunnel
+        // inside the eye: the beads line a tube that runs into the pupil, flowing toward it, small and faint at the far end
+        float an = atan(P.y, P.x) / 6.2832, dep = -log(max(r, .01)) * 34. / 6.2832 + t * .35 + uScroll * 1.2;  // log-polar: every bead stays round
+        vec2 tg = vec2(an * 34., dep); vec2 tid = floor(tg), tf = fract(tg); float tq = 9.; vec2 tn = vec2(0.);
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 o = vec2(float(i), float(j)), cid = vec2(mod(tid.x + o.x, 34.), tid.y + o.y), hv = hh(cid + 51.);
+          if (hv.y < .3) continue;
+          vec2 cpp = o + .5 + .28 * (hv - .5); float R = mix(.18, .36, hv.x), q = length(tf - cpp) / R; if (q < tq) { tq = q; tn = (tf - cpp) / R; } }
+        float tin = 1. - smoothstep(.96, 1.02, tq), tz = sqrt(max(0., 1. - tq * tq));
+        vec3 n3 = normalize(vec3(tn, tz * 1.4)), L3 = normalize(vec3(-.45, .6, .65));
+        float trv = max(dot(reflect(-L3, n3), vec3(0., 0., 1.)), 0.);
+        float tb = .882 + S * (-.03 + pow(min(tq, 1.), 5.) * .07 + pow(trv, SP) * .1 - exp(-pow((tq - .98) / .03, 2.)) * .05);
+        float fog = smoothstep(.06, .42, r);
+        float ct = mix(.882, mix(.882, tb, tin), fog) - .03 * (1. - smoothstep(.0, .5, r));
+        c = mix(c, ct, uIn);
+      #endif
+      #if defined(DV_lens) || defined(B2_lens)
+        // the big lens: a clear rim, a soft fresnel band and a broad highlight
+        float lr = exp(-pow((lensQ - .985) / .025, 2.)), lf = pow(min(lensQ, 1.), 6.);
+        #ifdef DV_lens
+          float LS = 1.;
+        #else
+          float LS = .45;   // the page bubbles stay quieter than the stage lens
+        #endif
+        c += lensIn * LS * (lf * .07 - lr * .05 + .015 * (1. - lensQ) + .04 * exp(-pow((lensQ - .9) / .04, 2.)));
+      #endif
+      float front = r - fract(t / 9.) * 2.2; c += near.x * S * .02 * exp(-front * front / .02);
+      c -= .05 * exp(-r * r / (uR * uR));
+      return clamp(c, .76, .98); }`;
+  if (BG === 'mosaic') fs = MOS + `
+    void main(){ gl_FragColor = vec4(vec3(MOS(gl_FragCoord.xy / uRes)), 1.); }`;
+  else if (CON[BG]) fs = HEAD + CON[BG];
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['uRes', 'uEye', 'uT', 'uR', 'uScroll', 'uPar', 'uIn'].forEach((k) => U[k] = gl.getUniformLocation(pr, k));
+  const sc = BG === 'mosaic' ? Math.min(2, devicePixelRatio) : .7; // the mosaic is cheap and needs crisp dome edges
+  const size = () => { cv.width = Math.round(innerWidth * sc); cv.height = Math.round(innerHeight * sc); gl.viewport(0, 0, cv.width, cv.height); };
+  size(); addEventListener('resize', size);
+  return { cv, BG, MOS, eye: [.5, .5], r: .001, scroll: 0, par: [0, 0], open: 0,
+    draw(t) { gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uIn, this.open); gl.uniform1f(U.uScroll, this.scroll); gl.uniform2f(U.uPar, this.par[0], this.par[1]); gl.uniform1f(U.uT, t); gl.uniform2f(U.uEye, this.eye[0], this.eye[1]); gl.uniform1f(U.uR, this.r); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
+})();
+// the glass shell refracts the same liquid: the fluid canvas is handed to the eye scene as a texture on a full-screen quad,
+// drawn only while the shell is on screen (after that the eye canvas is see-through and the fluid canvas shows itself)
+const FT = new THREE.CanvasTexture(FL.cv); FT.minFilter = FT.magFilter = THREE.LinearFilter; FT.generateMipmaps = false;
+const MOSAIC = FL.BG === 'mosaic', DUST = FL.BG === 'dust';
+const FB = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial(DUST ? {
+  // flat page grey under the dust while the eye scene is drawing it
+  depthWrite: false, depthTest: false, toneMapped: false,
+  vertexShader: `void main(){ gl_Position = vec4(position.xy, .9999, 1.); }`,
+  fragmentShader: `void main(){ gl_FragColor = vec4(vec3(pow(.882, 2.2)), 1.);
+    #include <colorspace_fragment>
+  }`,
+} : MOSAIC ? {
+  // the mosaic is drawn straight into the eye scene (same function), so the glass shell refracts it at full resolution
+  depthWrite: false, depthTest: false, toneMapped: false,
+  uniforms: { uRes: { value: new THREE.Vector2(1440, 900) }, uEye: { value: new THREE.Vector2(.5, .5) }, uT: { value: 0 }, uR: { value: .001 }, uScroll: { value: 0 }, uPar: { value: new THREE.Vector2() }, uIn: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, .9999, 1.); }`,
+  fragmentShader: `varying vec2 vUv;\n` + FL.MOS + `
+    void main(){ gl_FragColor = vec4(vec3(pow(MOS(vUv), 2.2)), 1.);
+    #include <colorspace_fragment>
+  }`,
+} : {
+  depthWrite: false, depthTest: false, toneMapped: false, uniforms: { uTex: { value: FT } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, .9999, 1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform sampler2D uTex; void main(){ gl_FragColor = vec4(pow(texture2D(uTex, vUv).rgb, vec3(2.2)), 1.);
+    #include <colorspace_fragment>
+  }`,
+}));
+FB.frustumCulled = false; FB.renderOrder = -10; scene.add(FB);
+// the same dust inside the eye scene, so the glass shell refracts it while it is on screen
+let DP = null;
+if (DUST) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(DUST_SEEDS, 3));
+  DP = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
+    depthWrite: false, depthTest: false, toneMapped: false,  // opaque pass, before the eye: the eye always covers the dust
+    uniforms: { uT: { value: 0 }, uScroll: { value: 0 }, uDpr: { value: 1 }, uRes: { value: new THREE.Vector2(1440, 900) }, uPar: { value: new THREE.Vector2() }, uEC: { value: new THREE.Vector2() }, uER: { value: new THREE.Vector2() } },
+    vertexShader: `varying float vA; ${DUST_CORE}
+      void main(){ vec4 d = dust(position); gl_Position = vec4(d.xy, .999, 1.); gl_PointSize = d.z; vA = d.w; }`,
+    fragmentShader: `varying float vA; void main(){ float m = smoothstep(.5, .2, length(gl_PointCoord - .5)); gl_FragColor = vec4(vec3(pow(.14, 2.2)), vA * m);
+      #include <colorspace_fragment>
+    }` }));
+  DP.frustumCulled = false; DP.renderOrder = -9; scene.add(DP); }
 const E = buildEye(); scene.add(E.eye);
 new GLTFLoader().load('models/eye.glb?' + Date.now(), (g) => upgradeEye(E, g));
 const G = createGlass(); scene.add(G.mesh);
+// a white drop shadow on the bubble: copies of its own wobbling shape, pushed out a little, nudged down on screen and faded
+// toward their rim, so they read as one soft blurred silhouette of pure white behind the glass (two layers: tight + wide)
+const GSH = [[.08, 0, .85, .7], [.32, 0, .65, 1.], [.65, 0, .4, 1.]]   /* even on every side (no offset), three widening layers for a deeper blur */.map(([ex, off, a, k]) => {
+  const m = new THREE.Mesh(G.mesh.geometry, new THREE.ShaderMaterial({ transparent: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,   /* canvas alpha stays valid (opaque over the page), or the browser can add the white on top after the canvas has moved */
+    depthWrite: false, depthTest: false, toneMapped: false,
+    uniforms: { ...G.uniforms, uEx: { value: ex }, uOff: { value: off }, uA: { value: a }, uK: { value: k }, uO: { value: 1 } },
+    vertexShader: NOISE + `uniform float uEx, uOff; varying float vF;
+      // the fade must follow the real (wobbled) surface, or the folds of the shape show a hard rim: rebuild the normal from two
+      // neighbours as the glass does, and use a calmer copy of the wobble (the blur would soften the small bumps anyway)
+      float dS(vec3 q){ return disp(q) * .6 + uEx; }
+      void main(){ vec3 n = normalize(normal);
+        vec3 tg = normalize(cross(n, abs(n.y) < .99 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), bt = normalize(cross(n, tg));
+        vec3 p = position + n * dS(position);
+        vec3 pa = position + tg * .02; pa += normalize(pa) * dS(pa);
+        vec3 pb = position + bt * .02; pb += normalize(pb) * dS(pb);
+        vec3 dn = normalize(cross(pa - p, pb - p)); if (dot(dn, n) < 0.) dn = -dn;
+        vec4 mv = modelViewMatrix * vec4(p, 1.); mv.y -= uOff * length(modelViewMatrix[0].xyz);
+        vec3 vn = normalize(normalMatrix * dn); vF = max(dot(vn, normalize(-mv.xyz)), 0.);
+        gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uA, uK, uO; varying float vF;
+      void main(){ float f = smoothstep(0., uK, vF), a = uA * f * f; a = 1. - (1. - a) * (1. - a);   /* 2x: the same layer laid twice */
+        gl_FragColor = vec4(1., 1., 1., a * uO);   /* squared: it eases in from nothing at the rim, no visible edge */   // uK: how far in from the rim the blur runs
+      #include <colorspace_fragment>
+    }` }));
+  m.frustumCulled = false; m.renderOrder = -8; if (!new URLSearchParams(location.search).get('nosh')) G.mesh.add(m); return m; });
 function resize() { renderer.setSize(innerWidth, innerHeight, false); canvas.style.width = '100vw'; canvas.style.height = '100vh';
   cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
@@ -445,11 +874,12 @@ const els = C.map(([, a, b, s]) => { const d = document.createElement('div'); d.
 let mx = innerWidth / 2, my = innerHeight / 2, dx = mx, dy = my, gx = 0, gy = 0;
 addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
 const v = new THREE.Vector3();
-let pS = 0, bend = 0, bendV = 0;
+let pS = 0;
 function progress() {
   const vh = innerHeight, y = lenis.scroll;
-  const ins = $('inside'), top = ins.offsetTop, len = ins.offsetHeight - vh;
+  const ins = $('inside'), top = ins.offsetTop, len = ins.offsetHeight - vh - vh * 2.4;
   if (y < top) return Math.min(1, y / vh);
+  SP = clamp((y - top - len) / (vh * 2.4));
   return 1 + Math.min(1, (y - top) / len) * 2;
 }
 function frame(time) {
@@ -462,6 +892,8 @@ function frame(time) {
   // 20% smaller overall, and a further 20% smaller once the eye opens so the callouts stay clear
   const s = Math.min(.92, vh / 900 * .84);
   const k = poseEye(E, p, t, { x: gx, y: gy });
+  HL(k, t);   // the selected part of the open eye (concepts: ?hl=spot | halo | lift)
+  { const xe = $('inside').offsetTop + $('inside').offsetHeight - vh; FL.open = k.open * (1 - clamp((lenis.scroll - (xe - vh * .5)) / (vh * .5))); } // depth idea fades out as the section leaves
   E.eye.scale.setScalar(s * (1 - .2 * k.open));
   // the glass shell: wobbles in the hero, hugs as the eye turns, swells and pops as the muscles peel
   // swell slowly over the first part of the peel, then dissolve: opacity eases out over a long stretch of scroll
@@ -475,55 +907,52 @@ function frame(time) {
   G.mesh.rotation.set(t * .05, t * .07, 0);
   G.mat.opacity = 1 - fade;
   G.mat.depthWrite = fade < .05;
-  G.mesh.visible = fade < .999;
+  G.mesh.visible = fade < .999; { const grow = G.mesh.scale.x / (s * (1.5 - .1 * k.turn)), o = (1 - fade) * Math.min(1, Math.max(0, (1.12 - grow) / .12)); GSH.forEach((m) => { m.material.uniforms.uO.value = o; }); }  // tied to the bubble's real size: the moment it grows past its resting size (also while the scroll catches up on the way back), the shadow is gone   // the shadow belongs to the resting bubble: it is gone before the bubble swells to fill the screen
   // the scene leaves upward with the next section
   const exitY = Math.max(0, lenis.scroll - ($('inside').offsetTop + $('inside').offsetHeight - vh));
   canvas.style.transform = `translateY(${-exitY}px)`;
+  // the liquid runs while any grey section shows (it rests under the dark range and the marigold close once they have faded in)
+  const fluidOn = !(PC.dark || PC.warm) || performance.now() < PC.fluidUntil;
+  FB.visible = G.mesh.visible && fluidOn;
+  FL.scroll = lenis.scroll / vh; FL.par[0] = gx; FL.par[1] = -gy;   // depth parallax: the bead layers follow the scroll and the cursor
+  if (MOSAIC) { const u = FB.material.uniforms; u.uRes.value.set(vw, vh); u.uScroll.value = FL.scroll; u.uIn.value = FL.open; u.uPar.value.set(FL.par[0], FL.par[1]); u.uEye.value.set(FL.eye[0], FL.eye[1]); u.uT.value = SNAP ? 0 : t; u.uR.value = FL.r;
+    if (fluidOn && !FB.visible) FL.draw(SNAP ? 0 : t); }       // while the eye scene draws the mosaic, the canvas under it rests
+  else if (DUST) { FB.visible = fluidOn && exitY < 1; DP.visible = FB.visible;   // the eye scene draws page + dust under the eye; the page canvas takes over only as the scene leaves
+    const u = DP.material.uniforms; u.uT.value = SNAP ? 0 : t; u.uScroll.value = FL.scroll;
+    u.uDpr.value = renderer.getPixelRatio(); u.uRes.value.set(vw, vh); u.uPar.value.set(FL.par[0], FL.par[1]);
+    { // the eye's clear zone: its centre on screen and its radius in viewport heights (wider once it opens and the front parts come forward)
+      E.eye.getWorldPosition(v); const d = cam.position.distanceTo(v), r = E.eye.scale.x / (2 * d * Math.tan(cam.fov * Math.PI / 360)); v.project(cam);
+      FL.ec[0] = v.x; FL.ec[1] = v.y + 2 * exitY / vh; FL.er[0] = r * (1.25 + .45 * k.open); FL.er[1] = r * (1.25 + .15 * k.open);
+      FL.ec[0] -= .35 * r * k.open * 2 * vh / vw;   // the open eye's front parts sit to its left
+      u.uEC.value.set(FL.ec[0], FL.ec[1] - 2 * exitY / vh); u.uER.value.set(FL.er[0], FL.er[1]); }
+    if (fluidOn && !FB.visible) FL.draw(SNAP ? 0 : t); }
+  else { if (fluidOn) FL.draw(SNAP ? 0 : t); if (FB.visible) FT.needsUpdate = true; }
   if (exitY < vh) renderer.render(scene, cam); // the eye is off screen once the range has covered it
   // inside-the-eye copy + steps
   $('t1').classList.toggle('on', p > .75 && p < 2.2); $('t2').classList.toggle('on', p > .85 && p < 2.2);
   $('s1').classList.toggle('on', p > .9 && p < 1.5); $('s2').classList.toggle('on', p >= 1.5 && p < 2.4); $('s3').classList.toggle('on', p >= 2.4);
   // callouts in two clean columns
   v.set(0, 0, 0); E.eye.localToWorld(v); v.project(cam); const cx = (v.x + 1) / 2 * vw; EYC = (1 - v.y) / 2 * vh;
-  const pts = C.map(([name, , , , off]) => { v.set(...off); E.parts[name].localToWorld(v); v.project(cam); return [(v.x + 1) / 2 * vw, (1 - v.y) / 2 * vh]; });
-  const cols = { l: [], r: [] }; pts.forEach((pt, i) => cols[pt[0] < cx ? 'l' : 'r'].push(i));
-  const ys = [];
-  for (const side of ['l', 'r']) { let last = 80; cols[side].sort((a, b) => pts[a][1] - pts[b][1]).forEach(i => { const y = Math.max(last + 96, Math.min(vh - 140, pts[i][1] - 20)); ys[i] = [side, y]; last = y; }); }
-  // each connector grows out of its value line ("omega-3 dha 250 mg"): a short level leader, then an eased curve to the part.
-  // it draws in and out with the same easing as the scroll, and the callouts glide to their slots instead of jumping
-  // scroll makes the strokes bend: the middle lags behind the scroll like a loose thread, then springs back straight
-  bendV += (Math.max(-46, Math.min(46, (lenis.velocity || 0) * 1.4)) - bend) * .1; bendV *= .8; bend += bendV;
-  if (CV) { connectorsAlt(pts, cx, vw, vh, k); } else
-  els.forEach((o, i) => { const on = k.open > .7 + i * .05; o.d.classList.toggle('on', on);
-    const [X, Y] = pts[i], [side, y] = ys[i], left = side === 'l';
-    o.sy = o.sy === null ? y : o.sy + (y - o.sy) * .14;
-    o.g += ((on ? 1 : 0) - o.g) * (on ? .07 : .14);
-    o.d.style.left = (left ? 40 : vw - 280) + 'px'; o.d.style.top = o.sy.toFixed(1) + 'px'; o.d.style.textAlign = left ? 'left' : 'right';
-    const w = o.v.offsetWidth, y0 = o.sy + o.v.offsetTop + o.v.offsetHeight / 2;
-    const x0 = left ? 40 + w + 40 : vw - 40 - w - 40, x1 = x0 + (left ? 24 : -24), mxc = x1 + (X - x1) * .5, b = bend * (.85 + .1 * i);
-    o.l.setAttribute('d', `M${x0} ${y0} H${x1} C${mxc} ${y0 + b} ${mxc} ${Y + b} ${X} ${Y}`);
-    const len = o.l.getTotalLength(), e = o.g * o.g * (3 - 2 * o.g);
-    o.l.style.strokeDasharray = `${len} ${len}`; o.l.style.strokeDashoffset = (len * (1 - e)).toFixed(1);
-    const dot = Math.max(0, (e - .85) / .15);
-    o.c.setAttribute('cx', X); o.c.setAttribute('cy', Y); o.c.setAttribute('r', (4 * dot).toFixed(2));
-    o.h.setAttribute('cx', X); o.h.setAttribute('cy', Y); o.h.setAttribute('r', (9 * dot).toFixed(2)); });
+  FL.eye[0] = (v.x + 1) / 2; FL.eye[1] = (v.y + 1) / 2;
+  FL.r = G.mesh.visible ? Math.min(.6, G.mesh.scale.x / (Math.tan(13 * Math.PI / 180) * 18)) * G.mat.opacity + .001 : .001; // the dip follows the shell's size and fades with it
+  connectorsSofi(cx, vw, vh, k);
   // the range: nav flips over the dark section, product images drift slowly against the scroll
   const rr = $('range').getBoundingClientRect();
-  document.querySelector('nav').classList.toggle('inv', rr.top < 44 && rr.bottom > 44);
   pars.forEach((el) => { const b = el.parentNode.getBoundingClientRect(); const d = (b.top + b.height / 2 - vh / 2) / vh;
     el.style.transform = `translateY(${(d * 48).toFixed(1)}px)`; });
-  // gradient reveal + living gradient, drawn only while on screen
-  const hz = $('horizon').getBoundingClientRect();
-  const grr = $('grad').getBoundingClientRect();
-  RVP = clamp(-hz.top / (hz.height - vh));          // reveal progress, 0 → 1 (also tells the gradient below when to take over)
-  if (hz.top < vh && hz.bottom > -vh) rvDraw(RVP);
-  wg.style.opacity = (.5 * (grr.bottom < 0 ? 0 : clamp((vh * .5 - hz.top) / (hz.height - vh * .5)))).toFixed(3);
-  if (grr.top < vh && grr.bottom > 0) gfDraw(t);
+  // page colour, as on Sofi Health: a section takes the screen once its top reaches the top area, the next one takes it back the same way
+  const grr = $('grad').getBoundingClientRect(), line = vh * .2;
+  const dark = rr.top < line && rr.bottom > line, warm = grr.top < line;
+  if (dark !== PC.dark) { PC.dark = dark; $('bgDark').classList.toggle('on', dark); PC.fluidUntil = performance.now() + 700; $('range').classList.toggle('lit', dark);
+    $('proof').classList.toggle('lit', dark); document.querySelector('nav').classList.toggle('inv', dark); }
+  if (warm !== PC.warm) { PC.warm = warm; $('bgWarm').classList.toggle('on', warm); PC.fluidUntil = performance.now() + 700; wg.classList.toggle('on', warm); if (warm) PC.until = 0; else PC.until = performance.now() + 600; }
+  if (warm || performance.now() < PC.until) gfDraw(t);  // the shader runs while it is on screen or fading out
   const czr = $('cz').getBoundingClientRect();
   if (czr.top < vh && czr.bottom > 0) { CZ.g.uniforms.uTime.value = t; CZ.g.mesh.rotation.set(t * .035, t * .05, t * .02); CZ.renderer.render(CZ.scene, CZ.cam); }
-  // specialists: photos drift at their own speeds
+  // specialists: each photo moves 100px x its friction while it crosses the screen (power1.out), as on Hematogenix
   const tr = $('team').getBoundingClientRect();
-  if (tr.top < vh && tr.bottom > 0) phs.forEach((el) => { el.style.transform = `translateY(${(tr.top * +el.dataset.s).toFixed(1)}px)`; });
+  if (tr.top < vh * 1.5 && tr.bottom > -vh * .5) phs.forEach((el) => { const top = tr.top + el.offsetTop, p = clamp((vh - top) / (vh + el.offsetHeight)), e = 1 - (1 - p) * (1 - p);
+    el.style.transform = `translateY(${(100 * +el.dataset.f * e).toFixed(1)}px)`; });
   requestAnimationFrame(frame);
 }
 // ---------- footer CTA eye: the live random-eyes engine (rockbiter, random-eyes.vercel.app) in a frame.
@@ -537,6 +966,7 @@ function eyeReady(f) {
   eyeWin = w;
   const r = JSON.parse(JSON.stringify(a.targetParams));
   r.skin.color = '#a06c48';           // a step lighter than the default brown: the page multiplies it warmer
+  const SK = { fair: '#e2bca4', deep: '#3a2216' }[Q.get('skin')]; if (SK) r.skin.color = SK; // skin-tone versions: ?skin=fair | ?skin=deep
   r.camera.distance = 640;            // smaller, so the whole slab sits inside its bubble
   a.transitionTo(r, .01);
   setTimeout(() => EW.classList.add('on'), 500);
@@ -568,197 +998,231 @@ const CZ = (() => { const cv = $('czglass'), o = buildScene(cv, { w: 1000, h: 10
       gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.), .35 * fres);
       gl_FragColor.a = clamp(.6 * fres * fres + .55 * max(0., gl_FragColor.r - .9), 0., .75);`); };
   g.uniforms.uAmp.value = .13; g.uniforms.uFreq.value = .9; g.mesh.scale.setScalar(1.62); o.scene.add(g.mesh); return { ...o, g }; })();
-// ---------- connector studies. 1: annotation, a ring on each part, a 45° leader and a shelf the label sits on, close to the eye.
-// 2: index, a fine vertical drop from each part to a row of labels along the bottom, ordered left to right so no line crosses
 let EYC = 0;
-const Q = new URLSearchParams(location.search), CV = +(Q.get('cv') ?? 5), SNAP = !!Q.get('shot');
+const Q = new URLSearchParams(location.search), SNAP = !!Q.get('shot');
+// ---------- sofi-style callouts. the eye animation is untouched: the section is 240vh longer and the eye simply
+// holds open over that stretch while three pairs of notes take turns, one top-left and one bottom-right, as on Sofi Health.
+// each note: an icon at the outer end of a long hairline that runs level and ends in a dot on the part, a big title, three lines
+let SP = 0;
+const ICO = { move: '<path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/>',
+  drop: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  aperture: '<circle cx="12" cy="12" r="10"/><path d="m14.31 8 5.74 9.94"/><path d="M9.69 8h11.48"/><path d="m7.38 12 5.74-9.94"/><path d="M9.69 16 3.95 6.06"/><path d="M14.31 16H2.83"/><path d="m16.62 12-5.74 9.94"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  pulse: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' };
+// [part, side, icon, title, text]; part 'muscles' is found on the muscle band nearest that corner
+const SC = [   // each part takes the side it already leans to, so no hairline crosses the whole eye
+  [['cornea', 'l', 'drop', 'tear film', 'omega-3 dha 250 mg keeps the surface wet, so the picture stays clear from first light to late night.', 'omega-3 dha · 250 mg'],
+   ['muscles', 'r', 'move', 'six muscles', 'they turn the eye thousands of times a day. the formula feeds the blood that keeps them moving without strain.', 'omega-3 · zinc 8 mg']],
+  [['lens', 'l', 'aperture', 'one lens', 'vitamin c and e, the antioxidants a clear lens is made of, topped up every morning.', 'vitamin c 250 mg · vitamin e'],
+   ['retina', 'r', 'shield', 'one filter', 'lutein 10 mg and zeaxanthin 2 mg build the macula’s own blue-light filter, layer by layer.', 'lutein 10 mg · zeaxanthin 2 mg']],
+  [['iris', 'l', 'moon', 'low light', 'bilberry 80 mg helps the pupil and the retina adjust when the lights go down.', 'bilberry · 80 mg'],
+   ['nerve', 'r', 'pulse', 'clear signal', 'vitamin a 900 mcg turns the light that lands on the retina into signal for the brain.', 'vitamin a · 900 mcg']]];
+let SCE = null; const SOFF = { nerve: [0, 0, 0] };
+// ---------- the selected part: while a note talks about a part, that part is picked out on the eye.
+// spot: every other part turns to a pale ghost, the selected one stays solid
+// halo: the selected part gets a thin marigold outline shell, the rest soften a little
+// lift: the selected part comes forward and grows a touch, the rest soften
+const HLM = Q.get('hl') || 'glow', HLS = { list: null, lvl: {} };
+const HL_TOP = ['cornea', 'iris', 'lens', 'retina', 'nerve', 'muscles', 'sclera', 'vessels'];
+const HL_FRES = (c, pw, add) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,   // no z-fighting on flat parts (the iris disc)
+  blending: add ? THREE.AdditiveBlending : THREE.NormalBlending,
+  uniforms: { uC: { value: new THREE.Color(c) }, uA: { value: 0 }, uP: { value: pw }, uB: { value: 0 } },
+  vertexShader: `varying vec3 vN, vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform vec3 uC; uniform float uA, uP, uB; varying vec3 vN, vV;
+    void main(){ float f = pow(1. - abs(dot(normalize(vN), normalize(vV))), uP); gl_FragColor = vec4(uC, clamp(uA * (f + uB), 0., 1.));
+    #include <colorspace_fragment>
+  }` });
+// flat parts (the iris disc) have no fresnel edge, so their glow is a soft ring along the rim instead of a fill over the face
+const HL_DISC = (c, R, inner) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
+  uniforms: { uC: { value: new THREE.Color(c) }, uA: { value: 0 }, uB: { value: 0 }, uP: { value: 0 }, uR: { value: R } },
+  vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform vec3 uC; uniform float uA, uR; varying vec3 vP;
+    void main(){ float r = length(vP.xy) / uR; float m = ${inner} ? smoothstep(.78, .98, r) * (1. - smoothstep(.98, 1., r) * .3) : smoothstep(.8, .89, r) * (1. - smoothstep(.89, 1., r));   // drawn on a disc scaled 1.12, so the part's own edge sits at r = .89
+      gl_FragColor = vec4(uC, clamp(uA * m, 0., 1.));
+    #include <colorspace_fragment>
+  }` });
+const HL_FLAT = (g) => { g.computeBoundingBox(); const b = g.boundingBox, d = b.getSize(new THREE.Vector3()), mx = Math.max(d.x, d.y, d.z), mn = Math.min(d.x, d.y, d.z); return mn < mx * .02 ? Math.max(d.x, d.y) / 2 : 0; };
+// reticle: one ring set per selected part, sized to the part's bounding sphere each frame
+const HL_RS = {}, HL_B = new THREE.Box3(), HL_SP = new THREE.Sphere();
+function HL_RET(sel, t) {
+  HL_TOP.forEach((n) => { const h = HLS.lvl[n] || 0, o = E.parts[n]; if (!o) return; let r = HL_RS[n];
+    if (!r && h > .01) { r = HL_RS[n] = new THREE.Group(); const M = (c, a) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+      r.add(new THREE.Mesh(new THREE.TorusGeometry(1, .006, 8, 160), M(0xFF8A1F)));                    // the full ring
+      r.add(new THREE.Mesh(new THREE.TorusGeometry(1.06, .007, 8, 80, Math.PI * .3), M(0xFF8A1F)));  // a heavier arc that sweeps round it
+      const tk = new THREE.Group(); for (let i = 0; i < 48; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.004, i % 4 ? .03 : .06, .004), M(0x111111)); const a = i / 48 * Math.PI * 2; b.position.set(Math.cos(a) * .93, Math.sin(a) * .93, 0); b.rotation.z = a - Math.PI / 2; tk.add(b); }
+      r.add(tk); r.userData.mats = []; r.traverse((m) => m.material && r.userData.mats.push(m.material)); scene.add(r); }
+    if (!r) return; r.visible = h > .01; if (!r.visible) return;
+    HL_B.setFromObject(o); HL_B.getBoundingSphere(HL_SP);
+    r.position.copy(HL_SP.center); r.scale.setScalar(HL_SP.radius * (.98 + .1 * (1 - h)));
+    r.quaternion.copy(cam.quaternion); r.rotateX(.5 + Math.sin(t * .4) * .06); r.rotateY(-.25); r.children[1].rotation.z = t * .6; r.children[2].rotation.z = -t * .08;
+    r.userData.mats.forEach((m, i) => m.opacity = (i === 0 ? .55 : i === 1 ? .9 : .25) * h * HLS.any); });
+}
+function HL(k, t) {
+  if (HLM === 'none' || !E.parts) return;
+  if (HLS.list && HLS.up !== !!E.upgraded) { HLS.list.forEach((e) => ['shell', 'rim', 'bloom', 'edge'].forEach((k) => e[k] && e.m.remove(e[k]))); HLS.list = null; }  // the model upgrade swaps geometry and materials
+  if (!HLS.list) { HLS.list = []; HLS.up = !!E.upgraded; const owner = (o) => { while (o && o !== E.eye) { const n = HL_TOP.find((x) => E.parts[x] === o); if (n) return n; o = o.parent; } return 'rest'; };
+    E.eye.traverse((m) => { if (!m.isMesh || m.userData.hlShell) return; const mats = Array.isArray(m.material) ? m.material : [m.material];
+      mats.forEach((mt) => { if (mt.userData.o0 === undefined) { mt.userData.o0 = mt.opacity; mt.userData.t0 = mt.transparent; mt.userData.d0 = mt.depthWrite; } });
+      HLS.list.push({ m, part: owner(m), mats, shell: null }); }); }
+  // which parts the current stage is about (both notes of the pair)
+  const live = k.open > .9 && SCS.cur >= 0, sel = live ? SC[SCS.cur].map((n) => n[0]) : [];
+  const dt = 1 / 60; HL_TOP.forEach((n) => { const want = sel.includes(n) ? 1 : 0; HLS.lvl[n] = (HLS.lvl[n] || 0) + (want - (HLS.lvl[n] || 0)) * (SNAP ? 1 : 1 - Math.exp(-dt * 5)); });
+  const any = live ? 1 : 0; HLS.any = (HLS.any || 0) + (any - (HLS.any || 0)) * (SNAP ? 1 : 1 - Math.exp(-dt * 5));
+  const ghost = { spot: .16, glow: 1, xray: .05, reticle: .5 }[HLM] ?? .5;
+  HLS.list.forEach((e) => { const h = HLS.lvl[e.part] || 0, dim = HLS.any * (1 - h);
+    if (ghost < 1) e.mats.forEach((mt) => { const o = mt.userData.o0 * (1 - dim * (1 - ghost)); mt.opacity = o; const tr = mt.userData.t0 || dim > .01; if (mt.transparent !== tr) { mt.transparent = tr; mt.needsUpdate = true; }
+      mt.depthWrite = dim > .3 ? false : mt.userData.d0; });
+    if (HLM === 'halo') { if (!e.shell) { e.shell = new THREE.Mesh(e.m.geometry, new THREE.MeshBasicMaterial({ color: 0xFF8A1F, side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+        e.shell.userData.hlShell = true; e.shell.scale.setScalar(1.035); e.shell.renderOrder = 2; e.m.add(e.shell); }
+      e.shell.material.opacity = .75 * h; e.shell.visible = h > .01; }
+    // glow: the selected part lights from within, a marigold rim that thickens toward its edges (fresnel), with a softer outer bloom
+    // xray: the other parts turn into graphite glass drawings (edges only), the selected one stays in full colour with a fine marigold rim
+    // reticle: a slow 3D ring system orbits the selected part, the rim warms a touch
+    if (HLM === 'glow' || HLM === 'xray' || HLM === 'reticle') { if (!e.rim) { const fr = HL_FLAT(e.m.geometry); e.rim = new THREE.Mesh(e.m.geometry, fr ? HL_DISC(0xFF8A1F, fr, true) : HL_FRES(0xFF8A1F, 2.2, HLM !== 'glow')); /* glow: normal blend, so the warmth still reads on the white sclera */ e.rim.userData.hlShell = true; e.rim.scale.setScalar(1.004); e.rim.renderOrder = 3; if (HLM === 'glow') e.rim.material.uniforms.uB.value = .12; /* the whole surface warms, not only its edge */ e.m.add(e.rim);
+        if (HLM === 'glow') { e.bloom = new THREE.Mesh(e.m.geometry, fr ? HL_DISC(0xFFC870, fr, false) : HL_FRES(0xFFE2A0, 1.3, false)); e.bloom.userData.hlShell = true; if (!fr) e.bloom.material.uniforms.uB.value = .35; /* a soft cream light around it */ e.bloom.scale.setScalar(fr ? 1.12 : 1.05); e.bloom.renderOrder = 3; e.m.add(e.bloom); }
+        if (HLM === 'xray') { e.edge = new THREE.Mesh(e.m.geometry, HL_FRES(0x2b2b2b, 2.6, false)); e.edge.userData.hlShell = true; e.edge.scale.setScalar(1.002); e.edge.renderOrder = 1; e.m.add(e.edge); } }
+      const ra = { glow: 1.05, xray: .6, reticle: .45 }[HLM]; e.rim.material.uniforms.uA.value = ra * h * HLS.any; e.rim.visible = h * HLS.any > .01;
+      if (e.bloom) { e.bloom.material.uniforms.uA.value = .6 * h * HLS.any; e.bloom.visible = e.rim.visible; }
+      if (e.edge) { e.edge.material.uniforms.uA.value = .5 * dim; e.edge.visible = dim > .01; } } });
+  if (HLM === 'reticle') HL_RET(sel, t);
+  if (HLM === 'lift') sel.concat(HL_TOP.filter((n) => !sel.includes(n))).forEach((n) => { const o = E.parts[n], h = HLS.lvl[n] || 0; if (!o) return;
+    if (o.userData.s0 === undefined) o.userData.s0 = o.scale.x;
+    o.scale.setScalar(o.userData.s0 * (1 + .14 * h)); o.position.z += .35 * h; });
+}  // the nerve stalk itself, not the space behind it
+// timing is in real seconds (not per frame), so a slow frame never leaves a line half drawn. a stage that leaves fades out as a
+// whole (icon, text, line and dot together, nothing retracts on its own); the next stage starts drawing only once it has gone
+const SCS = { cur: -2, since: 0, last: 0 };
+function connectorsSofi(cx, vw, vh, k) {
+  if (!SCE) { els.forEach((o) => { o.l.style.display = o.h.style.display = o.c.style.display = 'none'; });
+    SCE = SC.map((pair, si) => pair.map(([part, side, ic, ti, ds, dose], pi) => { const d = document.createElement('div'); d.className = 'sc ' + side;
+      const no = si * 2 + pi + 1;
+      d.innerHTML = `<span class="ic"><svg class="rg" viewBox="0 0 68 68"><circle cx="34" cy="34" r="33"/><circle class="arc" cx="34" cy="34" r="33" pathLength="100" stroke-dasharray="${(no / 6 * 100).toFixed(1)} 100"/></svg><svg class="gl" viewBox="0 0 24 24">${ICO[ic]}</svg></span>`
+        + `<div class="no label">part ${String(no).padStart(2, '0')} / 06</div><div class="ti">${ti}</div><p class="ds">${ds}</p><span class="dose"><i></i>${dose}</span>`; $('cos').appendChild(d);
+      const g = document.createElementNS(NS, 'g'); g.style.opacity = 0; $('lines').appendChild(g);
+      const l = document.createElementNS(NS, 'path'); l.setAttribute('fill', 'none'); l.setAttribute('stroke', 'rgba(17,17,17,.35)'); g.appendChild(l);
+      const h = document.createElementNS(NS, 'circle'); h.setAttribute('fill', 'rgba(255,138,31,.18)'); g.appendChild(h);
+      const pl = document.createElementNS(NS, 'circle'); pl.setAttribute('fill', 'none'); pl.setAttribute('stroke', '#FF8A1F'); pl.setAttribute('stroke-width', '1'); pl.setAttribute('class', 'pl'); g.appendChild(pl);
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('fill', '#FF8A1F'); g.appendChild(c);
+      const e0 = document.createElementNS(NS, 'circle'); e0.setAttribute('fill', 'rgba(17,17,17,.45)'); g.appendChild(e0);
+      return { part, side, d, g, l, h, c, pl, e0, draw: 0, a: 0, row: null }; })); }
+  const now = performance.now() / 1000, dt = Math.min(.1, now - (SCS.last || now)); SCS.last = now;
+  const live = k.open > .9, want = !live ? -1 : SNAP ? (+Q.get('st') || 0) : Math.min(2, Math.floor(SP * 3));
+  if (want !== SCS.cur) { SCS.cur = want; SCS.since = now; }
+  // the incoming stage waits until every other stage has faded out, so two stages never share the screen
+  const clear = SCE.every((pair, si) => si === want || pair.every((o) => o.a < .02));
+  const proj = (obj, off) => { v.set(...off); obj.localToWorld(v); v.project(cam); return [(v.x + 1) / 2 * vw, (1 - v.y) / 2 * vh]; };
+  SCE.forEach((pair, si) => pair.forEach((o) => {
+    const on = si === want && clear, L = o.side === 'l';
+    if (on && !o.d.classList.contains('on')) o.t0 = now;
+    o.d.classList.toggle('on', on);
+    // fade: in with the text, out fast (.3s) with it. draw: 0 → 1 over ~1.1s after the text lands; reset once fully gone
+    o.a = SNAP ? +on : clamp(o.a + (on ? dt / .5 : -dt / .3));
+    if (on) o.draw = SNAP ? 1 : clamp(o.draw + Math.max(0, now - o.t0 - (L ? .15 : .35) > 0 ? dt / 1.1 : 0)); else if (o.a === 0) o.draw = 0;
+    o.g.style.opacity = o.a.toFixed(3);
+    if (o.a === 0) { o.g.style.display = 'none'; o.row = null; return; } o.g.style.display = '';
+    let X, Y;
+    if (o.part === 'muscles') { // the band whose outer face sits furthest toward this note's corner
+      let best = -1e9; E.parts.muscles.children.forEach((m) => { const p = proj(m, m.userData.out.toArray()), sc = L ? -p[0] - p[1] : p[0] + p[1];
+        if (sc > best) { best = sc; [X, Y] = p; } }); }
+    else { const off = SOFF[o.part] || C.find((c) => c[0] === o.part)[4]; [X, Y] = proj(E.parts[o.part], off); }
+    // the hairline runs level at the note's row and, if the part sits off that row, turns once at 45° just before the part
+    const below = o.d.offsetHeight + 40;   // the note hangs below its row (icon centre at its top edge): it must end 40px above the fold
+    const wr = L ? clamp(Y, 170, vh * .4) : Math.min(Math.max(Y, vh * .56), vh - below);
+    o.row = o.row === null ? wr : o.row + (wr - o.row) * (1 - Math.exp(-dt * 8));
+    const ry = o.row, x0 = L ? 40 + 68 + 6 : vw - 40 - 68 - 6, dy = Math.abs(Y - ry), xk = L ? Math.max(x0 + 40, X - dy) : Math.min(x0 - 40, X + dy);
+    o.d.style.top = ry + 'px'; o.d.style.left = (L ? 40 : vw - 340) + 'px';
+    o.l.setAttribute('d', `M${x0} ${ry} H${xk} L${X} ${Y}`);
+    // one solid dash the length of the whole path, uncovered from the icon end: no repeating pattern can show stray pieces
+    const len = o.l.getTotalLength(), e = 1 - Math.pow(1 - o.draw, 3);
+    o.l.setAttribute('stroke-dasharray', `${(len * e).toFixed(1)} ${(len + 10).toFixed(1)}`); o.l.style.strokeDasharray = o.l.style.strokeDashoffset = '';
+    const dot = clamp((o.draw - .85) / .15), ds = dot * dot * (3 - 2 * dot);
+    o.c.setAttribute('cx', X); o.c.setAttribute('cy', Y); o.c.setAttribute('r', (4 * ds).toFixed(2));
+    o.h.setAttribute('cx', X); o.h.setAttribute('cy', Y); o.h.setAttribute('r', (10 * ds).toFixed(2));
+    o.pl.setAttribute('cx', X); o.pl.setAttribute('cy', Y); o.pl.setAttribute('r', (6 * ds).toFixed(2));
+    o.e0.setAttribute('cx', x0); o.e0.setAttribute('cy', ry); o.e0.setAttribute('r', (2 * clamp(o.draw * 6)).toFixed(2)); }));
+}
 if (SNAP) document.head.insertAdjacentHTML('beforeend', '<style>*, *::before, *::after { transition: none !important; } .dot { display: none; }</style>');
-function connectorsAlt(pts, cx, vw, vh, k) {
-  if (CV >= 3) return connectorsCalm(pts, cx, vw, vh, k);
-  const order = pts.map((p, i) => i).sort((a, b) => pts[a][0] - pts[b][0]);
-  let slot = [];
-  if (CV === 1) {
-    for (const side of [-1, 1]) { let last = 150; order.filter((i) => (pts[i][0] < cx ? -1 : 1) === side).sort((a, b) => pts[a][1] - pts[b][1])
-      .forEach((i) => { const y = Math.max(last + 118, Math.min(vh - 150, pts[i][1] - 40)); slot[i] = [side, y]; last = y; }); }
-  } else {
-    order.forEach((i, j) => { slot[i] = vw * (.1 + j * .18); }); // an even index across the page, in the parts' left-to-right order
-  }
-  els.forEach((o, i) => { const on = k.open > .7 + i * .05; o.d.classList.toggle('on', on);
-    o.g += ((on ? 1 : 0) - o.g) * (on ? .07 : .14); if (SNAP) o.g = on ? 1 : 0; const e = o.g * o.g * (3 - 2 * o.g), [X, Y] = pts[i];
-    o.l.setAttribute('stroke', 'rgba(17,17,17,.32)'); o.h.setAttribute('fill', 'none'); o.h.setAttribute('stroke', 'rgba(17,17,17,.45)');
-    if (CV === 1) {
-      const [side, ty] = slot[i]; o.sy = o.sy === null || SNAP ? ty : o.sy + (ty - o.sy) * .14;
-      // the shelf always starts clear of the eye (vh * .38 from its centre), so labels never sit over the muscles
-      const shelf = o.sy, d = Math.max(36, Math.abs(Y - shelf)), xk = X + side * d, edge = cx + side * vh * .38,
-        x1 = side < 0 ? Math.min(xk, edge) : Math.max(xk, edge), x2 = x1 + side * 232;
-      o.l.setAttribute('d', `M${X + side * 7} ${Y - 7 * Math.sign(Y - shelf || 1)} L${xk} ${shelf} H${x2}`);
-      const bh = o.d.offsetHeight; o.d.style.top = (shelf - bh - 10).toFixed(1) + 'px';
-      o.d.style.left = (side < 0 ? x2 : x1 + 8) + 'px'; o.d.style.textAlign = 'left';
-    } else {
-      const lx = slot[i], ly = vh - 214; o.sy = 0;
-      o.l.setAttribute('d', `M${X} ${Y + 8} V${ly - 76} C${X} ${ly - 50} ${lx} ${ly - 56} ${lx} ${ly - 30} V${ly - 12}`);
-      o.d.style.top = ly + 'px'; o.d.style.left = lx + 'px'; o.d.style.textAlign = 'left';
-    }
-    const len = o.l.getTotalLength(); o.l.style.strokeDasharray = `${len} ${len}`; o.l.style.strokeDashoffset = (len * (1 - e)).toFixed(1);
-    const dot = Math.max(0, (e - .85) / .15);
-    o.c.setAttribute('cx', X); o.c.setAttribute('cy', Y); o.c.setAttribute('r', (3 * dot).toFixed(2));
-    o.h.setAttribute('cx', X); o.h.setAttribute('cy', Y); o.h.setAttribute('r', (7 * dot).toFixed(2)); });
-}
-// 3 · focus: one connector at a time. the active part gets the label (left column, centred) and a single soft curve;
-//     the other parts rest as small quiet rings. the active part steps on with the scroll once the eye is open
-// 4 · legend: no lines at all. each part carries a small numbered ring; a compact numbered legend sits bottom-left
-// 5 · legend + detail: the numbered legend on the left, and on the right the active part's dose large, its product and
-//     where to find it; the active part steps on with the scroll and its ring fills marigold
-// 6 · orbit: a hairline ring round the eye; each part sends one short straight lead to the ring and its label sits just
-//     outside, spread round the dial so nothing crowds
-const PROD = [['mist', 'tear mist', 'omega-3 dha', '250 mg'], ['drops', 'night drops', 'bilberry', '80 mg'], ['tablets', 'lens tablets', 'vitamin c + e', '250 mg'],
-  ['softgels', 'softgels', 'lutein + zeaxanthin', '12 mg'], ['kit', 'the routine', 'vitamin a', '900 µg']];
-let panel = null, ring = null;
-function connectorsCalm(pts, cx, vw, vh, k) {
-  if (CV === 6) return connectorsOrbit(pts, cx, vw, vh, k);
-  const act5 = SNAP ? (+Q.get('ai') || 1) : Math.min(4, Math.floor(clamp((pS - 2.45) / .5) * 5));
-  if (CV === 5 && !panel) { panel = document.createElement('div'); panel.className = 'co-panel'; $('cos').appendChild(panel); }
-  const act = SNAP ? (+Q.get('ai') || 1) : Math.min(4, Math.floor(clamp((pS - 2.45) / .5) * 5));
-  els.forEach((o, i) => { const open = k.open > .7 + i * .05, [X, Y] = pts[i];
-    o.g += ((open ? 1 : 0) - o.g) * .08; if (SNAP) o.g = open ? 1 : 0; const e = o.g * o.g * (3 - 2 * o.g);
-    o.h.setAttribute('fill', 'none'); o.h.setAttribute('stroke', 'rgba(17,17,17,.35)'); o.l.setAttribute('stroke', 'rgba(17,17,17,.28)');
-    o.c.setAttribute('cx', X); o.c.setAttribute('cy', Y); o.h.setAttribute('cx', X); o.h.setAttribute('cy', Y);
-    if (!o.t) { o.t = document.createElementNS(NS, 'text'); o.t.setAttribute('text-anchor', 'middle'); o.t.setAttribute('dominant-baseline', 'central');
-      o.t.setAttribute('font-size', '10'); o.t.setAttribute('fill', '#111'); o.t.textContent = String(i + 1).padStart(2, '0'); $('lines').appendChild(o.t); }
-    if (CV === 3) {
-      const on = open && i === act; o.d.classList.toggle('on', on); o.t.style.display = 'none';
-      o.c.setAttribute('r', (on ? 4 : 2.5) * e); o.h.setAttribute('r', (on ? 10 : 6) * e); o.h.setAttribute('stroke-opacity', on ? 1 : .6);
-      if (on) { const ty = vh / 2 - 40; o.d.style.left = '40px'; o.d.style.top = ty + 'px'; o.d.style.textAlign = 'left';
-        const y0 = ty + o.v.offsetTop + o.v.offsetHeight / 2, x0 = 40 + o.v.offsetWidth + 32, x1 = x0 + 40, m = x1 + (X - 10 - x1) * .5;
-        o.l.setAttribute('d', `M${x0} ${y0} H${x1} C${m} ${y0} ${m} ${Y} ${X - 10} ${Y}`); const len = o.l.getTotalLength();
-        o.l.style.strokeDasharray = `${len} ${len}`; o.l.style.strokeDashoffset = (len * (1 - e)).toFixed(1); }
-      else { o.l.style.strokeDashoffset = o.l.getTotalLength() || 9999; }
-    } else {
-      o.l.style.strokeDashoffset = o.l.getTotalLength() || 9999; o.c.setAttribute('r', 0);
-      o.h.setAttribute('r', 11 * e); o.h.setAttribute('fill', 'rgba(255,255,255,.75)'); o.h.setAttribute('stroke', 'rgba(17,17,17,.4)');
-      o.t.setAttribute('x', X); o.t.setAttribute('y', Y); o.t.style.display = ''; o.t.style.opacity = e;
-      o.d.classList.toggle('on', open); o.d.style.left = '40px'; o.d.style.top = (vh / 2 - 150 + i * 60) + 'px'; o.d.style.textAlign = 'left';
-      if (CV === 5) { const a = i === act5; o.d.style.opacity = open ? (a ? 1 : .42) : '';
-        o.h.setAttribute('fill', a ? '#FF8A1F' : 'rgba(255,255,255,.75)'); o.h.setAttribute('stroke', a ? '#FF8A1F' : 'rgba(17,17,17,.4)'); o.t.setAttribute('fill', a ? '#fff' : '#111');
-        if (a && panel && panel.dataset.i !== String(i)) { const [img, name, nut, dose] = PROD[i]; panel.dataset.i = i;
-          panel.innerHTML = `<span class="label">in the formula · ${String(i + 1).padStart(2, '0')} / 05</span><div class="pd">${dose}</div><div class="pn">${nut}</div>
-            <p class="ps">${o.d.querySelector('.s').textContent}</p>
-            <span class="pf">found in ${name} <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>`; }
-        if (panel) panel.classList.toggle('on', k.open > .8); }
-      o.d.querySelector('.s').style.display = 'none';
-      if (!o.d.dataset.n) { o.d.dataset.n = 1; o.d.querySelector('.label').textContent = String(i + 1).padStart(2, '0') + '  ' + o.d.querySelector('.label').textContent; }
-    } });
-}
-function connectorsOrbit(pts, cx, vw, vh, k) {
-  const cy = EYC - vh * .085, Rr = vh * .4, D = Math.PI / 180;   // the group's origin sits a little below the eyeball's visual centre
-  if (!ring) { ring = document.createElementNS(NS, 'circle'); ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', 'rgba(17,17,17,.16)'); $('lines').prepend(ring); }
-  const ko = SNAP ? 1 : clamp((k.open - .6) / .4); ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); ring.setAttribute('r', Rr);
-  { const c = 2 * Math.PI * Rr; ring.style.strokeDasharray = `${c} ${c}`; ring.style.strokeDashoffset = (c * (1 - ko * ko * (3 - 2 * ko))).toFixed(1); }
-  // natural angle of each part from the eye's centre, then spread to at least 26° apart
-  const ang = pts.map(([X, Y]) => Math.atan2(Y - cy, X - cx)), ord = ang.map((a, i) => i).sort((a, b) => ang[a] - ang[b]), A = ord.map((i) => ang[i]);
-  for (let it = 0; it < 40; it++) for (let j = 1; j < A.length; j++) { const gap = A[j] - A[j - 1]; if (gap < 26 * D) { const m = (26 * D - gap) / 2; A[j - 1] -= m; A[j] += m; } }
-  // keep labels off the top and bottom of the dial (they would run off screen): fold into the side arcs
-  const side = (a) => { const s = Math.sin(a), c = Math.cos(a), lim = Math.sin(56 * D); return Math.abs(s) <= lim ? a : Math.atan2(Math.sign(s) * lim, Math.sign(c || 1) * Math.cos(56 * D)); };
-  const at = []; ord.forEach((i, j) => { at[i] = side(A[j]); });
-  els.forEach((o, i) => { const open = k.open > .7 + i * .05, [X, Y] = pts[i];
-    o.g += ((open ? 1 : 0) - o.g) * .08; if (SNAP) o.g = open ? 1 : 0; const e = o.g * o.g * (3 - 2 * o.g);
-    if (o.t) o.t.style.display = 'none';
-    const c = Math.cos(at[i]), sn = Math.sin(at[i]), px = cx + Rr * c, py = cy + Rr * sn, dx = px - X, dy = py - Y, dl = Math.hypot(dx, dy) || 1;
-    o.l.setAttribute('stroke', 'rgba(17,17,17,.32)'); o.l.setAttribute('d', `M${X + dx / dl * 8} ${Y + dy / dl * 8} L${px} ${py}`);
-    const len = o.l.getTotalLength(); o.l.style.strokeDasharray = `${len} ${len}`; o.l.style.strokeDashoffset = (len * (1 - e)).toFixed(1);
-    o.h.setAttribute('cx', X); o.h.setAttribute('cy', Y); o.h.setAttribute('r', 7 * e); o.h.setAttribute('fill', 'none'); o.h.setAttribute('stroke', 'rgba(17,17,17,.45)');
-    o.c.setAttribute('cx', px); o.c.setAttribute('cy', py); o.c.setAttribute('r', 3.5 * e);
-    o.d.classList.toggle('on', open); o.d.style.textAlign = c < 0 ? 'right' : 'left';
-    const lx = cx + (Rr + 20) * c, ly = cy + (Rr + 20) * sn, w = o.d.offsetWidth, h = o.d.offsetHeight;
-    o.d.style.left = (c < 0 ? lx - w : lx) + 'px'; o.d.style.top = (ly - h / 2 + sn * h * .35) + 'px'; });
-}
-// image-grid studies for the specialists: [left @1440, top, width, aspect, radius]
-{ const TG = {
-    1: [[44, 110, 420, null, '4px'], [1084, 486, 180, '4 / 5', '4px'], [1150, 112, 246, '3 / 4', '4px'], [44, 790, 290, '4 / 3', '4px'], [940, 820, 330, '16 / 10', '4px']],
-    2: [[44, 84, 280, '4 / 5', '140px 140px 6px 6px'], [1030, 512, 196, '3 / 4', '999px'], [1170, 80, 226, '3 / 4', '113px 113px 6px 6px'], [150, 750, 280, '4 / 5', '140px 140px 6px 6px'], [770, 790, 290, '1 / 1', '50%']] };
-  const v = TG[Q.get('tg') || 2];
-  if (v) { $('team').classList.add('bare'); document.querySelectorAll('.team .ph').forEach((el, i) => { const [l, t, w, ar, r] = v[i], img = el.querySelector('img');
-    el.style.left = l === 44 ? '44px' : (l / 14.4).toFixed(3) + 'vw'; el.style.top = t + 'px'; el.style.width = w + 'px';
-    img.style.aspectRatio = ar || ''; img.style.objectFit = 'cover'; img.style.objectPosition = ['50% 40%', '50% 30%', '55% 45%', '35% 50%', '50% 45%'][i]; img.style.borderRadius = r; el.querySelector('.fr').style.borderRadius = r; }); }
-}
 // screenshot helper: ?shot=<section id>&f=<0..1 through the section>
-if (Q.get('shot')) { document.querySelectorAll('.rv').forEach((e) => { e.style.transition = 'none'; e.classList.add('on'); });
-  // headless Chrome draws nothing once the page scrolls, so the page is slid up instead and the scroll value faked
+if (Q.get('shot')) { document.querySelectorAll('.rv').forEach((e) => { e.style.transition = 'none'; e.classList.add('on'); });  // headless Chrome draws nothing once the page scrolls, so the page is slid up instead and the scroll value faked
   setTimeout(() => {   // after the carousel, fonts and images have settled the layout
   const e = $(Q.get('shot')), pageTop = (el) => el.getBoundingClientRect().top + scrollY, y = pageTop(e);
   let Y = y + (+Q.get('f') || 0) * Math.max(0, e.offsetHeight - innerHeight) + (+Q.get('o') || 0);
   lenis.stop(); Object.defineProperty(lenis, 'scroll', { get: () => Y });
   document.querySelector('main').style.transform = `translateY(${-Y}px)`;
   // sticky layers cannot stick without a real scroll: the one this view needs is pinned to the viewport top by hand
-  const pin = document.querySelector(Q.get('shot') === 'inside' ? '.inside .pin' : '.gfwrap'), dz = { v: 0 };
-  if (Q.get('shot') !== 'inside') document.querySelector('.hz-pin').style.display = 'none'; $('grad').style.overflow = 'visible'; document.documentElement.style.background = document.body.style.background = '#FBA650';
+  const pin = document.querySelector(Q.get('shot') === 'inside' ? '.inside .pin' : '#bgWarm'), dz = { v: 0 };
+  $('grad').style.overflow = 'visible'; if ($('grad').contains(e)) document.documentElement.style.background = document.body.style.background = '#FBA650'; // only for the warm part: it would hide the fixed page canvases
   const want = -(Y - y), fix = () => { const got = e.getBoundingClientRect().top; if (Math.abs(got - want) > .5) { Y += got - want;
       document.querySelector('main').style.transform = `translateY(${-Y}px)`; }
     const pt = pin.getBoundingClientRect().top; if (Math.abs(pt) > .5) { dz.v -= pt; pin.style.transform = `translateY(${dz.v}px)`; } };
   fix(); setInterval(fix, 150); }, 600); }
-// ---------- quote → specialists: gradient reveal (Kairo preset). A 240px canvas holds a distance field to one soft
-// arched edge, edge(x) = base + height * gaussian(x), coloured from a Catmull-Rom LUT; the browser upscales it (silky),
-// static grain on top. The marigold rises from the bottom while the horizon section scrolls through.
+// shared helpers
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-let RVP = 0;
-const crm = (p0, p1, p2, p3, t) => .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const lutOf = (stops, fadeFrom = 1) => { const S = stops.map(([t, h]) => [t, hex(h)]), L = new Uint8ClampedArray(512 * 4);
-  for (let i = 0; i < 512; i++) { const u = i / 511; let k = 0; while (k < S.length - 2 && u > S[k + 1][0]) k++;
-    const t = (u - S[k][0]) / (S[k + 1][0] - S[k][0]);
-    for (let c = 0; c < 3; c++) L[i * 4 + c] = crm(S[Math.max(0, k - 1)][1][c], S[k][1][c], S[k + 1][1][c], S[Math.min(S.length - 1, k + 2)][1][c], t);
-    const al = u < fadeFrom ? 1 : 1 - (u - fadeFrom) / (1 - fadeFrom); L[i * 4 + 3] = 255 * al * al * (3 - 2 * al); }
-  return L; };
-const RV = {
-  // last column is the band width: wider than Kairo's so the edge melts into the grey instead of cutting in
-  // last column is the band width as a share of the screen: ~.3 of a 900px screen = a 250-280px soft edge
-  // columns: progress, edge base, arch height, arch width, band width. the arch is taller mid-way (more visible curve),
-  // then flattens to a straight line before it leaves the top; band ~.26 of the screen (~230px soft edge)
-  K: [[0.00, 1.40, .00, .30, .2], [0.12, 0.92, .02, .28, .19], [0.30, 0.56, .26, .26, .19], [0.55, 0.24, .42, .26, .19], [0.72, -0.04, .40, .27, .19], [0.86, -0.16, .26, .30, .19], [1.00, -0.45, .02, .35, .19]],
-  // one colour only, like the footer in reverse: the light marigold of the section below melts into the page grey,
-  // lighter as it rises, no extra tones (0 = the living gradient's first colour, 1 = page grey)
-  lut: lutOf([[0, '#F7B27A'], [.25, '#F8BE91'], [.5, '#F5CDB0'], [.72, '#EDDACD'], [.88, '#E7E0DC'], [1, '#E3E3E3']], .5),
-};
-RV.params = (p) => { const K = RV.K; p = clamp(p); let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
-  const t = (p - K[i][0]) / (K[i + 1][0] - K[i][0]), o = [];
-  for (let j = 1; j < 5; j++) o.push(crm(K[Math.max(0, i - 1)][j], K[i][j], K[i + 1][j], K[Math.min(K.length - 1, i + 2)][j], t));
-  o[1] = Math.max(0, o[1]); o[2] = Math.max(.05, o[2]); return o; };
-const wg = document.querySelector('.wgrain'), rvEl = $('hzReveal'), rvCtx = rvEl.getContext('2d'); let rvImg = null, rvLast = -1;
-const rvSize = () => { const w = 240, h = Math.max(90, Math.round(w * (innerWidth > 0 && innerHeight > 0 ? innerHeight / innerWidth : .625))); /* the window can be 0 wide for a moment while it resizes */ rvEl.width = w; rvEl.height = h; rvImg = rvCtx.createImageData(w, h); rvLast = -1; };
-function rvDraw(hp) { const p = 1 - hp; if (Math.abs(p - rvLast) < 1e-4) return; rvLast = p;
-  const w = rvEl.width, h = rvEl.height, D = rvImg.data, L = RV.lut, A = innerWidth / innerHeight, [c, a, sg, W] = RV.params(p);
-  for (let x = 0; x < w; x++) {
-    const X = (x + .5) / w - .5, gg = Math.exp(-X * X / (2 * sg * sg)), e = c + a * gg, de = a * gg * (-X / (sg * sg)), k = 1 / Math.sqrt(1 + (de / A) * (de / A)), inv = k / (W * (1 + .45 * gg));
-    for (let y = 0; y < h; y++) { let u = .5 + ((y + .5) / h - e) * inv; u = u < 0 ? 0 : u > 1 ? 1 : u;
-      const li = (u * 511 | 0) * 4, o = ((h - 1 - y) * w + x) * 4; D[o] = L[li]; D[o + 1] = L[li + 1]; D[o + 2] = L[li + 2]; D[o + 3] = L[li + 3]; } }
-  rvCtx.putImageData(rvImg, 0, 0); }
-rvSize(); addEventListener('resize', rvSize);
+const PC = { dark: null, warm: null, until: 0, fluidUntil: 0 }, wg = document.querySelector('.wgrain');
 
-// ---------- specialists → footer: a living gradient. Same low-res-canvas trick: a 120px-wide field in page space,
-// a vertical marigold ramp plus four soft light pools that drift slowly, upscaled; static grain sits on top.
-const gfEl = $('gfield'), gfCtx = gfEl.getContext('2d'); let gfImg = null;
-const GF = { lut: lutOf([[0, '#F7B27A'], [.16, '#FFA552'], [.36, '#FF962F'], [.5, '#F4A268'], [.66, '#EFA066'], [.82, '#F2B183'], [.92, '#F7CDA6'], [1, '#F3DCC4']]),
-  pools: [ // colour, strength (+ lifts, - deepens), size, drift speed, phase
-    [[255, 236, 210], .8, .36, .16, 0], [[200, 70, 6], -.45, .34, .12, 2.1], [[255, 150, 104], .6, .3, .2, 4.2], [[255, 214, 160], .55, .26, .24, 1.3], [[226, 96, 18], -.35, .3, .14, 5.4]] };
-const gfSize = () => { const w = 120, h = Math.round(w * innerHeight / innerWidth); gfEl.width = w; gfEl.height = h; gfImg = gfCtx.createImageData(w, h); };
-function gfDraw(t) {
-  const w = gfEl.width, h = gfEl.height, D = gfImg.data, L = GF.lut, gr = $('grad').getBoundingClientRect(), vh = innerHeight, A = innerWidth / vh;
-  const ov = vh * .7, pin = $('gfwrap').getBoundingClientRect().top; // where the sticky canvas sits right now (0 while pinned)
-  const P = GF.pools.map(([c, s, r, sp, ph], i) => [c, s, r, .5 + .42 * Math.sin(t * sp + ph), (i + .5) / GF.pools.length + .14 * Math.sin(t * sp * .8 + ph * 1.7)]);
-  for (let y = 0; y < h; y++) {
-    const pageY = pin + (y + .5) / h * vh - gr.top, g = clamp(pageY / gr.height); // 0 top of the gradient → 1 footer
-    const fr = clamp((RVP - .86) / .14), fa = SNAP ? 1 : pageY < 0 ? 0 : fr, a8 = 255 * fa * fa * (3 - 2 * fa); // takes over only once the reveal is complete
-    const fadeIn = clamp((pageY - ov) / (vh * .6)); // pools ease in after the overlap so the reveal hands over seamlessly
-    for (let x = 0; x < w; x++) {
-      const li = (g * 511 | 0) * 4; let r = L[li], gg = L[li + 1], b = L[li + 2];
-      const X = (x + .5) / w;
-      for (const [c, s, rad, px, py] of P) {
-        const dx = (X - px) * A, dy = (g - py) * gr.height / vh, f = Math.exp(-(dx * dx + dy * dy) / (2 * rad * rad)) * Math.abs(s) * fadeIn;
-        r += (c[0] - r) * f; gg += (c[1] - gg) * f; b += (c[2] - b) * f; }
-      const o = (y * w + x) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = b; D[o + 3] = a8; } }
-  gfCtx.putImageData(gfImg, 0, 0); }
-gfSize(); addEventListener('resize', gfSize);
+// ---------- specialists → footer: the Hematogenix blob shader, ported (same blobs, drift and distortion), on one
+// screen-sized canvas pinned behind the specialists, the CTA and the footer. Oclea marigold, a step brighter; no shader
+// noise (the page's static grain sits on top). Its top melts into the reveal's last colour over most of a screen, and
+// it only shows once the reveal is complete. A soft cream glow trails the cursor, eased so it lags a little.
+const gfEl = $('gfield'), gl = gfEl.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+let gfDraw = () => {};
+if (gl) {
+  const FS = `precision highp float;
+uniform vec2 u_resolution; uniform float u_time; uniform vec2 u_mouse; uniform float u_dpr;
+uniform vec3 u_base; uniform vec3 u_col2; uniform vec3 u_col3; uniform vec3 u_glow;
+vec4 circle(vec2 st, vec2 center, float radius, float blur, vec3 col){
+  float dist = distance(st,center)*2.0; vec4 f = vec4(1.0-smoothstep(radius, radius + blur, dist)); f.rgb *= col; return f; }
+void main(){
+  vec2 fst = gl_FragCoord.xy/u_resolution.xy; float aspect = u_resolution.x/u_resolution.y;
+  vec2 pst = fst * vec2(aspect, 1.); vec2 mst = fst;
+  vec2 m = u_mouse.xy/u_resolution.xy; m *= u_dpr; m.x *= aspect;
+  vec2 redC = vec2(.5+cos(u_time*.1)*.7*sin(u_time*.3)*.7*aspect, .5+sin(u_time*.2)*.7*cos(u_time*.4)*.7);
+  vec2 greenC = vec2((.5+sin(u_time*.5)*.5*cos(u_time*.2)*.5)*aspect, .5+cos(u_time*.3)*.5*sin(u_time*.4)*.5);
+  pst.x += sin(u_time*.1+pst.x*5.)*.17 * cos(u_time*.3+pst.y*8.)*.48;
+  pst.y += cos(u_time*.2+pst.x*10.)*.35 * sin(u_time*.4+pst.y*15.)*.22;
+  mst.x += cos(u_time*.1+mst.x*5.)*.1 * sin(u_time*.3+mst.y*8.)*.09;
+  mst.y += sin(u_time*.2+mst.x*10.)*.07 * cos(u_time*.4+mst.y*15.)*.12;
+  vec4 c1 = clamp(circle(pst, vec2(m.x, 1.-m.y), .05, 1.25, vec3(1.)), vec4(0.), vec4(.3));   // the cursor blob: small core, very wide soft edge
+  vec4 g = circle(pst, greenC, 1., .9, vec3(1.)), r = circle(mst, redC, 1., 1.08, vec3(1.));
+  vec4 c2 = g - g * r; c1 -= c1 * c2; c2 -= c1 * c2;                            // as on Hematogenix: blobs carve each other
+  vec4 c4 = c2; c4.rgb *= u_col3/255.;
+  vec4 col = c4 + circle(pst, redC, 1., 1.08, u_col2/255.);                     // premultiplied, like their canvas
+  col = min(col, vec4(1.));
+  vec3 rgb = u_base/255. * (1. - col.a) + col.rgb;                              // over the 30% tint they put under it
+  float glow = c1.a / .3 * .55; rgb = mix(rgb, u_glow/255., glow);               // cursor glow, soft
+  gl_FragColor = vec4(rgb, 1.); }`;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['u_resolution', 'u_time', 'u_mouse', 'u_dpr', 'u_base', 'u_col2', 'u_col3', 'u_glow'].forEach((n) => U[n] = gl.getUniformLocation(pr, n));
+  // main blob, second blob, glow; base = 30% of the main blob over warm white; top = the reveal's last colour
+  gl.uniform3fv(U.u_col2, hex('#FFA855')); gl.uniform3fv(U.u_col3, hex('#FFC48C')); gl.uniform3fv(U.u_glow, hex('#FFF1E2'));
+  gl.uniform3fv(U.u_base, hex('#FFDDBC'));
+  const dpr = Math.min(1.5, devicePixelRatio || 1); let W = 0, H = 0;
+  const gfSize = () => { W = gfEl.parentNode.offsetWidth; H = gfEl.parentNode.offsetHeight; gfEl.width = Math.round(W * dpr); gfEl.height = Math.round(H * dpr);
+    gl.viewport(0, 0, gfEl.width, gfEl.height); gl.uniform2f(U.u_resolution, W * dpr, H * dpr); gl.uniform1f(U.u_dpr, dpr); };
+  gfSize(); addEventListener('resize', gfSize);
+  let tx = null, ty = null, mx = null, my = null, time = 1, last = 0;
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
+  gfDraw = () => { const now = performance.now(), k = last ? Math.min(4, (now - last) / 16.667) : 1; last = now;
+    if (mx === null) { mx = W * .5; my = H * .5; }
+    if (tx !== null) { const f = 1 - Math.pow(1 - .04, k); mx += f * (tx - mx); my += f * (ty - my); }
+    time += .03 * k; gl.uniform1f(U.u_time, time); gl.uniform2f(U.u_mouse, mx, my);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); };
+}
 const phs = [...document.querySelectorAll('.team .ph')];
+// the two photos under the bio span its column (left edge to right edge, same height, full frame) and their top sits on
+// the glyph top of "seeing in low light" (ascender top, measured from the live font, not the line box); they do not drift
+{ const last = document.querySelector('.help a:last-child'), pair = [...document.querySelectorAll('.team .ph.pair')];
+  const place = () => { const t = [...last.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()), cs = getComputedStyle(last), c = document.createElement('canvas').getContext('2d');
+    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m = c.measureText(t.textContent.trim()), r = document.createRange(); r.selectNodeContents(t);
+    const box = r.getBoundingClientRect(), glyphTop = box.top + (box.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
+    // layout offsets, so the column's reveal animation (it starts 28px low) does not shift the measurement
+    const y = last.parentNode.offsetTop + last.offsetTop + (glyphTop - last.getBoundingClientRect().top); pair.forEach((el) => { el.style.top = y.toFixed(1) + 'px'; }); };
+  document.fonts.ready.then(place); addEventListener('resize', place); addEventListener('load', place); }
 // list item ↔ photo: hovering either one lights up its pair
 document.querySelectorAll('.help a, .team .ph').forEach((el) => {
   const i = el.dataset.i, pair = document.querySelectorAll(`[data-i="${i}"]`);
@@ -772,7 +1236,79 @@ document.querySelectorAll('.rv').forEach((el) => { const sib = [...el.parentNode
   el.style.transitionDelay = sib.indexOf(el) * .12 + 's'; io.observe(el); });
 requestAnimationFrame(frame);
 
-// proof: put the top of the "2" in 2.4x on the photo's top edge (glyph top, not the line box), measured from the live font
+// hero: the button label's baseline sits on the baseline of "sight.", measured from the live fonts
+function heroBase() {
+  const base = (el) => { const cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = c.measureText(el.textContent.trim()), b = el.getBoundingClientRect(), lh = parseFloat(cs.lineHeight) || b.height;
+    return b.top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent; };
+  const info = document.querySelector('.hero .info'), lab = info.querySelector('.cta > span');
+  info.style.bottom = (parseFloat(getComputedStyle(info).bottom) + base(lab) - base(document.querySelector('.hero .x2'))).toFixed(2) + 'px';
+  // "look around" ink top sits on the x-height of "feed your" (the tops of e, o, u), measured from the glyphs, not the line boxes
+  const ink = (el) => { const cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    let t = el.textContent.trim(); if (cs.textTransform === 'lowercase') t = t.toLowerCase();
+    return base(el) - c.measureText(t).actualBoundingBoxAscent; };
+  const xh = (el) => { const cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; return base(el) - c.measureText('x').actualBoundingBoxAscent; };
+  const meta = document.querySelector('.hero .meta'), x1 = document.querySelector('.hero .x1');
+  meta.style.top = (parseFloat(getComputedStyle(meta).top) + xh(x1) - ink(meta.querySelector('.label'))).toFixed(2) + 'px';
+  // its last line sits on the baseline of "feed your": the box grows to the headline's height
+  // narrower windows: the block gives up width rather than run into "your"
+  meta.style.width = ''; const room = innerWidth - 40 - (x1.getBoundingClientRect().right + 32); if (room < meta.offsetWidth) meta.style.width = Math.max(300, room) + 'px';
+  const last = meta.querySelector('.ms .body'); meta.style.height = ''; meta.style.height = (meta.getBoundingClientRect().height + base(x1) - base(last)).toFixed(2) + 'px';
+}
+document.fonts.ready.then(() => { heroBase(); addEventListener('resize', () => { document.querySelector('.hero .info').style.bottom = document.querySelector('.hero .meta').style.top = document.querySelector('.hero .meta').style.height = ''; heroBase(); }); });
+// proof globe: weekly macular pigment readings on a dot sphere. scroll through the section runs week 0 to 12: the patch grows
+// and fills with marigold while the globe turns it toward you (concept A, concepts/proof-globe)
+{ const fr = $('pfOrbFr'), cv = $('pfGlobe'), tag = $('pfTag'), WK = [0, 2, 4, 8, 12], MP = [.21, .26, .31, .40, .50];
+  const rd = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); rd.setPixelRatio(Math.min(2, devicePixelRatio));
+  const sc = new THREE.Scene(), cm = new THREE.PerspectiveCamera(30, 1, .1, 20); cm.position.set(0, 0, 4.05);
+  const globe = new THREE.Group(); sc.add(globe);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(.985, 96, 64), new THREE.ShaderMaterial({
+    vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+    fragmentShader: `varying vec3 vN; void main(){ float l = dot(vN, normalize(vec3(.55,.6,.6))) * .5 + .5; float rim = pow(1. - max(vN.z, 0.), 3.);
+      vec3 c = mix(vec3(.80), vec3(1.), smoothstep(.1, 1., l)); c = mix(c, vec3(.93), rim * .5); gl_FragColor = vec4(c, 1.); }` }));
+  globe.add(body);
+  const PATCH = new THREE.Vector3(-.55, .28, .79).normalize(), U = { uFill: { value: 0 }, uC: { value: PATCH }, uAcc: { value: new THREE.Color('#FF8A1F') },
+    uInk: { value: new THREE.Color('#2A2A2A') }, uDpr: { value: rd.getPixelRatio() } };
+  const N = 6400, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5)); pos.set([Math.cos(a) * r, y, Math.sin(a) * r], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  globe.add(new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: U,
+    vertexShader: `uniform float uFill, uDpr; uniform vec3 uC; varying float vF, vD;
+      void main(){ vec3 n = normalize(position); vD = normalize(normalMatrix * n).z;
+        float ang = acos(clamp(dot(n, uC), -1., 1.)), R = mix(.14, .52, uFill); vF = 1. - smoothstep(R * .78, R, ang);
+        gl_PointSize = (2.2 + 2.6 * vF) * uDpr * (.75 + .25 * max(vD, 0.)); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+    fragmentShader: `uniform vec3 uAcc, uInk; varying float vF, vD;
+      void main(){ vec2 c = gl_PointCoord - .5; if (dot(c,c) > .25) discard;
+        gl_FragColor = vec4(mix(uInk, uAcc, vF), mix(.25, .9, smoothstep(0., .9, vD)) * mix(1., 1.15, vF)); }` })));
+  // the globe's rim touches the top and bottom of its box (camera distance solved for that) and its left edge sits on the page margin
+  const ZC = Math.sqrt(1 + 1 / Math.tan(15 * Math.PI / 180) ** 2); cm.position.z = ZC;
+  const size = () => { const r = fr.getBoundingClientRect(); rd.setSize(r.width, r.height, false); cm.aspect = r.width / r.height;
+    cm.setViewOffset(r.width, r.height, (r.width - r.height) / 2, 0, r.width, r.height); cm.updateProjectionMatrix(); };
+  size(); addEventListener('resize', size);
+  const lerp = (a, b, t) => a + (b - a) * t, v = new THREE.Vector3(), pbody = fr.closest('.pf-body'), run = $('pfRun'), proof = $('proof');
+  const mp = (w) => { let i = 0; while (i < 3 && w > WK[i + 1]) i++; return lerp(MP[i], MP[i + 1], (w - WK[i]) / (WK[i + 1] - WK[i])); };
+  const sm = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+  let e = 0, last = -1, prev = performance.now();
+  // the body pins centred on screen; the run below it is the scroll the weeks play over
+  const pin = () => proof.style.setProperty('--pft', Math.max(96, (innerHeight - pbody.offsetHeight) / 2) + 'px'); pin(); addEventListener('resize', pin);
+  const draw = (now) => { requestAnimationFrame(draw); const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    const b = fr.getBoundingClientRect(), vh = innerHeight; if (b.bottom < -50 || b.top > vh + 50) return;
+    const bh = pbody.offsetHeight, top = parseFloat(proof.style.getPropertyValue('--pft')) || 180, r = run.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (top + bh - r.top) / r.height));
+    // thirteen stops, week 0 to 12. each one holds for half its stretch of scroll, so it is easy to stop on any week;
+    // only the middle half moves to the next
+    const x = p * 12, kk = Math.min(11, Math.floor(x)), ff = x - kk, target = (kk + sm(Math.max(0, Math.min(1, (ff - .25) / .5)))) / 12;
+    // and the globe follows the scroll softly over time, never jumping with it
+    e += (target - e) * (1 - Math.exp(-dt * 4.5)); if (Math.abs(target - e) < .0002) e = target;
+    if (Math.abs(e - last) < .00005) return; last = e;
+    // about 57 degrees round across the twelve weeks and a lift from below, so the patch swings in from the side
+    U.uFill.value = e; globe.rotation.set(lerp(-.22, .3, e), lerp(1.62, .62, e), lerp(.1, 0, e)); rd.render(sc, cm);
+    const w = Math.round(e * 12);
+    tag.querySelector('b').textContent = `week ${w}${w === 0 ? ' · baseline' : ''}`; tag.querySelector('span').textContent = `${mp(w).toFixed(2)} mpod`;
+    v.copy(PATCH).applyEuler(globe.rotation).project(cm);
+    tag.style.transform = `translate(${b.height + 40}px, ${(1 - v.y) / 2 * b.height - 18}px)`; };
+  requestAnimationFrame(draw); }
+// proof: put the top of the "2" in 2.4x on the graph's top edge (glyph top, not the line box), measured from the live font
 document.fonts.ready.then(() => { const el = $('pfHero'), cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d');
   c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m = c.measureText('2.4x'), lh = parseFloat(cs.lineHeight);
   el.style.marginTop = `${-((lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent)}px`; });
