@@ -1,0 +1,43 @@
+/* =====================================================================
+   Responsive + accessibility layer (loaded after style.css).
+   Desktop (>=1200px) is untouched: layout rules sit inside max-width queries.
+   ===================================================================== */
+
+/* keyboard focus (all sizes, only shows for keyboard users) */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #F4047F;outline-offset:3px}
+
+@media (max-width:1199px){
+  /* touch targets: 44px minimum */
+  .logo{min-height:44px}
+  .btn,.bed{height:44px}
+  .tab,.wtab{height:44px}
+  .chat__form input{height:44px}
+  .chat__send{width:44px;height:44px}
+  .faq__ask .chat__sug button{min-height:44px}
+  .faq__ask .chat__sug{gap:8px 24px}
+  .foot__col{gap:0}
+  .foot__col a,.foot__col button{display:inline-flex;align-items:center;min-height:44px}
+}
+
+@media (max-width:767px){
+  .faq__ask .chat__sug{gap:0}
+}
+
+/* hero buttons: side by side the labels wrapped ("Talk to / our team"); stack them full width on phones */
+@media (max-width:560px){
+  .hero__cta{flex-direction:column;align-items:stretch}
+  .hero__cta .btn{width:100%;max-width:400px;white-space:nowrap}
+}
+
+/* ward demo: a later rule fixed the card at 480px, so on phones the answer ran under the question chips */
+@media (max-width:767px){
+  .dcard{height:auto}
+  .assist{top:auto}
+}
+
+/* nav at 320-400: logo + "Book demo" (56px inner gap) ran past the right edge */
+@media (max-width:400px){
+  .logo{margin-right:12px}
+  .nav__cta{gap:20px;min-width:0}
+  .dcard__brand{white-space:nowrap}
+}

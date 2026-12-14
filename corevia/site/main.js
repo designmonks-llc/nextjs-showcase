@@ -215,7 +215,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* ---------- TABS + RAIL ---------- */
 var rail=document.getElementById('rail'),tabs=[].slice.call(document.querySelectorAll('.tab')),cards=[].slice.call(document.querySelectorAll('.card'));
 var caps=[].slice.call(document.querySelectorAll('[data-cap]'));
-function setActive(i){tabs.forEach(function(t,k){t.classList.toggle('is-active',k===i)});cards.forEach(function(c,k){c.classList.toggle('is-active',k===i)});caps.forEach(function(a,k){a.classList.toggle('is-active',k===i)})}
+function setActive(i){tabs.forEach(function(t,k){t.classList.toggle('is-active',k===i);t.setAttribute('aria-selected',k===i?'true':'false')});cards.forEach(function(c,k){c.classList.toggle('is-active',k===i)});caps.forEach(function(a,k){a.classList.toggle('is-active',k===i)})}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){
   setActive(i);lock=Date.now()+1200;rail.scrollTo({left:cards[i].offsetLeft-parseFloat(getComputedStyle(rail).paddingLeft),behavior:reduce?'auto':'smooth'});
 })});

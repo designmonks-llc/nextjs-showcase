@@ -6,6 +6,7 @@
 <title>Corevia — AI for modern healthcare</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="style.css?v=20261110k">
+<link rel="stylesheet" href="responsive.css?v=1">
 </head>
 <body>
 
@@ -54,10 +55,10 @@
           <p>Corevia is building a calm, connected layer of AI for hospitals and clinics — helping care teams see the full picture sooner, follow patients between visits, and act with more confidence.<br><br>Every tool is designed to support clinicians, never replace them, with privacy and human review built in from the start.</p>
         </div>
       <div class="tabs reveal" id="tabs" style="--d:.15s" role="tablist">
-        <button class="tab is-active" role="tab" data-i="0">Diagnostics Support</button>
-        <button class="tab" role="tab" data-i="1">Care Coordination</button>
-        <button class="tab" role="tab" data-i="2">Clinical Insight</button>
-        <button class="tab" role="tab" data-i="3">Patient Monitoring</button>
+        <button class="tab is-active" role="tab" aria-selected="true" data-i="0">Diagnostics Support</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="1">Care Coordination</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="2">Clinical Insight</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="3">Patient Monitoring</button>
       </div>
       </div>
 
@@ -116,7 +117,7 @@
     <div class="win glass reveal" id="win">
       <div class="win__list" id="winList"><p class="lab" id="winCount">Ward A · 8 patients</p></div>
       <div class="win__main">
-        <div class="win__tabs" role="tablist"><button class="wtab is-active" data-pane="ov" role="tab">Overview</button><button class="wtab" data-pane="tr" role="tab">Trends</button><button class="wtab" data-pane="nt" role="tab">Notes</button></div>
+        <div class="win__tabs" role="tablist"><button class="wtab is-active" data-pane="ov" role="tab" aria-selected="true">Overview</button><button class="wtab" data-pane="tr" role="tab" aria-selected="false">Trends</button><button class="wtab" data-pane="nt" role="tab" aria-selected="false">Notes</button></div>
         <p class="lab" id="winLead">Lead II · Bed 04</p>
         <div class="pane is-active" data-pane="ov"><canvas id="winEcg"></canvas><div class="win__stats" id="winStats"></div></div>
         <div class="pane" data-pane="tr"><div class="trends" id="winTrends"></div></div>
@@ -327,7 +328,7 @@ void main(){
   gl_FragColor=vec4(clamp(col,0.,1.),1.);
 }
 </script>
-<script src="main.js?v=20261110k"></script>
-<script src="sections.js?v=20261110k"></script>
+<script src="main.js?v=20261110ka"></script>
+<script src="sections.js?v=20261110ka"></script>
 </body>
 </html>
