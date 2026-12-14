@@ -58,11 +58,18 @@ export function createStories(state) {
     b.addEventListener('click', () => go(i)); dotsEl.appendChild(b); return b;
   });
 
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;   // no auto-advance: dots, swipe and arrow keys still work
   let cur = 0, capTimer, capIdx = 0, progTween, timer = null, started = false, visible = false;
-  const head = document.querySelector('.st-head');
+  const head = document.querySelector('.st-head'), pin = document.querySelector('.st-pin');
   const layout = instant => {
-    const AW = Math.min(780, innerWidth * .55), AH = 500, SW = 280, SH = 420, G = 22;
-    const st = head.offsetTop + head.offsetHeight + 80 + AH / 2;
+    // phone: one full-width card (photo on top, story panel below), unpinned; tablet: the desktop
+    // carousel scaled to the screen so the neighbours still peek in at the sides
+    const W = innerWidth, phone = W < 600, tablet = !phone && W < 1200;
+    const gap = phone ? 40 : tablet ? 56 : 80, headB = head.offsetTop + head.offsetHeight;
+    const AH = phone ? 660 : tablet ? Math.max(380, Math.min(500, innerHeight - headB - gap - 100)) : 500;   // tablet: card + dots fit the pinned screen
+    const AW = phone ? W - 48 : tablet ? Math.min(780, W - 128) : Math.min(780, innerWidth * .55), SW = 280, SH = tablet ? Math.round(AH * .84) : 420, G = phone ? 16 : 22;
+    const st = headB + gap + AH / 2;
+    pin.style.height = phone ? (st + AH / 2 + 40 + 36 + 8) + 'px' : '';
     stage.style.top = st + 'px';                                                   // header -> card: 80px, same as every section
     Object.assign(dotsEl.style, { top: (st + AH / 2 + 40) + 'px', bottom: 'auto' }); // card -> controls: 40px
     cards.forEach((c, i) => {
@@ -71,7 +78,8 @@ export function createStories(state) {
       const x = active ? 0 : Math.sign(d) * (AW / 2 + G + SW / 2 + (Math.abs(d) - 1) * (SW + G));
       const props = { x, xPercent: -50, yPercent: -50, width: active ? AW : SW, height: active ? AH : SH, zIndex: active ? 3 : 2 - Math.abs(d), opacity: Math.abs(d) > 1.5 ? 0 : 1 };
       instant ? gsap.set(c, props) : gsap.to(c, { ...props, duration: 1, ease: 'expo.inOut' });
-      const media = $('.media', c), mw = active ? AW - 316 : SW - 16;
+      c.classList.toggle('on', active);
+      const media = $('.media', c), mw = active ? (phone ? AW - 16 : AW - 316) : SW - 16;
       instant ? gsap.set(media, { width: mw }) : gsap.to(media, { width: mw, duration: 1, ease: 'expo.inOut' });
       gsap.to($('.panel-d', c), { opacity: active ? 1 : 0, x: active ? 0 : 20, duration: active ? .6 : .3, delay: active && !instant ? .55 : 0 });
       gsap.to($('.flare', c), { opacity: active ? 1 : 0, duration: active ? .9 : .3, delay: active && !instant ? .45 : 0 });
@@ -116,7 +124,7 @@ export function createStories(state) {
   gsap.ticker.add(() => {
     const r = sec.getBoundingClientRect();
     visible = r.top < innerHeight && r.bottom > 0;
-    if (!started && r.top <= 1 && r.bottom > innerHeight * .5) { started = true; gsap.delayedCall(.05, runTimer); }
+    if (!started && !reduce && r.top <= 1 && r.bottom > innerHeight * .5) { started = true; gsap.delayedCall(.05, runTimer); }
     [timer, progTween].forEach(t => { if (!t) return; if (visible && t.paused()) t.resume(); else if (!visible && !t.paused()) t.pause(); });
   });
 }

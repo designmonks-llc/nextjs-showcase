@@ -1,7 +1,7 @@
 // 02 · A day, decoded. The chrome ring is a 24-hour dial (15° per hour). Scrolling moves the
 // day forward: the dial turns so the current time sits at the needle, chapters swap, and the
 // day timeline fills with the chrome gradient.
-import { dialGeometry } from './ribbon.js';
+import { dialGeometry, isStacked } from './ribbon.js';
 
 export const CHAPTERS = [
   { t: 6 + 40 / 60, time: '06:40', name: 'Wake', title: 'Readiness 82.<br>Go hard today.', body: 'HRV is up 9 ms and you slept 7h 42m. Your body can take a tempo run this morning.', v: '82', k: 'Readiness' },
@@ -46,7 +46,7 @@ export function createDay(state, scrollToChapter) {
       ln.setAttribute('x2', cx + (r1 - l) * Math.cos(a)); ln.setAttribute('y2', cy + (r1 - l) * Math.sin(a));
       ln.setAttribute('stroke', '#0D0D0D'); ln.setAttribute('stroke-opacity', major ? .5 : .2); ln.setAttribute('stroke-width', major ? 1.2 : 1);
       rot.appendChild(ln);
-      if (major && (m / 4) % 3 === 0) {
+      if (major && (m / 4) % 3 === 0 && R >= 110) {      // small dials (short phones) skip the hour labels
         const h = m / 4, tx = document.createElementNS(NS, 'text');
         const rr = r1 - 34;
         tx.setAttribute('x', cx + rr * Math.cos(a)); tx.setAttribute('y', cy + rr * Math.sin(a));
@@ -59,7 +59,7 @@ export function createDay(state, scrollToChapter) {
     const inner = document.createElementNS(NS, 'circle');
     inner.setAttribute('cx', cx); inner.setAttribute('cy', cy); inner.setAttribute('r', R - 80);
     inner.setAttribute('fill', 'none'); inner.setAttribute('stroke', '#0D0D0D'); inner.setAttribute('stroke-opacity', .08); inner.setAttribute('stroke-dasharray', '2 6');
-    dial.appendChild(inner);
+    if (R >= 110) dial.appendChild(inner);
   };
   build(); addEventListener('resize', build);
 
@@ -111,13 +111,13 @@ export function createDay(state, scrollToChapter) {
     const time = seg < 0 ? CHAPTERS[0].t : CHAPTERS[k].t + (next.t - CHAPTERS[k].t) * f;
     setChapter(Math.max(0, Math.min(CHAPTERS.length - 1, Math.round(k + f))));
 
-    const { R, cx, cy } = geo;
+    const { R, cx, cy } = geo, stacked = isStacked();
     rot.setAttribute('transform', `rotate(${-time * 15} ${cx} ${cy})`);
     chips.forEach((el, i) => {
       const a = (CHAPTERS[i].t - time) * 15 * Math.PI / 180;
       const rr = R + 30;
       const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
-      const vis = Math.max(0, Math.min(1, (1.75 - Math.abs(a)) / .12));   // full opacity while on the rim
+      const vis = Math.max(0, Math.min(1, ((stacked ? 1.1 : 1.75) - Math.abs(a)) / .12));   // full opacity while on the rim (stacked: kept clear of the copy below)
       el.style.transform = `translate(${x}px, ${y}px) translateY(-50%) rotate(${a * 180 / Math.PI}deg)`;
       el.style.opacity = vis;
     });

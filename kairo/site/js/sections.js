@@ -50,7 +50,15 @@ export function createSections(state) {
   let chatVisible = false;
   const chatEl = $('#chat');
   new IntersectionObserver(e => { chatVisible = e[0].isIntersecting; }, { threshold: .2 }).observe($('#chat'));
-  (async function loop() {
+  // reduced motion: the first conversation is shown complete and holds still
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const step of SCRIPTS[0]) {
+      if (step.u) feed.appendChild(bubble('u', step.u));
+      else if (step.a) feed.appendChild(bubble('a', step.a));
+      else if (step.img) feed.appendChild(bubble('photo', `<img src="${step.img}" alt="Meal photo">`));
+      else if (step.n) { const d = document.createElement('div'); d.className = 'ios'; d.innerHTML = `<div class="ic">${ICON}</div><div><div class="hd"><span>KAIRO</span><span>${step.n[0]}</span></div><div class="tt">${step.n[1]}</div><div class="bd">${step.n[2]}</div></div>`; feed.appendChild(d); }
+    }
+  } else (async function loop() {
     for (let si = 0; ; si = (si + 1) % SCRIPTS.length) {
       while (!chatVisible) await sleep(300);
       for (const step of SCRIPTS[si]) {
@@ -96,21 +104,21 @@ export function createSections(state) {
   const list = $('#faqList');
   const items = FAQ.map(([q, a], i) => {
     const it = document.createElement('div'); it.className = 'faq-item';
-    it.innerHTML = `<button><span class="q">${q}</span><span class="pm"></span></button><div class="ans"><p>${a}</p></div>`;
+    it.innerHTML = `<button type="button" aria-expanded="false" aria-controls="faq-a${i}" id="faq-q${i}"><span class="q">${q}</span><span class="pm" aria-hidden="true"></span></button><div class="ans" id="faq-a${i}" role="region" aria-labelledby="faq-q${i}"><p>${a}</p></div>`;
     list.appendChild(it);
     $('button', it).addEventListener('click', () => toggle(i));
     return it;
   });
   let open = -1;
   const close = it => {
-    it.classList.remove('open');
+    it.classList.remove('open'); $('button', it).setAttribute('aria-expanded', 'false');
     gsap.to($('.ans', it), { height: 0, duration: .75, ease: 'power3.inOut' });
     gsap.to($('.ans p', it), { opacity: 0, y: -6, filter: 'blur(4px)', duration: .35, ease: 'power2.in' });
   };
   const toggle = i => {
     if (open >= 0) close(items[open]);
     if (open === i) { open = -1; return; }
-    open = i; const it = items[i]; it.classList.add('open');
+    open = i; const it = items[i]; it.classList.add('open'); $('button', it).setAttribute('aria-expanded', 'true');
     gsap.to($('.ans', it), { height: 'auto', duration: .85, ease: 'power3.inOut' });
     gsap.fromTo($('.ans p', it), { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .8, delay: .22, ease: 'expo.out' });
   };
@@ -222,7 +230,7 @@ export function createSections(state) {
     // FAQ copy under the heading fades (no drift) before it can slide under the nav
     faqFades.forEach(el => { const r = el.getBoundingClientRect(); el.style.opacity = clamp((r.top - 72) / 96); });
     heads.forEach(h => {
-      if (!joinIn && h.closest('.join-l')) return;        // the Join heading waits for the dusk to finish, then fades up with its copy
+      if (h.closest('.join-l') && (!joinIn || innerWidth < 900)) return;   // narrow: the pinned Join heading sits high and never leaves        // the Join heading waits for the dusk to finish, then fades up with its copy
       const r = h.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh) return;
       const o = clamp((vh * (h.classList.contains('bc-title') ? .06 : .2) - r.top) / (vh * .32));   // card titles leave a little later
       h.style.opacity = 1 - o; h.style.filter = o > .001 ? `blur(${o * 10}px)` : 'none'; h.style.transform = `translateY(${-o * 60}px)`;
