@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=114">
+<link rel="stylesheet" href="responsive.css?v=1">
 <script>/* preview-only switches: ?vx=<variant> loads variants/vx.css + vx.js, ?solo=<section id> shows one section */
 (function(){var q=new URLSearchParams(location.search),v=q.get('vx'),s=q.get('solo');if(v){document.documentElement.dataset.vx=v;document.write('<link rel="stylesheet" href="variants/vx.css?t='+Date.now()+'"><script src="variants/vx.js?t='+Date.now()+'"><\/script>');}if(s)document.documentElement.dataset.solo=s;})();</script>
 <script type="importmap">
@@ -24,7 +25,7 @@
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-nav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D9A6"/><stop offset="1" stop-color="#E0843E"/></linearGradient></defs><circle cx="32" cy="38" r="10" fill="url(#lg-nav)"/><path d="M14.5 44a18 18 0 1 1 35 0" fill="none" stroke="url(#lg-nav)" stroke-width="4" stroke-linecap="round"/><path d="M6.6 47a26 26 0 1 1 50.8 0" fill="none" stroke="url(#lg-nav)" stroke-width="4" stroke-linecap="round" opacity=".5"/></svg>
     <span>morrow</span>
   </a>
-  <nav class="nav__block nav__links" aria-label="Primary">
+  <nav class="nav__block nav__links" id="navLinks" aria-label="Primary">
     <a href="#treatments">Treatments</a>
     <a href="#plan">How it works</a>
     <a href="#care">Clinicians</a>
@@ -32,6 +33,7 @@
     <a href="#start" class="nav__login">Log in</a>
   </nav>
   <a class="nav__block nav__cta" href="#start">Check eligibility</a>
+  <button class="nav__block nav__menu" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><i class="i-open" data-lucide="menu" aria-hidden="true"></i><i class="i-close" data-lucide="x" aria-hidden="true"></i></button>
 </header>
 
 <main id="top">
@@ -473,6 +475,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="main.js?v=105"></script>
+<script type="module" src="main.js?v=106"></script>
 </body>
 </html>

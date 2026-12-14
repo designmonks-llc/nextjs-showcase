@@ -168,7 +168,9 @@ export function initTreatments() {
   // load only what is about to be seen: the product on screen and the next one in the list
   const warm = (shot) => { const i = shots.indexOf(shot); [shots[i], shots[i + 1]].forEach((s2) => { const q = seqs.find((x) => x.s === s2); if (q) q.load(); }); };
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) warm(current); }, { rootMargin: '600px 0px' }).observe(root);
-  const loop = (now) => { requestAnimationFrame(loop); seqs.forEach((q) => q.tick(now)); };
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reduced motion: each product shows its first frame and holds still
+  const loop = (now) => { requestAnimationFrame(loop); if (!reduceMotion) seqs.forEach((q) => q.tick(now)); };
   requestAnimationFrame(loop);
   // the overview plays when the section comes into view
   new IntersectionObserver(([e]) => { const v = current; if (v && v.tagName === 'VIDEO') { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); } }, { threshold: 0.2 }).observe(root);
@@ -180,7 +182,7 @@ export function initTreatments() {
   const t0 = performance.now();
   const drift = () => {
     requestAnimationFrame(drift);
-    const t = (performance.now() - t0) / 1000;
+    const t = reduceMotion ? 0 : (performance.now() - t0) / 1000;
     mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
     stage.style.transform = `translate3d(${(mx * -14).toFixed(2)}px, ${(Math.sin(t * 0.8) * 6 + my * -10).toFixed(2)}px, 0) rotate(${(Math.sin(t * 0.5) * 0.6 + mx * 1.2).toFixed(3)}deg)`;
   };
