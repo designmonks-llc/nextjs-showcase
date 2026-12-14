@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Oclea</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/lenis.css">
+<script>addEventListener('error', () => document.documentElement.classList.add('nogl'));</script>
 <style>
   @font-face { font-family: "Neue Montreal"; src: url("fonts/neuemontreal-regular.otf"); font-weight: 400; }
   @font-face { font-family: "Neue Montreal"; src: url("fonts/neuemontreal-medium.otf"); font-weight: 500; }
@@ -302,7 +303,7 @@
   .foot { position: relative; padding: 40px 44px 32px; }
   .foot .top { display: grid; grid-template-columns: 252px repeat(3, 1fr) 340px; gap: 0 32px; }
   .foot .brand .ed { margin-top: 16px; width: 220px; opacity: .7; }
-  .foot h6 { font: 500 13px/16px "Neue Montreal", sans-serif; opacity: .6; margin-bottom: 16px; }
+  .foot h3 { font: 500 13px/16px "Neue Montreal", sans-serif; opacity: .6; margin-bottom: 16px; }
   .foot .top a { display: block; font-size: 16px; line-height: 30px; }
   .foot form { display: flex; border-bottom: 1px solid rgba(17,17,17,.4); height: 44px; align-items: center; }
   .foot input { flex: 1; background: none; border: 0; outline: 0; font: 400 16px "Neue Montreal", sans-serif; color: var(--ink); }
@@ -336,28 +337,270 @@
   .hero .info .body, .cz-desc { font-size: 20px; line-height: 24px; letter-spacing: -0.02em; } /* hero + cta descriptions match */
   .team .bio .body { font-size: 20px; line-height: 24px; letter-spacing: -0.02em; }  /* the 20px style, so the bio holds its own beside the photos */
   .help a { height: 56px; font-size: 36px; line-height: 32px; letter-spacing: -0.02em; }  /* the 36px style */
-  .foot h6 { font: 500 14px/14px "Helvetica Now Display", "Neue Montreal", sans-serif; }
+  .foot h3 { font: 500 14px/14px "Helvetica Now Display", "Neue Montreal", sans-serif; }
   .foot .top a { font-size: 20px; line-height: 24px; letter-spacing: -0.02em; margin-bottom: 4px; } /* link lists sit compact */
   .foot input { font: 500 20px "Helvetica Now Display", "Neue Montreal", sans-serif; letter-spacing: -0.02em; }
   .foot .brand .ed { width: 260px; }
-  .foot h6 { margin-bottom: 16px; }
+  .foot h3 { margin-bottom: 16px; }
   .foot .top { grid-template-columns: 360px repeat(3, 1fr) 340px; } /* a wide gap between the brand block and the link columns */
+
+  /* ===== accessibility (all sizes; the default look does not change) ===== */
+  a { color: inherit; text-decoration: none; }
+  a[href] { cursor: inherit; }   /* the custom dot stays the only cursor on desktop */
+  h1, h2, h3 { font-weight: inherit; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip { position: fixed; z-index: 70; left: 16px; top: 16px; padding: 12px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 16px; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  main:focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .foot form:focus-within { border-bottom-color: var(--ink); }
+  .tv-card:focus-visible { outline-offset: 4px; border-radius: 16px; }
+  /* muted text and labels stepped up just enough for 4.5:1 on the grey page */
+  :root { --muted: rgba(17,17,17,.64); }
+  .label { opacity: .64; }
+  .mbtn, .mnav { display: none; }
+  .mnav[hidden] { display: none !important; }
+  /* touch screens: no custom cursor, the system one is back */
+  @media (hover: none), (pointer: coarse) {
+    body, .tv-ctl button, .tv-card, .foot button { cursor: auto; }
+    .dot { display: none; }
+    .eyewrap { pointer-events: none; }   /* dragging the footer eye would trap the page scroll */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .inside .t, .co, .sc .ic, .sc .no, .sc .ti, .sc .ds, .sc .dose, .tv-card, .lab i, .ph .fr { transition-duration: .01s !important; transition-delay: 0s !important; }
+    .rv, .inside .t { transform: none; filter: none; }
+    #lines .pl { animation: none; opacity: 0; }
+  }
+  /* if WebGL is unavailable the page script stops early: the copy must still show */
+  html.nogl .rv, html.nogl .inside .t { opacity: 1; transform: none; filter: none; }
+  html.nogl .dot { display: none; }
+  html.nogl body { cursor: auto; }
+
+  /* ===== below desktop (< 1200px). desktop (1200+) is untouched ===== */
+  @media (max-width: 1199px) {
+    :root { --pad: 40px; }
+    /* hero: type scales to the width; the copy stacks around the eye */
+    .hero { --hx: min(250px, calc((100vw - 2 * var(--pad)) / 3.78)); }
+    .hero .xl { font-size: var(--hx); line-height: .88; }
+    .hero .x1 { left: calc(var(--pad) - .018em); top: 104px; }
+    .hero .x2 { right: var(--pad); bottom: var(--pad); }
+    .hero .meta { top: calc(104px + .88 * var(--hx) + 24px); right: var(--pad); width: 300px; height: auto; gap: 16px; }
+    .hero .info { left: var(--pad); bottom: 56px; }
+
+    .range .head { display: block; }
+    .range .head .ed { width: auto; max-width: 440px; margin-top: 28px; }
+    .d104, .d120 { font-size: clamp(48px, 9.4vw, 120px); line-height: .84em; }
+    .pf-head { display: block; }
+    .pf-head .d120 { white-space: normal; }
+    .pf-head .pf-note { max-width: 440px; margin-top: 28px; }
+    .pf-hero { font-size: clamp(96px, 15vw, 200px); line-height: .85em; }
+    .help a { font-size: 28px; line-height: 28px; }
+    .pf-facts .row { grid-template-columns: 1fr auto; row-gap: 10px; }
+    .pf-facts .nm { grid-column: 1; }
+    .pf-facts .vz { grid-column: 2; grid-row: 1; }
+    .pf-facts .t { grid-column: 1 / -1; }
+
+    .cz { --bx: 29.72vw; }
+    .cz .copy { font-size: min(148px, 11.2vw); line-height: .87em; }
+
+    .foot .top { grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
+    .foot .brand { grid-column: 1 / -1; margin-bottom: 48px; }
+    .foot .top > div:last-child { grid-column: 1 / -1; margin-top: 48px; max-width: 440px; }
+  }
+
+  /* small laptops / landscape tablets (1024-1199): the desktop hero, with the headline sized so the notes still fit beside it */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .hero { --hx: min(250px, calc((100vw - 2 * var(--pad) - 312px) / 3.78)); }
+    .hero .meta { top: calc(104px + .26 * var(--hx)); width: 280px; }
+  }
+  @media (pointer: coarse) and (min-width: 1024px) {
+    nav .links a, nav .cart, nav .logo { display: inline-flex; align-items: center; min-height: 44px; }
+    nav .chip { height: 44px; }
+    .foot .top a { display: flex; align-items: center; min-height: 44px; margin: 0; }
+    .foot .bar span:last-child a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin: 0 -8px; }
+    .foot input { height: 44px; } .foot button { width: 44px; height: 44px; }
+  }
+
+  /* ===== tablet and phone (< 1024px) ===== */
+  @media (max-width: 1023px) {
+    /* nav: the links move into a menu */
+    nav { grid-template-columns: 1fr auto; padding: 0 var(--pad); }
+    nav .links, nav .cart { display: none; }
+    .mbtn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: inherit; cursor: pointer; }
+    .mbtn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+    .mbtn path { transition: transform .4s cubic-bezier(.2,.7,.2,1); transform-origin: 12px 12px; }
+    .mbtn[aria-expanded="true"] .l1 { transform: translateY(3px) rotate(45deg); }
+    .mbtn[aria-expanded="true"] .l2 { transform: translateY(-3px) rotate(-45deg); }
+    .nav-r { gap: 16px; }
+    nav .logo { min-height: 44px; }
+    .chip { height: 40px; padding: 0 14px; }
+    .mnav { position: fixed; z-index: 39; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 112px var(--pad) 40px; background: var(--bg); color: var(--ink); }
+    .mnav .mlinks { display: flex; flex-direction: column; }
+    .mnav .mlinks a { display: flex; align-items: center; min-height: 64px; font-size: 44px; line-height: 44px; letter-spacing: -0.02em; border-bottom: 1px solid rgba(17,17,17,.14); }
+    .mnav .mfoot { display: flex; justify-content: space-between; align-items: center; }
+    .mnav .chip { height: 48px; padding: 0 18px; }
+    .mnav { animation: mnin .45s cubic-bezier(.2,.7,.2,1); }
+    @keyframes mnin { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: none; } }
+    html.menu-open nav { color: var(--ink); }
+    html.menu-open nav .chip { background: var(--ink); color: #fff; }
+
+    /* hero: the description sits above "sight.", one column */
+    .hero .info { width: calc(100vw - 2 * var(--pad) - 2.1 * var(--hx) - 24px); bottom: var(--pad); }   /* beside "sight." */
+    .hero .meta { width: 260px; }
+    .hero .info .p1, .hero .info .p2 { width: auto; max-width: 340px; }
+    .hero .info .p2 { margin: 6px 0 0; }
+    .hero .info .cta { margin-top: 24px; }
+
+    /* inside the eye: notes top and bottom, the open eye between them */
+    .inside .t.l { left: var(--pad); top: 112px; } .inside .t.r { right: var(--pad); top: auto; bottom: 88px; }
+    .inside .step { left: var(--pad); bottom: 32px; }
+    #lines { display: none; }
+    .sc { width: min(420px, calc(100vw - 2 * var(--pad))); }
+    .sc .ic, .sc .ic .rg { width: 52px; height: 52px; }
+    .sc .ic { top: -26px; }
+    .sc .ic::before { inset: 7px; }
+    .sc .ic::after { left: 15px; top: 11px; width: 12px; height: 7px; }
+    .sc .ic .gl { width: 18px; height: 18px; }
+    .sc .no { margin-top: 38px; }
+    .sc .ti { margin-top: 10px; font-size: 36px; line-height: 34px; }
+    .sc .ds { width: auto; max-width: 340px; margin-top: 10px; }
+    .sc .dose { margin-top: 12px; }
+
+    .range { padding: 112px var(--pad) 80px; }
+    .range .head { margin-bottom: 56px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .card { height: 540px; }
+
+    /* proof: globe over the result; it plays its twelve weeks as it scrolls through, nothing pins */
+    .proof { padding: 112px var(--pad) 96px; }
+    .pf-rule { margin-top: 56px; }
+    .pf-body { display: block; position: relative; top: auto; margin-top: 48px; }
+    .pf-run { height: 0; }
+    .pf-ph { margin: 0; }
+    .pf-orb .fr { aspect-ratio: 2.1; }
+    .pf-res { padding: 32px 0 0; }
+    .pf-hero { margin-left: -.03em; }
+    .pf-mean { display: block; margin-top: 24px; }
+    .pf-dots { padding: 0 0 16px; }
+    .pf-mean .s20 { max-width: 480px; }
+    .pf-facts { margin-top: 40px; }
+
+    /* member stories */
+    .quote { padding: 112px var(--pad) 140px; }
+    .tv-g12 { display: block; }
+    .tv-note { max-width: 440px; margin-top: 32px; }
+    .tv-ctl { max-width: 440px; }
+    .tv-cards { margin-top: 112px; }
+
+    /* specialists: title, bio, list, then the photos in two full-frame rows */
+    .team { height: auto; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 12px; align-items: start; padding: 112px var(--pad) 96px; }
+    .team .d104 { position: static; grid-column: 1 / -1; }
+    .team .col { position: static; grid-column: 1 / -1; width: auto; }
+    .team .bio { margin-top: 48px; max-width: 520px; }
+    .team .help { margin-top: 48px; }
+    .ph { position: relative !important; left: auto !important; right: auto !important; top: auto !important; width: auto !important; transform: none !important; margin-top: 48px; }
+    .ph[data-i="2"] { grid-column: 1 / 5; grid-row: 2; }
+    .ph[data-i="1"] { grid-column: 5 / 9; grid-row: 2; }
+    .ph[data-i="0"] { grid-column: 9 / 13; grid-row: 2; }
+    .ph.pair[data-i="3"] { grid-column: 1 / 7; }
+    .ph.pair[data-i="4"] { grid-column: 7 / 13; }
+
+    /* footer CTA: the live eye above, the copy under it */
+    .cz { height: auto; min-height: 0; --bx: 50vw; --by: 330px; --ek: .62; padding: 640px var(--pad) 96px; }
+    .eyewrap { left: calc(var(--bx) - 550px * var(--ek)); top: calc(var(--by) - 450px * var(--ek)); width: calc(1100px * var(--ek)); height: calc(900px * var(--ek)); }
+    .czglass, .czgrain { transform: scale(var(--ek)); }
+    .cz-txt { position: relative; right: auto; top: auto; width: auto; }
+    .cz .copy { font-size: min(148px, calc((100vw - 2 * var(--pad)) / 7.8)); }
+    .cz-desc { width: auto; max-width: 400px; margin: 32px 0 0; }
+    .cz-txt .cta { margin: 28px 0 0 -8px; }
+
+    .foot { padding: 40px var(--pad) 32px; }
+    .foot .bar { grid-template-columns: 1fr; row-gap: 12px; margin-top: 56px; }
+    .foot .bar span:last-child { justify-self: start; }
+    .foot .top a { display: flex; align-items: center; min-height: 44px; margin: 0; }
+    .foot .bar span:last-child a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin: 0 -8px; }
+    .foot input { height: 44px; } .foot button { width: 44px; height: 44px; }
+  }
+
+  /* ===== phone (< 768px) ===== */
+  @media (max-width: 767px) {
+    :root { --pad: 20px; }
+    nav { height: 64px; }
+    .logo { font-size: 22px; }
+    .mnav { padding-top: 96px; }
+    .mnav .mlinks a { font-size: 36px; line-height: 36px; }
+
+    .hero .x1 { top: 80px; }
+    .hero .info { width: auto; right: var(--pad); bottom: calc(var(--pad) + .88 * var(--hx) + 28px); }   /* phones: above "sight." */
+    .hero .meta { top: calc(80px + .88 * var(--hx) + 20px); left: var(--pad); right: var(--pad); width: auto; }
+    .hero .info .cta { margin-top: 18px; }
+    .hero .info .body { font-size: 18px; line-height: 22px; }
+
+    .h2, .inside .t { font-size: 34px; line-height: 34px; }
+    .inside .t.l { top: 88px; } .inside .t.r { bottom: 72px; }
+    .inside .step { bottom: 24px; }
+    .sc .ti { font-size: 30px; line-height: 30px; }
+    .sc .ds { font-size: 15px; line-height: 19px; max-width: 300px; }
+
+    .range, .proof, .quote { padding-top: 96px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { height: 500px; }
+    .card .cn { font-size: 30px; line-height: 30px; }
+
+    .pf-orb .fr { aspect-ratio: 1.68; }
+    .pf-facts .d36, .d36 { font-size: 30px; line-height: 30px; }
+    .pf-mean .s20, .tv-s20 { font-size: 18px; line-height: 22px; }
+
+    .tv-big { gap: 20px; }
+    .tv-card { padding: 20px; height: calc(var(--cw) * 1.08); }
+    .tv-card.sel { height: calc(var(--cw) * 1.22); }
+    .tv-cards { height: calc(var(--cw) * 1.22 + 10px); margin-top: 96px; }
+    .tv-jar { width: 70px; right: 16px; top: -62px; }
+    .tv-card.sel .tv-jar { width: 82px; top: -72px; }
+    .tv-top { padding-right: 76px; gap: 12px; }
+    .tv-top .av { width: 48px; height: 48px; }
+    .tv-top .label { line-height: 18px; }
+    .tv-q { margin-top: 20px; font-size: 18px; line-height: 22px; }
+    .tv-card.sel .tv-q { font-size: 24px; line-height: 26px; }
+    .tv-ctl button { width: 44px; height: 44px; }
+
+    .team { column-gap: 8px; padding-top: 96px; }
+    .help a { grid-template-columns: 40px 1fr 16px; height: 52px; font-size: 24px; line-height: 24px; }
+
+    .cz { --by: 250px; --ek: .48; padding-top: 480px; }
+    .cz-desc { font-size: 18px; line-height: 22px; }
+
+    .foot .top { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+    .foot .brand { margin-bottom: 8px; }
+    .foot .top > div:last-child { margin-top: 8px; }
+    .foot .top a { font-size: 18px; }
+  }
+  @media (max-width: 399px) { .pf-orb .fr { aspect-ratio: 1.95; } }
+  @media (max-width: 359px) { nav .chip { display: none; } }   /* the week tag keeps room beside the globe; the eye-check button lives in the menu */
+  /* short phones: the hero keeps headline, eye, copy and button; the callouts keep title and dose */
+  @media (max-width: 767px) and (max-height: 700px) { .hero .meta { display: none; } .sc .ds { display: none; } .h2, .inside .t { font-size: 28px; line-height: 28px; } }   /* the week tag keeps room beside the globe */
+  @media (max-width: 1023px) and (max-height: 700px) { .mnav .mlinks a { min-height: 52px; font-size: 30px; line-height: 30px; } }
 </style></head><body>
 <canvas id="fluid" aria-hidden="true"></canvas>
-<canvas id="gl"></canvas>
-<nav>
-  <div class="logo" id="logo"></div>
-  <div class="links"><span>Science</span><span>Formula</span><span>Routine</span><span>Reviews</span></div>
-  <div class="nav-r"><span>Cart (0)</span><span class="chip">Take the eye check</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav aria-label="Main">
+  <a class="logo" id="logo" href="#hero" aria-label="oclea, back to top"></a>
+  <div class="links"><a href="#inside">Science</a><a href="#range">Formula</a><a href="#proof">Routine</a><a href="#quote">Reviews</a></div>
+  <div class="nav-r"><span class="cart">Cart (0)</span><a class="chip" href="#proof">Take the eye check</a><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg></button></div>
 </nav>
+<div class="mnav" id="mnav" hidden><div class="mlinks"><a href="#inside">Science</a><a href="#range">Formula</a><a href="#proof">Routine</a><a href="#quote">Reviews</a></div><div class="mfoot"><span class="label">Cart (0)</span><a class="chip" href="#proof">Take the eye check</a></div></div>
+</header>
 <div class="bgl dark" id="bgDark" aria-hidden="true"></div>
 <div class="bgl warm" id="bgWarm" aria-hidden="true"><canvas id="gfield"></canvas></div>
-<main>
+<main id="main" tabindex="-1">
   <section class="hero" id="hero">
-    <div class="xl x1">Feed your</div>
+    <h1 class="sr">Feed your sight.</h1>
+    <div class="xl x1" aria-hidden="true">Feed your</div>
     <div class="meta"><div class="mtop"><div class="mt"><div class="label">Look around</div><div class="body">It follows you</div></div><div class="mt"><div class="label">Scroll</div><div class="body">To open it</div></div></div><div class="ms"><div><div class="label">Parts fed</div><div class="body">06</div></div><div><div class="label">Nutrients</div><div class="body">08</div></div><div><div class="label">Daily dose</div><div class="body">01</div></div></div></div>
-    <div class="info"><div class="label">Daily eye nutrition</div><div class="body p1">Marigold, bilberry and omega-3,</div><div class="body p2">dosed for the parts of the eye they feed.</div><span class="cta eye"><svg class="eb" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><path class="eb-body" d="M8 36 C 40 8, 150 2, 222 24 C 228 26, 233 28, 237 30 C 228 31, 221 33, 215 36 C 160 60, 50 62, 8 36 Z"/><path class="eb-lid" d="M9 35 C 42 7, 150 1, 223 24 L 236 30"/><path class="eb-low" d="M28 44 C 74 57, 160 55, 208 39"/></svg><span>Shop the routine</span><svg class="i long" viewBox="0 0 24 24"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg></span></div>
-    <div class="xl x2">sight.</div>
+    <div class="info"><div class="label">Daily eye nutrition</div><div class="body p1">Marigold, bilberry and omega-3,</div><div class="body p2">dosed for the parts of the eye they feed.</div><a class="cta eye" href="#range"><svg class="eb" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><path class="eb-body" d="M8 36 C 40 8, 150 2, 222 24 C 228 26, 233 28, 237 30 C 228 31, 221 33, 215 36 C 160 60, 50 62, 8 36 Z"/><path class="eb-lid" d="M9 35 C 42 7, 150 1, 223 24 L 236 30"/><path class="eb-low" d="M28 44 C 74 57, 160 55, 208 39"/></svg><span>Shop the routine</span><svg class="i long" viewBox="0 0 24 24"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg></a></div>
+    <div class="xl x2" aria-hidden="true">sight.</div>
   </section>
   <section class="inside" id="inside">
     <div class="pin">
@@ -369,29 +612,29 @@
     </div>
   </section>
   <section class="range" id="range">
-    <div class="head"><div class="d104 rv">the oclea range</div><div class="ed rv">three ways in, the same five nutrients. each form is dosed for the part of the eye it feeds. start with one, or take the full routine for thirty days.</div></div>
+    <div class="head"><h2 class="d104 rv">the oclea range</h2><div class="ed rv">three ways in, the same five nutrients. each form is dosed for the part of the eye it feeds. start with one, or take the full routine for thirty days.</div></div>
     <div class="cards">
-      <a class="card rv" style="--tint:214,170,110"><div class="ct"><span>01 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>with breakfast</span></div>
+      <a href="#cz" class="card rv" style="--tint:214,170,110"><div class="ct"><span>01 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>with breakfast</span></div>
         <div class="img"><div class="par"><img src="img/products/softgels.png?v=blender5" alt="Oclea marigold softgels jar"></div></div>
         <div class="ci"><div class="cn">softgels</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
         <div class="cm">lutein 10 mg · for the macula</div></a>
-      <a class="card rv" style="--tint:150,140,230"><div class="ct"><span>02 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>at dusk</span></div>
+      <a href="#cz" class="card rv" style="--tint:150,140,230"><div class="ct"><span>02 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>at dusk</span></div>
         <div class="img"><div class="par"><img src="img/products/drops.png?v=blender5" alt="Oclea bilberry night drops bottle"></div></div>
         <div class="ci"><div class="cn">night drops</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
         <div class="cm">bilberry 80 mg · for night vision</div></a>
-      <a class="card rv" style="--tint:170,205,222"><div class="ct"><span>03 / 06</span><span class="when"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>at the screen</span></div>
+      <a href="#cz" class="card rv" style="--tint:170,205,222"><div class="ct"><span>03 / 06</span><span class="when"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>at the screen</span></div>
         <div class="img"><div class="par"><img src="img/products/mist.png?v=blender5" alt="Oclea omega tear mist bottle"></div></div>
         <div class="ci"><div class="cn">tear mist</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
         <div class="cm">omega-3 dha · for the tear film</div></a>
-      <a class="card rv" style="--tint:226,206,170"><div class="ct"><span>04 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>in the morning</span></div>
+      <a href="#cz" class="card rv" style="--tint:226,206,170"><div class="ct"><span>04 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>in the morning</span></div>
         <div class="img"><div class="par"><img src="img/products/tablets.png?v=blender5" alt="Oclea lens tablets tube"></div></div>
         <div class="ci"><div class="cn">lens tablets</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
         <div class="cm">vitamin c 250 mg · for the lens</div></a>
-      <a class="card rv" style="--tint:236,160,84"><div class="ct"><span>05 / 06</span><span class="when"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>through the day</span></div>
+      <a href="#cz" class="card rv" style="--tint:236,160,84"><div class="ct"><span>05 / 06</span><span class="when"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>through the day</span></div>
         <div class="img"><div class="par"><img src="img/products/gummies.png?v=blender5" alt="Oclea daylight gummies jar"></div></div>
         <div class="ci"><div class="cn">daylight gummies</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
         <div class="cm">zinc 8 mg · for the fovea</div></a>
-      <a class="card rv" style="--tint:214,190,160"><div class="ct"><span>06 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>for thirty days</span></div>
+      <a href="#cz" class="card rv" style="--tint:214,190,160"><div class="ct"><span>06 / 06</span><span class="when"><svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>for thirty days</span></div>
         <div class="img"><div class="par"><img src="img/products/kit.png?v=blender5" alt="Oclea thirty-day routine box"></div></div>
         <div class="ci"><div class="cn">the routine</div><span class="add">add <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
         <div class="cm">all five nutrients · saves 20%</div></a>
@@ -401,7 +644,7 @@
 
   <section class="proof" id="proof">
     <div class="pf-g12 pf-head rv">
-      <div class="d120">we measure the change<br>before you notice it</div>
+      <h2 class="d120">we measure the change<br>before you notice it</h2>
       <p class="body pf-note">what the weekly eye check has shown across members on the full routine, refreshed every quarter.</p>
     </div>
     <div class="pf-rule"></div>
@@ -434,15 +677,15 @@
 
   <div class="grad" id="grad">
   <section class="team" id="team">
-    <div class="d104 rv">made by eye<br>specialists</div>
+    <h2 class="d104 rv">made by eye<br>specialists</h2>
     <div class="col bio rv"><div class="lab ed"><span>Our team</span><i></i></div>
       <div class="body">Ophthalmologists, optometrists and nutrition scientists choose every dose from clinical data, then check it against what members report each week.</div></div>
     <div class="col help rv"><div class="lab ed"><span>Where it helps</span><i></i></div>
-      <a data-i="0"><span class="n">01</span>Screen fatigue<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a data-i="1"><span class="n">02</span>Dry, tired eyes<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a data-i="2"><span class="n">03</span>Glare after dark<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a data-i="3"><span class="n">04</span>Bright sun and blue light<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a data-i="4"><span class="n">05</span>Seeing in low light<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <a href="#range" data-i="0"><span class="n">01</span>Screen fatigue<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a href="#range" data-i="1"><span class="n">02</span>Dry, tired eyes<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a href="#range" data-i="2"><span class="n">03</span>Glare after dark<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a href="#range" data-i="3"><span class="n">04</span>Bright sun and blue light<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a href="#range" data-i="4"><span class="n">05</span>Seeing in low light<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
     <figure class="ph" data-i="2" data-f="1.5" style="right:0; top:-7%; width:11.111vw"><span class="fr"><img src="img/photos/eyes-freckle.jpg" alt="A freckled face with a warm brown eye in soft daylight"></span></figure>
     <figure class="ph" data-i="1" data-f="-.5" style="right:13%; top:8%; width:12.5vw"><span class="fr"><img src="img/photos/eyes-warm.jpg" alt="Two hazel eyes in warm, even daylight"></span></figure>
     <figure class="ph" data-i="0" data-f="2" style="right:0; top:52%; width:13.889vw"><span class="fr"><img src="img/photos/face-calm.jpg" alt="A calm young man looking into the camera"></span></figure>
@@ -456,21 +699,21 @@
     <canvas class="czglass" id="czglass" aria-hidden="true"></canvas>
     <div class="czgrain" aria-hidden="true"></div>
     <div class="cz-txt">
-      <div class="copy rv">start your<br>thirty-day routine</div>
+      <h2 class="copy rv">start your<br>thirty-day routine</h2>
       <p class="cz-desc rv">five nutrients for the parts of the eye that work hardest, in one daily routine. check your eyes every week and keep what works.</p>
-      <span class="cta eye" id="czcta"><svg class="eb" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><path class="eb-body" d="M8 36 C 40 8, 150 2, 222 24 C 228 26, 233 28, 237 30 C 228 31, 221 33, 215 36 C 160 60, 50 62, 8 36 Z"/><path class="eb-lid" d="M9 35 C 42 7, 150 1, 223 24 L 236 30"/><path class="eb-low" d="M28 44 C 74 57, 160 55, 208 39"/></svg><span>Shop the routine</span><svg class="i long" viewBox="0 0 24 24"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg></span>
+      <a class="cta eye" id="czcta" href="#range"><svg class="eb" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><path class="eb-body" d="M8 36 C 40 8, 150 2, 222 24 C 228 26, 233 28, 237 30 C 228 31, 221 33, 215 36 C 160 60, 50 62, 8 36 Z"/><path class="eb-lid" d="M9 35 C 42 7, 150 1, 223 24 L 236 30"/><path class="eb-low" d="M28 44 C 74 57, 160 55, 208 39"/></svg><span>Shop the routine</span><svg class="i long" viewBox="0 0 24 24"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg></a>
     </div>
   </section>
 
-  <footer class="foot">
+  <footer class="foot" role="contentinfo">
     <div class="top">
       <div class="brand"><div class="logo" id="logo2"></div><div class="ed">daily nutrition for the parts of the eye that do the most work.</div></div>
-      <div><h6>Shop</h6><a>Softgels</a><a>Night drops</a><a>Tear mist</a><a>The routine</a></div>
-      <div><h6>Learn</h6><a>Science</a><a>Formula</a><a>Eye guides</a><a>Reviews</a></div>
-      <div><h6>Help</h6><a>Eye check</a><a>Subscriptions</a><a>Shipping</a><a>Contact</a></div>
-      <div><h6>Eye notes, once a month</h6><form onsubmit="return false"><input type="email" placeholder="Email address" aria-label="Email address"><button aria-label="Subscribe"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></form></div>
+      <div><h3>Shop</h3><a href="#range">Softgels</a><a href="#range">Night drops</a><a href="#range">Tear mist</a><a href="#range">The routine</a></div>
+      <div><h3>Learn</h3><a href="#inside">Science</a><a href="#range">Formula</a><a href="#team">Eye guides</a><a href="#quote">Reviews</a></div>
+      <div><h3>Help</h3><a href="#proof">Eye check</a><a href="#cz">Subscriptions</a><a href="#cz">Shipping</a><a href="#cz">Contact</a></div>
+      <div><h3>Eye notes, once a month</h3><form onsubmit="return false"><label class="sr" for="fmail">Email address</label><input id="fmail" type="email" autocomplete="email" placeholder="Email address"><button type="submit" aria-label="Subscribe"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></form></div>
     </div>
-    <div class="bar ed"><span>© 2026 oclea</span><span>Supplements support eye health. They don't replace an eye exam.</span><span><a>Privacy</a><a>Terms</a></span></div>
+    <div class="bar ed"><span>© 2026 oclea</span><span>Supplements support eye health. They don't replace an eye exam.</span><span><a href="#cz">Privacy</a><a href="#cz">Terms</a></span></div>
   </footer>
   </div>
 </main>
@@ -493,7 +736,9 @@ const alignLogo = (el) => { const t = el.querySelector('span'), cs = getComputed
   sv.style.transform = `translateY(${(base - x.actualBoundingBoxAscent / 2 - (sb.top + sb.height / 2)).toFixed(2)}px)`; };
 document.fonts.ready.then(() => ['logo', 'logo2'].forEach((i) => alignLogo(document.getElementById(i))));
 
-const lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: 1 });
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;   // reduced motion: no smoothing, no drifting dust or blobs
+const NARROW = innerWidth < 768;   // phones: a lighter page canvas and glass, same look
+const lenis = new Lenis({ lerp: RM ? 1 : .1, smoothWheel: !RM, wheelMultiplier: 1 });
 window.lenis = lenis;
 
 const canvas = document.getElementById('gl');
@@ -507,7 +752,7 @@ renderer.setPixelRatio(Math.min(1.5, devicePixelRatio)); // the eye stays crisp 
 // the page dust (default, ?bg=dust): thousands of fine dots drifting in slow currents, gathered into soft streams and
 // wisps by a folding flow field, with a few brighter specks; dark grey on the light page. No gathering shape.
 // One vertex function, used by both the page canvas and the eye scene (so the glass shell refracts the same dust).
-const DUST_N = 18000;
+const DUST_N = NARROW ? Math.round(18000 * Math.min(1, (innerWidth / innerHeight + .7) / 2.3)) : 18000;   // a phone screen shows fewer dots at the same density
 const DUST_CORE = `
   uniform float uT, uScroll, uDpr; uniform vec2 uRes, uPar, uEC, uER;   // uEC/uER: the eye's centre (ndc) and radii (viewport heights): the dust keeps clear of it
   vec4 dust(vec3 s){
@@ -824,7 +1069,7 @@ if (DUST) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new
   DP.frustumCulled = false; DP.renderOrder = -9; scene.add(DP); }
 const E = buildEye(); scene.add(E.eye);
 new GLTFLoader().load('models/eye.glb?' + Date.now(), (g) => upgradeEye(E, g));
-const G = createGlass(); scene.add(G.mesh);
+const G = createGlass(NARROW ? 56 : 96); scene.add(G.mesh);
 // a white drop shadow on the bubble: copies of its own wobbling shape, pushed out a little, nudged down on screen and faded
 // toward their rim, so they read as one soft blurred silhouette of pure white behind the glass (two layers: tight + wide)
 const GSH = [[.08, 0, .85, .7], [.32, 0, .65, 1.], [.65, 0, .4, 1.]]   /* even on every side (no offset), three widening layers for a deeper blur */.map(([ex, off, a, k]) => {
@@ -873,6 +1118,7 @@ const els = C.map(([, a, b, s]) => { const d = document.createElement('div'); d.
 // cursor + gaze, both damped so they glide
 let mx = innerWidth / 2, my = innerHeight / 2, dx = mx, dy = my, gx = 0, gy = 0;
 addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });   // touch: the eye looks where you tap
 const v = new THREE.Vector3();
 let pS = 0;
 function progress() {
@@ -890,11 +1136,13 @@ function frame(time) {
   const target = progress(); pS += (target - pS) * .09; if (SNAP) pS = target; const p = pS;
   // scale the scene to the viewport height
   // 20% smaller overall, and a further 20% smaller once the eye opens so the callouts stay clear
-  const s = Math.min(.92, vh / 900 * .84);
+  const s = Math.min(.92, vh / 900 * .84, vw < 1200 ? Math.min(1.2 * vw / vh, .45 + .2 * vw / vh) : 9);   // narrow portrait screens: the open eye must fit the width
   const k = poseEye(E, p, t, { x: gx, y: gy });
+  const sk = vw < 1024 ? 1 - .1 * k.open : 1;   // narrow: the open eye a touch smaller, so it clears the notes
+  if (vw < 1024) E.eye.position.x = .58 * s * (1 - .2 * k.open) * sk * k.open;   // the open eye's shift scaled to its size, so the open eye stays centred between the notes
   HL(k, t);   // the selected part of the open eye (concepts: ?hl=spot | halo | lift)
   { const xe = $('inside').offsetTop + $('inside').offsetHeight - vh; FL.open = k.open * (1 - clamp((lenis.scroll - (xe - vh * .5)) / (vh * .5))); } // depth idea fades out as the section leaves
-  E.eye.scale.setScalar(s * (1 - .2 * k.open));
+  E.eye.scale.setScalar(s * (1 - .2 * k.open) * sk);
   // the glass shell: wobbles in the hero, hugs as the eye turns, swells and pops as the muscles peel
   // swell slowly over the first part of the peel, then dissolve: opacity eases out over a long stretch of scroll
   const sm = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
@@ -915,18 +1163,18 @@ function frame(time) {
   const fluidOn = !(PC.dark || PC.warm) || performance.now() < PC.fluidUntil;
   FB.visible = G.mesh.visible && fluidOn;
   FL.scroll = lenis.scroll / vh; FL.par[0] = gx; FL.par[1] = -gy;   // depth parallax: the bead layers follow the scroll and the cursor
-  if (MOSAIC) { const u = FB.material.uniforms; u.uRes.value.set(vw, vh); u.uScroll.value = FL.scroll; u.uIn.value = FL.open; u.uPar.value.set(FL.par[0], FL.par[1]); u.uEye.value.set(FL.eye[0], FL.eye[1]); u.uT.value = SNAP ? 0 : t; u.uR.value = FL.r;
-    if (fluidOn && !FB.visible) FL.draw(SNAP ? 0 : t); }       // while the eye scene draws the mosaic, the canvas under it rests
+  if (MOSAIC) { const u = FB.material.uniforms; u.uRes.value.set(vw, vh); u.uScroll.value = FL.scroll; u.uIn.value = FL.open; u.uPar.value.set(FL.par[0], FL.par[1]); u.uEye.value.set(FL.eye[0], FL.eye[1]); u.uT.value = (SNAP || RM) ? 0 : t; u.uR.value = FL.r;
+    if (fluidOn && !FB.visible) FL.draw((SNAP || RM) ? 0 : t); }       // while the eye scene draws the mosaic, the canvas under it rests
   else if (DUST) { FB.visible = fluidOn && exitY < 1; DP.visible = FB.visible;   // the eye scene draws page + dust under the eye; the page canvas takes over only as the scene leaves
-    const u = DP.material.uniforms; u.uT.value = SNAP ? 0 : t; u.uScroll.value = FL.scroll;
+    const u = DP.material.uniforms; u.uT.value = (SNAP || RM) ? 0 : t; u.uScroll.value = FL.scroll;
     u.uDpr.value = renderer.getPixelRatio(); u.uRes.value.set(vw, vh); u.uPar.value.set(FL.par[0], FL.par[1]);
     { // the eye's clear zone: its centre on screen and its radius in viewport heights (wider once it opens and the front parts come forward)
       E.eye.getWorldPosition(v); const d = cam.position.distanceTo(v), r = E.eye.scale.x / (2 * d * Math.tan(cam.fov * Math.PI / 360)); v.project(cam);
       FL.ec[0] = v.x; FL.ec[1] = v.y + 2 * exitY / vh; FL.er[0] = r * (1.25 + .45 * k.open); FL.er[1] = r * (1.25 + .15 * k.open);
       FL.ec[0] -= .35 * r * k.open * 2 * vh / vw;   // the open eye's front parts sit to its left
       u.uEC.value.set(FL.ec[0], FL.ec[1] - 2 * exitY / vh); u.uER.value.set(FL.er[0], FL.er[1]); }
-    if (fluidOn && !FB.visible) FL.draw(SNAP ? 0 : t); }
-  else { if (fluidOn) FL.draw(SNAP ? 0 : t); if (FB.visible) FT.needsUpdate = true; }
+    if (fluidOn && !FB.visible) FL.draw((SNAP || RM) ? 0 : t); }
+  else { if (fluidOn) FL.draw((SNAP || RM) ? 0 : t); if (FB.visible) FT.needsUpdate = true; }
   if (exitY < vh) renderer.render(scene, cam); // the eye is off screen once the range has covered it
   // inside-the-eye copy + steps
   $('t1').classList.toggle('on', p > .75 && p < 2.2); $('t2').classList.toggle('on', p > .85 && p < 2.2);
@@ -998,6 +1246,7 @@ const CZ = (() => { const cv = $('czglass'), o = buildScene(cv, { w: 1000, h: 10
       gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.), .35 * fres);
       gl_FragColor.a = clamp(.6 * fres * fres + .55 * max(0., gl_FragColor.r - .9), 0., .75);`); };
   g.uniforms.uAmp.value = .13; g.uniforms.uFreq.value = .9; g.mesh.scale.setScalar(1.62); o.scene.add(g.mesh); return { ...o, g }; })();
+if (NARROW) CZ.renderer.setPixelRatio(1);   // phones: the bubble shows at half size, so a 1x buffer is still sharp
 let EYC = 0;
 const Q = new URLSearchParams(location.search), SNAP = !!Q.get('shot');
 // ---------- sofi-style callouts. the eye animation is untouched: the section is 240vh longer and the eye simply
@@ -1132,6 +1381,10 @@ function connectorsSofi(cx, vw, vh, k) {
     o.row = o.row === null ? wr : o.row + (wr - o.row) * (1 - Math.exp(-dt * 8));
     const ry = o.row, x0 = L ? 40 + 68 + 6 : vw - 40 - 68 - 6, dy = Math.abs(Y - ry), xk = L ? Math.max(x0 + 40, X - dy) : Math.min(x0 - 40, X + dy);
     o.d.style.top = ry + 'px'; o.d.style.left = (L ? 40 : vw - 340) + 'px';
+    if (vw < 1024) { // narrow screens: one note under the nav, its pair above the step labels, the eye open between (no hairlines here)
+      const pad = vw < 768 ? 20 : 40, top = (vw < 768 ? 64 : 88) + 44;
+      o.d.style.top = (L ? top : Math.max(top + 200, vh - o.d.offsetHeight - 56)) + 'px';
+      o.d.style.left = (L ? pad : vw - pad - o.d.offsetWidth) + 'px'; }
     o.l.setAttribute('d', `M${x0} ${ry} H${xk} L${X} ${Y}`);
     // one solid dash the length of the whole path, uncovered from the icon end: no repeating pattern can show stray pieces
     const len = o.l.getTotalLength(), e = 1 - Math.pow(1 - o.draw, 3);
@@ -1210,7 +1463,7 @@ void main(){
   gfDraw = () => { const now = performance.now(), k = last ? Math.min(4, (now - last) / 16.667) : 1; last = now;
     if (mx === null) { mx = W * .5; my = H * .5; }
     if (tx !== null) { const f = 1 - Math.pow(1 - .04, k); mx += f * (tx - mx); my += f * (ty - my); }
-    time += .03 * k; gl.uniform1f(U.u_time, time); gl.uniform2f(U.u_mouse, mx, my);
+    if (!RM) time += .03 * k; gl.uniform1f(U.u_time, time); gl.uniform2f(U.u_mouse, mx, my);
     gl.drawArrays(gl.TRIANGLES, 0, 3); };
 }
 const phs = [...document.querySelectorAll('.team .ph')];
@@ -1228,6 +1481,7 @@ document.querySelectorAll('.help a, .team .ph').forEach((el) => {
   const i = el.dataset.i, pair = document.querySelectorAll(`[data-i="${i}"]`);
   el.addEventListener('mouseenter', () => { $('team').classList.add('hov'); pair.forEach((p) => p.classList.add('hi')); });
   el.addEventListener('mouseleave', () => { $('team').classList.remove('hov'); pair.forEach((p) => p.classList.remove('hi')); });
+  el.addEventListener('focus', () => el.dispatchEvent(new Event('mouseenter'))); el.addEventListener('blur', () => el.dispatchEvent(new Event('mouseleave')));
 });
 const pars = [...document.querySelectorAll('.card .par')];
 // blur-up reveals, staggered within each group
@@ -1236,8 +1490,32 @@ document.querySelectorAll('.rv').forEach((el) => { const sib = [...el.parentNode
   el.style.transitionDelay = sib.indexOf(el) * .12 + 's'; io.observe(el); });
 requestAnimationFrame(frame);
 
+// in-page links glide with the page scroll (instant with reduced motion); placeholder links do nothing
+const goTo = (id) => { const el = $(id); if (!el) return; lenis.scrollTo(el, { immediate: RM, duration: 1.4 });
+  if (id === 'main') { el.focus({ preventScroll: true }); } };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault();
+  const id = a.getAttribute('href').slice(1); if (a.closest('#mnav')) menu(false, true); goTo(id || 'hero'); });
+// mobile menu (< 1024): a button with aria-expanded, focus kept inside, Esc closes, the page does not scroll behind it
+const mbtn = $('mbtn'), mnav = $('mnav');
+function menu(open, quiet) {
+  if (open === !mnav.hidden) return;
+  mnav.hidden = !open; mbtn.setAttribute('aria-expanded', open); mbtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.documentElement.classList.toggle('menu-open', open); document.documentElement.style.overflow = open ? 'hidden' : '';
+  open ? lenis.stop() : lenis.start();
+  if (open) mnav.querySelector('a').focus(); else if (!quiet) mbtn.focus();
+}
+mbtn.addEventListener('click', () => menu(mnav.hidden));
+addEventListener('keydown', (e) => {
+  if (mnav.hidden) return;
+  if (e.key === 'Escape') return menu(false);
+  if (e.key === 'Tab') { const f = [mbtn, ...mnav.querySelectorAll('a')], i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+});
+matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) menu(false, true); });
+
 // hero: the button label's baseline sits on the baseline of "sight.", measured from the live fonts
 function heroBase() {
+  if (innerWidth < 1200) return;   // below desktop the hero copy is laid out in CSS (stacked), not glyph-aligned
   const base = (el) => { const cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const m = c.measureText(el.textContent.trim()), b = el.getBoundingClientRect(), lh = parseFloat(cs.lineHeight) || b.height;
     return b.top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent; };
@@ -1294,7 +1572,8 @@ document.fonts.ready.then(() => { heroBase(); addEventListener('resize', () => {
   const draw = (now) => { requestAnimationFrame(draw); const dt = Math.min(.05, (now - prev) / 1000); prev = now;
     const b = fr.getBoundingClientRect(), vh = innerHeight; if (b.bottom < -50 || b.top > vh + 50) return;
     const bh = pbody.offsetHeight, top = parseFloat(proof.style.getPropertyValue('--pft')) || 180, r = run.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (top + bh - r.top) / r.height));
+    // below 1024 the body does not pin: the weeks play while the globe crosses the screen (75% → 15% of its height)
+    const p = getComputedStyle(pbody).position !== 'sticky' ? Math.max(0, Math.min(1, (vh * .75 - b.top) / (vh * .6))) : Math.max(0, Math.min(1, (top + bh - r.top) / r.height));
     // thirteen stops, week 0 to 12. each one holds for half its stretch of scroll, so it is easy to stop on any week;
     // only the middle half moves to the next
     const x = p * 12, kk = Math.min(11, Math.floor(x)), ff = x - kk, target = (kk + sm(Math.max(0, Math.min(1, (ff - .25) / .5)))) / 12;
@@ -1325,13 +1604,22 @@ document.fonts.ready.then(() => { const el = $('pfHero'), cs = getComputedStyle(
   ];
   const wrap = $('tvCards'), N = TV.length, DUR = 7000; let W = 440, STEP = 456, CX = 456;
   // card width follows the viewport (460px at 1440, up to 640px on a large screen), the selected card stays centred
-  const size = () => { const ww = wrap.clientWidth; W = Math.round(Math.min(640, Math.max(460, ww * .345))); STEP = W + 18; CX = (ww - W) / 2; wrap.style.setProperty('--cw', W + 'px'); };
+  const size = () => { const ww = wrap.clientWidth; W = ww < 600 ? Math.round(ww * .92) : Math.round(Math.min(640, Math.max(460, ww * .345)));  /* phones: one card fills the width */ STEP = W + 18; CX = (ww - W) / 2; wrap.style.setProperty('--cw', W + 'px'); };
   size();
   const cards = TV.map((m, k) => { const c = document.createElement('div'); c.className = 'tv-card';
     c.innerHTML = `<div class="tv-jar" aria-hidden="true"><i style="background-image:url(img/products/turn/${m.prod}-90.webp)"></i><i style="background-image:url(img/products/turn/${m.prod}-90.webp);opacity:0"></i></div>
       <div class="tv-top"><div class="av"><img src="img/photos/${m.av}.jpg" alt="${m.name}"></div><div><span class="tv-s20">${m.name}</span><span class="label">${m.meta}</span></div></div>
       <p class="tv-q">${m.q}</p><div class="tv-metric"><span class="label">${m.m}</span><span class="d36">${m.a} → <b>${m.b}</b></span></div>`;
+    c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', `story ${k + 1} of ${N}: ${m.name}`);
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(k); } });
     c.addEventListener('click', () => go(k)); wrap.appendChild(c); return c; });
+  // touch: swipe the cards sideways
+  { let sx = null, sy = 0; wrap.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    wrap.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true }); }
+  // keyboard focus pauses the timer too, as hover does
+  $('quote').addEventListener('focusin', () => { if (!paused) { paused = true; pauseAt = performance.now(); } });
+  $('quote').addEventListener('focusout', (e) => { if (!$('quote').contains(e.relatedTarget) && paused) { paused = false; t0 += performance.now() - pauseAt; } });
   let cur = 0, prevD = cards.map(() => 0), t0 = performance.now(), paused = false, pauseAt = 0, turn0 = performance.now();
   function place() { cards.forEach((c, k) => {
       let d = ((k - cur) % N + N) % N; if (d > N / 2) d -= N;          // -2..2 around the selected card
@@ -1351,11 +1639,11 @@ document.fonts.ready.then(() => { const el = $('pfHero'), cs = getComputedStyle(
     if (r.top < innerHeight && r.bottom > 0) {
       // the selected jar turns once every 24s, crossfading between its 90 frames; the others rest on their front view
       const jar = cards[cur].querySelector('.tv-jar'), [L0, L1] = jar.children;
-      const p = ((now - turn0) / 24000 * 90) % 90, f0 = Math.floor(p), f1 = (f0 + 1) % 90;
+      const p = RM ? 0 : ((now - turn0) / 24000 * 90) % 90, f0 = Math.floor(p), f1 = (f0 + 1) % 90;
       L0.style.backgroundPosition = pos(f0); L1.style.backgroundPosition = pos(f1); L1.style.opacity = (p - f0).toFixed(3);
-      jar.style.transform = `translateY(${(Math.sin(now / 1000 * Math.PI * 2 / 7) * 5).toFixed(2)}px)`;
+      if (!RM) jar.style.transform = `translateY(${(Math.sin(now / 1000 * Math.PI * 2 / 7) * 5).toFixed(2)}px)`;
       cards.forEach((c, k) => { if (k !== cur) { const [a, b] = c.querySelector('.tv-jar').children; a.style.backgroundPosition = '0% 0%'; b.style.opacity = 0; c.querySelector('.tv-jar').style.transform = ''; } });
-      if (!paused) { const q = (now - t0) / DUR; $('tvBar').style.width = `${Math.min(1, q) * 100}%`; if (q >= 1) go(cur + 1); }
+      if (!paused && !RM) { const q = (now - t0) / DUR; $('tvBar').style.width = `${Math.min(1, q) * 100}%`; if (q >= 1) go(cur + 1); }
     } else t0 = now;
     requestAnimationFrame(tick); })(performance.now());
 }
