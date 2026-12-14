@@ -9,19 +9,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=166">
 <link rel="stylesheet" href="hero-b.css?v=112">
+<link rel="stylesheet" href="responsive.css?v=1">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav nav-classic" data-nav>
   <a class="nav__block nav__brand" href="#hero" aria-label="Cirrus home"><img src="logo/mark.svg?v=112" alt=""><span class="brand-wm">Cirrus</span></a>
-  <nav class="nav__block nav__links" aria-label="Primary">
+  <nav class="nav__block nav__links" id="navLinks" aria-label="Primary">
     <a href="#features">Product</a>
     <a href="#pricing">Pricing</a>
     <a href="#customers">Customers</a>
     <a href="#how">Docs</a>
   </nav>
   <a class="nav__block nav__cta" href="#start">Book a demo</a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><i class="i-open" data-lucide="menu"></i><i class="i-close" data-lucide="x"></i></button>
 </header>
 
 <main>
@@ -36,12 +38,12 @@
   </div>
 
   <div class="scene" data-scene>
-    <div class="tabs" role="tablist">
-      <button class="on" data-tab="mrr"><i class="ic" data-lucide="chart-column"></i>MRR</button>
-      <button data-tab="churn"><i class="ic" data-lucide="user-minus"></i>Churn</button>
-      <button data-tab="cohorts"><i class="ic" data-lucide="layers"></i>Cohorts</button>
-      <button data-tab="billing"><i class="ic" data-lucide="receipt"></i>Billing</button>
-      <button data-tab="forecast"><i class="ic" data-lucide="trending-up"></i>Forecast</button>
+    <div class="tabs" role="tablist" aria-label="Dashboard views">
+      <button class="on" data-tab="mrr" role="tab" aria-selected="true"><i class="ic" data-lucide="chart-column"></i>MRR</button>
+      <button data-tab="churn" role="tab" aria-selected="false"><i class="ic" data-lucide="user-minus"></i>Churn</button>
+      <button data-tab="cohorts" role="tab" aria-selected="false"><i class="ic" data-lucide="layers"></i>Cohorts</button>
+      <button data-tab="billing" role="tab" aria-selected="false"><i class="ic" data-lucide="receipt"></i>Billing</button>
+      <button data-tab="forecast" role="tab" aria-selected="false"><i class="ic" data-lucide="trending-up"></i>Forecast</button>
     </div>
     <div class="stage">
       <div class="tilt">
@@ -309,37 +311,37 @@
     </div>
     <div class="f-r">
       <div class="shelf" id="shelf">
-        <button class="bk on" type="button" style="--b:#D9553C" data-t="The SaaS Metrics Playbook" data-d="38 pages on MRR, churn and cohorts." aria-label="The SaaS Metrics Playbook">
+        <button class="bk on" type="button" aria-pressed="true" style="--b:#D9553C" data-t="The SaaS Metrics Playbook" data-d="38 pages on MRR, churn and cohorts." aria-label="The SaaS Metrics Playbook">
           <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/sky-ember.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>SaaS Metrics</em></span>
           <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>The SaaS Metrics Playbook</b><small>Cirrus playbook</small></span></span><img src="img/sky-ember.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
         </button>
-        <button class="bk" type="button" style="--b:#E5A65A" data-t="Churn Recovery" data-d="24 pages on retries, dunning and win-backs." aria-label="Churn Recovery">
+        <button class="bk" type="button" aria-pressed="false" style="--b:#E5A65A" data-t="Churn Recovery" data-d="24 pages on retries, dunning and win-backs." aria-label="Churn Recovery">
           <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/night-clouds.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>Churn Recovery</em></span>
           <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>Churn Recovery</b><small>Cirrus playbook</small></span></span><img src="img/night-clouds.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
         </button>
-        <button class="bk" type="button" style="--b:#6F9CC9" data-t="Pricing and Packaging" data-d="31 pages on tiers, seats and annual plans." aria-label="Pricing and Packaging">
+        <button class="bk" type="button" aria-pressed="false" style="--b:#6F9CC9" data-t="Pricing and Packaging" data-d="31 pages on tiers, seats and annual plans." aria-label="Pricing and Packaging">
           <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/sky-hero.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>Pricing and Packaging</em></span>
           <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>Pricing and Packaging</b><small>Cirrus playbook</small></span></span><img src="img/sky-hero.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
         </button>
-        <button class="bk" type="button" style="--b:#4E9F7C" data-t="Board Reporting" data-d="18 pages and 6 slides for monthly board updates." aria-label="Board Reporting">
+        <button class="bk" type="button" aria-pressed="false" style="--b:#4E9F7C" data-t="Board Reporting" data-d="18 pages and 6 slides for monthly board updates." aria-label="Board Reporting">
           <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/sky-gold.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>Board Reporting</em></span>
           <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>Board Reporting</b><small>Cirrus playbook</small></span></span><img src="img/sky-gold.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
         </button>
-        <button class="bk" type="button" style="--b:#8A80E2" data-t="Forecasting" data-d="22 pages on ranges, scenarios and confidence." aria-label="Forecasting">
+        <button class="bk" type="button" aria-pressed="false" style="--b:#8A80E2" data-t="Forecasting" data-d="22 pages on ranges, scenarios and confidence." aria-label="Forecasting">
           <span class="bk-spine"><i class="bk-sh"></i><i class="bk-art" style="background-image:url(img/sky-horizon.jpg)"></i><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><em>Forecasting</em></span>
           <span class="bk-cover"><span class="bk-face"><svg viewBox="0 0 24 24" class="bk-mk"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span><b>Forecasting</b><small>Cirrus playbook</small></span></span><img src="img/sky-horizon.jpg" alt=""><i class="bk-in"></i><i class="bk-hinge"></i></span>
         </button>
       </div>
       <form class="lead-form" onsubmit="event.preventDefault();this.classList.add('sent')">
-        <label><b id="bkT">The SaaS Metrics Playbook</b><span id="bkD">38 pages on MRR, churn and cohorts.</span></label>
-        <div class="lf"><input type="email" placeholder="you@company.com" required><button class="btn light">Get the free guide</button></div>
-        <span class="ok"><i class="ic" data-lucide="check"></i>On its way to your inbox.</span>
+        <label><span class="sr-only">Selected guide: </span><b id="bkT">The SaaS Metrics Playbook</b><span id="bkD">38 pages on MRR, churn and cohorts.</span></label>
+        <div class="lf"><input type="email" placeholder="you@company.com" aria-label="Work email" autocomplete="email" required><button class="btn light">Get the free guide</button></div>
+        <span class="ok" role="status"><i class="ic" data-lucide="check"></i>On its way to your inbox.</span>
       </form>
     </div>
   </div>
   <footer class="foot">
     <div class="ft-top">
-      <div class="ft-brand"><a class="brand" href="#"><img src="logo/mark.svg?v=112" alt=""><span class="brand-wm">Cirrus</span></a>
+      <div class="ft-brand"><a class="brand" href="#hero" aria-label="Cirrus, back to top"><img src="logo/mark.svg?v=112" alt=""><span class="brand-wm">Cirrus</span></a>
         <p>Subscription revenue analytics for teams who want the number and the reason behind it.</p>
         <div class="ft-badges"><span><i data-lucide="shield-check"></i>SOC 2 Type II</span><span><i data-lucide="lock"></i>GDPR ready</span><span class="ok"><i></i>All systems normal</span></div>
       </div>
@@ -372,6 +374,6 @@
 <script src="ig.js?v=2"></script>
 <script src="ib.js?v=6"></script>
 <script src="features.js?v=7"></script>
-<script src="main.js?v=135"></script>
+<script src="main.js?v=136"></script>
 </body>
 </html>
