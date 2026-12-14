@@ -510,3 +510,54 @@ b,strong{font-weight:500}
 /* white columns: the white heading sits under the track; a dark copy lives in every column's fixed scene, so the heading reads dark wherever a column passes under it */
 .lu-head{z-index:3}
 .lu-scene .lu-head--ink{position:absolute;color:var(--ink);margin:0;pointer-events:none;text-wrap:balance}
+
+/* ===== Responsive + accessibility pass (2026-12-14): narrow screens only; desktop (>=1181px) unchanged ===== */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.nav__drawer{visibility:hidden}
+.nav.is-open .nav__drawer{visibility:visible}
+html.menu-open,html.menu-open body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.glow{transition:none}.hero__video,.spotlight__hero img{transform:none!important}}
+@media (max-width:1180px){
+  .nav__menu{width:44px;height:44px}
+  .nav__drawer a{min-height:44px}
+}
+@media (min-width:821px) and (max-width:1180px){
+  .ride__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media (max-width:820px){
+  /* hero: the model card stays a card, not a full-width poster */
+  .hcard{left:auto;right:var(--hin);width:min(340px,calc(100% - var(--hin) * 2))}
+  /* lineup (stacked, no pin): white column = truck cut-out above its spec card */
+  .lu-col{display:flex;flex-direction:column;background:var(--white)}
+  .lu-col__img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;padding:clamp(24px,6vw,48px) clamp(16px,4vw,32px) 8px}
+  .lu-card{position:relative;inset:auto;left:auto;right:auto;bottom:auto;margin:0 var(--gap) var(--gap)}
+  .lu-card__foot{flex-wrap:wrap}
+  .lu-reveal{min-height:max(560px,80vh)}
+  /* support figures and ride-along: stack */
+  .sup__head{grid-template-columns:1fr}
+  .sup__head>div{justify-self:start}
+  .ride__grid{grid-template-columns:minmax(0,1fr)}
+  .ride__side{border-left:0;margin-left:0;padding-left:0}
+  .ride__meta{flex-wrap:wrap;gap:8px 24px}
+  .ride__meta span:last-child{margin-left:0;flex-basis:100%}
+  .spec-card{width:auto}
+}
+@media (max-width:640px){
+  .sup__figs{grid-template-columns:1fr}
+  .sup__figs li{padding:28px 0}
+  .sup__figs li+li{padding-left:0;border-left:0}
+  .ed-facts li{padding-inline:0 16px}
+  .ed-facts li:nth-child(even){padding-left:16px}
+  .footer__legal .footer__links{flex-wrap:wrap}
+}
+@media (hover:none) and (pointer:coarse){
+  .btn--sm{height:44px}
+  .social--sm{width:44px;height:44px}
+  .footer__cols a{padding:12px 0}
+  .footer__news input{min-height:44px}
+  .nav__logo{min-height:44px;align-items:center}
+  .footer__links a{display:inline-flex;align-items:center;min-height:44px}
+  .footer__news button{min-height:44px}
+  .ride__tel{display:inline-flex;align-items:center;min-height:44px}
+  .tcta{min-height:44px}
+}

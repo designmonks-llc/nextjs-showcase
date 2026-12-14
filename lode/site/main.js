@@ -5,7 +5,8 @@
   const $ = s => document.querySelector(s);
 
   /* ---- Smooth scroll ---- */
-  const lenis = new Lenis({ lerp: 0.085, smoothWheel: true });  // a touch more glide
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lenis = new Lenis({ lerp: RM ? 1 : 0.085, smoothWheel: !RM });  // a touch more glide; off for reduced motion
   window.__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -91,8 +92,20 @@
 
   /* ---- Small screens: menu button opens the drawer ---- */
   const menuBtn = $('.nav__menu');
-  const setMenu = open => { nav.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', open); open ? lenis.stop() : lenis.start(); };
+  const drawer = $('.nav__drawer');
+  const setMenu = (open, back) => {
+    nav.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.documentElement.classList.toggle('menu-open', open);
+    open ? lenis.stop() : lenis.start();
+    if (open) { nav.classList.remove('is-hidden'); const f = drawer.querySelector('a'); f && setTimeout(() => f.focus({ preventScroll: true }), 60); }
+    else if (back) menuBtn.focus({ preventScroll: true });
+  };
+  menuBtn.setAttribute('aria-controls', 'navDrawer'); drawer.id = 'navDrawer';
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true); });
+  drawer.addEventListener('focusout', e => { if (nav.classList.contains('is-open') && !nav.contains(e.relatedTarget)) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 1180 && nav.classList.contains('is-open')) setMenu(false); });
   document.querySelectorAll('.nav__drawer a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   /* ---- Nav: Heart pattern, hides going down, returns going up ---- */
@@ -134,7 +147,7 @@
     const y = lenis.scroll ?? scrollY;
 
     // Hero: the film eases in slightly; title and card stay put (no fade)
-    heroVideo.style.transform = `scale(${1.02 + map(y, 0, vh) * 0.06})`;
+    if (!RM) heroVideo.style.transform = `scale(${1.02 + map(y, 0, vh) * 0.06})`;
 
     if (!desk) return;
 
@@ -176,7 +189,9 @@
   }
   hc.addEventListener('mouseenter', () => barTw && barTw.pause());
   hc.addEventListener('mouseleave', () => barTw && barTw.resume());
-  barTw = gsap.fromTo(hcBar, { scaleX: 0 }, { scaleX: 1, duration: 6, ease: 'none', onComplete: () => showSlide(1) });
+  hc.addEventListener('focusin', () => barTw && barTw.pause());
+  hc.addEventListener('focusout', () => barTw && barTw.resume());
+  if (!RM) barTw = gsap.fromTo(hcBar, { scaleX: 0 }, { scaleX: 1, duration: 6, ease: 'none', onComplete: () => showSlide(1) });   // reduced motion: no auto-advance
 
   /* ---- Capability carousel: drag, arrows, dots, + detail modal ---- */
   const capVp = $('#capViewport'), capCards = [...document.querySelectorAll('.ccard')], dots = $('#capDots');
@@ -228,14 +243,29 @@
     modal.querySelector('.modal__title').textContent = c.querySelector('.ccard__title').textContent;
     modal.querySelector('.modal__img').src = c.querySelector('img').src;
     modal.querySelector('.modal__text').textContent = DETAIL[i];
-    modal.classList.add('is-open'); lenis.stop();
+    modal.style.visibility = ''; modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); lenis.stop();
+    modal.querySelector('.modal__img').alt = c.querySelector('img').alt;
+    opener = c.querySelector('.ccard__plus'); modal.querySelector('.modal__close').focus({ preventScroll: true });
   }));
-  const close = () => { modal.classList.remove('is-open'); lenis.start(); };
+  let opener = null;
+  const box = modal.querySelector('.modal__box');
+  box.setAttribute('aria-labelledby', 'capModalTitle'); modal.querySelector('.modal__title').id = 'capModalTitle';
+  modal.style.visibility = 'hidden';
+  modal.addEventListener('transitionend', () => { if (!modal.classList.contains('is-open')) modal.style.visibility = 'hidden'; });
+  const close = () => {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); lenis.start();
+    if (RM) modal.style.visibility = 'hidden';
+    if (opener) opener.focus({ preventScroll: true });
+  };
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.modal__close')) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab' && modal.classList.contains('is-open')) { e.preventDefault(); modal.querySelector('.modal__close').focus(); }   // one focusable control: keep focus in the dialog
+  });
 
   /* ---- Spotlight parallax ---- */
-  gsap.fromTo('.spotlight__hero img', { yPercent: -12 }, { yPercent: 0, ease: 'none',
+  if (!RM) gsap.fromTo('.spotlight__hero img', { yPercent: -12 }, { yPercent: 0, ease: 'none',
     scrollTrigger: { trigger: '.spotlight__hero', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   document.querySelectorAll('video[autoplay]').forEach(v => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); });
