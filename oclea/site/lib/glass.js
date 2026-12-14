@@ -1,7 +1,7 @@
 // Liquid-glass shell: a refractive, slowly morphing blob that holds the eye (runrobrun-style fluid glass).
 import * as THREE from './three.module.js';
 
-const NOISE = /* glsl */`
+export const NOISE = /* glsl */`
 vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
 vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
 vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
@@ -62,3 +62,30 @@ export function createGlass() {
   return { mesh, uniforms, mat };
 }
 
+
+// the page under the eye: the same liquid glass as the shell, as one full-bleed sheet. A dense plane, pushed in depth by the
+// same slow noise, with the shell's material; it refracts the flat page colour behind it and catches the same room light.
+export function createSheet() {
+  const geo = new THREE.PlaneGeometry(1, 1, 320, 200);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, transmission: 1, thickness: .6, roughness: .04, ior: 1.12,
+    clearcoat: 1, clearcoatRoughness: .04, iridescence: .35, iridescenceIOR: 1.2,
+    attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, envMapIntensity: 1.1, specularIntensity: 1,
+  });
+  const uniforms = { uTime: { value: 0 }, uAmp: { value: .7 }, uFreq: { value: .2 }, uSize: { value: new THREE.Vector2(10, 6) } };
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec2 uSize;\n' + NOISE);
+    sh.vertexShader = sh.vertexShader.replace('#include <beginnormal_vertex>', `
+      vec3 q = vec3(position.xy * uSize, 0.), e1 = vec3(.02, 0., 0.), e2 = vec3(0., .02, 0.);
+      vec3 p0 = q + vec3(0., 0., disp(q)), pa = q + e1 + vec3(0., 0., disp(q + e1)), pb = q + e2 + vec3(0., 0., disp(q + e2));
+      vec3 objectNormal = normalize(cross(pa - p0, pb - p0));
+      #ifdef USE_TANGENT
+        vec3 objectTangent = vec3( tangent.xyz );
+      #endif`);
+    sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = p0;');
+  };
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.frustumCulled = false; mesh.renderOrder = 1;
+  return { mesh, uniforms, mat };
+}
