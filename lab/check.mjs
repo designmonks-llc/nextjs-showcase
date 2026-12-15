@@ -144,7 +144,10 @@ async function checkProject(p) {
     visited++;
     let res;
     try {
-      res = await page.goto(origin + where, { waitUntil: "domcontentloaded", timeout: 30000 });
+      // one retry: a busy CI runner sometimes misses the first load (seen once on ossia, unchanged code)
+      res = await page
+        .goto(origin + where, { waitUntil: "domcontentloaded", timeout: 30000 })
+        .catch(() => page.goto(origin + where, { waitUntil: "domcontentloaded", timeout: 45000 }));
       // big videos and slow third parties may never settle: give them time, then test what loaded
       await page.waitForLoadState("load", { timeout: 20000 }).catch(() => warnings.add(`\`${where}\` was still loading after 20 s.`));
       await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
@@ -235,7 +238,7 @@ function report() {
     lines.push(
       `The lab check failed for ${slug}/. The lab (see CLAUDE.md, "The lab") serves this project under /projects/${slug}/ instead of /, and these things break there:`,
       ...errs.slice(0, 15).map((e) => `- ${e.split("\n")[0].replace(/`/g, "")}`),
-      `Fix the project so every file and link works under /projects/${slug}/, and still works at / on its own Worker.`,
+      `Fix the project so every file and link works under /projects/${slug}/, and still works at / with npm run dev in the project.`,
       `Check with: cd lab && npm install && npm run build -- ${slug} && npm run check -- ${slug}`,
     );
     lines.push("```", "", "</details>");
