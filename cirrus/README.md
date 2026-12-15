@@ -2,8 +2,8 @@
 
 Landing page concept for Cirrus, subscription revenue analytics for SaaS.
 
-- Live: https://dm-cirrus.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-cirrus-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/cirrus/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/cirrus/
 
 ## Structure
 

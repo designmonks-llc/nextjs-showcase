@@ -1,6 +1,6 @@
 // Builds the lab: one static site that holds every project under /projects/<folder>/, with a grid of them at /.
 // Each project is built with its own tools, in its own folder, then its output is copied into lab/out/.
-// Nothing here changes a project's own Worker. See ../CLAUDE.md, "The lab".
+// See ../CLAUDE.md, "The lab".
 //
 //   node build.mjs              every project
 //   node build.mjs talkie lode  only these (handy locally; the grid then lists only these)
@@ -15,8 +15,6 @@ import path from "node:path";
 const repo = path.resolve(import.meta.dirname, "..");
 const out = path.join(import.meta.dirname, "out");
 const only = process.argv.slice(2);
-// dev links external projects to their preview Worker
-const branch = process.env.LAB_BRANCH ?? "main";
 const ci = Boolean(process.env.CI);
 
 // Text files in which plain sites' root paths are rewritten
@@ -58,7 +56,8 @@ function buildProject(slug) {
   const dir = path.join(repo, slug);
   const base = { slug, prefix: `/projects/${slug}/` };
   const labConfig = readJson(path.join(dir, "lab.json")) ?? {};
-  if (labConfig.hidden) return { ...base, status: "hidden" };
+  // starter/ is the template new projects are copied from, not a project of its own
+  if (labConfig.hidden || slug === "starter") return { ...base, status: "hidden" };
 
   if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
     return { ...base, status: "error", error: `The folder name "${slug}" must be lowercase letters, digits and dashes: it becomes the URL /projects/${slug}/.` };
@@ -66,15 +65,15 @@ function buildProject(slug) {
 
   const config = parse(fs.readFileSync(path.join(dir, "wrangler.jsonc"), "utf8"));
 
-  // A project with a Worker script needs a server, which a static site can't host: its card links to its Worker
-  if (labConfig.external || config.main) {
-    const name = branch === "dev" ? (config.env?.dev?.name ?? `${config.name}-dev`) : config.name;
-    return {
-      ...base,
-      status: "external",
-      url: `https://${name}.devmonks.workers.dev/`,
-      card: card(slug, labConfig, {}),
-    };
+  // The lab only serves static files. A project hosted somewhere else gets a card that links there.
+  if (labConfig.external) {
+    if (!/^https:\/\//.test(labConfig.external)) {
+      return { ...base, status: "error", error: `"external" in lab.json must be the project's https:// address.` };
+    }
+    return { ...base, status: "external", url: labConfig.external, card: card(slug, labConfig, {}) };
+  }
+  if (config.main) {
+    return { ...base, status: "error", error: `wrangler.jsonc has a "main" script, but the lab only serves static files. Make the site static, or host it elsewhere and set "external" in lab.json to its address.` };
   }
 
   const pkg = readJson(path.join(dir, "package.json"));

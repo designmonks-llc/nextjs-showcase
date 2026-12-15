@@ -2,8 +2,8 @@
 
 Landing page concept for Cairn Motors, a concept vehicle brand.
 
-- Live: https://dm-cairn.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-cairn-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/cairn/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/cairn/
 
 ## Structure
 

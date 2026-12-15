@@ -2,8 +2,8 @@
 
 Landing page concept for Morrow, a doctor-led testosterone telehealth brand. Not a real medical service.
 
-- Live: https://dm-morrow.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-morrow-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/morrow/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/morrow/
 
 ## Structure
 

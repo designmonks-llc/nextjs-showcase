@@ -2,8 +2,8 @@
 
 Landing page concept for Ossia, a Milanese jewellery house.
 
-- Live: https://dm-ossia.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-ossia-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/ossia/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/ossia/
 
 ## Structure
 

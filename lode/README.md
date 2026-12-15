@@ -2,8 +2,8 @@
 
 Landing page concept for Lode, an autonomous truck maker: long-haul freight that drives itself.
 
-- Live: https://dm-lode.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-lode-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/lode/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/lode/
 
 ## Structure
 

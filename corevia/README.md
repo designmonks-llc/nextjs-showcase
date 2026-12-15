@@ -2,8 +2,8 @@
 
 Landing page concept for Corevia, AI for modern healthcare.
 
-- Live: https://dm-corevia.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-corevia-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/corevia/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/corevia/
 
 ## Structure
 

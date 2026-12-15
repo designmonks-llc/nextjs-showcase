@@ -2,8 +2,8 @@
 
 Landing page concept for Fairhollow, a private golf estate.
 
-- Live: https://dm-fairhollow.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-fairhollow-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/fairhollow/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/fairhollow/
 
 ## Structure
 

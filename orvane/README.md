@@ -8,7 +8,7 @@ Orvane, Scout, and every product, supplier, price and demand figure are simulate
 
 ## In this repo (Design Monks showcase)
 
-This folder deploys like the others here: push to `dev` for the preview at `https://dm-orvane-dev.devmonks.workers.dev`, then merge into `main` for `https://dm-orvane.devmonks.workers.dev`. `npm run build:cf` builds the self-contained page into `out/`. There is no server on Cloudflare, so Scout uses its built-in answers and the optional live model is off.
+This folder is published in the lab like the others here: push to `dev` for the preview at `https://dev.dm-lab.pages.dev/projects/orvane/`, then merge into `main` for `https://dm-lab.pages.dev/projects/orvane/`. `npm run build:cf` builds the self-contained page into `out/`. There is no server on Cloudflare, so Scout uses its built-in answers and the optional live model is off.
 
 ## Run it
 

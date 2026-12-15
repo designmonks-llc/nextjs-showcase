@@ -2,8 +2,8 @@
 
 Landing page concept for Northline, a gym and training brand where a five-question quiz replaces the sign-up form.
 
-- Live: https://dm-northline.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-northline-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/northline/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/northline/
 
 ## Structure
 

@@ -2,8 +2,8 @@
 
 Landing page concept for Oclea, an eye wellness brand, with a live 3D eye.
 
-- Live: https://dm-oclea.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-oclea-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/oclea/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/oclea/
 
 ## Structure
 
