@@ -1,0 +1,126 @@
+# The lab: every project in one static site, on Cloudflare Pages (project dm-lab), each under /projects/<folder>/
+# with a grid of them at /. See CLAUDE.md, "The lab". The projects' own Workers are deployed by deploy.yml as
+# before; this workflow only builds copies of them for the lab.
+#
+# - Push to dev: build, check, deploy the preview (dev.dm-lab.pages.dev), even if the check fails, so the
+#   problem can be seen. The run's Summary lists what to fix.
+# - Pull request into main: the checks main requires before merging. from-dev: the PR comes from dev.
+#   lab-check: every project works under /projects/<folder>/.
+# - Push to main (the merge): build, check, deploy the live lab (dm-lab.pages.dev and its custom domain).
+name: Lab
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: lab-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  from-dev:
+    name: from-dev
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: The pull request comes from dev
+        env:
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD" != "dev" ] || [ "$HEAD_REPO" != "$REPO" ]; then
+            echo "::error::main only takes pull requests from dev. Merge your branch into dev first, check the preview, then open a pull request from dev into main."
+            echo "main only takes pull requests from **dev**. This one comes from \`$HEAD\`: merge it into dev first, check the preview, then open a pull request from dev into main." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+  lab-check:
+    name: lab-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      built: ${{ steps.build.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: "**/package-lock.json"
+
+      - name: Install the lab's tools
+        working-directory: lab
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - id: build
+        name: Build every project for the lab
+        working-directory: lab
+        env:
+          LAB_BRANCH: ${{ github.ref_name }}
+        run: node build.mjs
+
+      - id: check
+        name: Check every project in a browser
+        working-directory: lab
+        run: node check.mjs
+
+      # The check takes the grid's screenshots, so the site is uploaded after it, pass or fail
+      - name: Keep the built site for the deploy
+        if: always() && steps.build.outcome == 'success' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: lab-site
+          path: lab/out
+          include-hidden-files: true
+          retention-days: 3
+
+  lab-deploy:
+    name: lab-deploy
+    needs: lab-check
+    # dev deploys even when the check fails (the preview shows the problem); main only when it passes
+    if: >-
+      always() && github.event_name != 'pull_request' && needs.lab-check.outputs.built == 'success' &&
+      (github.ref_name == 'dev' || (github.ref_name == 'main' && needs.lab-check.result == 'success'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: lab-site
+          path: lab/out
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: lab/package-lock.json
+
+      - working-directory: lab
+        run: npm ci --no-audit --no-fund
+
+      - id: deploy
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: lab
+          command: pages deploy out --project-name dm-lab --branch ${{ github.ref_name }} --commit-hash ${{ github.sha }} --commit-dirty=true
+
+      - name: Summary
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+          ALIAS: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+        run: |
+          echo "**Lab** (${GITHUB_REF_NAME}): ${ALIAS:-$URL}" >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$ALIAS" ] && echo "This deploy only: $URL" >> "$GITHUB_STEP_SUMMARY" || true
