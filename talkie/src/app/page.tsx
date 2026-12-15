@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import { asset } from "@/lib/asset";
 
 const nav = ["Products", "Developers", "Resources", "Use Case"];
 const solutionCards = [
@@ -54,7 +55,7 @@ export default function Home() {
         </div>
         <div className="hero-stage" aria-hidden="true">
           <div className="dot-grid" />
-          <img className="silhouette" src="/assets/hero/420e8faf-a961-47be-8c21-942624993918.png" alt="" />
+          <img className="silhouette" src={asset("/assets/hero/420e8faf-a961-47be-8c21-942624993918.png")} alt="" />
           <div className="float-card left">
             <Logo />
             <strong>Create Agent</strong>

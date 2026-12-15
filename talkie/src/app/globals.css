@@ -49,7 +49,7 @@ html.reveal-armed [data-reveal].is-in { opacity: 1; transform: translateY(0); }
 .btn-secondary { background: #171d2b; color: var(--text); border-color: #2a3245; }
 .btn-ghost { background: rgba(255,255,255,.08); color: var(--text); border-color: rgba(255,255,255,.18); }
 .hero-stage { position: absolute; inset: auto 0 0; height: 480px; }
-.dot-grid { position: absolute; left: 50%; bottom: 0; width: 1641px; height: 243px; transform: translateX(-50%); background: url('/assets/hero/4a68bfeb-0751-4e7e-954e-d9e28611fc4c.svg') center/cover no-repeat; opacity: .7; }
+.dot-grid { position: absolute; left: 50%; bottom: 0; width: 1641px; height: 243px; transform: translateX(-50%); background: url('../../public/assets/hero/4a68bfeb-0751-4e7e-954e-d9e28611fc4c.svg') center/cover no-repeat; opacity: .7; }
 .silhouette { position: absolute; left: 50%; bottom: -150px; width: 410px; transform: translateX(-50%); filter: drop-shadow(0 -30px 80px rgba(169,199,232,.12)); }
 .float-card { position: absolute; z-index: 3; width: 230px; padding: 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: rgba(245,247,251,.92); color: var(--bg); box-shadow: 0 20px 60px rgba(0,0,0,.35); backdrop-filter: blur(8px); }
 .float-card.left { left: 24%; bottom: 92px; display: grid; gap: 10px; }
