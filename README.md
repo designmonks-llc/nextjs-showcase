@@ -51,7 +51,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`kairo`](kairo/) | Kairo — Your body speaks. Kairo translates. | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/kairo/](https://lab.designmonks.co/projects/kairo/) |
 | [`lode`](lode/) | Lode — Autonomous trucks for every road on earth | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/lode/](https://lab.designmonks.co/projects/lode/) |
 | [`morrow`](morrow/) | Morrow — Testosterone care that rises with you | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/morrow/](https://lab.designmonks.co/projects/morrow/) |
-| [`murmur`](murmur/) | Murmur — Arrange the sounds around you | adar2378 | [lab/projects/murmur/](https://lab.designmonks.co/projects/murmur/) |
+| [`murmur`](murmur/) | Murmur — Arrange the sounds around you | [@adar2378](https://github.com/adar2378) | [lab/projects/murmur/](https://lab.designmonks.co/projects/murmur/) |
 | [`northline`](northline/) | Northline Homepage v5 | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/northline/](https://lab.designmonks.co/projects/northline/) |
 | [`obscura`](obscura/) | OBSCURA Pictures — Film & Commercial Production | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/obscura/](https://lab.designmonks.co/projects/obscura/) |
 | [`oclea`](oclea/) | Oclea | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/oclea/](https://lab.designmonks.co/projects/oclea/) |
