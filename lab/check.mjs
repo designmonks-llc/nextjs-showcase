@@ -182,7 +182,9 @@ async function checkProject(p) {
   const seen = new Set(queue);
   let visited = 0;
   while (queue.length && visited < MAX_PAGES) {
-    const where = queue.shift();
+    // Pages redirects a.html to a (and dir/index.html to dir/): open that address directly, since following the
+    // redirect sometimes raced the page in CI ("interrupted by another navigation", seen on ossia/piece.html)
+    const where = queue.shift().replace(/\/index\.html$/, "/").replace(/\.html$/, "");
     visited++;
     let res;
     try {
