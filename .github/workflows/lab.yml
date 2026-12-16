@@ -47,7 +47,10 @@ jobs:
     outputs:
       built: ${{ steps.build.outcome }}
     steps:
+      # full history: the home page names who added each project folder (lab/build.mjs, authorOf)
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -64,6 +67,9 @@ jobs:
       - id: build
         name: Build every project for the lab
         working-directory: lab
+        env:
+          # read-only, to find the GitHub username behind each project's first commit
+          GITHUB_TOKEN: ${{ github.token }}
         run: node build.mjs
 
       - id: check

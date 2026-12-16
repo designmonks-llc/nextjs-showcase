@@ -44,13 +44,14 @@ const server = await startServer();
 // software WebGL, so 3D sites render (and can be screenshotted) on CI machines without a GPU
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 try {
-  await checkGrid();
   for (const p of projects.filter((p) => p.status === "ok")) {
     const started = Date.now();
     await checkProject(p);
     const r = results.get(p.slug);
     console.log(`${r.errors.size ? "FAIL" : "pass"}  ${p.slug} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
   }
+  // after the projects, whose screenshots are the home page's thumbnails
+  await checkGrid();
 } finally {
   await browser.close();
   server.kill();
@@ -102,6 +103,25 @@ async function checkGrid() {
   if (!/noindex/.test(res.headers.get("x-robots-tag") ?? "")) siteProblems.errors.add("The grid page is missing the `X-Robots-Tag: noindex` header (lab/out/_headers).");
   const missing = await fetch(`${origin}/projects/__lab-missing__/x.js`);
   if (missing.status !== 404) siteProblems.errors.add(`A missing file returns ${missing.status} instead of 404 (is lab/out/404.html there?).`);
+
+  // The home page itself (lab/home/): it runs without errors, plays its intro to the end, and links every project
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  const errs = [];
+  page.on("pageerror", (e) => errs.push(String(e.message).split("\n")[0]));
+  page.on("response", (r) => { if (new URL(r.url()).origin === origin && r.status() >= 400) errs.push(`${new URL(r.url()).pathname} returns ${r.status()}`); });
+  try {
+    await page.goto(`${origin}/`, { waitUntil: "load", timeout: 30000 });
+    await page.waitForFunction(() => !document.documentElement.matches(".intro, .intro-out"), null, { timeout: 15000 })
+      .catch(() => errs.push("the intro didn't finish within 15 s"));
+    const linked = await page.$$eval("a.tile", (as) => as.map((a) => new URL(a.href).pathname));
+    const expected = build.projects.filter((p) => p.status === "ok").map((p) => p.prefix);
+    for (const want of expected) if (!linked.includes(want)) errs.push(`no link to ${want}`);
+  } catch (e) {
+    errs.push(String(e.message).split("\n")[0]);
+  }
+  await context.close();
+  for (const e of new Set(errs)) siteProblems.errors.add(`Home page (lab/home/): ${e}.`);
 }
 
 async function checkProject(p) {

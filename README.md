@@ -1,7 +1,7 @@
 # Design Monks showcase projects
 
-Every top-level folder is a project. All of them are published together in **the lab**, one site with a grid of
-projects, each at `/projects/<folder>/`:
+Every top-level folder is a project. All of them are published together in **the lab**, one site with a home page of
+all the projects, each at `/projects/<folder>/`:
 
 - **`dev`** → preview at `https://dev.dm-lab.pages.dev`. Push here first.
 - **`main`** → live at `https://dm-lab.pages.dev`. Open a pull request from `dev` into `main` when the preview

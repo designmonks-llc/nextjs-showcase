@@ -8,11 +8,20 @@ HTML. All of them are published together in one static site, **the lab**, on Clo
 | `main` | `https://dm-lab.pages.dev` | `/projects/<folder>/` |
 | `dev` | `https://dev.dm-lab.pages.dev` | `/projects/<folder>/` |
 
-The lab's home page is a grid of cards, one per project. The lab is not meant for search engines: every response
+The lab's home page (`lab/home/`: HTML template, CSS, JS; `lab/build.mjs` fills in the projects) shows every
+project as a tile on a turning helix, or snapped into a grid with a filter by author. It plays an intro once per
+browser session. Phones, reduced motion and fewer than 3 projects get the grid only; without JavaScript it is a
+plain grid of the same links. Newest project first, by when its folder was added to git.
+
+Each project's author is automatic, never typed in: the author of the commit that first added the folder, shown as
+their GitHub username (or the commit's name when the commit email isn't linked to a GitHub account). CI needs the
+full git history for this (`fetch-depth: 0` in `lab.yml`). There is no list of names to maintain.
+
+The lab is not meant for search engines: every response
 has `X-Robots-Tag: noindex, nofollow` (from `lab/build.mjs`). Don't add a `Disallow` to a robots.txt, or crawlers
 never see that header.
 
-`starter/` is the template for a new project and is not shown in the grid. `README.md` is the short version for
+`starter/` is the template for a new project and is not shown on the home page. `README.md` is the short version for
 people.
 
 ## How work gets published
@@ -48,7 +57,7 @@ Optional `lab.json` in the folder, for the project's card:
 ```
 
 Without it, the card takes the title and description from the project's `index.html`, and the thumbnail is a
-screenshot taken by the check. `"hidden": true` leaves the project out of the grid (it is still built and
+screenshot taken by the check. `"hidden": true` leaves the project off the home page (it is still built and
 served). `"external": "https://…"` makes the card link to a site hosted elsewhere instead of building the folder.
 
 ## Paths: the one rule that breaks projects
