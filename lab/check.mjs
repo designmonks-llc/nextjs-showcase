@@ -109,7 +109,13 @@ async function checkGrid() {
   const page = await context.newPage();
   const errs = [];
   page.on("pageerror", (e) => errs.push(String(e.message).split("\n")[0]));
-  page.on("response", (r) => { if (new URL(r.url()).origin === origin && r.status() >= 400) errs.push(`${new URL(r.url()).pathname} returns ${r.status()}`); });
+  page.on("response", (r) => {
+    const where = new URL(r.url()).pathname;
+    if (new URL(r.url()).origin !== origin || r.status() < 400) return;
+    // a missing screenshot only costs the tile its picture (it shows the name instead): the project's own warning says why
+    if (where.startsWith("/thumbs/")) siteProblems.warnings.add(`Home page: no thumbnail at \`${where}\`, its tile shows the project's name.`);
+    else errs.push(`${where} returns ${r.status()}`);
+  });
   try {
     await page.goto(`${origin}/`, { waitUntil: "load", timeout: 30000 });
     await page.waitForFunction(() => !document.documentElement.matches(".intro, .intro-out"), null, { timeout: 15000 })
@@ -186,9 +192,17 @@ async function checkProject(p) {
       if (!p.customThumbnail) {
         await page.waitForTimeout(1200);
         await page.evaluate(() => window.scrollTo(0, 0));
-        const shot = () => page.screenshot({ path: path.join(out, "thumbs", `${p.slug}.jpg`), type: "jpeg", quality: 72, animations: "disabled", timeout: 15000 });
+        const file = path.join(out, "thumbs", `${p.slug}.jpg`);
+        const shot = () => page.screenshot({ path: file, type: "jpeg", quality: 72, animations: "disabled", timeout: 15000 });
+        // heavy WebGL pages never settle for Playwright's screenshot on CI's software renderer: take the frame as is
+        const raw = async () => {
+          const cdp = await context.newCDPSession(page);
+          const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 72 });
+          fs.writeFileSync(file, Buffer.from(data, "base64"));
+        };
         await shot()
           .catch(() => page.waitForTimeout(1500).then(shot))
+          .catch(raw)
           .catch((e) => warnings.add(`Couldn't take the screenshot for the grid: ${String(e.message).split("\n")[0]}`));
       }
     }
