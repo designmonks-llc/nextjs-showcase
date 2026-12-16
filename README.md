@@ -4,7 +4,7 @@ Every top-level folder is a project. All of them are published together in **the
 all the projects, each at `/projects/<folder>/`:
 
 - **`dev`** → preview at `https://dev.dm-lab.pages.dev`. Push here first.
-- **`main`** → live at `https://dm-lab.pages.dev`. Open a pull request from `dev` into `main` when the preview
+- **`main`** → live at `https://lab.designmonks.co` (also `https://dm-lab.pages.dev`). Open a pull request from `dev` into `main` when the preview
   looks right. `main` takes nothing else.
 
 The lab is hidden from search engines on purpose.
@@ -15,7 +15,9 @@ The lab is hidden from search engines on purpose.
    URL).
 2. In `acme-landing/package.json` and `acme-landing/wrangler.jsonc`, change `name` to `dm-acme-landing`.
 3. `cd acme-landing && npm install && npm run dev`, then build the site.
-4. Commit and push to `dev`. The Actions tab shows the check and the preview link.
+4. Check it in the lab (below). That also adds the project to the table at the end of this file: commit
+   `README.md` with it.
+5. Commit and push to `dev`. The Actions tab shows the check and the preview link.
 
 Check before pushing:
 
@@ -30,3 +32,30 @@ The site works at `/` but breaks under `/projects/<folder>/`, almost always beca
 paste it into Claude Code in this repo.
 
 The rules behind it, and everything else (the card's title and picture, hiding a project, limits): `CLAUDE.md`.
+
+## Projects
+
+<!-- lab:projects:start -->
+
+Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder (from git).
+
+| Project | Title | By | Lab |
+|---|---|---|---|
+| [`airborne`](airborne/) | Airborne — Cloud Drift running shoes | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/airborne/](https://lab.designmonks.co/projects/airborne/) |
+| [`cairn`](cairn/) | Cairn Motors Concept | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cairn/](https://lab.designmonks.co/projects/cairn/) |
+| [`cirrus`](cirrus/) | Cirrus — see your subscription revenue from above | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cirrus/](https://lab.designmonks.co/projects/cirrus/) |
+| [`corevia`](corevia/) | Corevia — AI for modern healthcare | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/corevia/](https://lab.designmonks.co/projects/corevia/) |
+| [`dueline`](dueline/) | Dueline Prototype | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/dueline/](https://lab.designmonks.co/projects/dueline/) |
+| [`fairhollow`](fairhollow/) | Fairhollow — Private Golf Estate | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/fairhollow/](https://lab.designmonks.co/projects/fairhollow/) |
+| [`heatline`](heatline/) | Heatline | [@adar2378](https://github.com/adar2378) | [lab/projects/heatline/](https://lab.designmonks.co/projects/heatline/) |
+| [`kairo`](kairo/) | Kairo — Your body speaks. Kairo translates. | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/kairo/](https://lab.designmonks.co/projects/kairo/) |
+| [`lode`](lode/) | Lode — Autonomous trucks for every road on earth | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/lode/](https://lab.designmonks.co/projects/lode/) |
+| [`morrow`](morrow/) | Morrow — Testosterone care that rises with you | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/morrow/](https://lab.designmonks.co/projects/morrow/) |
+| [`northline`](northline/) | Northline Homepage v5 | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/northline/](https://lab.designmonks.co/projects/northline/) |
+| [`obscura`](obscura/) | OBSCURA Pictures — Film & Commercial Production | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/obscura/](https://lab.designmonks.co/projects/obscura/) |
+| [`oclea`](oclea/) | Oclea | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/oclea/](https://lab.designmonks.co/projects/oclea/) |
+| [`orvane`](orvane/) | Orvane Scout | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/orvane/](https://lab.designmonks.co/projects/orvane/) |
+| [`ossia`](ossia/) | Ossia — Jewels for the Wrist and the Hand | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/ossia/](https://lab.designmonks.co/projects/ossia/) |
+| [`paceform`](paceform/) | Paceform · The AI coach that reads your body | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/paceform/](https://lab.designmonks.co/projects/paceform/) |
+| [`talkie`](talkie/) | Talkie — Conversational AI Agent Builder | Atiqur Rahaman | [lab/projects/talkie/](https://lab.designmonks.co/projects/talkie/) |
+<!-- lab:projects:end -->

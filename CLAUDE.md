@@ -5,7 +5,7 @@ HTML. All of them are published together in one static site, **the lab**, on Clo
 
 | Branch | Lab URL | Each project at |
 |---|---|---|
-| `main` | `https://dm-lab.pages.dev` | `/projects/<folder>/` |
+| `main` | `https://lab.designmonks.co` (and `https://dm-lab.pages.dev`) | `/projects/<folder>/` |
 | `dev` | `https://dev.dm-lab.pages.dev` | `/projects/<folder>/` |
 
 The lab's home page (`lab/home/`: HTML template, CSS, JS; `lab/build.mjs` fills in the projects) shows every
@@ -16,6 +16,10 @@ plain grid of the same links. Newest project first, by when its folder was added
 Each project's author is automatic, never typed in: the author of the commit that first added the folder, shown as
 their GitHub username (or the commit's name when the commit email isn't linked to a GitHub account). CI needs the
 full git history for this (`fetch-depth: 0` in `lab.yml`). There is no list of names to maintain.
+
+`README.md` ends with a table of the projects (folder, page title, author, lab link), written by `lab/build.mjs`
+between the `lab:projects` markers. Building a project updates its row; commit `README.md` with the project. In CI
+the check fails when the committed table differs from what the build writes, and says which command fixes it.
 
 The lab is not meant for search engines: every response
 has `X-Robots-Tag: noindex, nofollow` (from `lab/build.mjs`). Don't add a `Disallow` to a robots.txt, or crawlers

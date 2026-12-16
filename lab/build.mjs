@@ -18,6 +18,7 @@ const repo = path.resolve(import.meta.dirname, "..");
 const out = path.join(import.meta.dirname, "out");
 const only = process.argv.slice(2);
 const ci = Boolean(process.env.CI);
+const LAB_URL = "https://lab.designmonks.co";
 
 // Text files in which plain sites' root paths are rewritten
 const TEXT = new Set([".html", ".htm", ".css", ".js", ".mjs", ".json", ".txt", ".svg", ".webmanifest", ".xml"]);
@@ -48,6 +49,7 @@ for (const slug of folders) {
 for (const p of projects) if (p.status === "ok" || p.status === "external") p.author = await authorOf(p.slug);
 
 fs.writeFileSync(path.join(out, "index.html"), homePage(projects));
+writeReadmeTable(projects);
 fs.writeFileSync(path.join(out, "404.html"), notFoundPage());
 fs.writeFileSync(path.join(out, "_headers"), headers.join("\n"));
 fs.writeFileSync(path.join(out, "_redirects"), ["/projects  /  302", "/projects/  /  302", ...redirects, ""].join("\n"));
@@ -74,7 +76,7 @@ function buildProject(slug) {
     if (!/^https:\/\//.test(labConfig.external)) {
       return { ...base, status: "error", error: `"external" in lab.json must be the project's https:// address.` };
     }
-    return { ...base, status: "external", url: labConfig.external, card: card(slug, labConfig, {}) };
+    return { ...base, status: "external", url: labConfig.external, card: card(slug, labConfig, {}), pageTitle: labConfig.title ?? null };
   }
   if (config.main) {
     return { ...base, status: "error", error: `wrangler.jsonc has a "main" script, but the lab only serves static files. Make the site static, or host it elsewhere and set "external" in lab.json to its address.` };
@@ -168,6 +170,7 @@ function buildProject(slug) {
     kind: isNext ? "next" : "static",
     warnings,
     customThumbnail: Boolean(thumbnail),
+    pageTitle: meta.title || null,
     card: card(slug, labConfig, meta, thumbnail ?? `/thumbs/${slug}.jpg`),
   };
 }
@@ -295,6 +298,46 @@ function homePage(projects) {
     .replaceAll("{{VERSION}}", hash.digest("hex").slice(0, 10))
     .replace("{{TILES}}", () => tiles)
     .replace("{{DATA}}", () => json);
+}
+
+// The project table in ../README.md, between the lab:projects markers: who made each project, its page title and
+// its lab link. Rows of projects not built in this run are kept as they are; rows of deleted folders go.
+// check.mjs fails in CI when the committed README differs from what the build wrote.
+function writeReadmeTable(projects) {
+  const file = path.join(repo, "README.md");
+  const START = "<!-- lab:projects:start -->", END = "<!-- lab:projects:end -->";
+  let text = fs.readFileSync(file, "utf8");
+  if (!text.includes(START) || !text.includes(END)) text = `${text.trimEnd()}\n\n## Projects\n\n${START}\n${END}\n`;
+  const [head, rest] = text.split(START);
+  const [table, tail] = rest.split(END);
+
+  const allFolders = new Set(fs.readdirSync(repo).filter((d) => fs.existsSync(path.join(repo, d, "wrangler.jsonc"))));
+  const rows = new Map();
+  for (const line of table.split("\n")) {
+    const slug = line.match(/^\| \[`([a-z0-9-]+)`\]/)?.[1];
+    if (slug && allFolders.has(slug)) rows.set(slug, line);
+  }
+  const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+  for (const p of projects) {
+    if (p.status === "hidden") rows.delete(p.slug);
+    if (p.status !== "ok" && p.status !== "external") continue; // a failed build keeps its old row
+    const who = !p.author ? "" : p.author.key.startsWith("gh:") ? `[@${p.author.name}](https://github.com/${p.author.name})` : cell(p.author.name);
+    const url = p.status === "external" ? p.url : `${LAB_URL}${p.prefix}`;
+    const link = p.status === "external" ? `[${cell(new URL(p.url).host)}](${url})` : `[lab${p.prefix}](${url})`;
+    rows.set(p.slug, `| [\`${p.slug}\`](${p.slug}/) | ${cell(p.pageTitle || p.card.title)} | ${who} | ${link} |`);
+  }
+  const lines = [...rows.keys()].sort().map((k) => rows.get(k));
+  const body = [
+    "",
+    "Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder (from git).",
+    "",
+    "| Project | Title | By | Lab |",
+    "|---|---|---|---|",
+    ...lines,
+    "",
+  ].join("\n");
+  const next = `${head}${START}\n${body}${END}${tail}`;
+  if (next !== fs.readFileSync(file, "utf8")) fs.writeFileSync(file, next);
 }
 
 function notFoundPage() {
