@@ -242,6 +242,20 @@ async function githubLogin(sha, email) {
   if (noreply) return noreply[1];
   const repoName = process.env.GITHUB_REPOSITORY ?? run("git", ["remote", "get-url", "origin"], repo).stdout?.match(/github\.com[:/](.+?)(?:\.git)?\s*$/)?.[1];
   if (!repoName) return null;
+  // GitHub only knows commits that were pushed: when the folder's commit isn't yet (a build before the first push),
+  // ask about the same author's latest commits that are on GitHub. Only commit ids are sent, never the email.
+  const escaped = email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pushed = run("git", ["log", "--remotes=origin", `--author=<${escaped}>`, "-n", "3", "--format=%H"], repo).stdout?.split("\n").filter(Boolean) ?? [];
+  for (const id of [sha, ...pushed.filter((id) => id !== sha)]) {
+    const login = await commitLogin(repoName, id);
+    if (login !== undefined) return login; // undefined: GitHub doesn't know this commit, try the next
+  }
+  return null;
+}
+
+// The GitHub login of a commit's author: a login, null (a known commit whose email isn't linked to an account),
+// or undefined (GitHub couldn't answer for this commit).
+async function commitLogin(repoName, sha) {
   const token = process.env.GITHUB_TOKEN;
   if (token) {
     try {
@@ -250,11 +264,11 @@ async function githubLogin(sha, email) {
       });
       if (res.ok) return (await res.json()).author?.login ?? null;
     } catch {}
-    return null;
+    return undefined;
   }
   // locally, the GitHub CLI if it is installed and signed in
   const gh = run("gh", ["api", `repos/${repoName}/commits/${sha}`, "--jq", ".author.login // empty"], repo);
-  return gh.status === 0 ? gh.stdout.trim() || null : null;
+  return gh.status === 0 ? gh.stdout.trim() || null : undefined;
 }
 
 // The home page: lab/home/index.html with the projects filled in, plus its CSS and JS in /_home/.
