@@ -57,5 +57,6 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`orvane`](orvane/) | Orvane Scout | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/orvane/](https://lab.designmonks.co/projects/orvane/) |
 | [`ossia`](ossia/) | Ossia — Jewels for the Wrist and the Hand | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/ossia/](https://lab.designmonks.co/projects/ossia/) |
 | [`paceform`](paceform/) | Paceform · The AI coach that reads your body | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/paceform/](https://lab.designmonks.co/projects/paceform/) |
+| [`pulse`](pulse/) | Pulse — Feel the rhythm of your team | [@adar2378](https://github.com/adar2378) | [lab/projects/pulse/](https://lab.designmonks.co/projects/pulse/) |
 | [`talkie`](talkie/) | Talkie — Conversational AI Agent Builder | Atiqur Rahaman | [lab/projects/talkie/](https://lab.designmonks.co/projects/talkie/) |
 <!-- lab:projects:end -->
