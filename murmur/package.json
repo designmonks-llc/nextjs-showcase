@@ -1,8 +1,8 @@
 {
-  "name": "dm-pulse",
+  "name": "dm-murmur",
   "version": "1.0.0",
   "private": true,
-  "description": "Small test project for the lab: a hero with an interactive pulse field.",
+  "description": "Murmur: an ambient sound room. Drag sounds closer or further to mix them.",
   "scripts": {
     "dev": "npx --yes serve site",
     "build:cf": "rm -rf out && cp -r site out"

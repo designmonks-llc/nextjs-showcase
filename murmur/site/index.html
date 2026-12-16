@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmur — Arrange the sounds around you</title>
+<meta name="description" content="An ambient sound room. Rain, wind, fire, sea, a night train and a drone: drag each one closer or further, left or right, and hear the room change.">
+<meta name="theme-color" content="#0b0a09">
+<!-- a root path on purpose: the lab's build rewrites it to /projects/murmur/favicon.svg -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="room" aria-hidden="true"></canvas>
+
+<header class="title">
+  <h1>Murmur</h1>
+  <p>Arrange the sounds <em>around you</em>.</p>
+</header>
+
+<nav class="scenes" aria-label="Scenes">
+  <span class="label">Scenes</span>
+  <button type="button" data-scene="cabin">Cabin storm</button>
+  <button type="button" data-scene="train">Night train</button>
+  <button type="button" data-scene="harbour">Harbour at 5am</button>
+  <button type="button" data-scene="hush">Hush</button>
+</nav>
+
+<div class="bodies" role="group" aria-label="Sounds. Drag, or focus one and use the arrow keys. Closer to the centre is louder."></div>
+
+<footer class="bar">
+  <div class="left">
+    <button type="button" id="play" class="play" aria-pressed="false"><span class="dot"></span><span class="txt">Paused</span></button>
+    <label class="vol">Volume <input id="volume" type="range" min="0" max="100" value="80"></label>
+  </div>
+  <p class="hint">Closer is louder. Left and right are heard from that side. Past the edge, silence.</p>
+  <button type="button" id="share" class="share">Copy this room</button>
+</footer>
+
+<div class="enter" id="enter">
+  <div>
+    <p class="kicker">Best with headphones</p>
+    <button type="button" id="begin">Enter the room</button>
+    <p class="note">Every sound is made live in your browser. Nothing is recorded.</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
