@@ -4,10 +4,13 @@
   "private": true,
   "description": "Murmur: an ambient sound room. Drag sounds closer or further to mix them.",
   "scripts": {
-    "dev": "npx --yes serve site",
-    "build:cf": "rm -rf out && cp -r site out"
+    "dev": "npm run build:cf && npx --yes serve out",
+    "build:cf": "rm -rf out && cp -r site out && mkdir -p out/vendor && cp node_modules/three/build/three.module.js node_modules/three/build/three.core.js out/vendor/"
   },
   "devDependencies": {
     "wrangler": "4.155.0"
+  },
+  "dependencies": {
+    "three": "0.187.0"
   }
 }
