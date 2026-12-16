@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse — Feel the rhythm of your team</title>
+<meta name="description" content="A test concept: team check-ins as a living pulse. Click the field to send a beat.">
+<!-- a root path on purpose: the lab's build rewrites it to /projects/pulse/favicon.svg -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="/"><img src="/favicon.svg" alt="" width="22" height="22"> Pulse</a>
+  <nav><a href="#how">How it works</a><a href="#tempo">Tempo</a></nav>
+</header>
+<main class="hero">
+  <p class="eyebrow">Team check-ins, without the meeting</p>
+  <h1>Feel the rhythm<br>of your <em>team</em>.</h1>
+  <p class="lede">Every teammate sends a beat when they finish something. Pulse turns those beats into one living
+    signal, so you see momentum before you ask for it. Click anywhere to send one.</p>
+  <div class="controls" id="tempo">
+    <label for="bpm">Tempo <output id="bpm-out">72</output> bpm</label>
+    <input id="bpm" type="range" min="40" max="160" value="72">
+    <button type="button" id="beat">Send a beat</button>
+  </div>
+  <p class="count" aria-live="polite"><span id="beats">0</span> beats sent</p>
+</main>
+<section class="how" id="how">
+  <div><b>01</b><h2>Beat</h2><p>Finish a task, tap once. No status update to write.</p></div>
+  <div><b>02</b><h2>Pulse</h2><p>Beats add up into the team's tempo, live.</p></div>
+  <div><b>03</b><h2>Notice</h2><p>When the pulse slows, you know where to look.</p></div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+:root { --bg: #0f0d0c; --ink: #f6f1ec; --ink-2: #b6aca4; --hot: #ff5a36; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+#field { position: fixed; inset: 0; width: 100%; height: 100%; }
+.nav { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 22px 40px; }
+.nav a { color: var(--ink); text-decoration: none; }
+.nav nav { display: flex; gap: 24px; font-size: 15px; color: var(--ink-2); }
+.nav nav a { color: inherit; }
+.logo { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+.hero { position: relative; z-index: 1; max-width: 860px; padding: 12vh 40px 8vh; pointer-events: none; }
+.hero .controls, .hero .controls * { pointer-events: auto; }
+.eyebrow { color: var(--hot); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 18px; }
+h1 { font-size: clamp(48px, 8vw, 104px); line-height: .95; letter-spacing: -.045em; margin: 0 0 24px; font-weight: 800; }
+h1 em { font-style: normal; color: var(--hot); }
+.lede { max-width: 560px; color: var(--ink-2); margin: 0 0 32px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
+.controls label { font-size: 15px; color: var(--ink-2); min-width: 140px; }
+.controls output { color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type=range] { accent-color: var(--hot); width: 220px; }
+button { min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: var(--hot); color: #160704; font: 600 16px inherit; font-family: inherit; cursor: pointer; transition: transform .15s; }
+button:active { transform: scale(.96); }
+.count { color: var(--ink-2); font-size: 14px; margin-top: 18px; }
+.how { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 0 40px 80px; max-width: 1100px; }
+.how div { border-top: 1px solid #3a322d; padding-top: 18px; }
+.how b { color: var(--hot); font-size: 13px; }
+.how h2 { margin: 6px 0; font-size: 22px; }
+.how p { margin: 0; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 640px) { .nav, .hero, .how { padding-left: 20px; padding-right: 20px; } .nav nav { display: none; } }
