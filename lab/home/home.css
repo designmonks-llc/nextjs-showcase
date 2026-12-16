@@ -73,21 +73,23 @@ html.intro .zoom { transform: scale(.5); }
 .tiles { list-style: none; margin: 0; padding: 0; }
 /* every level between the perspective and the tiles keeps 3D, or the browser flattens the helix onto one plane */
 .tiles, .tiles > li { transform-style: preserve-3d; }
-.tile { position: absolute; left: -150px; top: -95px; width: 300px; height: 190px; border-radius: 8px; overflow: hidden; display: block; text-decoration: none; background: #161616; outline: 1px solid transparent; outline-offset: 5px; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .9); transition: box-shadow .6s, outline-color .4s; will-change: transform, opacity; -webkit-user-drag: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* tiles are laid out at twice their size and scaled down in 3D (home.js, DETAIL): the browser paints them at the
+   larger size, so the front tile stays sharp when the helix brings it close. --u is one design px inside a tile. */
+.tile { --u: 2px; position: absolute; left: calc(var(--u) * -150); top: calc(var(--u) * -95); width: calc(var(--u) * 300); height: calc(var(--u) * 190); border-radius: calc(var(--u) * 8); overflow: hidden; display: block; text-decoration: none; background: #161616; outline: var(--u) solid transparent; outline-offset: calc(var(--u) * 5); box-shadow: 0 calc(var(--u) * 24) calc(var(--u) * 60) calc(var(--u) * -24) rgba(0, 0, 0, .9); transition: box-shadow .6s, outline-color .4s; will-change: transform, opacity; -webkit-user-drag: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: grayscale(.85); transition: filter .4s; -webkit-user-drag: none; }
 .tile.is-active img { filter: none; }
-.tile.is-active { outline-color: rgba(168, 127, 255, .85); box-shadow: 0 0 0 1px rgba(125, 64, 255, .35), 0 30px 90px -20px rgba(125, 64, 255, .75); }
-.is-grid .tile.is-active { outline-color: transparent; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .9); }
+.tile.is-active { outline-color: rgba(168, 127, 255, .85); box-shadow: 0 0 0 var(--u) rgba(125, 64, 255, .35), 0 calc(var(--u) * 30) calc(var(--u) * 90) calc(var(--u) * -20) rgba(125, 64, 255, .75); }
+.is-grid .tile.is-active { outline-color: transparent; box-shadow: 0 calc(var(--u) * 24) calc(var(--u) * 60) calc(var(--u) * -24) rgba(0, 0, 0, .9); }
 .is-grid .tile:hover img, .is-grid .tile:focus-visible img { filter: none; }
 .is-grid .tile:hover { outline-color: rgba(168, 127, 255, .85); }
-.tile .ph { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; text-align: center; font-family: var(--title); font-weight: 900; font-size: 34px; letter-spacing: -.04em; color: #3a3a3a; background: radial-gradient(80% 90% at 50% 40%, #1d1d1d, #121212); }
+.tile .ph { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: calc(var(--u) * 24); text-align: center; font-family: var(--title); font-weight: 900; font-size: calc(var(--u) * 34); letter-spacing: -.04em; color: #3a3a3a; background: radial-gradient(80% 90% at 50% 40%, #1d1d1d, #121212); }
 .tile.noimg .ph { display: flex; }
 .tile.noimg img { display: none; }
 /* tiles away from the front are darkened, so the front one holds the eye */
 .tile .dim { position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; }
-.tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; background: linear-gradient(180deg, rgba(11, 11, 11, 0), rgba(11, 11, 11, .85)); opacity: 0; pointer-events: none; }
-.tile .cap b { font-family: var(--title); font-weight: 900; font-size: 24px; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile .cap span { font-size: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(var(--u) * 40) calc(var(--u) * 18) calc(var(--u) * 14); display: flex; justify-content: space-between; align-items: flex-end; gap: calc(var(--u) * 12); background: linear-gradient(180deg, rgba(11, 11, 11, 0), rgba(11, 11, 11, .85)); opacity: 0; pointer-events: none; }
+.tile .cap b { font-family: var(--title); font-weight: 900; font-size: calc(var(--u) * 24); letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .cap span { font-size: calc(var(--u) * 18); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
 /* opening a project: the tile grows to fill the screen, then the browser goes there */
 .ov { position: fixed; z-index: 90; overflow: hidden; background: var(--bg); border-radius: 8px; transition: left .9s cubic-bezier(.76, 0, .24, 1), top .9s cubic-bezier(.76, 0, .24, 1), width .9s cubic-bezier(.76, 0, .24, 1), height .9s cubic-bezier(.76, 0, .24, 1), border-radius .9s; }
@@ -145,6 +147,6 @@ html.no-js .glow, html.no-js .layout, html.no-js .chips, html.no-js .label, html
 html.no-js .viewport { position: static; perspective: none; cursor: default; touch-action: auto; }
 html.no-js .world, html.no-js .zoom, html.no-js .tilt { position: static; width: auto; height: auto; transform: none; }
 html.no-js .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
-html.no-js .tile { position: relative; left: 0; top: 0; width: auto; height: auto; aspect-ratio: 300 / 190; }
+html.no-js .tile { --u: 1px; position: relative; left: 0; top: 0; width: auto; height: auto; aspect-ratio: 300 / 190; }
 html.no-js .tile .cap { opacity: 1; }
 html.no-js .tile img { filter: none; }

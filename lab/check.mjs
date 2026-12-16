@@ -211,11 +211,11 @@ async function checkProject(p) {
         await page.waitForTimeout(1200);
         await page.evaluate(() => window.scrollTo(0, 0));
         const file = path.join(out, "thumbs", `${p.slug}.jpg`);
-        const shot = () => page.screenshot({ path: file, type: "jpeg", quality: 72, animations: "disabled", timeout: 15000 });
+        const shot = () => page.screenshot({ path: file, type: "jpeg", quality: 82, animations: "disabled", timeout: 15000 });
         // heavy WebGL pages never settle for Playwright's screenshot on CI's software renderer: take the frame as is
         const raw = async () => {
           const cdp = await context.newCDPSession(page);
-          const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 72 });
+          const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 82 });
           fs.writeFileSync(file, Buffer.from(data, "base64"));
         };
         await shot()

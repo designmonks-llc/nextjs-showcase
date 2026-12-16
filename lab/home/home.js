@@ -21,6 +21,7 @@
   if (N === 0) return;
 
   const STEP = 34, RISE = 92, R = 520;
+  const DETAIL = 2; // tiles are laid out this many times larger in CSS and scaled down here, to stay sharp up close
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const pad2 = (n) => String(n).padStart(2, "0");
@@ -133,7 +134,7 @@
       const hop = near * (0.15 + 0.85 * Math.max(0, facing));
       const op = (hop + (1 - hop) * mi) * (1 - mi * (1 - gp.v));
       const t = tiles[i];
-      t.style.transform = `translate3d(${X.toFixed(1)}px, ${Y.toFixed(1)}px, ${Z.toFixed(1)}px) rotateY(${A.toFixed(2)}deg) scale(${S.toFixed(3)})`;
+      t.style.transform = `translate3d(${X.toFixed(1)}px, ${Y.toFixed(1)}px, ${Z.toFixed(1)}px) rotateY(${A.toFixed(2)}deg) scale(${(S / DETAIL).toFixed(4)})`;
       t.style.opacity = op.toFixed(3);
       const hit = mix > 0.5 ? mi > 0.5 && gp.v > 0.5 : near > 0.6 && facing > 0.3;
       t.style.pointerEvents = hit ? "auto" : "none";
