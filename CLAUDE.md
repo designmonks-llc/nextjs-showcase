@@ -33,12 +33,15 @@ people.
 1. Work lands on `dev` (directly, or from a branch merged into `dev`).
 2. Each push to `dev` runs `.github/workflows/lab.yml`: build every project, check them in a browser, deploy the
    preview to `dev.dm-lab.pages.dev`, even when the check fails, so the problem can be seen. The run's Summary
-   (Actions → the run → Summary) lists each failure with a fix-it message to paste into Claude.
+   (Actions → the run → Summary) lists each failure with a fix-it message to paste into a coding agent.
 3. A pull request from `dev` into `main`. Its checks: `from-dev` (main only takes pull requests from `dev`) and
    `lab-check` (every project works under `/projects/<folder>/`).
 4. The merge deploys the live lab, if the check passes.
 
 `main` takes no direct pushes (GitHub ruleset "main: PRs only"). The lab is the only deploy in this repo.
+
+Several people push to `dev`: `git pull` (rebase) before pushing, or the push is rejected. When someone asks to
+"publish" or "make it live", that means the pull request from `dev` into `main` (step 3), never a push to `main`.
 
 CI uses the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (the Dev Monks account,
 saiful@devmonks.co, which also holds devmonks' own Workers). The Pages project `dm-lab` is a classic Pages
