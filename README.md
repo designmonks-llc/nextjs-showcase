@@ -9,6 +9,12 @@ all the projects, each at `/projects/<folder>/`:
 
 The lab is hidden from search engines on purpose.
 
+## New here? Use your coding agent
+
+Open this folder in your AI coding agent (Claude Code, Codex, Cursor, …) and say what you want, e.g. "make a new
+project called acme-landing from the starter". The instructions for agents are in `CLAUDE.md` (`AGENTS.md` points
+there): the whole flow and the rules, so you don't need to learn them first.
+
 ## Start a new project
 
 1. Copy `starter/` to a new folder, e.g. `acme-landing/` (lowercase letters, digits and dashes: it becomes the
@@ -17,7 +23,10 @@ The lab is hidden from search engines on purpose.
 3. `cd acme-landing && npm install && npm run dev`, then build the site.
 4. Check it in the lab (below). That also adds the project to the table at the end of this file: commit
    `README.md` with it.
-5. Commit and push to `dev`. The Actions tab shows the check and the preview link.
+5. Commit, `git pull`, then push to `dev`. The Actions tab shows the check, then the preview at
+   `https://dev.dm-lab.pages.dev/projects/<folder>/`.
+6. When the preview looks right, open a pull request from `dev` into `main` on GitHub.
+7. Merge it once its checks are green. The live lab updates about 10 minutes later.
 
 Check before pushing:
 
@@ -29,7 +38,7 @@ cd lab && npm install && npm run build -- acme-landing && npm run check -- acme-
 
 The site works at `/` but breaks under `/projects/<folder>/`, almost always because of a path that starts with
 `/`. Open the failed run (Actions → Lab → the run → Summary), copy the "Fix it" message for your project, and
-paste it into Claude Code in this repo.
+paste it into your coding agent in this repo.
 
 The rules behind it, and everything else (the card's title and picture, hiding a project, limits): `CLAUDE.md`.
 

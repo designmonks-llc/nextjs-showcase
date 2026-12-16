@@ -286,7 +286,7 @@ function report() {
     for (const e of errs.slice(0, 15)) lines.push(`- ${e.includes("\n") ? `\n\n\`\`\`\n${e}\n\`\`\`\n` : e}`);
     if (errs.length > 15) lines.push(`- …and ${errs.length - 15} more.`);
     for (const w of r.warnings) lines.push(`- ⚠️ ${w}`);
-    lines.push("", "<details><summary>Fix it: paste this to Claude (or your coding agent) in this repo</summary>", "", "```text");
+    lines.push("", "<details><summary>Fix it: paste this to your coding agent in this repo</summary>", "", "```text");
     lines.push(
       `The lab check failed for ${slug}/. The lab (see CLAUDE.md, "The lab") serves this project under /projects/${slug}/ instead of /, and these things break there:`,
       ...errs.slice(0, 15).map((e) => `- ${e.split("\n")[0].replace(/`/g, "")}`),
