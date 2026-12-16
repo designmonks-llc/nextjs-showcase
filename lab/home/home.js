@@ -96,7 +96,10 @@
       stage.classList.toggle("is-grid", gridMode);
     }
 
-    const hs = clamp(W / 1400, 0.7, 1); // the helix, a little smaller on small screens
+    // the helix keeps the design's proportions (drawn on a 1440 x 900 frame) on every screen
+    const hs = clamp(Math.min(W / 1440, H / 900), 0.7, 1.8);
+    const persp = Math.round(1600 * hs) + "px";
+    if (viewport.style.perspective !== persp) viewport.style.perspective = persp;
     const ox = W * (0.58 - 0.08 * mix), oy = H / 2 + (g.cy - H / 2) * mix;
     worldEl.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px)`;
     tiltEl.style.transform = `rotateX(${(-8 * (1 - mix)).toFixed(2)}deg) rotateZ(${(-6 * (1 - mix)).toFixed(2)}deg)`;
