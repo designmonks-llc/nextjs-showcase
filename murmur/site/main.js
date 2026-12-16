@@ -129,7 +129,13 @@ const unmarkScenes = () => document.querySelectorAll(".scenes button").forEach((
 // ---- entering, playing ---------------------------------------------------------------------------------------------
 const playBtn = $("#play");
 function begin() {
-  engine.play();
+  // the room opens first; if sound can't start here, say so rather than leave you at the door
+  try {
+    engine.play();
+  } catch (e) {
+    console.error(e);
+    $("#note").textContent = "Sound couldn't start in this browser, but you can still arrange the room.";
+  }
   if (wakeAt < 0) {
     wakeAt = wall();
     floor?.ripple("touch", 0, 0, wakeAt + 0.2, 1.6);
@@ -291,3 +297,4 @@ function frame() {
 resize();
 loadRoom();
 requestAnimationFrame(frame);
+document.documentElement.classList.add("ready");

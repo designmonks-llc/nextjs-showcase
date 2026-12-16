@@ -5,9 +5,10 @@
   "description": "Murmur: an ambient sound room. Drag sounds closer or further to mix them.",
   "scripts": {
     "dev": "npm run build:cf && npx --yes serve out",
-    "build:cf": "rm -rf out && cp -r site out && mkdir -p out/vendor && cp node_modules/three/build/three.module.js node_modules/three/build/three.core.js out/vendor/"
+    "build:cf": "rm -rf out && cp -r site out && rm out/main.js out/audio.js out/floor.js && esbuild site/main.js --bundle --minify --format=esm --target=es2019 --outfile=out/main.js"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "wrangler": "4.155.0"
   },
   "dependencies": {

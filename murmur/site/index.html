@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="styles.css">
-<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 </head>
 <body>
 <canvas id="room" aria-hidden="true"></canvas>
@@ -50,10 +49,18 @@
   <div>
     <p class="kicker">Best with headphones</p>
     <button type="button" id="begin">Enter the room</button>
-    <p class="note">Every sound is made live in your browser. Nothing is recorded.</p>
+    <p class="note" id="note">Every sound is made live in your browser. Nothing is recorded.</p>
   </div>
 </div>
 
 <script type="module" src="main.js"></script>
+<script>
+  // if the room's script can't run in this browser, say so instead of leaving a button that does nothing
+  setTimeout(function () {
+    if (!document.documentElement.classList.contains("ready")) {
+      document.getElementById("note").textContent = "This browser couldn't start the room. Try a recent Chrome, Safari or Firefox.";
+    }
+  }, 8000);
+</script>
 </body>
 </html>
