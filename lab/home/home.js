@@ -12,6 +12,7 @@
   const tiltEl = stage.querySelector(".tilt");
   const tiles = [...stage.querySelectorAll(".tile")];
   const caps = tiles.map((t) => t.querySelector(".cap"));
+  const dims = tiles.map((t) => t.querySelector(".dim"));
   const layoutEl = stage.querySelector(".layout");
   const chipsEl = stage.querySelector(".chips");
   const labelEl = stage.querySelector(".label");
@@ -134,6 +135,9 @@
       const hit = mix > 0.5 ? mi > 0.5 && gp.v > 0.5 : near > 0.6 && facing > 0.3;
       t.style.pointerEvents = hit ? "auto" : "none";
       caps[i].style.opacity = Math.max(0, mi * 2 - 1).toFixed(3);
+      // darker the further from the front: about 68% for the next one, 85% from two away; none in the grid
+      const ad = Math.abs(d);
+      dims[i].style.opacity = ((Math.min(ad, 1) * 0.68 + clamp(ad - 1, 0, 1) * 0.17) * (1 - mi)).toFixed(3);
       const hidden = mixTarget === 1 && !inF;
       if (t.tabIndex !== (hidden ? -1 : 0)) {
         t.tabIndex = hidden ? -1 : 0;

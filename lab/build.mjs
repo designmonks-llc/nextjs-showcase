@@ -285,7 +285,7 @@ function homePage(projects) {
         ? `<img src="${escapeHtml(p.card.thumbnail)}" alt="" decoding="async" draggable="false" onerror="this.parentNode.classList.add('noimg')">`
         : "";
       return `
-        <li><a class="tile${img ? "" : " noimg"}" href="${escapeHtml(d.href)}"${d.external ? ' target="_blank" rel="noopener"' : ""} aria-label="${escapeHtml(label)}"><span class="ph" aria-hidden="true">${escapeHtml(d.title)}</span>${img}<span class="cap" aria-hidden="true"><b>${escapeHtml(d.title)}</b><span>${String(i + 1).padStart(2, "0")}</span></span></a></li>`;
+        <li><a class="tile${img ? "" : " noimg"}" href="${escapeHtml(d.href)}"${d.external ? ' target="_blank" rel="noopener"' : ""} aria-label="${escapeHtml(label)}"><span class="ph" aria-hidden="true">${escapeHtml(d.title)}</span>${img}<span class="dim" aria-hidden="true"></span><span class="cap" aria-hidden="true"><b>${escapeHtml(d.title)}</b><span>${String(i + 1).padStart(2, "0")}</span></span></a></li>`;
     })
     .join("");
   // titles come from the projects' own pages: keep "<" out of the inline script
