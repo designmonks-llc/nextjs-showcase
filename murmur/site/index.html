@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmur — Arrange the sounds around you</title>
+<meta name="description" content="An ambient sound room on a dark liquid floor. Rain, wind, fire, sea, a night train and a drone: drag each one closer or further, left or right, and watch the water carry it.">
+<meta name="theme-color" content="#050505">
+<!-- a root path on purpose: the lab's build rewrites it to /projects/murmur/favicon.svg -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="room" aria-hidden="true"></canvas>
+
+<header class="title">
+  <h1>Murmur</h1>
+  <p>Arrange the sounds <em>around you</em>.</p>
+</header>
+<p class="hint">Drag a sound closer to hear it.<br>Click one to tune it. Touch the water.</p>
+
+<div class="bodies" role="group" aria-label="Sounds"></div>
+
+<div class="panel" id="panel" role="dialog" aria-label="Tune this sound" hidden>
+  <div class="phead"><span class="pdot"></span><span class="pname"></span><button type="button" id="close" aria-label="Close">×</button></div>
+  <label>Level <input id="trim" type="range" min="0" max="150" value="100"></label>
+  <label>Tone <span class="ends"><i>dark</i><input id="tone" type="range" min="0" max="100" value="100"><i>open</i></span></label>
+  <button type="button" id="away" class="away">Send it away</button>
+</div>
+
+<footer class="bar">
+  <div class="left">
+    <button type="button" id="play" class="play" aria-pressed="false"><span class="led"></span><span class="txt">Paused</span></button>
+    <label class="vol"><span>Volume</span> <input id="volume" type="range" min="0" max="100" value="80"></label>
+  </div>
+  <nav class="scenes" aria-label="Scenes">
+    <button type="button" data-scene="cabin">Cabin storm</button>
+    <button type="button" data-scene="train">Night train</button>
+    <button type="button" data-scene="harbour">Harbour at 5am</button>
+    <button type="button" data-scene="hush">Hush</button>
+  </nav>
+  <button type="button" id="share" class="share">Copy this room</button>
+</footer>
+
+<div class="enter" id="enter">
+  <div>
+    <p class="kicker">Best with headphones</p>
+    <button type="button" id="begin">Enter the room</button>
+    <p class="note" id="note">Every sound is made live in your browser. Nothing is recorded.</p>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+<script>
+  // if the room's script can't run in this browser, say so instead of leaving a button that does nothing
+  setTimeout(function () {
+    if (!document.documentElement.classList.contains("ready")) {
+      document.getElementById("note").textContent = "This browser couldn't start the room. Try a recent Chrome, Safari or Firefox.";
+    }
+  }, 8000);
+</script>
+</body>
+</html>

@@ -21,6 +21,7 @@
   if (N === 0) return;
 
   const STEP = 34, RISE = 92, R = 520;
+  const DETAIL = 2; // tiles are laid out this many times larger in CSS and scaled down here, to stay sharp up close
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const pad2 = (n) => String(n).padStart(2, "0");
@@ -96,7 +97,10 @@
       stage.classList.toggle("is-grid", gridMode);
     }
 
-    const hs = clamp(W / 1400, 0.7, 1); // the helix, a little smaller on small screens
+    // the helix keeps the design's proportions (drawn on a 1440 x 900 frame) on every screen
+    const hs = clamp(Math.min(W / 1440, H / 900), 0.7, 1.8);
+    const persp = Math.round(1600 * hs) + "px";
+    if (viewport.style.perspective !== persp) viewport.style.perspective = persp;
     const ox = W * (0.58 - 0.08 * mix), oy = H / 2 + (g.cy - H / 2) * mix;
     worldEl.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px)`;
     tiltEl.style.transform = `rotateX(${(-8 * (1 - mix)).toFixed(2)}deg) rotateZ(${(-6 * (1 - mix)).toFixed(2)}deg)`;
@@ -130,7 +134,7 @@
       const hop = near * (0.15 + 0.85 * Math.max(0, facing));
       const op = (hop + (1 - hop) * mi) * (1 - mi * (1 - gp.v));
       const t = tiles[i];
-      t.style.transform = `translate3d(${X.toFixed(1)}px, ${Y.toFixed(1)}px, ${Z.toFixed(1)}px) rotateY(${A.toFixed(2)}deg) scale(${S.toFixed(3)})`;
+      t.style.transform = `translate3d(${X.toFixed(1)}px, ${Y.toFixed(1)}px, ${Z.toFixed(1)}px) rotateY(${A.toFixed(2)}deg) scale(${(S / DETAIL).toFixed(4)})`;
       t.style.opacity = op.toFixed(3);
       const hit = mix > 0.5 ? mi > 0.5 && gp.v > 0.5 : near > 0.6 && facing > 0.3;
       t.style.pointerEvents = hit ? "auto" : "none";

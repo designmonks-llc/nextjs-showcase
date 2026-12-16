@@ -8,7 +8,7 @@
 //
 // Exits 1 on any failure. In GitHub Actions the report goes to the run's Summary, with a fix-it note per project.
 
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -39,6 +39,7 @@ for (const p of projects) {
 }
 
 checkFiles();
+checkReadme();
 
 const server = await startServer();
 // software WebGL, so 3D sites render (and can be screenshotted) on CI machines without a GPU
@@ -75,6 +76,21 @@ function checkFiles() {
   }
   if (count > COUNT_LIMIT) siteProblems.errors.add(`The lab has ${count} files; Cloudflare Pages (Free) allows ${COUNT_LIMIT}.`);
   else if (count > COUNT_LIMIT * 0.9) siteProblems.warnings.add(`The lab has ${count} files, close to the ${COUNT_LIMIT} limit.`);
+}
+
+// build.mjs rewrites the project table in README.md; the committed README must match it
+function checkReadme() {
+  const repo = path.resolve(here, "..");
+  const diff = spawnSync("git", ["diff", "--unified=0", "--", "README.md"], { cwd: repo, encoding: "utf8" }).stdout ?? "";
+  if (!diff.trim()) return;
+  const slugs = [...new Set([...diff.matchAll(/^[+-]\| \[`([a-z0-9-]+)`\]/gm)].map((m) => m[1]))];
+  const build = slugs.length ? `npm run build -- ${slugs.join(" ")}` : "npm run build";
+  const msg =
+    `README.md's project table is out of date${slugs.length ? ` (${slugs.join(", ")})` : ""}. ` +
+    `Fix: \`cd lab && npm install && ${build}\`, then commit the changed README.md and push.`;
+  // in CI it blocks the merge; locally it is a reminder to commit what the build just wrote
+  if (process.env.CI) siteProblems.errors.add(msg);
+  else siteProblems.warnings.add(`${msg} (Locally this is expected right after a build.)`);
 }
 
 async function startServer() {
@@ -166,7 +182,9 @@ async function checkProject(p) {
   const seen = new Set(queue);
   let visited = 0;
   while (queue.length && visited < MAX_PAGES) {
-    const where = queue.shift();
+    // Pages redirects a.html to a (and dir/index.html to dir/): open that address directly, since following the
+    // redirect sometimes raced the page in CI ("interrupted by another navigation", seen on ossia/piece.html)
+    const where = queue.shift().replace(/\/index\.html$/, "/").replace(/\.html$/, "");
     visited++;
     let res;
     try {
@@ -193,11 +211,11 @@ async function checkProject(p) {
         await page.waitForTimeout(1200);
         await page.evaluate(() => window.scrollTo(0, 0));
         const file = path.join(out, "thumbs", `${p.slug}.jpg`);
-        const shot = () => page.screenshot({ path: file, type: "jpeg", quality: 72, animations: "disabled", timeout: 15000 });
+        const shot = () => page.screenshot({ path: file, type: "jpeg", quality: 82, animations: "disabled", timeout: 15000 });
         // heavy WebGL pages never settle for Playwright's screenshot on CI's software renderer: take the frame as is
         const raw = async () => {
           const cdp = await context.newCDPSession(page);
-          const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 72 });
+          const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 82 });
           fs.writeFileSync(file, Buffer.from(data, "base64"));
         };
         await shot()
