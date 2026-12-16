@@ -1,6 +1,5 @@
 # The lab: every project in one static site, on Cloudflare Pages (project dm-lab), each under /projects/<folder>/
-# with a grid of them at /. See CLAUDE.md, "The lab". The projects' own Workers are deployed by deploy.yml as
-# before; this workflow only builds copies of them for the lab.
+# with a grid of them at /. See CLAUDE.md, "The lab". This is the only deploy in the repo.
 #
 # - Push to dev: build, check, deploy the preview (dev.dm-lab.pages.dev), even if the check fails, so the
 #   problem can be seen. The run's Summary lists what to fix.
@@ -48,7 +47,10 @@ jobs:
     outputs:
       built: ${{ steps.build.outcome }}
     steps:
+      # full history: the home page names who added each project folder (lab/build.mjs, authorOf)
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -66,7 +68,8 @@ jobs:
         name: Build every project for the lab
         working-directory: lab
         env:
-          LAB_BRANCH: ${{ github.ref_name }}
+          # read-only, to find the GitHub username behind each project's first commit
+          GITHUB_TOKEN: ${{ github.token }}
         run: node build.mjs
 
       - id: check

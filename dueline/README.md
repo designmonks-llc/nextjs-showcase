@@ -6,8 +6,8 @@ message. The records are checked again in the second before an email is sent.
 
 Everything in the prototype is fictional sample data, and the AI responses are scripted. Nothing is sent.
 
-- Live: https://dm-dueline.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-dueline-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/dueline/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/dueline/
 
 ## Structure
 

@@ -2,8 +2,8 @@
 
 Landing page concept for Airborne and its Cloud Drift running shoes.
 
-- Live: https://dm-airborne.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-airborne-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/airborne/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/airborne/
 
 ## Structure
 

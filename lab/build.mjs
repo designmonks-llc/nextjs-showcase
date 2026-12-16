@@ -1,22 +1,22 @@
-// Builds the lab: one static site that holds every project under /projects/<folder>/, with a grid of them at /.
+// Builds the lab: one static site that holds every project under /projects/<folder>/, with a home page of them at /
+// (lab/home/: a helix or a grid of the projects).
 // Each project is built with its own tools, in its own folder, then its output is copied into lab/out/.
-// Nothing here changes a project's own Worker. See ../CLAUDE.md, "The lab".
+// See ../CLAUDE.md, "The lab".
 //
 //   node build.mjs              every project
-//   node build.mjs talkie lode  only these (handy locally; the grid then lists only these)
+//   node build.mjs talkie lode  only these (handy locally; the home page then lists only these)
 //
 // Writes lab/out/ (what Pages serves) and lab/.lab-build.json (what check.mjs tests).
 
 import { parse } from "jsonc-parser";
 import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const out = path.join(import.meta.dirname, "out");
 const only = process.argv.slice(2);
-// dev links external projects to their preview Worker
-const branch = process.env.LAB_BRANCH ?? "main";
 const ci = Boolean(process.env.CI);
 
 // Text files in which plain sites' root paths are rewritten
@@ -45,7 +45,9 @@ for (const slug of folders) {
   console.log(`${project.status.padEnd(8)} ${slug} (${took}s)${project.error ? `: ${project.error.split("\n")[0]}` : ""}`);
 }
 
-fs.writeFileSync(path.join(out, "index.html"), gridPage(projects));
+for (const p of projects) if (p.status === "ok" || p.status === "external") p.author = await authorOf(p.slug);
+
+fs.writeFileSync(path.join(out, "index.html"), homePage(projects));
 fs.writeFileSync(path.join(out, "404.html"), notFoundPage());
 fs.writeFileSync(path.join(out, "_headers"), headers.join("\n"));
 fs.writeFileSync(path.join(out, "_redirects"), ["/projects  /  302", "/projects/  /  302", ...redirects, ""].join("\n"));
@@ -58,7 +60,8 @@ function buildProject(slug) {
   const dir = path.join(repo, slug);
   const base = { slug, prefix: `/projects/${slug}/` };
   const labConfig = readJson(path.join(dir, "lab.json")) ?? {};
-  if (labConfig.hidden) return { ...base, status: "hidden" };
+  // starter/ is the template new projects are copied from, not a project of its own
+  if (labConfig.hidden || slug === "starter") return { ...base, status: "hidden" };
 
   if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
     return { ...base, status: "error", error: `The folder name "${slug}" must be lowercase letters, digits and dashes: it becomes the URL /projects/${slug}/.` };
@@ -66,15 +69,15 @@ function buildProject(slug) {
 
   const config = parse(fs.readFileSync(path.join(dir, "wrangler.jsonc"), "utf8"));
 
-  // A project with a Worker script needs a server, which a static site can't host: its card links to its Worker
-  if (labConfig.external || config.main) {
-    const name = branch === "dev" ? (config.env?.dev?.name ?? `${config.name}-dev`) : config.name;
-    return {
-      ...base,
-      status: "external",
-      url: `https://${name}.devmonks.workers.dev/`,
-      card: card(slug, labConfig, {}),
-    };
+  // The lab only serves static files. A project hosted somewhere else gets a card that links there.
+  if (labConfig.external) {
+    if (!/^https:\/\//.test(labConfig.external)) {
+      return { ...base, status: "error", error: `"external" in lab.json must be the project's https:// address.` };
+    }
+    return { ...base, status: "external", url: labConfig.external, card: card(slug, labConfig, {}) };
+  }
+  if (config.main) {
+    return { ...base, status: "error", error: `wrangler.jsonc has a "main" script, but the lab only serves static files. Make the site static, or host it elsewhere and set "external" in lab.json to its address.` };
   }
 
   const pkg = readJson(path.join(dir, "package.json"));
@@ -213,78 +216,92 @@ function card(slug, labConfig, meta, thumbnail = null) {
   };
 }
 
-function gridPage(projects) {
-  const listed = projects.filter((p) => p.status === "ok" || p.status === "external").sort((a, b) => a.card.title.localeCompare(b.card.title));
-  const cards = listed
-    .map((p) => {
-      const href = p.status === "external" ? p.url : p.prefix;
-      const initial = escapeHtml(p.card.title.charAt(0).toUpperCase());
-      const image = p.card.thumbnail
-        ? `<img src="${escapeHtml(p.card.thumbnail)}" alt="" loading="lazy" onerror="this.remove()">`
+// Who made each project, from git: the author of the commit that first added its folder. Shown as their GitHub
+// username when the commit is linked to one (the commit email is a GitHub noreply address, or GitHub's API knows
+// it), otherwise as the name in the commit. Nothing is typed in by hand. Emails never leave this function.
+async function authorOf(slug) {
+  const authorCache = (authorOf.cache ??= new Map()); // a declared const here would not exist yet: this runs from the top
+  if (run("git", ["rev-parse", "--is-shallow-repository"], repo).stdout?.trim() !== "false") {
+    if (!authorOf.warned) console.warn("git history is missing (shallow clone): projects get no author. In CI, check out with fetch-depth: 0.");
+    authorOf.warned = true;
+    return null;
+  }
+  const log = run("git", ["log", "--diff-filter=A", "--format=%H%x09%an%x09%ae%x09%cI", "--", slug], repo).stdout?.trim();
+  if (!log) return null; // not committed yet
+  const [sha, name, email, added] = log.split("\n").at(-1).split("\t");
+  if (!authorCache.has(sha)) authorCache.set(sha, githubLogin(sha, email));
+  const login = await authorCache.get(sha);
+  return login ? { key: `gh:${login.toLowerCase()}`, name: login, added } : { key: `git:${name.toLowerCase()}`, name, added };
+}
+
+async function githubLogin(sha, email) {
+  const noreply = email.match(/^(?:\d+\+)?([^@]+)@users\.noreply\.github\.com$/i);
+  if (noreply) return noreply[1];
+  const repoName = process.env.GITHUB_REPOSITORY ?? run("git", ["remote", "get-url", "origin"], repo).stdout?.match(/github\.com[:/](.+?)(?:\.git)?\s*$/)?.[1];
+  if (!repoName) return null;
+  const token = process.env.GITHUB_TOKEN;
+  if (token) {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repoName}/commits/${sha}`, {
+        headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "dm-lab-build" },
+      });
+      if (res.ok) return (await res.json()).author?.login ?? null;
+    } catch {}
+    return null;
+  }
+  // locally, the GitHub CLI if it is installed and signed in
+  const gh = run("gh", ["api", `repos/${repoName}/commits/${sha}`, "--jq", ".author.login // empty"], repo);
+  return gh.status === 0 ? gh.stdout.trim() || null : null;
+}
+
+// The home page: lab/home/index.html with the projects filled in, plus its CSS and JS in /_home/.
+// Newest project first (by when its folder was added), then by name.
+function homePage(projects) {
+  const listed = projects
+    .filter((p) => p.status === "ok" || p.status === "external")
+    .sort((a, b) => (b.author?.added ?? "").localeCompare(a.author?.added ?? "") || a.card.title.localeCompare(b.card.title));
+  const home = path.join(import.meta.dirname, "home");
+  fs.mkdirSync(path.join(out, "_home"), { recursive: true });
+  const hash = crypto.createHash("sha256");
+  for (const f of ["home.css", "home.js", "favicon.svg"]) {
+    const bytes = fs.readFileSync(path.join(home, f));
+    hash.update(bytes);
+    fs.writeFileSync(path.join(out, "_home", f), bytes);
+  }
+  const data = listed.map((p) => ({
+    slug: p.slug,
+    href: p.status === "external" ? p.url : p.prefix,
+    external: p.status === "external",
+    title: p.card.title,
+    tagline: p.card.tagline,
+    author: p.author?.name ?? "",
+    key: p.author?.key ?? "",
+  }));
+  const tiles = listed
+    .map((p, i) => {
+      const d = data[i];
+      const label = [d.title, d.tagline, d.author && `by ${d.author}`].filter(Boolean).join(", ");
+      const img = p.card.thumbnail
+        ? `<img src="${escapeHtml(p.card.thumbnail)}" alt="" decoding="async" draggable="false" onerror="this.parentNode.classList.add('noimg')">`
         : "";
       return `
-      <a class="card" href="${escapeHtml(href)}"${p.status === "external" ? ' target="_blank" rel="noopener"' : ""}>
-        <div class="thumb"><span>${initial}</span>${image}</div>
-        <div class="body">
-          <h2>${escapeHtml(p.card.title)}</h2>
-          ${p.card.tagline ? `<p class="tagline">${escapeHtml(p.card.tagline)}</p>` : ""}
-          ${p.card.description ? `<p class="description">${escapeHtml(p.card.description)}</p>` : ""}
-          <span class="open">${p.status === "external" ? "Opens its own site ↗" : "Open project →"}</span>
-        </div>
-      </a>`;
+        <li><a class="tile${img ? "" : " noimg"}" href="${escapeHtml(d.href)}"${d.external ? ' target="_blank" rel="noopener"' : ""} aria-label="${escapeHtml(label)}"><span class="ph" aria-hidden="true">${escapeHtml(d.title)}</span>${img}<span class="dim" aria-hidden="true"></span><span class="cap" aria-hidden="true"><b>${escapeHtml(d.title)}</b><span>${String(i + 1).padStart(2, "0")}</span></span></a></li>`;
     })
     .join("");
-
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Design Monks Lab</title>
-<style>
-  :root { --ink: #16161a; --ink-2: #5b5b66; --line: #e6e4df; --bg: #f6f5f1; --card: #fff; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header, main, footer { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-  header { padding-top: 64px; padding-bottom: 40px; }
-  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 12px; }
-  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 16px; font-weight: 650; }
-  header p.lede { max-width: 620px; color: var(--ink-2); margin: 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; padding-bottom: 64px; }
-  .card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px -18px rgba(22, 22, 26, .35); }
-  .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .thumb { position: relative; aspect-ratio: 16 / 10; background: #ecebe6; border-bottom: 1px solid var(--line); }
-  .thumb span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 48px; font-weight: 650; color: #c9c7c0; }
-  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
-  h2 { font-size: 19px; margin: 0; font-weight: 620; }
-  .tagline { margin: 0; color: var(--ink); }
-  .description { margin: 0; color: var(--ink-2); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .open { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 550; }
-  footer { padding-bottom: 48px; color: var(--ink-2); font-size: 13px; }
-</style>
-</head>
-<body>
-<header>
-  <p class="eyebrow">Design Monks R&amp;D</p>
-  <h1>Lab</h1>
-  <p class="lede">Concepts and prototypes. Each project opens on its own page. Brand names, numbers and people in them are placeholders.</p>
-</header>
-<main class="grid">${cards}
-</main>
-<footer>${listed.length} projects</footer>
-</body>
-</html>
-`;
+  // titles come from the projects' own pages: keep "<" out of the inline script
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return fs
+    .readFileSync(path.join(home, "index.html"), "utf8")
+    .replaceAll("{{VERSION}}", hash.digest("hex").slice(0, 10))
+    .replace("{{TILES}}", () => tiles)
+    .replace("{{DATA}}", () => json);
 }
 
 function notFoundPage() {
   return `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Not found · Design Monks Lab</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f5f1;color:#16161a;font:16px/1.5 ui-sans-serif,system-ui,sans-serif;text-align:center}a{color:inherit}</style></head>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0b;color:#f4f4f2;font:16px/1.5 ui-sans-serif,system-ui,sans-serif;text-align:center}h1{font-weight:800;letter-spacing:-.03em}a{color:#a87fff}</style></head>
 <body><div><h1>Page not found</h1><p><a href="/">See all projects</a></p></div></body>
 </html>
 `;

@@ -2,8 +2,8 @@
 
 Landing page concept for Obscura Pictures, a film and commercial production studio.
 
-- Live: https://dm-obscura.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-obscura-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/obscura/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/obscura/
 
 ## Structure
 

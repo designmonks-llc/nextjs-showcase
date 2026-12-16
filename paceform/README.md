@@ -2,8 +2,8 @@
 
 Landing page concept for Paceform, an AI fitness coaching brand.
 
-- Live: https://dm-paceform.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-paceform-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/paceform/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/paceform/
 
 ## Structure
 

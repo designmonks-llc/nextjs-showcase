@@ -2,8 +2,8 @@
 
 Landing page concept for Kairo, a health ring that reads your body's signals.
 
-- Live: https://dm-kairo.devmonks.workers.dev
-- Preview (`dev` branch): https://dm-kairo-dev.devmonks.workers.dev
+- Live: https://dm-lab.pages.dev/projects/kairo/
+- Preview (`dev` branch): https://dev.dm-lab.pages.dev/projects/kairo/
 
 ## Structure
 

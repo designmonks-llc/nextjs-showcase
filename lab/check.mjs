@@ -44,13 +44,14 @@ const server = await startServer();
 // software WebGL, so 3D sites render (and can be screenshotted) on CI machines without a GPU
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 try {
-  await checkGrid();
   for (const p of projects.filter((p) => p.status === "ok")) {
     const started = Date.now();
     await checkProject(p);
     const r = results.get(p.slug);
     console.log(`${r.errors.size ? "FAIL" : "pass"}  ${p.slug} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
   }
+  // after the projects, whose screenshots are the home page's thumbnails
+  await checkGrid();
 } finally {
   await browser.close();
   server.kill();
@@ -102,6 +103,31 @@ async function checkGrid() {
   if (!/noindex/.test(res.headers.get("x-robots-tag") ?? "")) siteProblems.errors.add("The grid page is missing the `X-Robots-Tag: noindex` header (lab/out/_headers).");
   const missing = await fetch(`${origin}/projects/__lab-missing__/x.js`);
   if (missing.status !== 404) siteProblems.errors.add(`A missing file returns ${missing.status} instead of 404 (is lab/out/404.html there?).`);
+
+  // The home page itself (lab/home/): it runs without errors, plays its intro to the end, and links every project
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  const errs = [];
+  page.on("pageerror", (e) => errs.push(String(e.message).split("\n")[0]));
+  page.on("response", (r) => {
+    const where = new URL(r.url()).pathname;
+    if (new URL(r.url()).origin !== origin || r.status() < 400) return;
+    // a missing screenshot only costs the tile its picture (it shows the name instead): the project's own warning says why
+    if (where.startsWith("/thumbs/")) siteProblems.warnings.add(`Home page: no thumbnail at \`${where}\`, its tile shows the project's name.`);
+    else errs.push(`${where} returns ${r.status()}`);
+  });
+  try {
+    await page.goto(`${origin}/`, { waitUntil: "load", timeout: 30000 });
+    await page.waitForFunction(() => !document.documentElement.matches(".intro, .intro-out"), null, { timeout: 15000 })
+      .catch(() => errs.push("the intro didn't finish within 15 s"));
+    const linked = await page.$$eval("a.tile", (as) => as.map((a) => new URL(a.href).pathname));
+    const expected = build.projects.filter((p) => p.status === "ok").map((p) => p.prefix);
+    for (const want of expected) if (!linked.includes(want)) errs.push(`no link to ${want}`);
+  } catch (e) {
+    errs.push(String(e.message).split("\n")[0]);
+  }
+  await context.close();
+  for (const e of new Set(errs)) siteProblems.errors.add(`Home page (lab/home/): ${e}.`);
 }
 
 async function checkProject(p) {
@@ -144,7 +170,10 @@ async function checkProject(p) {
     visited++;
     let res;
     try {
-      res = await page.goto(origin + where, { waitUntil: "domcontentloaded", timeout: 30000 });
+      // one retry: a busy CI runner sometimes misses the first load (seen once on ossia, unchanged code)
+      res = await page
+        .goto(origin + where, { waitUntil: "domcontentloaded", timeout: 30000 })
+        .catch(() => page.goto(origin + where, { waitUntil: "domcontentloaded", timeout: 45000 }));
       // big videos and slow third parties may never settle: give them time, then test what loaded
       await page.waitForLoadState("load", { timeout: 20000 }).catch(() => warnings.add(`\`${where}\` was still loading after 20 s.`));
       await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
@@ -163,9 +192,17 @@ async function checkProject(p) {
       if (!p.customThumbnail) {
         await page.waitForTimeout(1200);
         await page.evaluate(() => window.scrollTo(0, 0));
-        const shot = () => page.screenshot({ path: path.join(out, "thumbs", `${p.slug}.jpg`), type: "jpeg", quality: 72, animations: "disabled", timeout: 15000 });
+        const file = path.join(out, "thumbs", `${p.slug}.jpg`);
+        const shot = () => page.screenshot({ path: file, type: "jpeg", quality: 72, animations: "disabled", timeout: 15000 });
+        // heavy WebGL pages never settle for Playwright's screenshot on CI's software renderer: take the frame as is
+        const raw = async () => {
+          const cdp = await context.newCDPSession(page);
+          const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 72 });
+          fs.writeFileSync(file, Buffer.from(data, "base64"));
+        };
         await shot()
           .catch(() => page.waitForTimeout(1500).then(shot))
+          .catch(raw)
           .catch((e) => warnings.add(`Couldn't take the screenshot for the grid: ${String(e.message).split("\n")[0]}`));
       }
     }
@@ -235,7 +272,7 @@ function report() {
     lines.push(
       `The lab check failed for ${slug}/. The lab (see CLAUDE.md, "The lab") serves this project under /projects/${slug}/ instead of /, and these things break there:`,
       ...errs.slice(0, 15).map((e) => `- ${e.split("\n")[0].replace(/`/g, "")}`),
-      `Fix the project so every file and link works under /projects/${slug}/, and still works at / on its own Worker.`,
+      `Fix the project so every file and link works under /projects/${slug}/, and still works at / with npm run dev in the project.`,
       `Check with: cd lab && npm install && npm run build -- ${slug} && npm run check -- ${slug}`,
     );
     lines.push("```", "", "</details>");
