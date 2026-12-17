@@ -1,0 +1,5 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm-monks-news",
+  "compatibility_date": "2026-12-17"
+}
