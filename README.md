@@ -57,6 +57,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`dueline`](dueline/) | Dueline Prototype | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/dueline/](https://lab.designmonks.co/projects/dueline/) |
 | [`fairhollow`](fairhollow/) | Fairhollow — Private Golf Estate | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/fairhollow/](https://lab.designmonks.co/projects/fairhollow/) |
 | [`heatline`](heatline/) | Heatline | [@adar2378](https://github.com/adar2378) | [lab/projects/heatline/](https://lab.designmonks.co/projects/heatline/) |
+| [`icosa`](icosa/) | Icosa — The operating layer for your company | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/icosa/](https://lab.designmonks.co/projects/icosa/) |
 | [`kairo`](kairo/) | Kairo — Your body speaks. Kairo translates. | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/kairo/](https://lab.designmonks.co/projects/kairo/) |
 | [`lode`](lode/) | Lode — Autonomous trucks for every road on earth | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/lode/](https://lab.designmonks.co/projects/lode/) |
 | [`morrow`](morrow/) | Morrow — Testosterone care that rises with you | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/morrow/](https://lab.designmonks.co/projects/morrow/) |
