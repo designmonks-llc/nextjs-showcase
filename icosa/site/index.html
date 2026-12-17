@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Icosa — The operating layer for your company</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="fonts/DenimINKVF-TRIAL.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=43">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="bg"></div><canvas id="rev"></canvas><div id="flood"></div><div id="hgrad"></div><div id="fgrad"><i></i><i></i><i></i></div><div id="tone"></div>
+<canvas id="gl"></canvas>
+<svg id="ret" fill="none" stroke="currentColor" stroke-width="1"><g id="retG"><line id="rH"/><line id="rV"/><circle id="rA"/><circle id="rB"/><circle id="rC"/><circle id="rT"/></g><g id="retM"><path id="rX" stroke-width="1.5"/><circle id="rDot" r="4" stroke="none"/><g stroke="none" fill="currentColor"><text id="tX"></text><text id="tY"></text><text id="tR"></text><text id="tD"></text></g></g></svg>
+<div id="scrim"></div><div id="grain"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v20M3 7l18 10M21 7 3 17" stroke="currentColor" stroke-width="1" opacity=".5"/><path d="M12 12 21 7v10z" fill="currentColor"/></svg>Icosa</a>
+  <nav><a href="#build">Product</a><a href="#build">How it works</a><a href="#tools">Integrations</a><a href="#trust">Trust</a><a class="demo" href="#focus">Book a demo</a><a class="go" href="#focus">→</a></nav>
+</header>
+
+<!-- data-m: the same element's place on the portrait (phone and tablet) stage. --swp / --shp are that stage's width and height. -->
+<div class="stage" id="stage">
+
+  <!-- 00 load -->
+  <div class="sc on" id="load">
+    <div class="L" style="left:736px;top:466px" data-m="left:calc(var(--swp)/2 + 16px);top:calc(var(--shp)/2 + 14px)"><i></i>Resolving</div><div class="D" id="ldN" style="left:734px;top:488px" data-m="left:calc(var(--swp)/2 + 14px);top:calc(var(--shp)/2 + 36px);font-size:72px">000</div>
+    <div class="L dim" style="left:28px;top:860px" data-m="left:20px;top:calc(var(--shp) - 40px);font-size:13px">Icosa · AI operating layer</div><div class="L dim" id="ldS" style="right:28px;top:860px" data-m="right:20px;top:calc(var(--shp) - 40px);font-size:13px">0 / 100 sources found</div>
+  </div>
+
+  <!-- 01 hero + 02 scattered (one pinned scene) -->
+  <div class="sc" id="hero">
+    <div id="h1g">
+      <div class="eb b wt" id="h1lab" style="left:28px;top:409px" data-m="left:20px;top:calc(var(--shp) - 462px)"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="AI operating layer"></span></div>
+      <h1 class="D hd" id="h1" data-m="font-size:56px"><span class="l" style="left:28px;top:444px" data-m="left:20px;top:calc(var(--shp) - 430px)">The operating</span><span class="l" style="left:208px;top:526px" data-m="left:113px;top:calc(var(--shp) - 387px)">layer for</span><span class="l" style="left:28px;top:608px" data-m="left:20px;top:calc(var(--shp) - 344px)">your company</span></h1>
+      <p class="P b" id="h1p" style="left:28px;top:752px;width:360px" data-m="left:20px;top:calc(var(--shp) - 252px);width:calc(var(--swp) - 40px)">Icosa reads every tool your company runs, reasons across them, and turns requests into finished work, with a person approving each step.</p>
+      <a class="b" id="h1card" href="#build" style="left:1060px;top:744px;width:352px;height:128px" data-m="left:20px;right:20px;width:auto;top:calc(var(--shp) - 152px)"><span class="L dim" style="left:20px;top:20px">Live request</span><span class="D" style="left:20px;top:52px;font-size:20px;line-height:1;letter-spacing:-.03em">Draft the Q3 board update</span><canvas class="px" id="h1px" style="right:20px;top:31px;width:63px;height:63px;opacity:.5"></canvas><span class="L" id="h1st" style="left:20px;top:90px"></span><i id="h1bar"></i></a>
+
+    </div>
+    <div id="h2g">
+      <div class="eb b" style="left:28px;top:345px" data-m="left:20px;top:calc(var(--shp) - 436px)"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="The problem"></span></div>
+      <h2 class="D hd" id="h2" style="font-size:72px" data-m="font-size:36px"><span class="l" style="left:68px;top:380px" data-m="left:40px;top:calc(var(--shp) - 404px)">Your company already</span><span class="l" style="left:28px;top:444px" data-m="left:20px;top:calc(var(--shp) - 372px)">knows the answer.</span></h2>
+      <p class="P b" style="left:28px;top:540px;width:360px" data-m="left:20px;top:calc(var(--shp) - 310px);width:calc(var(--swp) - 40px)">It is just scattered across forty tools, a thousand threads and the people who are too busy to ask.</p>
+      <div class="b" style="left:28px;top:772px" data-m="left:20px;top:calc(var(--shp) - 200px)"><div class="L dim" data-m="white-space:normal;width:150px;line-height:1.2">Avg. tools per company</div><div class="D" style="top:26px;font-size:60px" data-m="top:44px;font-size:36px"><span data-count="40">0</span>+</div></div>
+      <div class="b" style="left:250px;top:772px" data-m="left:calc(var(--swp)/2 + 8px);top:calc(var(--shp) - 200px)"><div class="L dim" data-m="white-space:normal;width:150px;line-height:1.2">Time spent looking for things</div><div class="D" style="top:26px;font-size:60px" data-m="top:44px;font-size:36px"><span data-count="1">0</span> day / wk</div></div>
+      <div id="h2chips"></div>
+    </div>
+  </div>
+
+  <!-- 03 built in five passes -->
+  <div class="sc" id="build">
+    <div class="eb b" style="left:28px;top:115px" data-m="left:20px;top:92px"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="How it works"></span></div>
+    <h2 class="D hd" id="b3h" style="font-size:48px" data-m="font-size:32px"><span class="l" style="left:28px;top:146px" data-m="left:20px;top:124px">Built in</span><span class="l" style="left:96px;top:187px" data-m="left:65px;top:151px">five passes</span></h2>
+    <div class="L b" id="b3n" style="left:28px;top:514px" data-m="left:20px;top:calc(var(--shp) - 246px)"><span id="b3k">01</span></div><div class="L dim b" style="left:194px;top:514px" data-m="left:186px;top:calc(var(--shp) - 246px)">05</div>
+    <div class="b" id="b3bars" style="left:58px;top:520px" data-m="left:50px;top:calc(var(--shp) - 240px)"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="b3txt" style="left:28px;top:544px;width:300px" data-m="left:20px;top:calc(var(--shp) - 216px);width:calc(var(--swp) - 40px)"></div>
+    <svg class="ov" id="b3line"><path id="b3l" fill="none" stroke-width="1"/><circle id="b3d" r="7" fill="none" stroke-width="1.5"/></svg>
+    <div id="b3call" style="left:1098px;top:214px" data-m="left:calc(var(--swp) - 190px);top:196px"></div>
+    <div id="b3words"></div>
+  </div>
+
+  <!-- 04 one context -->
+  <div class="sc ink" id="ctx">
+    <div class="eb b" style="left:800px;top:115px" data-m="left:20px;top:92px"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="Unified context"></span></div>
+    <h2 class="D hd" id="c4h" style="font-size:72px" data-m="font-size:44px"><span class="l" style="left:800px;top:146px" data-m="left:20px;top:124px">One context</span><span class="l" style="left:800px;top:210px" data-m="left:20px;top:163px">for every tool</span></h2>
+    <p class="P s b" style="left:800px;top:298px;width:400px;color:rgba(20,20,20,.66)" data-m="left:20px;top:218px;width:calc(var(--swp) - 40px)">Everything is read where it lives and joined into one structure. Permissions stay exactly as they are in each tool.</p>
+    <div class="b gc" id="c4p" style="left:800px;top:452px;width:612px;height:336px" data-m="left:12px;right:12px;width:auto;top:calc(var(--shp) - 404px);height:380px">
+      <i class="g g1"></i><i class="g g2"></i><i class="g g3"></i><i class="g g4"></i><i class="gr"></i>
+      <div class="L" style="left:28px;top:15px;font-size:13px" data-m="left:20px"><i class="live"></i>Live context</div><div class="L dim" style="right:28px;top:15px;font-size:13px" data-m="right:20px">Read in place<span class="mx"> · nothing copied</span></div>
+      <div class="hr" style="left:0;top:44px;width:612px" data-m="width:100%"></div>
+      <div class="L dim" style="left:28px;top:58px;font-size:13px" data-m="left:20px">Items joined into one context</div>
+      <div class="D" id="c4n" style="left:26px;top:79px;font-size:40px" data-m="left:18px">0</div>
+      <div class="L dim" style="left:392px;top:58px;font-size:13px" data-m="left:20px;top:130px">Sources</div><div class="D" style="left:392px;top:84px;font-size:22px" data-m="left:20px;top:150px"><span id="c4s">0</span><span style="opacity:.4"> / 5</span></div>
+      <div class="L dim" style="left:488px;top:58px;font-size:13px" data-m="left:130px;top:130px">Permissions</div><div class="D" style="left:488px;top:84px;font-size:22px" data-m="left:130px;top:150px">Kept</div>
+      <div class="segs" id="c4seg" style="left:28px;top:126px;width:556px" data-m="left:20px;top:192px;width:calc(100% - 40px)"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <svg class="ov" id="c4lines"></svg><div id="c4cards"></div>
+  </div>
+
+  <!-- 05 from request to done -->
+  <div class="sc" id="flow">
+    <div id="f5top">
+      <div class="eb b" style="left:28px;top:127px" data-m="left:20px;top:92px"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="Workflow"></span></div>
+      <h2 class="D hd" id="f5h" style="font-size:72px" data-m="font-size:44px"><span class="l" style="left:28px;top:160px" data-m="left:20px;top:124px">From request</span><span class="l" style="left:128px;top:224px" data-m="left:81px;top:163px">to done</span><span class="l" style="left:28px;top:288px" data-m="left:20px;top:202px">in five steps</span></h2>
+      <div class="b" style="left:0;top:0"><canvas class="px" id="f5px" style="left:928px;top:390px;width:64px;height:64px;opacity:.5" data-m="left:44px;width:40px;height:40px"></canvas></div>
+      <div class="b" id="f5req" style="left:900px;top:258px" data-m="left:16px;top:262px"><div class="L dim" style="left:28px;top:0">The request</div><div class="chip pr" style="left:28px;top:22px">Draft the Q3 board update →</div><i style="left:0;top:33px;width:9px;height:9px;background:currentColor"></i></div>
+    </div>
+    <div id="f5bot">
+      <div id="f5track" style="left:904px;top:300px" data-m="left:20px;top:304px"><i id="f5bar"></i></div>
+      <div id="f5nodes"></div><div id="f5rows"></div>
+    </div>
+    <svg class="ov" id="f5ln"><path fill="none" stroke="#D9A6C6" stroke-width="1"/></svg>
+  </div>
+
+  <!-- 06 trust -->
+  <div class="sc" id="trust">
+    <div class="eb b" style="left:28px;top:179px" data-m="left:20px;top:92px"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="Trust"></span></div>
+    <h2 class="D hd" id="t6h" data-m="font-size:56px"><span class="l" style="left:28px;top:212px" data-m="left:20px;top:124px">Nothing ships</span><span class="l" style="left:308px;top:307px" data-m="left:165px;top:173px">without</span><span class="l" style="left:28px;top:386px" data-m="left:20px;top:214px">a person</span></h2>
+    <div class="card gc" id="t6card" style="left:28px;top:584px;width:430px;height:196px" data-m="left:20px;right:20px;width:auto;top:296px"><i class="g g1"></i><i class="g g2"></i><i class="g g3"></i><i class="g g4"></i><i class="gr"></i>
+      <div class="L" style="left:20px;top:20px"><i></i>Waiting for you · Dana R.</div><div class="L dim" style="right:20px;top:20px">Draft 1</div>
+      <div class="D" style="left:20px;top:52px;font-size:27px">Q3 board update</div>
+      <div class="P s" style="left:20px;top:88px;opacity:.7" data-m="right:20px;white-space:normal">14 sources read · 3 actions ready · 2 min to review</div>
+      <div class="acts" style="left:20px;top:134px"><button class="chip lt" id="t6ok">Approve</button><button class="chip">Edit</button><button class="chip">Hold</button></div>
+    </div>
+    <div class="stamp gc" id="t6stamp" style="left:28px;top:584px;width:430px;height:196px" data-m="left:20px;right:20px;width:auto;top:296px"><i class="g g1"></i><i class="gr"></i>
+      <div class="L" style="left:20px;top:20px;color:#D9A6C6"><i style="background:#D9A6C6"></i>Approved · 14:02</div><div class="L dim" style="right:20px;top:20px">Draft 1</div>
+      <div class="D" style="left:20px;top:52px;font-size:27px">Q3 board update</div>
+      <div class="P s" style="left:20px;top:88px;opacity:.7">Dana R. approved. Published, filed and logged.</div>
+      <div class="rule" style="left:20px;top:134px;width:390px" data-m="right:20px;width:auto"></div>
+      <div class="L dim" style="left:20px;top:154px" data-m="font-size:13px">3 actions done · 1 file published · 5 log entries</div>
+    </div>
+    <div id="t6logw" style="left:496px;top:584px;width:380px;height:240px" data-m="left:20px;right:20px;width:auto;top:516px"><div class="L dim" style="left:0;top:20px">Audit log</div><div class="L" style="right:0;top:20px"><i></i>Live</div><div class="rule" style="left:0;top:48px;width:380px" data-m="width:100%"></div><div class="call" id="t6log" style="left:0;top:62px;width:380px" data-m="width:100%"></div></div>
+  </div>
+
+  <!-- 07 in place -->
+  <div class="sc ink" id="tools">
+    <svg class="ov" id="t7lines"></svg><div id="t7chips"></div>
+    <div class="eb b" style="left:28px;top:115px" data-m="left:20px;top:92px"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="Integrations"></span></div>
+    <h2 class="D hd" id="t7h" style="font-size:72px" data-m="font-size:44px"><span class="l" style="left:28px;top:148px" data-m="left:20px;top:124px">It sits on top</span><span class="l" style="left:110px;top:212px" data-m="left:70px;top:163px">of what you</span><span class="l" style="left:28px;top:276px" data-m="left:20px;top:202px">already run</span></h2>
+    <div class="b" id="t7p" style="left:1132px;top:118px;width:280px;height:236px" data-m="left:20px;right:20px;width:auto;top:270px;height:200px">
+      <div class="L dim" style="left:0;top:0">Day one</div><div class="L" style="right:0;top:0"><i></i>Live in days</div>
+      <div class="rule" style="left:0;top:26px;width:280px" data-m="width:100%"></div>
+      <div class="D" id="t7n" style="left:0;top:44px;font-size:72px" data-m="top:40px;font-size:56px"><span data-count="40">0</span>+</div>
+      <div class="L dim" style="right:0;top:76px;text-align:right;line-height:1.15" data-m="top:58px">Tools connected<br>on day one</div>
+      <div class="rule" style="left:0;top:122px;width:280px" data-m="top:104px;width:100%"></div>
+      <p class="P s" style="left:0;top:138px;width:280px" data-m="top:118px;width:100%">No migration and no new place to work. Icosa connects to the tools you have and is live in days.</p>
+      <div class="tgs" style="left:0;top:206px" data-m="top:166px"><span class="chip">No migration</span><span class="chip">Permissions kept</span></div>
+    </div>
+  </div>
+
+  <!-- 08 focus -->
+  <div class="sc" id="focus">
+    <div class="eb b wt" style="left:28px;top:115px" data-m="left:20px;top:92px"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="Get started"></span></div>
+    <h2 class="D hd" id="f8h" style="font-size:48px" data-m="font-size:32px"><span class="l" style="left:28px;top:146px" data-m="left:20px;top:124px">Bring it</span><span class="l" style="left:136px;top:187px" data-m="left:92px;top:151px">into focus</span></h2>
+    <p class="P b" style="left:28px;top:544px;width:300px" data-m="left:20px;top:calc(var(--shp) - 290px)">See Icosa work on your own tools, in thirty minutes with the team.</p>
+    <div class="b" id="f8cta" style="left:28px;top:624px" data-m="left:20px;top:calc(var(--shp) - 226px)"><a class="btn" href="#top"><b>Book a demo</b><u>→</u></a><a class="btn2" href="#top">Talk to the team</a></div>
+    <div class="G" id="f8w">Focus</div>
+  </div>
+
+  <!-- footer -->
+  <div class="sc" id="foot">
+    <div class="eb b" style="left:28px;top:115px" data-m="left:20px;top:92px"><span class="n"><i></i><i></i><i></i><i></i><b></b></span><span class="t" data-t="Icosa"></span></div>
+    <h2 class="D hd" id="f9h" style="font-size:72px" data-m="font-size:44px"><span class="l" style="left:28px;top:146px" data-m="left:20px;top:124px">Scattered in.</span><span class="l" style="left:110px;top:210px" data-m="left:70px;top:163px">Sharp out.</span></h2>
+    <p class="P b" style="left:28px;top:462px;width:360px" data-m="left:20px;top:228px;width:calc(var(--swp) - 40px)">Icosa reads every tool your company runs and turns requests into finished work, with a person approving each step.</p>
+    <div class="b cta" style="left:28px;top:552px" data-m="left:20px;top:316px"><a class="btn" href="#focus"><b>Book a demo</b><u>→</u></a><a class="btn2" href="#focus">Talk to the team</a></div>
+    <div class="b" style="left:28px;top:724px;width:1384px;height:1px;background:rgba(238,232,232,.18)" data-m="left:20px;top:396px;width:calc(var(--swp) - 40px)"></div>
+    <div id="f9w"></div>
+    <div class="P s b fl" style="left:560px;top:744px" data-m="left:20px;top:414px"><span class="L dim">Product</span><a href="#build">How it works</a><a href="#tools">Integrations</a><a href="#trust">Security</a></div>
+    <div class="P s b fl" style="left:740px;top:744px" data-m="left:calc(var(--swp)/3 + 12px);top:414px"><span class="L dim">Company</span><a href="#top">About</a><a href="#top">Customers</a><a href="#top">Careers</a></div>
+    <div class="P s b fl" style="left:920px;top:744px" data-m="left:calc(var(--swp)*2/3 + 4px);top:414px"><span class="L dim">Legal</span><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#trust">Security</a></div>
+    <div class="L dim b" style="right:28px;top:748px" data-m="right:auto;left:20px;top:556px">hello@icosa.example</div><div class="L b" style="right:28px;top:772px" data-m="right:auto;left:20px;top:580px"><i></i>All systems normal</div>
+    <div class="L dim b" style="right:28px;top:868px" data-m="right:auto;left:20px;top:calc(var(--shp) - 36px);font-size:13px">© 2026 Icosa Systems · <a class="lk" href="#top" style="position:static">Back to top ↑</a></div>
+  </div>
+</div>
+
+<div class="cur" id="cur"></div>
+<div id="spacer"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script type="module" src="js/main.js?v=44"></script>
+</body></html>

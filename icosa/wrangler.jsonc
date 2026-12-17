@@ -1,0 +1,11 @@
+{
+  // Icosa: a static site (plain HTML, CSS and JavaScript, no build step), copied into out/ by `npm run build:cf`.
+  // Published in the lab at /projects/icosa/; see ../CLAUDE.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm-icosa",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash"
+  }
+}
