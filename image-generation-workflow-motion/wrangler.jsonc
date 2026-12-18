@@ -1,0 +1,5 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm-image-generation-workflow-motion",
+  "compatibility_date": "2026-12-18"
+}
