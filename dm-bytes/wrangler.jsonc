@@ -1,0 +1,11 @@
+{
+  // DM Bytes: a static copy of the daily paper from Monks News (https://monks-news.vercel.app/paper/), fetched by
+  // `npm run build:cf` (build.mjs) into out/. Published in the lab at /projects/dm-bytes/; see ../CLAUDE.md.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "dm-bytes",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash"
+  }
+}

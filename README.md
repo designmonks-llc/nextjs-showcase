@@ -54,20 +54,29 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`cairn`](cairn/) | Cairn Motors Concept | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cairn/](https://lab.designmonks.co/projects/cairn/) |
 | [`cirrus`](cirrus/) | Cirrus — see your subscription revenue from above | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cirrus/](https://lab.designmonks.co/projects/cirrus/) |
 | [`corevia`](corevia/) | Corevia — AI for modern healthcare | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/corevia/](https://lab.designmonks.co/projects/corevia/) |
+| [`dentra-dental-motion`](dentra-dental-motion/) | Dentra – Dental AI Agent Dashboard Motion | designmonks | [claude.ai](https://claude.ai/artifact/LX8KgETVv1KrXcS2xXtAGZ) |
+| [`dm-bytes`](dm-bytes/) | DM Bytes · The daily paper from Monks News | [@atiq31416](https://github.com/atiq31416) | [lab/projects/dm-bytes/](https://lab.designmonks.co/projects/dm-bytes/) |
 | [`dueline`](dueline/) | Dueline Prototype | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/dueline/](https://lab.designmonks.co/projects/dueline/) |
 | [`fairhollow`](fairhollow/) | Fairhollow — Private Golf Estate | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/fairhollow/](https://lab.designmonks.co/projects/fairhollow/) |
 | [`heatline`](heatline/) | Heatline | [@adar2378](https://github.com/adar2378) | [lab/projects/heatline/](https://lab.designmonks.co/projects/heatline/) |
 | [`icosa`](icosa/) | Icosa — The operating layer for your company | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/icosa/](https://lab.designmonks.co/projects/icosa/) |
+| [`image-generation-workflow-motion`](image-generation-workflow-motion/) | Image Generation Workflow — Motion | designmonks | [claude.ai](https://claude.ai/artifact/8Z1nNvEQagMk58PwPRBY23) |
 | [`kairo`](kairo/) | Kairo — Your body speaks. Kairo translates. | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/kairo/](https://lab.designmonks.co/projects/kairo/) |
 | [`lode`](lode/) | Lode — Autonomous trucks for every road on earth | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/lode/](https://lab.designmonks.co/projects/lode/) |
-| [`monks-news`](monks-news/) | Monks News | [@claude](https://github.com/claude) | [monks-news.vercel.app](https://monks-news.vercel.app/) |
+| [`monks-news-daily`](monks-news-daily/) | Monks News | [@ahp-011](https://github.com/ahp-011) | [monks-news.vercel.app](https://monks-news.vercel.app/) |
 | [`morrow`](morrow/) | Morrow — Testosterone care that rises with you | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/morrow/](https://lab.designmonks.co/projects/morrow/) |
 | [`murmur`](murmur/) | Murmur — Arrange the sounds around you | [@adar2378](https://github.com/adar2378) | [lab/projects/murmur/](https://lab.designmonks.co/projects/murmur/) |
+| [`navix-smart-home-motion`](navix-smart-home-motion/) | Navix — Smart Home Motion | designmonks | [claude.ai](https://claude.ai/artifact/V8x7SYPFPVHCNsX7Rkfxum) |
 | [`northline`](northline/) | Northline Homepage v5 | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/northline/](https://lab.designmonks.co/projects/northline/) |
 | [`obscura`](obscura/) | OBSCURA Pictures — Film & Commercial Production | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/obscura/](https://lab.designmonks.co/projects/obscura/) |
 | [`oclea`](oclea/) | Oclea | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/oclea/](https://lab.designmonks.co/projects/oclea/) |
+| [`ordexa-order-motion`](ordexa-order-motion/) | Ordexa Order Motion | designmonks | [claude.ai](https://claude.ai/artifact/EzgFJFTKGaCXzX1ThcPAvZ) |
+| [`orrbit-email-marketing-motion`](orrbit-email-marketing-motion/) | Orrbit — Email Marketing Dashboard Motion | designmonks | [claude.ai](https://claude.ai/artifact/9v1eArBkq5wh7fGR5xw4nG) |
 | [`orvane`](orvane/) | Orvane Scout | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/orvane/](https://lab.designmonks.co/projects/orvane/) |
 | [`ossia`](ossia/) | Ossia — Jewels for the Wrist and the Hand | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/ossia/](https://lab.designmonks.co/projects/ossia/) |
 | [`paceform`](paceform/) | Paceform · The AI coach that reads your body | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/paceform/](https://lab.designmonks.co/projects/paceform/) |
+| [`stride-fitness-motion`](stride-fitness-motion/) | Stride Fitness Dashboard Motion | designmonks | [claude.ai](https://claude.ai/artifact/4W5htWWZWyvdagKtTNemEn) |
 | [`talkie`](talkie/) | Talkie — Conversational AI Agent Builder | Atiqur Rahaman | [lab/projects/talkie/](https://lab.designmonks.co/projects/talkie/) |
+| [`thikana`](thikana/) | Thikana Case Study · An AI home agent for families in Dhaka | [@atiq31416](https://github.com/atiq31416) | [lab/projects/thikana/](https://lab.designmonks.co/projects/thikana/) |
+| [`web3-crypto-swap-motion`](web3-crypto-swap-motion/) | Web3 Crypto Dashboard – Swap Motion | designmonks | [claude.ai](https://claude.ai/artifact/CG2BFXiuXgfYREJYUvxK9D) |
 <!-- lab:projects:end -->

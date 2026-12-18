@@ -6,6 +6,8 @@
 # - Pull request into main: the checks main requires before merging. from-dev: the PR comes from dev.
 #   lab-check: every project works under /projects/<folder>/.
 # - Push to main (the merge): build, check, deploy the live lab (dm-lab.pages.dev and its custom domain).
+# - Every morning (schedule, runs on main): the same as a push to main, so projects that fetch content at build
+#   time (dm-bytes, the daily paper from Monks News) stay current without a push.
 name: Lab
 
 on:
@@ -13,6 +15,8 @@ on:
     branches: [main, dev]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "0 3 * * *" # 03:00 UTC, 09:00 in Dhaka
   workflow_dispatch:
 
 concurrency:

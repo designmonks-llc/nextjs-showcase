@@ -1,0 +1,11 @@
+{
+  "name": "dm-bytes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DM Bytes, the daily paper from Monks News, copied into the lab at build time.",
+  "scripts": {
+    "build:cf": "node build.mjs",
+    "snapshot": "node build.mjs --snapshot",
+    "dev": "node build.mjs && npx --yes serve out"
+  }
+}

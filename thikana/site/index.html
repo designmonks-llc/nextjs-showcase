@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thikana Case Study · An AI home agent for families in Dhaka</title>
+<meta name="description" content="Thikana is an AI home agent concept for families buying an apartment in Dhaka. A scroll story case study by Design Monks.">
+<meta name="theme-color" content="#0b0e17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thikana Case Study">
+<meta property="og:description" content="Thikana is an AI home agent concept for families buying an apartment in Dhaka. A scroll story case study by Design Monks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b0e17%22/%3E%3Crect x=%227%22 y=%227%22 width=%228%22 height=%228%22 rx=%221.5%22 fill=%22%23f5a34c%22/%3E%3Crect x=%2217%22 y=%227%22 width=%228%22 height=%228%22 rx=%221.5%22 fill=%22%23262b36%22/%3E%3Crect x=%227%22 y=%2217%22 width=%228%22 height=%228%22 rx=%221.5%22 fill=%22%23262b36%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%228%22 height=%228%22 rx=%221.5%22 fill=%22%23262b36%22/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-400i-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>/* base styles the original artifact viewer applied */:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+  /* Layout: one long night-to-morning walk. Pinned "rooms" (sticky stages) driven by scroll progress, separated by short reading passages. */
+  :root {
+    --night: #0b0e17;
+    --night-2: #151b2c;
+    --cold: #e6e9ef;
+    --cold-ink: #262b36;
+    --blue: #3264ff;
+    --amber: #f5a34c;
+    --amber-soft: #ffd9a8;
+    --dawn: #eef1f6;
+    --ink: #10131b;
+    --muted: #7d869a;
+    --line: rgba(16, 19, 27, .12);
+    --display: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Instrument Serif', 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --bn: 'Noto Serif Bengali', 'Kohinoor Bangla', serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body { margin: 0; background: var(--night); color: var(--dawn); font-family: var(--display); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--night); }
+  em, .acc { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.005em; }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+
+  /* film grain, over everything */
+  .grain { position: fixed; inset: -50%; z-index: 55; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1s steps(6) infinite; }
+  @keyframes grain { 0% { transform: translate(0, 0) } 20% { transform: translate(-3%, 2%) } 40% { transform: translate(2%, -3%) } 60% { transform: translate(-2%, -1%) } 80% { transform: translate(3%, 3%) } 100% { transform: translate(0, 0) } }
+
+  /* HUD reads on every room via difference blending */
+  .hud { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-top: 18px; padding-bottom: 18px; mix-blend-mode: difference; color: #fff; pointer-events: none; }
+  .hud .brand { font-weight: 700; font-size: 20px; letter-spacing: -.03em; }
+  .hud .chap { display: flex; gap: 10px; align-items: center; }
+  .hud .chap b { font-weight: 500; opacity: .55; }
+  .hud svg { width: 26px; height: 26px; }
+  .hud .pane { fill: #fff; opacity: .12; transition: opacity .4s; }
+
+  .torch { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle 320px at var(--mx, 50%) var(--my, 45%), rgba(255,236,200,.07) 0, rgba(0,0,0,0) 40%, rgba(3,4,8,.42) 100%); }
+
+  .pin { position: relative; }
+  .stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+  /* ---------------- 1 · THE DOOR ---------------- */
+  #door { height: 340vh; }
+  #door .stick { background: radial-gradient(120% 90% at 50% 40%, #1a2032 0%, #0e121d 55%, #07090f 100%); }
+  .floor { position: absolute; left: -50%; right: -50%; bottom: -10%; height: 46%; transform: perspective(600px) rotateX(62deg); transform-origin: bottom;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 90px);
+    -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%); }
+  .scene { position: absolute; inset: 0; transform-origin: 50% 47%; will-change: transform; }
+  .frame { --dh: min(70vh, 640px); --dw: calc(var(--dh) * .47); position: absolute; left: 50%; top: 47%; width: var(--dw); height: var(--dh); transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 14px #222a40, 0 0 0 15px #3a4466, 0 0 120px 30px rgba(255,190,120,.10), 0 40px 80px 10px rgba(0,0,0,.6); background: #f3e2c9; }
+  /* behind the door: Thikana's own foyer, warm, with its window lit on the far wall */
+  .beyond { position: absolute; inset: 0; overflow: hidden; container-type: size; background: #f3e2c9; }
+  .beyond .wl { position: absolute; inset: 0; }
+  .beyond .ceil { background: linear-gradient(#e2c49c, #f0dcbf); clip-path: polygon(0 0, 100% 0, 80% 26%, 20% 26%); }
+  .beyond .lw { background: linear-gradient(90deg, #d9b98f, #ecd4b2); clip-path: polygon(0 0, 20% 26%, 20% 72%, 0 100%); }
+  .beyond .rw { background: linear-gradient(270deg, #d4b287, #ead0ac); clip-path: polygon(100% 0, 80% 26%, 80% 72%, 100% 100%); }
+  .beyond .bw { left: 20%; right: 20%; top: 26%; bottom: 28%; background: radial-gradient(90% 70% at 50% 50%, #fff4e2, #f3dfc2); }
+  .beyond .fl { background: repeating-linear-gradient(90deg, rgba(90,50,20,.13) 0 1px, transparent 1px 12cqw), linear-gradient(#b98552, #d6a873 60%, #c4925e);
+    clip-path: polygon(20% 72%, 80% 72%, 100% 100%, 0 100%); }
+  .beyond .pool { position: absolute; left: 10%; right: 10%; top: 70%; height: 22%; background: radial-gradient(50% 50% at 50% 30%, rgba(255,214,150,.75), rgba(255,214,150,0)); opacity: 0; }
+  .tw { position: absolute; left: 50%; top: 50%; width: 34cqw; height: 34cqw; transform: translate(-50%, -50%); border-radius: 3cqw; padding: 2.2cqw;
+    background: #5a3d22; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; box-shadow: 0 0 0 1.2cqw #7a5532, 0 3cqw 6cqw rgba(90,55,20,.35); }
+  .tw i { border-radius: 1.2cqw; background: #3b2a1b; transition: background .5s, box-shadow .5s; }
+  .tw i.on { background: radial-gradient(circle at 40% 35%, #fff2d6, #ffc46e 70%, #f5a34c); box-shadow: 0 0 5cqw 1cqw rgba(255,190,100,.75); }
+  .tw-glow { position: absolute; left: 50%; top: 50%; width: 120cqw; height: 120cqw; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, rgba(255,205,130,.55), rgba(255,205,130,0) 60%); pointer-events: none; }
+  .hello { position: absolute; left: 50%; top: 29%; width: 56cqw; transform: translate(-50%, 6px); padding: 2.2cqw 2.8cqw; border-radius: 3cqw 3cqw 3cqw .8cqw; opacity: 0;
+    background: #fff; color: var(--ink); font-size: max(9px, 3.9cqw); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; box-shadow: 0 2cqw 4cqw rgba(90,55,20,.18); }
+  .hello b { display: block; font-family: var(--mono); font-size: max(6px, 2.2cqw); letter-spacing: .14em; text-transform: uppercase; color: #a26a2c; font-weight: 500; margin-bottom: .8cqw; }
+  .sign { position: absolute; left: 50%; top: 69%; transform: translateX(-50%); font-family: var(--bn); font-weight: 700; font-size: 5.2cqw; color: #8a5a2a; opacity: 0; white-space: nowrap; }
+  .mat { position: absolute; left: 22%; right: 22%; top: 86%; height: 8%; background: linear-gradient(#9c4f2e, #7f3d22); clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+    display: grid; place-items: center; font-family: var(--bn); font-weight: 700; font-size: 4.4cqw; color: #f6d2a2; letter-spacing: .02em; }
+  .leafwrap { position: absolute; inset: 0; perspective: 1600px; }
+  .leaf { position: absolute; inset: 0; transform-origin: 0 50%; will-change: transform; border-radius: 2px;
+    background: linear-gradient(90deg, #26304d, #33406a 55%, #28324f); box-shadow: inset 0 0 0 2px rgba(200,215,255,.10), inset 0 -40px 60px -30px rgba(200,215,255,.25), inset -14px 0 30px rgba(0,0,0,.35); }
+  .leaf .pn { position: absolute; left: 14%; right: 14%; border-radius: 3px; box-shadow: inset 2px 2px 0 rgba(255,255,255,.05), inset -2px -2px 0 rgba(0,0,0,.35); }
+  .leaf .pn.a { top: 7%; height: 40%; } .leaf .pn.b { top: 53%; height: 40%; }
+  .leaf .hdl { position: absolute; right: 9%; top: 51%; width: 34px; height: 9px; border-radius: 5px; background: linear-gradient(#e8c48a, #a7783b); transform-origin: 85% 50%; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+  .leaf .hdl::after { content: ""; position: absolute; right: -2px; top: -6px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6d9a3, #9b6c30); }
+  .leaf .kh { position: absolute; right: 11%; top: 56%; width: 6px; height: 12px; border-radius: 3px 3px 1px 1px; background: #ffe0b0; box-shadow: 0 0 10px 2px rgba(255,200,130,.8); }
+  .leak { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #ffe2b4; box-shadow: 0 0 22px 8px rgba(255,200,130,.55); }
+  .spill { position: absolute; left: 50%; top: calc(47% + min(35vh, 320px)); width: min(60vw, 720px); height: 40vh; transform: translateX(-50%); opacity: 0;
+    background: radial-gradient(60% 100% at 50% 0%, rgba(255,214,160,.55), rgba(255,214,160,0) 70%); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+  .plate { position: absolute; left: calc(50% + min(35vh, 320px) * .47 / 2 + 46px); top: 40%; padding: 12px 16px 10px; border-radius: 4px; text-align: center;
+    background: linear-gradient(135deg, #d6b273, #8c6430); color: #2b1d0b; box-shadow: 0 10px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4); }
+  .plate .bn { font-family: var(--bn); font-weight: 700; font-size: 22px; line-height: 1.2; }
+  .plate .en { font-family: var(--mono); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-top: 2px; }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: 9vh; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .hero-copy h1 { font-size: clamp(40px, 6.4vw, 104px); font-weight: 600; letter-spacing: -.045em; line-height: .95; max-width: 9.5em; }
+  .hero-copy h1 em { color: var(--amber-soft); }
+  .hero-copy .meta { display: grid; gap: 10px; color: var(--muted); max-width: 300px; }
+  .hero-copy .meta p { color: #c7cede; font-size: 15px; line-height: 1.55; }
+  .cue { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); }
+  .cue span { width: 1px; height: 42px; background: linear-gradient(var(--muted), transparent); animation: cue 2s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0) } 50% { transform: scaleY(1) } 100% { transform: scaleY(1); opacity: 0 } }
+  .whiteout { position: absolute; inset: 0; background: var(--cold); opacity: 0; pointer-events: none; }
+
+  /* ---------------- 2 · THE NOISE ---------------- */
+  #noise { height: 420vh; }
+  #noise .stick { background: linear-gradient(#f7f8fb, var(--cold) 40%, #d9dde6); color: var(--cold-ink); }
+  .layer { position: absolute; inset: 0; will-change: transform, filter; }
+  .lcard { position: absolute; width: 190px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 14px 30px -14px rgba(30,40,60,.45); overflow: hidden; font-size: 12px; }
+  .lcard canvas { display: block; width: 100%; height: 118px; }
+  .lcard .b { padding: 9px 11px 11px; display: grid; gap: 5px; }
+  .lcard .t { font-weight: 700; font-size: 12.5px; line-height: 1.25; }
+  .lcard .pr { font-weight: 800; color: #c2410c; }
+  .lcard .tg { display: inline-block; padding: 2px 7px; border-radius: 4px; background: #fde68a; color: #713f12; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; justify-self: start; }
+  .toast { position: absolute; width: 280px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.92); box-shadow: 0 20px 40px -18px rgba(20,30,50,.5); display: flex; gap: 10px; align-items: flex-start; opacity: 0; font-size: 13px; line-height: 1.35; }
+  .toast i { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; }
+  .toast b { display: block; font-size: 12px; color: #6b7280; font-weight: 600; }
+  .lens { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(980px, calc(100vw - 32px)); min-height: 230px; display: grid; place-items: center; text-align: center; padding: 36px 28px; border-radius: 28px;
+    background: rgba(238,241,246,.72); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 30px 80px -40px rgba(20,30,50,.6); }
+  .say { grid-area: 1 / 1; font-size: clamp(28px, 4.4vw, 64px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; color: var(--ink); }
+  .say em { color: #c2410c; }
+  .wd { display: inline-block; opacity: .08; transition: none; }
+  .noise-dim { position: absolute; inset: 0; background: var(--night); opacity: 0; pointer-events: none; }
+
+  /* ---------------- 3 · THE TURN ---------------- */
+  #turn { height: 300vh; }
+  #turn .stick { background: var(--night); }
+  .shard { position: absolute; left: 50%; top: 50%; width: 90px; height: 60px; border-radius: 8px; background: #2a3044; will-change: transform, opacity; }
+  .glow { position: absolute; left: 50%; top: 46%; width: 70vmax; height: 70vmax; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, rgba(245,163,76,.45), rgba(245,163,76,.12) 30%, rgba(245,163,76,0) 60%); }
+  .win { position: absolute; left: 50%; top: 46%; width: clamp(120px, 16vw, 200px); transform: translate(-50%, -50%); will-change: transform; }
+  .win .fr, .win .mu { fill: none; stroke: var(--dawn); stroke-linecap: round; }
+  .win .pa { fill: var(--amber); opacity: 0; }
+  .turn-copy { position: absolute; left: 0; right: 0; top: 68%; text-align: center; display: grid; gap: 14px; justify-items: center; }
+  .turn-copy h2 { font-size: clamp(34px, 5.4vw, 84px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+  .turn-copy h2 em { color: var(--amber); }
+  .turn-copy p { color: var(--muted); font-size: 16px; max-width: 40ch; line-height: 1.5; }
+  .portal { position: absolute; inset: 0; background: #1c2350; opacity: 0; pointer-events: none; }
+
+  /* ---------------- 4 · THE WAY (sideways) ---------------- */
+  #way { height: 760vh; }
+  #way .stick { background: linear-gradient(180deg, #121836 0%, #1c2350 38%, #3c3f7c 64%, #b06f86 84%, #f0a35e 100%); }
+  .stars { position: absolute; inset: 0 0 45% 0; background-image: radial-gradient(1px 1px at 10% 20%, #fff8, transparent), radial-gradient(1px 1px at 30% 12%, #fff6, transparent), radial-gradient(1.5px 1.5px at 55% 25%, #fff9, transparent), radial-gradient(1px 1px at 72% 8%, #fff7, transparent), radial-gradient(1px 1px at 88% 30%, #fff6, transparent), radial-gradient(1.2px 1.2px at 42% 40%, #fff5, transparent), radial-gradient(1px 1px at 18% 45%, #fff5, transparent); }
+  .sky-layer { position: absolute; left: 0; bottom: 0; height: 56%; }
+  .sky-layer svg { height: 100%; display: block; }
+  .track { position: absolute; left: 0; top: 0; height: 100%; display: flex; will-change: transform; }
+  .panel { flex: none; width: min(1180px, 88vw); height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: 12vh clamp(20px, 4vw, 64px) 26vh; }
+  .panel.intro { grid-template-columns: minmax(0, 1fr); width: min(1000px, 88vw); }
+  .panel .txt { display: grid; gap: 16px; min-width: 0; }
+  .panel .txt .mono { color: var(--amber-soft); }
+  .panel h3 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; color: #fff; }
+  .panel h3 em { color: var(--amber-soft); }
+  .panel .txt p { color: #c9cfe6; font-size: 17px; line-height: 1.55; max-width: 44ch; }
+  .panel.intro h2 { font-size: clamp(44px, 7vw, 120px); font-weight: 600; letter-spacing: -.05em; line-height: .95; color: #fff; }
+  .panel.intro h2 em { color: var(--amber-soft); }
+  .ui { min-width: 0; background: #fff; color: var(--ink); border-radius: 26px; padding: 26px; box-shadow: 0 40px 90px -40px rgba(0,0,0,.7); font-size: 15px; }
+  .ui .lab { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8b93a5; }
+  .path-svg { position: absolute; left: 0; bottom: 9vh; height: 120px; overflow: visible; pointer-events: none; }
+  .traveller { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(245,163,76,.35), 0 0 30px 8px rgba(245,163,76,.7); pointer-events: none; }
+
+  .prompt { border-radius: 22px; padding: 20px 22px 70px; background: linear-gradient(160deg, #f6f7fb, #eceff6); position: relative; font-size: 19px; line-height: 1.45; min-height: 150px; }
+  .prompt .send { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; color: #fff; font-size: 22px; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--blue); vertical-align: -3px; margin-left: 2px; }
+  .bubble { background: #eceef2; border-radius: 6px 22px 22px 22px; padding: 16px 18px; line-height: 1.5; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chip { border: 1.5px solid #dfe2e8; border-radius: 999px; padding: 8px 16px; font-weight: 500; font-size: 14px; transition: background .25s, color .25s, border-color .25s; }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .steps { display: grid; gap: 14px; margin-top: 16px; }
+  .step { display: flex; gap: 12px; align-items: center; color: #9aa1b1; transition: color .3s; }
+  .step i { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #dfe2e8; display: grid; place-items: center; font-style: normal; font-size: 13px; color: #fff; transition: all .3s; }
+  .step.on { color: var(--ink); } .step.on i { background: var(--blue); border-color: var(--blue); }
+  .bar { height: 6px; border-radius: 4px; background: #eef1f8; overflow: hidden; margin-top: 14px; } .bar b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), #7b5cff 60%, var(--amber)); }
+  .room { position: relative; height: 170px; border-radius: 16px; overflow: hidden; background: linear-gradient(#efe4d6 0 64%, #c49a72 64%); }
+  .room .w { position: absolute; left: 58%; top: 14%; width: 26%; height: 44%; border-radius: 4px; background: linear-gradient(#ffe6c2, #f7b46a); box-shadow: 0 0 40px 10px rgba(247,180,106,.5); }
+  .room .w::before, .room .w::after { content: ""; position: absolute; background: #c6a07a; } .room .w::before { left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; } .room .w::after { top: 50%; left: 0; right: 0; height: 4px; margin-top: -2px; }
+  .room .beam { position: absolute; left: 40%; top: 58%; width: 60%; height: 42%; background: linear-gradient(rgba(255,214,160,.55), rgba(255,214,160,0)); clip-path: polygon(30% 0, 75% 0, 100% 100%, 0 100%); }
+  .room .sofa { position: absolute; left: 8%; bottom: 22%; width: 40%; height: 18%; border-radius: 10px 10px 4px 4px; background: #6d7fa6; }
+  .room .badge { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: #fff; color: var(--blue); font-weight: 700; font-size: 12px; }
+  .checks { display: grid; gap: 8px; margin-top: 14px; font-size: 14px; }
+  .checks div { display: flex; justify-content: space-between; border-top: 1px solid #eef0f4; padding-top: 8px; }
+  .ok { color: #15803d; font-weight: 700; } .unk { color: #b45309; font-weight: 700; }
+  .cmp { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); font-size: 14px; }
+  .cmp div { padding: 10px 6px; border-top: 1px solid #eef0f4; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+  .cmp div.on { opacity: 1; transform: none; }
+  .cmp .h { font-weight: 700; border-top: 0; }
+  .req { position: relative; min-height: 270px; }
+  .req .form, .req .done { position: absolute; inset: 0; transition: opacity .45s, transform .45s; }
+  .req .done { display: grid; place-items: center; text-align: center; opacity: 0; transform: scale(.96); }
+  .req .tick { width: 72px; height: 72px; border-radius: 50%; background: #16a34a; color: #fff; display: grid; place-items: center; font-size: 34px; margin: 0 auto 14px; }
+  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; border: 1.5px solid #dfe2e8; font-size: 14px; }
+  .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------------- 5 · THE CITY (3D fly-through) ---------------- */
+  #map { height: 560vh; }
+  #map .stick { background: linear-gradient(180deg, #f4cdbd 0%, #f6e2d3 24%, #e3ebf3 48%, #d3dfeb 100%); color: var(--ink); }
+  .cam { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; }
+  .plane { position: absolute; left: 50%; top: 56%; width: 2400px; height: 1700px; transform-style: preserve-3d; will-change: transform; }
+  .plane > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .mpin { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+  .mpin .stand { position: absolute; left: -110px; bottom: 0; width: 220px; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; }
+  .mpin .tagp { padding: 9px 16px; border-radius: 999px; background: #fff; font-weight: 700; font-size: 17px; white-space: nowrap; box-shadow: 0 14px 30px -12px rgba(30,20,10,.45); display: flex; gap: 8px; align-items: center; }
+  .mpin .tagp i { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+  .mpin.hub .tagp i { background: var(--amber); }
+  .mpin .stalk { width: 2px; height: 46px; background: linear-gradient(rgba(16,19,27,.5), rgba(16,19,27,.1)); }
+  .mpin .foot { width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; margin-top: -2px; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+  .mpin.hub .foot { background: var(--amber); }
+  .marker { position: absolute; width: 0; height: 0; }
+  .marker::before { content: ""; position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 10px rgba(50,100,255,.22), 0 0 40px 14px rgba(50,100,255,.35); }
+  .haze { position: absolute; left: 0; right: 0; top: 0; height: 42%; pointer-events: none; background: linear-gradient(#f4cdbd 10%, rgba(246,226,211,.8) 45%, rgba(246,226,211,0)); }
+  .cloud { position: absolute; border-radius: 50%; background: rgba(255,255,255,.92); filter: blur(28px); pointer-events: none; will-change: transform, opacity; }
+  .city-title { position: absolute; left: 0; right: 0; top: 20vh; text-align: center; display: grid; gap: 14px; justify-items: center; pointer-events: none; }
+  .city-title h2 { font-size: clamp(38px, 6vw, 96px); font-weight: 600; letter-spacing: -.045em; line-height: .98; color: var(--ink); }
+  .city-title h2 em { color: var(--blue); }
+  .city-title .mono { color: #6b6f7d; }
+  .clock { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 78px); text-align: right; color: var(--ink); opacity: 0; }
+  .clock b { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .clock span { color: #6b6f7d; }
+  .narr { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 8vh; width: min(440px, calc(100vw - 32px)); padding: 22px 24px; border-radius: 22px; opacity: 0;
+    background: rgba(255,255,255,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 30px 60px -30px rgba(30,20,10,.45); color: var(--ink); }
+  .narr .mono { color: var(--blue); font-size: 11px; }
+  .narr p { font-size: 19px; line-height: 1.45; margin-top: 8px; letter-spacing: -.01em; }
+  .city-end { position: absolute; left: 0; right: 0; bottom: 7vh; text-align: center; display: grid; gap: 10px; justify-items: center; opacity: 0; pointer-events: none; }
+  .city-end h3 { font-size: clamp(28px, 3.6vw, 54px); font-weight: 600; letter-spacing: -.04em; color: var(--ink); }
+  .city-end h3 em { color: var(--blue); }
+  .city-end .mono { color: #6b6f7d; }
+
+  /* ---------------- 6 · THE PROMISES (three short stories) ---------------- */
+  #vows { height: 640vh; }
+  #vows .stick { background: #0f1428; }
+  .tale { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 80px); opacity: 0; padding-top: 10vh; padding-bottom: 6vh; }
+  .tale .art { position: relative; height: min(70vh, 600px); min-width: 0; }
+  .tale .story { display: grid; gap: 18px; min-width: 0; max-width: 520px; }
+  .tale .when { font-family: var(--mono); font-size: clamp(30px, 3.4vw, 50px); letter-spacing: -.02em; }
+  .tale .ln { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; letter-spacing: -.01em; opacity: .1; transition: opacity .5s; }
+  .tale .ln.on { opacity: 1; }
+  .vow { display: flex; align-items: center; gap: 18px; margin-top: 10px; opacity: 0; }
+  .vow h3 { font-size: clamp(26px, 2.8vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+  .seal { flex: none; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; border: 2px dashed currentColor; }
+  .seal b { display: block; font-size: 26px; letter-spacing: 0; font-family: var(--display); }
+  .t1 { background: radial-gradient(80% 70% at 25% 40%, #26305a, #0f1428 70%); color: #e9ecf6; } .t1 .when, .t1 .vow h3 em { color: var(--amber-soft); } .t1 .seal { color: var(--amber); }
+  .t2 { background: radial-gradient(80% 70% at 25% 40%, #1d4a4c, #0c2224 70%); color: #e6f2f0; } .t2 .when, .t2 .vow h3 em { color: #9fe3d3; } .t2 .seal { color: #9fe3d3; }
+  .t3 { background: radial-gradient(80% 70% at 25% 40%, #fff6ea, #f3e6d6 70%); color: var(--ink); } .t3 .when, .t3 .vow h3 em { color: #c46a12; } .t3 .seal { color: #c46a12; }
+  /* art 1: a phone at midnight */
+  .phone { position: absolute; left: 50%; top: 50%; width: min(320px, 68vw); height: min(600px, 66vh); transform: translate(-50%, -50%); border-radius: 46px; background: #0a0d18; padding: 12px; box-shadow: 0 0 0 1px #2a3150, 0 60px 120px -30px rgba(0,0,0,.8), 0 0 120px 20px rgba(120,150,255,.12); }
+  .phone .scr { width: 100%; height: 100%; border-radius: 36px; background: #eef0f4; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 18px 14px; color: var(--ink); font-size: 14.5px; line-height: 1.45; }
+  .bub { padding: 12px 14px; border-radius: 18px; max-width: 86%; opacity: 0; transform: translateY(12px); transition: opacity .45s, transform .45s; }
+  .bub.on { opacity: 1; transform: none; }
+  .bub.me { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 6px; }
+  .bub.ai { align-self: flex-start; background: #fff; border-top-left-radius: 6px; }
+  .nr { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fff; font-size: 13.5px; opacity: 0; transition: opacity .45s, box-shadow .6s; }
+  .nr.on { opacity: 1; } .nr.pulse { box-shadow: 0 0 0 3px rgba(245,163,76,.55), 0 0 30px rgba(245,163,76,.5); }
+  .nr b { color: #b45309; white-space: nowrap; }
+  .moonlet { position: absolute; right: 10%; top: 6%; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff7e6, #e9dcc1); box-shadow: 0 0 50px 10px rgba(255,240,210,.15); }
+  /* art 2: the near miss */
+  .hc { position: absolute; width: min(230px, 40vw); border-radius: 18px; background: #fff; color: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); font-size: 14px; will-change: transform; }
+  .hc .room { height: min(120px, 18vw); border-radius: 0; }
+  .hc .meta { padding: 12px 14px; display: flex; justify-content: space-between; font-weight: 700; }
+  .hc.gold { box-shadow: 0 0 0 3px #f5c870, 0 30px 70px -20px rgba(245,200,112,.55); }
+  .hc .flag { position: absolute; left: 10px; top: 10px; padding: 5px 10px; border-radius: 999px; background: #fff; color: #b45309; font-size: 11px; font-weight: 800; opacity: 0; }
+  .tray { position: absolute; left: 50%; bottom: 4%; width: min(440px, 80vw); height: 34%; transform: translateX(-50%); border: 2px dashed rgba(159,227,211,.55); border-radius: 22px; display: flex; align-items: flex-start; justify-content: center; padding-top: 12px; opacity: 0; }
+  .tray span { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9fe3d3; }
+  /* art 3: the yes */
+  .reqc { position: absolute; left: 50%; top: 50%; width: min(440px, 84vw); transform: translate(-50%, -50%); border-radius: 26px; background: #fff; color: var(--ink); padding: 26px; box-shadow: 0 40px 90px -40px rgba(80,40,0,.5); min-height: 300px; }
+  .reqc .pane1, .reqc .pane2 { transition: opacity .5s, transform .5s; }
+  .reqc .pane2 { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0; transform: scale(.96); padding: 26px; }
+  .reqc .msg { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: #f6f4f0; line-height: 1.55; color: #4b5263; font-size: 15px; }
+  .reqc .msg s { color: #b0563a; } .reqc .msg ins { text-decoration: none; background: #fde7c7; border-radius: 4px; padding: 0 3px; }
+  .reqc .tick { width: 72px; height: 72px; border-radius: 50%; background: #16a34a; color: #fff; display: grid; place-items: center; font-size: 34px; margin: 0 auto 14px; }
+  .finger { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: rgba(16,19,27,.16); border: 2px solid rgba(16,19,27,.4); opacity: 0; pointer-events: none; }
+
+  /* ---------------- 7 · THE MAKING (build log) ---------------- */
+  #build { height: 820vh; }
+  #build .stick { background-color: #10295c; color: #e8eefc;
+    background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+  .draft { position: absolute; right: -4vw; top: 50%; width: min(78vh, 760px); transform: translateY(-50%); opacity: .55; pointer-events: none; }
+  .draft path, .draft rect, .draft line, .draft circle { fill: none; stroke: #9cc0ff; }
+  .draft text { fill: #9cc0ff; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; }
+  .build-head { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 84px); display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .build-head h2 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+  .build-head h2 em { color: #9cc0ff; }
+  .build-head .mono { color: #9cc0ff; font-size: 13px; }
+  .stack { position: absolute; left: 50%; top: 56%; width: min(820px, calc(100vw - 32px)); height: min(470px, 62vh); transform: translate(-50%, -50%); perspective: 1400px; }
+  .log { position: absolute; inset: 0; border-radius: 26px; background: #fbfaf7; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; padding: 36px; transform-origin: 50% 0%; will-change: transform, opacity;
+    box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 40px 80px -40px rgba(0,0,0,.65); background-image: radial-gradient(rgba(16,19,27,.05) 1px, transparent 1px); background-size: 18px 18px; }
+  .log .num { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  .log h3 { font-size: clamp(24px, 2.6vw, 38px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; margin-top: 12px; }
+  .log p { font-size: 16px; line-height: 1.6; color: #4b5263; margin-top: 14px; }
+  .log .pic { position: relative; border-radius: 18px; background: #f0eee9; display: grid; place-items: center; padding: 22px; overflow: hidden; min-width: 0; }
+  .note { background: #fde68a; color: #3f2d06; padding: 22px 20px; font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.3; transform: rotate(-3deg); box-shadow: 0 16px 30px -16px rgba(0,0,0,.45); max-width: 280px; }
+  .rename { text-align: center; display: grid; gap: 10px; }
+  .rename .old { font-size: 30px; font-weight: 700; letter-spacing: -.03em; color: #9aa1b1; position: relative; display: inline-block; }
+  .rename .old::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 3px; background: #e11d48; transform: rotate(-4deg); }
+  .rename .new { font-family: var(--bn); font-weight: 700; font-size: 56px; color: var(--ink); line-height: 1.2; }
+  .code { width: 100%; background: #10131b; color: #d6dcf0; border-radius: 14px; padding: 18px; font-family: var(--mono); font-size: 13px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .code .k { color: #9cc0ff; } .code .s { color: #ffd9a8; } .code .c { color: #6b7591; }
+  .wire { width: 100%; display: grid; grid-template-columns: .8fr 1.2fr; gap: 10px; height: 170px; }
+  .wire div { border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1.5px #dfe2e8; padding: 10px; display: grid; gap: 6px; align-content: start; }
+  .wire i { display: block; height: 10px; border-radius: 6px; background: #e5e8ee; } .wire i.b { background: #10131b; width: 60%; justify-self: end; } .wire i.c { height: 46px; background: #dfe7ff; }
+  .marks { display: flex; align-items: center; gap: 24px; }
+  .wave { width: 100%; height: 120px; }
+  .chipsrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chipsrow span { padding: 8px 14px; border-radius: 999px; border: 1px solid #dfe2e8; font-size: 13px; background: #fff; }
+  .build-facts { position: absolute; left: 0; right: 0; bottom: 5vh; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; opacity: 0; }
+  .build-facts div { border-top: 1px solid rgba(156,192,255,.35); padding-top: 12px; font-size: 14px; line-height: 1.45; color: #c9d6f3; }
+  .build-facts .mono { display: block; color: #9cc0ff; font-size: 10.5px; margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .tale { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46vh auto; align-content: start; gap: 8px; padding-top: 9vh; }
+    .tale .art { height: 46vh; }
+    .tale .story { gap: 10px; }
+    .tale .when { font-size: 26px; }
+    .tale .ln { font-size: 16px; }
+    .seal { width: 70px; height: 70px; } .seal b { font-size: 20px; }
+    .vow h3 { font-size: 22px; }
+    .phone { width: min(230px, 60vw); height: 42vh; border-radius: 34px; } .phone .scr { border-radius: 26px; font-size: 12px; padding: 12px 10px; }
+    .log { grid-template-columns: minmax(0, 1fr); padding: 24px; gap: 14px; align-content: start; }
+    .log .pic { display: none; }
+    .log p { font-size: 15px; }
+    .stack { top: 57%; height: min(400px, 52vh); }
+    .build-head { flex-wrap: wrap; gap: 8px; }
+    .build-facts { display: none; }
+    .draft { opacity: .3; right: -30vw; }
+    .narr p { font-size: 16px; }
+  }
+
+  /* ---------------- 8 · HOME ---------------- */
+  #home { height: 380vh; }
+  #home .stick { background: linear-gradient(#070910, #0d1222 60%, #141a2e); }
+  .moon { position: absolute; right: 12vw; top: 14vh; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff7e6, #e9dcc1); box-shadow: 0 0 60px 10px rgba(255,240,210,.18); }
+  .block { position: absolute; left: 50%; bottom: 0; transform-origin: 50% 50%; will-change: transform; }
+  .facade { display: grid; grid-template-columns: repeat(7, 46px); gap: 22px 18px; padding: 40px 34px 0; background: linear-gradient(#1a2033, #151a2a); border-radius: 6px 6px 0 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
+  .facade .wn { width: 46px; height: 58px; border-radius: 3px; background: #0b0f1b; position: relative; box-shadow: inset 0 0 0 2px #232a40; }
+  .facade .wn::before, .facade .wn::after { content: ""; position: absolute; background: #232a40; } .facade .wn::before { left: 50%; top: 0; bottom: 0; width: 2px; } .facade .wn::after { top: 50%; left: 0; right: 0; height: 2px; }
+  .facade .wn.lit { background: linear-gradient(#ffe2b5, #f3a557); box-shadow: inset 0 0 0 2px #b77c3b, 0 0 22px 2px rgba(245,163,76,.35); }
+  .facade .wn.you { background: linear-gradient(#fff3dc, #f5a34c); box-shadow: inset 0 0 0 2px #fff, 0 0 0 4px var(--blue), 0 0 60px 14px rgba(245,163,76,.6); }
+  .tank { position: absolute; top: -26px; width: 30px; height: 26px; background: #1a2033; border-radius: 4px 4px 0 0; }
+  .you-tag { position: absolute; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; white-space: nowrap; opacity: 0; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+  .you-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin-right: 8px; vertical-align: 1px; }
+  .finale { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0; background: radial-gradient(circle, #ffe6c4 0%, #f5b36a 55%, #e48d3c 100%); color: #2b1606; }
+  .finale .bn { font-family: var(--bn); font-weight: 700; font-size: clamp(90px, 18vw, 280px); line-height: 1.1; letter-spacing: 0; }
+  .finale .en { font-size: clamp(20px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.02em; } .finale .en em { font-size: 1.15em; }
+  .finale .mono { margin-top: 18px; opacity: .65; }
+  .street { position: absolute; bottom: 0; will-change: transform, opacity; border-radius: 4px 4px 0 0;
+    background-color: #10152a;
+    background-image: radial-gradient(circle at 50% 50%, rgba(255,207,138,.9) 0 3px, transparent 4px), repeating-linear-gradient(90deg, transparent 0 26px, rgba(0,0,0,.25) 26px 28px);
+    background-size: 37px 61px, auto; background-position: 9px 17px, 0 0; }
+  .street.dim { background-color: #0d1122; background-image: radial-gradient(circle at 50% 50%, rgba(255,207,138,.45) 0 2px, transparent 3px); background-size: 53px 47px; }
+
+  footer { background: var(--night); color: #aab2c5; padding-block: 64px 48px; }
+  footer .in { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-end; }
+  footer .big { font-size: clamp(36px, 6vw, 84px); font-weight: 700; letter-spacing: -.05em; color: var(--dawn); } footer .big b { color: var(--blue); }
+  footer p { font-size: 14px; line-height: 1.6; max-width: 52ch; }
+
+  @media (max-width: 860px) {
+    .panel { grid-template-columns: minmax(0, 1fr); align-content: center; overflow: hidden; padding-top: 14vh; padding-bottom: 24vh; gap: 22px; }
+    .panel .txt p { font-size: 15px; }
+    .ui { padding: 18px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .decisions, .ident { grid-template-columns: 1fr; }
+    .plate { display: none; }
+    .frame { --dh: min(50vh, 420px); top: 38%; }
+    .scene { transform-origin: 50% 38%; }
+    .spill { top: calc(38% + 25vh); }
+    .hero-copy { bottom: 11vh; }
+    .lcard { width: 140px; } .lcard canvas { height: 86px; }
+    .toast { width: 230px; }
+    .facade { grid-template-columns: repeat(7, 30px); gap: 16px 12px; padding: 30px 22px 0; } .facade .wn { width: 30px; height: 40px; }
+    .hud .chap b { display: none; }
+  }
+  @media (max-width: 520px) {
+    .room { height: 120px; } .prompt { font-size: 16px; min-height: 120px; }
+    .cmp { font-size: 12px; }
+  }
+  .rm .grain, .rm .cue span, .rm .flicker { animation: none; }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<header class="hud gut" aria-hidden="true">
+  <span class="brand">thikana.</span>
+  <span class="chap mono"><span id="chapNum">01</span><b id="chapName">The door</b></span>
+  <svg viewBox="0 0 24 24"><rect class="pane" x="3" y="3" width="8" height="8" rx="1.5"/><rect class="pane" x="13" y="3" width="8" height="8" rx="1.5"/><rect class="pane" x="13" y="13" width="8" height="8" rx="1.5"/><rect class="pane" x="3" y="13" width="8" height="8" rx="1.5"/><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+</header>
+
+<main>
+  <!-- 1 · THE DOOR -->
+  <section class="pin" id="door" data-chap="The door" aria-label="The door">
+    <div class="stick">
+      <div class="floor"></div>
+      <div class="scene">
+        <div class="spill"></div>
+        <div class="frame">
+          <div class="beyond" aria-hidden="true">
+            <span class="wl ceil"></span><span class="wl lw"></span><span class="wl rw"></span><span class="wl fl"></span><span class="wl bw"></span>
+            <span class="pool"></span><span class="tw-glow"></span>
+            <div class="hello"><b>Thikana</b>Welcome in. What does home look like for you?</div>
+            <div class="tw"><i></i><i></i><i></i><i></i></div>
+            <div class="sign">ঠিকানা</div>
+            <div class="mat">স্বাগতম</div>
+          </div>
+          <div class="leak"></div>
+          <div class="leafwrap"><div class="leaf"><span class="pn a"></span><span class="pn b"></span><span class="hdl"></span><span class="kh"></span></div></div>
+        </div>
+        <div class="plate"><div class="bn">ঠিকানা</div><div class="en">Flat B-4</div></div>
+      </div>
+      <div class="torch" aria-hidden="true"></div>
+      <div class="hero-copy gut">
+        <h1>Every home begins <em>at a door.</em></h1>
+        <div class="meta"><span class="mono">Case study · Thikana · 2026</span><p>An AI home agent for families buying an apartment in Dhaka. A product concept by Design Monks.</p></div>
+      </div>
+      <div class="cue mono"><span></span>Scroll to open</div>
+      <div class="whiteout"></div>
+    </div>
+  </section>
+
+  <!-- 2 · THE NOISE -->
+  <section class="pin" id="noise" data-chap="The noise" aria-label="The problem">
+    <div class="stick">
+      <div class="layer" data-depth=".45"></div>
+      <div class="layer" data-depth=".75"></div>
+      <div class="layer" data-depth="1.1"></div>
+      <div id="toasts"></div>
+      <div class="lens">
+        <p class="say" data-r="0,.27">You open the door to find a home.</p>
+        <p class="say" data-r=".27,.54">Instead, a wall of listings starts shouting.</p>
+        <p class="say" data-r=".54,.8">Prices on call. Photos from another flat. A broker behind every door.</p>
+        <p class="say" data-r=".8,.97">It shouldn't be <em>this hard.</em></p>
+      </div>
+      <div class="noise-dim"></div>
+    </div>
+  </section>
+
+  <!-- 3 · THE TURN -->
+  <section class="pin" id="turn" data-chap="The turn" aria-label="The turn">
+    <div class="stick">
+      <div id="shards"></div>
+      <div class="glow"></div>
+      <svg class="win" viewBox="0 0 120 120" aria-hidden="true">
+        <rect class="pa" x="14" y="14" width="44" height="44" rx="6"/><rect class="pa" x="62" y="14" width="44" height="44" rx="6"/><rect class="pa" x="62" y="62" width="44" height="44" rx="6"/><rect class="pa" x="14" y="62" width="44" height="44" rx="6"/>
+        <rect class="fr" x="8" y="8" width="104" height="104" rx="20" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path class="mu" d="M60 12v96M12 60h96" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </svg>
+      <div class="turn-copy gut">
+        <h2>Thikana shows you <em>the way.</em></h2>
+        <p>Say what your family needs. The agent does the searching, and shows its work.</p>
+      </div>
+      <div class="portal"></div>
+    </div>
+  </section>
+
+  <!-- 4 · THE WAY -->
+  <section class="pin" id="way" data-chap="The way" aria-label="How Thikana works">
+    <div class="stick">
+      <div class="stars"></div>
+      <div class="sky-layer" id="far"></div>
+      <div class="sky-layer" id="near"></div>
+      <div class="track">
+        <svg class="path-svg" id="pathSvg" aria-hidden="true"><defs><clipPath id="pathClip"><rect id="pathClipRect" x="0" y="-200" width="0" height="600"/></clipPath></defs>
+          <path id="pathDim" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <path id="pathLit" fill="none" stroke="#ffd9a8" stroke-width="3" stroke-linecap="round" clip-path="url(#pathClip)"/>
+        </svg>
+        <div class="traveller" id="traveller"></div>
+
+        <article class="panel intro"><div class="txt">
+          <span class="mono">The way · six moments</span>
+          <h2>From one sentence to a door <em>you can walk through.</em></h2>
+          <p>Keep scrolling. The path moves sideways with you, and each stop plays as you reach it.</p>
+        </div></article>
+
+        <article class="panel" data-step="tell">
+          <div class="txt"><span class="mono">1 · Tell</span><h3>Say it the way you'd tell <em>a friend.</em></h3><p>No forms and no wall of filters. One sentence with what matters to your family.</p></div>
+          <div class="ui"><div class="lab">New search</div><div class="prompt" style="margin-top:12px"><span class="typed"></span><span class="caret"></span><span class="send">↑</span></div></div>
+        </article>
+
+        <article class="panel" data-step="ask">
+          <div class="txt"><span class="mono">2 · Ask</span><h3>It asks only what <em>it must.</em></h3><p>Budget and bedrooms are firm needs. When something critical is missing, it asks one question and offers answers you can tap.</p></div>
+          <div class="ui"><div class="lab">Thikana</div><div class="bubble" style="margin-top:12px">What matters more for your family: a short commute, or a little more space?</div><div class="chips"><span class="chip" data-c="1">Short commute</span><span class="chip">More space</span><span class="chip">Both matter</span></div></div>
+        </article>
+
+        <article class="panel" data-step="search">
+          <div class="txt"><span class="mono">3 · Search</span><h3>It searches where <em>you can watch.</em></h3><p>Every step shows real counts from the sample collection. You can stop it, change your mind, or resume.</p></div>
+          <div class="ui"><div class="lab">Searching the sample collection</div><div class="bar"><b></b></div><div class="steps">
+            <div class="step"><i>✓</i>Checked 12 sample listings against ৳70 lakh</div>
+            <div class="step"><i>✓</i>Kept homes with 2+ bedrooms</div>
+            <div class="step"><i>✓</i>Matched Uttara and Mirpur</div>
+            <div class="step"><i>✓</i>Read school and noise notes</div>
+            <div class="step"><i>✓</i>Ranked by what you asked for</div>
+          </div></div>
+        </article>
+
+        <article class="panel" data-step="explain">
+          <div class="txt"><span class="mono">4 · Explain</span><h3>It explains <em>the trade-offs.</em></h3><p>Every home comes with a reason, a checklist, and a clear note about anything it could not verify.</p></div>
+          <div class="ui"><div class="room"><span class="w"></span><span class="beam"></span><span class="sofa"></span><span class="badge">Best overall fit</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;gap:12px"><b style="font-size:17px;letter-spacing:-.01em">Quiet two-bed facing a park</b><b style="font-size:20px;white-space:nowrap">৳68 lakh</b></div>
+            <div class="checks"><div><span>Within budget</span><span class="ok">Meets</span></div><div><span>Quiet lane</span><span class="ok">Meets</span></div><div><span>Street noise at night</span><span class="unk">Not recorded</span></div></div></div>
+        </article>
+
+        <article class="panel" data-step="compare">
+          <div class="txt"><span class="mono">5 · Compare</span><h3>Side by side, in <em>plain words.</em></h3><p>Two or three homes, one table. Change a priority and the ranking updates without another search.</p></div>
+          <div class="ui"><div class="cmp">
+            <div class="h"></div><div class="h">Uttara</div><div class="h">Mirpur</div><div class="h">Banasree</div>
+            <div>Price</div><div>৳68L</div><div>৳66L</div><div>৳52L</div>
+            <div>Quiet</div><div class="ok">✓</div><div>–</div><div class="ok">✓</div>
+            <div>Schools</div><div class="ok">✓</div><div class="ok">✓</div><div class="unk">?</div>
+            <div>Commute</div><div>~40 min</div><div>~55 min</div><div>~50 min</div>
+          </div><p style="margin-top:14px;color:#5b6274;font-size:14px;line-height:1.5">Banasree is ৳16 lakh cheaper. Its school notes aren't recorded, so check before you visit.</p></div>
+        </article>
+
+        <article class="panel" data-step="yes">
+          <div class="txt"><span class="mono">6 · Your yes</span><h3>Nothing moves without <em>your yes.</em></h3><p>Thikana drafts the viewing request. You review it and approve it, and it is prepared on your device. Nothing is sent on your behalf.</p></div>
+          <div class="ui req"><div class="form"><div class="lab">Review viewing request</div><p style="margin-top:14px;padding:16px;border-radius:14px;background:#f5f6f9;line-height:1.55;color:#4b5263">“We'd like to view this apartment on Saturday morning. Could you confirm the school distance and the noise on the lane?”</p><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px"><span class="btn">Edit</span><span class="btn dark">Approve and prepare</span></div></div>
+            <div class="done"><div><div class="tick">✓</div><b style="font-size:22px">Prepared locally</b><p style="color:#5b6274;margin-top:6px">Nothing was sent. Copy it when you're ready.</p></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · THE CITY -->
+  <section class="pin" id="map" data-chap="The city" aria-label="A commute across Dhaka on an illustrative map">
+    <div class="stick">
+      <div class="cam"><div class="plane" id="plane"></div></div>
+      <div class="haze"></div>
+      <div id="clouds"></div>
+      <div class="city-title gut"><span class="mono">Next morning</span><h2>Dhaka, <em>7:40 am.</em></h2></div>
+      <div class="clock"><b id="clockT">7:40</b><span class="mono">Estimated commute</span></div>
+      <div class="narr" data-at="0"><span class="mono">Uttara · Sector 7</span><p>Leave from a quiet lane that faces a park. This is the home Thikana ranked first.</p></div>
+      <div class="narr" data-at=".3"><span class="mono">Past Bashundhara</span><p>Two schools are noted along this stretch. Good to know before Saturday.</p></div>
+      <div class="narr" data-at=".6"><span class="mono">Gulshan</span><p>Traffic thickens here. The estimate allows for it, but it's still an estimate.</p></div>
+      <div class="narr" data-at=".9"><span class="mono">Motijheel · arrived</span><p>About 40 minutes, door to desk. Labelled as an estimate, never as a promise.</p></div>
+      <div class="city-end gut"><h3>Neighbourhoods, <em>never addresses.</em></h3><span class="mono">Illustrative map · not to scale · sample data</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · THE PROMISES -->
+  <section class="pin" id="vows" data-chap="The promises" aria-label="Three promises, told as three moments">
+    <div class="stick">
+      <div class="tale t1 gut">
+        <div class="art"><div class="moonlet"></div>
+          <div class="phone"><div class="scr">
+            <div class="bub me" data-q=".12">How noisy is the lane at night?</div>
+            <div class="bub ai" data-q=".28">I don't know. The listing doesn't record it, so I've marked it as unknown instead of guessing.</div>
+            <div class="nr" data-q=".44"><span>Street noise at night</span><b>Not recorded</b></div>
+            <div class="bub ai" data-q=".56">Worth asking at the viewing. I've added it to your questions.</div>
+          </div></div>
+        </div>
+        <div class="story">
+          <div class="when">11:40 pm</div>
+          <p class="ln" data-q=".06">The kids are asleep. Nadia is still scrolling.</p>
+          <p class="ln" data-q=".2">She has one question the photos can't answer: how loud is that lane after dark?</p>
+          <p class="ln" data-q=".4">Thikana could make something up. It says it doesn't know.</p>
+          <div class="vow"><div class="seal"><span>Promise<b>1</b></span></div><h3>It never dresses a guess up <em>as a fact.</em></h3></div>
+        </div>
+      </div>
+
+      <div class="tale t2 gut">
+        <div class="art">
+          <div class="hc" data-h="0"><div class="room"><span class="w"></span><span class="beam"></span><span class="sofa"></span></div><div class="meta"><span>Uttara</span><span>৳68L</span></div></div>
+          <div class="hc" data-h="1"><div class="room"><span class="w"></span><span class="beam"></span><span class="sofa"></span></div><div class="meta"><span>Mirpur</span><span>৳66L</span></div></div>
+          <div class="hc" data-h="2"><div class="room"><span class="w"></span><span class="beam"></span><span class="sofa"></span></div><div class="meta"><span>Banasree</span><span>৳52L</span></div></div>
+          <div class="hc gold" data-h="3"><div class="room" style="background:linear-gradient(#f2e6d8 0 64%, #a87c55 64%)"><span class="w" style="width:34%;left:52%"></span><span class="beam"></span><span class="sofa" style="background:#c77b55"></span></div><span class="flag">Near miss · ৳8L over</span><div class="meta"><span>Uttara, 3 bed</span><span>৳78L</span></div></div>
+          <div class="tray"><span>Near misses · shown apart</span></div>
+        </div>
+        <div class="story">
+          <div class="when">Tuesday</div>
+          <p class="ln" data-q=".06">Arif said ৳70 lakh, and he meant it.</p>
+          <p class="ln" data-q=".2">Then a beautiful three-bed turns up at ৳78 lakh, with a balcony over the lake.</p>
+          <p class="ln" data-q=".42">Thikana doesn't slip it in. It sets it aside, labelled: ৳8 lakh over your budget.</p>
+          <div class="vow"><div class="seal"><span>Promise<b>2</b></span></div><h3>It never quietly drops <em>what you said was firm.</em></h3></div>
+        </div>
+      </div>
+
+      <div class="tale t3 gut">
+        <div class="art">
+          <div class="reqc">
+            <div class="pane1"><div class="lab" style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b93a5">Review viewing request</div>
+              <div class="msg">“We'd like to view the apartment on Saturday <s>afternoon</s> <ins>morning</ins>. Could you confirm the school distance and the noise on the lane?”</div>
+              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px"><span class="btn">Edit</span><span class="btn dark" id="approveBtn">Approve</span></div></div>
+            <div class="pane2"><div><div class="tick">✓</div><b style="font-size:22px">Prepared on Nadia's phone</b><p style="color:#5b6274;margin-top:6px;line-height:1.5">Ready to copy and send.<br>Thikana doesn't send it for her.</p></div></div>
+            <span class="finger"></span>
+          </div>
+        </div>
+        <div class="story">
+          <div class="when">Saturday, 9:10 am</div>
+          <p class="ln" data-q=".06">Saturday is their only free morning.</p>
+          <p class="ln" data-q=".2">Thikana drafts the viewing request, then waits.</p>
+          <p class="ln" data-q=".36">Nadia changes one word and taps Approve. It's prepared on her phone. Nothing leaves until she sends it.</p>
+          <div class="vow"><div class="seal"><span>Promise<b>3</b></span></div><h3>It never acts <em>without your yes.</em></h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · THE MAKING -->
+  <section class="pin" id="build" data-chap="The making" aria-label="How the concept was built">
+    <div class="stick">
+      <svg class="draft" viewBox="0 0 600 600" aria-hidden="true">
+        <line class="dl" x1="0" y1="80" x2="600" y2="80" stroke-width="1" pathLength="1"/><line class="dl" x1="0" y1="520" x2="600" y2="520" stroke-width="1" pathLength="1"/>
+        <line class="dl" x1="80" y1="0" x2="80" y2="600" stroke-width="1" pathLength="1"/><line class="dl" x1="520" y1="0" x2="520" y2="600" stroke-width="1" pathLength="1"/>
+        <circle class="dl" cx="300" cy="300" r="250" stroke-width="1" stroke-dasharray="4 8" pathLength="1"/>
+        <rect class="dl" x="100" y="100" width="400" height="400" rx="76" stroke-width="3" pathLength="1"/>
+        <path class="dl" d="M300 100v400M100 300h400" stroke-width="3" pathLength="1"/>
+        <rect class="dl" x="128" y="128" width="156" height="156" rx="22" stroke-width="1.5" pathLength="1"/><rect class="dl" x="316" y="128" width="156" height="156" rx="22" stroke-width="1.5" pathLength="1"/>
+        <rect class="dl" x="128" y="316" width="156" height="156" rx="22" stroke-width="1.5" pathLength="1"/><rect class="dl" x="316" y="316" width="156" height="156" rx="22" stroke-width="1.5" pathLength="1"/>
+        <path class="dl" d="M100 560h400M100 552v16M500 552v16" stroke-width="1" pathLength="1"/><text class="dt" x="300" y="590" text-anchor="middle">104 UNITS</text>
+        <path class="dl" d="M560 100v400M552 100h16M552 500h16" stroke-width="1" pathLength="1"/><text class="dt" x="586" y="300" text-anchor="middle" transform="rotate(90 586 300)">R 20</text>
+        <text class="dt" x="100" y="70">THIKANA / WINDOW MARK / REV 3</text>
+      </svg>
+      <div class="build-head gut"><h2>How Thikana <em>was built</em></h2><span class="mono">Build log <b id="logN">01</b> / 07</span></div>
+      <div class="stack">
+        <article class="log"><div><span class="num">Log 01 · The brief</span><h3>It began with one sentence.</h3><p>The brief was short enough to fit on a sticky note. Everything we added later had to earn its place next to it.</p></div>
+          <div class="pic"><div class="note">“Tell us what home you need. Let your agent find the right options.”</div></div></article>
+        <article class="log"><div><span class="num">Log 02 · The name</span><h3>HomeFinder described it. Thikana is where you end up.</h3><p>ঠিকানা is the Bangla word for address, the word on every envelope and every visiting card. A home search should end with one.</p></div>
+          <div class="pic"><div class="rename"><span class="old">HomeFinder</span><span class="new">ঠিকানা</span></div></div></article>
+        <article class="log"><div><span class="num">Log 03 · The agent</span><h3>An agent with no server behind it.</h3><p>The agent is rules, not a model. It reads your sentence, separates firm needs from preferences, and asks for what's missing. It runs in the browser on 12 fictional homes, so the prototype works anywhere.</p></div>
+          <div class="pic"><div class="code"><span class="k">interpret</span>(<span class="s">"2 bed under ৳70 lakh"</span>)
+<span class="c">// →</span> { minBedrooms: <span class="s">2</span>,
+     maxBudgetLakh: <span class="s">70</span>,
+     area: <span class="s">"ask next"</span> }</div></div></article>
+        <article class="log"><div><span class="num">Log 04 · The manners</span><h3>Calm like a chat. Clear like a booking.</h3><p>We borrowed from two worlds: the quiet of a messaging app and the clarity of a travel-booking site. The agent talks on the left. The evidence sits on the right.</p></div>
+          <div class="pic"><div class="wire"><div><i></i><i style="width:70%"></i><i class="b"></i><i></i><i class="b" style="width:40%"></i></div><div><i class="c"></i><i class="c"></i><i style="width:50%"></i></div></div></div></article>
+        <article class="log"><div><span class="num">Log 05 · The mark</span><h3>We drew a logo, then let it go.</h3><p>A pin with a home cut into it looked right on a slide and felt crowded in the product. The interface kept only the word. The lit window came later, in the films, where light could do the talking.</p></div>
+          <div class="pic"><div class="marks">
+            <svg width="90" height="90" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="#c9cdd6"/><path d="M9 11.5 12 9l3 2.5V15h-6z" fill="#fff"/><path d="M3 3l18 18" stroke="#e11d48" stroke-width="2"/></svg>
+            <span style="font-size:28px;color:#9aa1b1">→</span>
+            <svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="14" width="44" height="44" rx="6" fill="#f5a34c"/><rect x="62" y="14" width="44" height="44" rx="6" fill="#f5a34c"/><rect x="14" y="62" width="44" height="44" rx="6" fill="#f5a34c"/><rect x="62" y="62" width="44" height="44" rx="6" fill="#f5a34c"/><rect x="8" y="8" width="104" height="104" rx="20" fill="none" stroke="#10131b" stroke-width="7"/><path d="M60 12v96M12 60h96" stroke="#10131b" stroke-width="6"/></svg>
+          </div></div></article>
+        <article class="log"><div><span class="num">Log 06 · The voice</span><h3>Our first narrator was a robot.</h3><p>The case-study film first spoke in a stock system voice. It sounded like a lift announcement. We re-recorded it with a warmer neural voice, slowed it down, and let the music breathe under it.</p></div>
+          <div class="pic"><svg class="wave" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 40 l10 -20 l10 40 l10 -30 l10 30 l10 -40 l10 40 l10 -20 l10 20 l10 -30 l10 30 l10 -20 l10 20 l10 -10 l10 10" fill="none" stroke="#9aa1b1" stroke-width="2"/><path d="M0 90 C 20 70, 30 110, 50 90 S 80 60, 100 90 S 130 115, 150 90 S 180 70, 200 90 S 230 105, 250 90 S 280 80, 300 90" fill="none" stroke="#3264ff" stroke-width="3"/><text x="0" y="12" font-family="JetBrains Mono, monospace" font-size="10" fill="#9aa1b1">BEFORE</text><text x="0" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#3264ff">AFTER</text></svg></div></article>
+        <article class="log"><div><span class="num">Log 07 · The door</span><h3>Then we built a door.</h3><p>The last piece is this page: a story you walk through instead of a deck you read. Every visual is drawn in code, with no stock photos and nothing loaded from elsewhere.</p>
+          <div class="chipsrow"><span>Interactive prototype</span><span>Launch film · 44 s</span><span>Case-study film · 43 s</span><span>This story</span></div></div>
+          <div class="pic"><svg width="120" height="170" viewBox="0 0 120 170" aria-hidden="true"><rect x="10" y="6" width="100" height="160" fill="#e6e9ef"/><path d="M10 6 L72 22 L72 158 L10 166z" fill="#26304d"/><circle cx="62" cy="92" r="4" fill="#d6b273"/></svg></div></article>
+      </div>
+      <div class="build-facts gut">
+        <div><span class="mono">Studio</span>Design Monks · Beyond Websites experiment</div>
+        <div><span class="mono">Scope</span>Concept, prototype, brand, motion, this story</div>
+        <div><span class="mono">Prototype</span>React and TypeScript, rule-based agent in the browser</div>
+        <div><span class="mono">Data</span>12 fictional Dhaka listings, no live data</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · HOME -->
+  <section class="pin" id="home" data-chap="Home" aria-label="Finding home">
+    <div class="stick">
+      <div class="moon"></div>
+      <div class="street dim" style="left:2%;width:16vw;height:58vh"></div>
+      <div class="street" style="left:12%;width:14vw;height:38vh"></div>
+      <div class="street dim" style="right:4%;width:18vw;height:66vh"></div>
+      <div class="street" style="right:16%;width:12vw;height:44vh"></div>
+      <div class="block" id="block"><div class="facade" id="facade"></div><span class="you-tag" id="youTag">Your thikana</span></div>
+      <div class="finale"><div><div class="bn">ঠিকানা</div><div class="en">Your address, <em>found.</em></div><div class="mono">Thikana · a Design Monks concept</div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="gut">
+  <div class="in">
+    <div><div class="big">thikana<b>.</b></div><p>Tell us what home you need. Let your agent find the right options.</p></div>
+    <p>Prototype concept · Sample property data · Not live listings. All homes, prices, school notes, noise notes and commute times shown here are invented for demonstration. © 2026 Design Monks.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const pr = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const io = (x) => (x < .5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const eo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -9 * x));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (RM) document.documentElement.classList.add('rm');
+  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+
+  /* split words for scroll-scrubbed reading */
+  function splitWords(el) {
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w));
+            else { const s = document.createElement('span'); s.className = 'wd'; s.textContent = w; frag.appendChild(s); }
+          });
+          n.replaceWith(frag);
+        } else walk(n);
+      });
+    };
+    walk(el);
+    return $$('.wd', el);
+  }
+
+  /* ---------- 2 · listings with bad photos ---------- */
+  const titles = ['LUXURY flat!! Best price', 'Ready flat, urgent sale', '2 bed 2 bath, nice view', 'Family apartment, Mirpur', 'Brand new, call now', 'South facing, negotiable', 'Corner plot flat', 'Duplex style, hurry', 'Lake side (near)', 'Flat for sale in Uttara'];
+  const prices = ['Price on call', '৳ ??? lakh', 'Negotiable', 'Call for price', '৳ 65–95 lakh', 'Inbox for price'];
+  const tags = ['Hot deal', 'Urgent', 'Broker', 'Seen 2017', 'Verified?', 'Last unit'];
+  function badPhoto(c) {
+    const x = c.getContext('2d'), w = c.width = 190, h = c.height = 118;
+    const hue = rnd() * 50 + 20;
+    const g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, `hsl(${hue},${20 + rnd() * 30}%,${70 + rnd() * 20}%)`); g.addColorStop(1, `hsl(${hue + 10},25%,${30 + rnd() * 25}%)`);
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.save(); x.translate(w / 2, h / 2); x.rotate((rnd() - .5) * .25); x.translate(-w / 2, -h / 2);
+    x.fillStyle = 'rgba(255,255,240,.95)'; x.fillRect(w * (.15 + rnd() * .5), h * .12, w * .3, h * .45);
+    x.fillStyle = `rgba(60,40,30,${.3 + rnd() * .3})`; x.fillRect(0, h * .68, w, h * .32);
+    x.fillStyle = `rgba(80,90,120,.5)`; x.fillRect(w * .05, h * .5, w * .35, h * .2);
+    x.restore();
+    const im = x.getImageData(0, 0, w, h), d = im.data;
+    for (let i = 0; i < d.length; i += 4) { const n = (rnd() - .5) * 46; d[i] += n + 18; d[i + 1] += n + 12; d[i + 2] += n; }
+    x.putImageData(im, 0, 0);
+    if (rnd() < .5) { x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '700 11px sans-serif'; x.fillText('CALL 017XX-XXXXXX', 8, h - 8); }
+  }
+  $$('#noise .layer').forEach((layer, li) => {
+    const n = [14, 14, 12][li];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('div');
+      c.className = 'lcard';
+      c.style.left = `${(i % 7) * 14.5 + rnd() * 6 - 4}%`;
+      c.style.top = `${Math.floor(i / 7) * 52 + rnd() * 40 + li * 18 - 8}vh`;
+      c.style.transform = `rotate(${(rnd() - .5) * 10}deg) scale(${.7 + li * .18})`;
+      c.style.opacity = .55 + li * .2;
+      c.innerHTML = `<canvas></canvas><div class="b"><span class="tg">${pick(tags)}</span><span class="t">${pick(titles)}</span><span class="pr">${pick(prices)}</span></div>`;
+      badPhoto($('canvas', c));
+      layer.appendChild(c);
+      // a second copy lower down so the wall never runs out while scrolling
+      const c2 = c.cloneNode(true); c2.style.top = `${parseFloat(c.style.top) + 110}vh`; badPhoto($('canvas', c2)); layer.appendChild(c2);
+      const cv = $('canvas', c2); const fresh = document.createElement('canvas'); badPhoto(fresh); cv.replaceWith(fresh);
+    }
+  });
+  const toastData = [
+    ['B', '#16a34a', 'Broker · WhatsApp', 'Price? Call me. Many more options available.', 6, 14, .1],
+    ['!', '#dc2626', 'Listing removed', 'This flat is no longer available.', 68, 20, .2],
+    ['?', '#f59e0b', 'Your note', 'Same flat, three different prices?', 8, 64, .33],
+    ['B', '#16a34a', 'Broker · 3 missed calls', 'Sir, urgent, last unit left.', 70, 70, .42],
+    ['i', '#3b82f6', 'Saved search', 'Photos may not match this listing.', 38, 6, .5],
+    ['B', '#16a34a', 'Another broker', 'Same flat as above. Different fee.', 64, 44, .6],
+    ['!', '#dc2626', 'Handover date', '“Very soon, insha’Allah.”', 4, 40, .68],
+  ];
+  const toasts = toastData.map(([ic, col, t, msg, x, y, at]) => {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.style.left = `${x}%`; el.style.top = `${y}%`;
+    el.innerHTML = `<i style="background:${col}">${ic}</i><div><b>${t}</b>${msg}</div>`;
+    $('#toasts').appendChild(el);
+    return { el, at };
+  });
+  const says = $$('#noise .say').map((el) => { const [a, b] = el.dataset.r.split(',').map(Number); return { el, a, b, words: splitWords(el) }; });
+
+  /* ---------- 3 · shards ---------- */
+  const shards = [];
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'shard';
+    const ang = rnd() * Math.PI * 2, rad = 30 + rnd() * 45;
+    shards.push({ el: s, x: Math.cos(ang) * rad, y: Math.sin(ang) * rad * .7, r: (rnd() - .5) * 40, sc: .5 + rnd() * .9 });
+    $('#shards').appendChild(s);
+  }
+
+  /* ---------- 4 · skyline + path ---------- */
+  function skyline(id, w, hMax, color, wins, seedOff) {
+    seed = 99 + seedOff;
+    let x = 0, out = '', lights = '';
+    while (x < w) {
+      const bw = 40 + rnd() * 110, bh = hMax * (.25 + rnd() * .75);
+      out += `<rect x="${x}" y="${hMax - bh}" width="${bw}" height="${bh}"/>`;
+      if (rnd() < .4) out += `<rect x="${x + bw * .2}" y="${hMax - bh - 14}" width="16" height="14"/>`;
+      if (rnd() < .06) out += `<path d="M${x + bw / 2 - 30} ${hMax - bh} a30 30 0 0 1 60 0z"/><rect x="${x + bw + 4}" y="${hMax - bh - 60}" width="8" height="${bh + 60}"/>`;
+      if (rnd() < .05) out += `<path d="M${x + bw + 20} ${hMax} l0 -${hMax * .45} m0 0 c-20 -10 -40 -4 -50 6 m50 -6 c18 -14 40 -10 52 0 m-52 0 c-6 -20 4 -34 10 -40"/>`;
+      if (wins) for (let wy = hMax - bh + 14; wy < hMax - 16; wy += 22) for (let wx = x + 8; wx < x + bw - 12; wx += 18) if (rnd() < .5) lights += `<rect class="sw-l" x="${wx}" y="${wy}" width="8" height="10" data-t="${rnd().toFixed(3)}"/>`;
+      x += bw + rnd() * 10;
+    }
+    $(id).innerHTML = `<svg viewBox="0 0 ${w} ${hMax}" preserveAspectRatio="xMinYMax slice" style="width:${w}px"><g fill="${color}" stroke="${color}" stroke-width="3">${out}</g><g fill="#ffcf8a">${lights}</g></svg>`;
+  }
+  skyline('#far', 3600, 420, '#2a2f5c', false, 1);
+  skyline('#near', 5200, 380, '#121633', true, 2);
+  const skyLights = $$('#near .sw-l').map((r) => ({ r, t: +r.dataset.t }));
+
+  const track = $('.track'), panels = $$('.panel', track);
+  let trackW = 0, pathY = (x) => 0;
+  function buildPath() {
+    trackW = track.scrollWidth;
+    const svg = $('#pathSvg');
+    svg.setAttribute('width', trackW); svg.setAttribute('viewBox', `0 -60 ${trackW} 120`); svg.style.width = trackW + 'px';
+    pathY = (x) => Math.sin(x / 260) * 26 + Math.sin(x / 97) * 6;
+    let d = `M0 ${pathY(0)}`;
+    for (let x = 12; x <= trackW; x += 12) d += ` L${x} ${pathY(x).toFixed(1)}`;
+    $('#pathDim').setAttribute('d', d); $('#pathLit').setAttribute('d', d);
+  }
+
+  /* ---------- 5 · the city: a map plane the camera flies over ---------- */
+  const PW = 2400, PH = 1700;
+  const places = [['Uttara', 1250, 230, 0], ['Mirpur', 760, 560, 0], ['Bashundhara', 1540, 600, 0], ['Gulshan', 1330, 860, 1], ['Mohammadpur', 640, 1040, 0], ['Banasree', 1760, 1060, 0], ['Motijheel', 1190, 1310, 1]];
+  {
+    seed = 404;
+    let blocks = '';
+    for (let y = 30; y < PH; y += 40) for (let x = 20; x < PW; x += 44) {
+      if (rnd() < .28) continue;
+      const w = 18 + rnd() * 14, h = 14 + rnd() * 14, tone = ['#e3dccf', '#dcd3c3', '#e8e1d5', '#d6cdbc'][Math.floor(rnd() * 4)];
+      blocks += `<rect x="${(x + rnd() * 8).toFixed(0)}" y="${(y + rnd() * 6).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="2" fill="${tone}"/>`;
+    }
+    const parks = [[980, 700, 90, 50], [1460, 980, 70, 40], [560, 760, 80, 60], [1880, 520, 110, 70], [1120, 420, 60, 40]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#cfe3c4"/>`).join('');
+    const roads = ['M1250 0 C 1270 300, 1440 520, 1500 640 S 1360 800, 1330 880 S 1150 1150, 1190 1700', 'M700 260 C 760 600, 820 900, 900 1700', 'M300 700 C 900 640, 1500 760, 2400 700', 'M260 1180 C 900 1120, 1600 1220, 2400 1150', 'M1700 0 C 1720 600, 1780 1100, 1760 1700', 'M0 420 C 700 400, 1400 380, 2400 330']
+      .map((d) => `<path d="${d}" fill="none" stroke="#fffaf2" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#efe6d6" stroke-width="16" stroke-linecap="round" stroke-dasharray="1 60" opacity=".0"/>`).join('');
+    const water = `<path d="M330 -20 C 420 300, 300 620, 420 900 S 380 1400, 470 1760" fill="none" stroke="#bcd5ef" stroke-width="70" stroke-linecap="round"/>
+      <path d="M-40 1560 C 500 1500, 900 1640, 1400 1590 S 2100 1520, 2440 1600" fill="none" stroke="#bcd5ef" stroke-width="110" stroke-linecap="round"/>
+      <path d="M2230 -20 C 2160 500, 2290 900, 2200 1760" fill="none" stroke="#c6dbf1" stroke-width="54" stroke-linecap="round"/>
+      <path d="M1400 700 C 1440 780, 1420 900, 1460 980" fill="none" stroke="#c6dbf1" stroke-width="30" stroke-linecap="round"/>
+      <path d="M1180 1040 C 1240 1080, 1320 1070, 1390 1120" fill="none" stroke="#c6dbf1" stroke-width="34" stroke-linecap="round"/>`;
+    $('#plane').innerHTML = `<svg viewBox="0 0 ${PW} ${PH}" aria-hidden="true"><rect width="${PW}" height="${PH}" fill="#f2ede4"/>${blocks}${parks}${roads}${water}
+      <path id="route" d="M1250 230 C 1300 400, 1480 520, 1540 600 S 1380 780, 1330 860 S 1150 1150, 1190 1310" fill="none" stroke="#3264ff" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path d="M1250 230 C 1300 400, 1480 520, 1540 600 S 1380 780, 1330 860 S 1150 1150, 1190 1310" fill="none" stroke="#3264ff" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round" opacity=".35"/></svg>
+      <div class="marker" id="marker"></div>
+      ${places.map(([n, x, y, hub]) => `<div class="mpin ${hub ? 'hub' : ''}" style="left:${x}px;top:${y}px"><div class="stand"><span class="tagp"><i></i>${n}</span><span class="stalk"></span><span class="foot"></span></div></div>`).join('')}`;
+  }
+  const routeEl = $('#route');
+  const routeLen = routeEl.getTotalLength();
+  const mapStands = $$('#plane .stand');
+  const narrs = $$('#map .narr').map((el) => ({ el, at: +el.dataset.at }));
+  const clouds = [];
+  for (let i = 0; i < 9; i++) {
+    const c = document.createElement('div');
+    c.className = 'cloud';
+    const w = 260 + rnd() * 420;
+    c.style.width = w + 'px'; c.style.height = w * .42 + 'px';
+    c.style.left = (rnd() * 100 - 15) + '%'; c.style.top = (20 + rnd() * 70) + '%';
+    $('#clouds').appendChild(c);
+    clouds.push({ el: c, d: .6 + rnd() * .9, dir: rnd() < .5 ? -1 : 1 });
+  }
+
+  /* ---------- 6 · the promises ---------- */
+  const tales = $$('#vows .tale').map((el) => ({ el, lns: $$('.ln', el), bubs: $$('[data-q]', $('.art', el) || el).filter((b) => !b.classList.contains('ln')), vow: $('.vow', el) }));
+  const hcs = $$('#vows .hc');
+
+  /* ---------- 7 · the making ---------- */
+  const logs = $$('#build .log');
+  const logTilt = logs.map(() => (rnd() - .5) * 5);
+  const draftLines = $$('#build .dl');
+  draftLines.forEach((l) => { l.setAttribute('stroke-dasharray', '1'); l.setAttribute('stroke-dashoffset', '1'); });
+
+  const fills = [], speeds = [];
+
+  /* ---------- 8 · facade ---------- */
+  const COLS = 7, ROWS = 11, YOU = 5 * COLS + 4;
+  const wins = [];
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const w = document.createElement('span');
+    w.className = 'wn';
+    $('#facade').appendChild(w);
+    wins.push({ el: w, t: i === YOU ? 2 : rnd() * .95 });
+  }
+  [1, 4].forEach((c) => { const t = document.createElement('span'); t.className = 'tank'; t.style.left = `${34 + c * 64}px`; $('#facade').appendChild(t); });
+  $('#facade').style.position = 'relative';
+
+  /* ---------- engine ---------- */
+  const pins = $$('.pin').map((el) => ({ el, top: 0, h: 0, last: -1 }));
+  const chapters = $$('[data-chap]');
+  let vh = innerHeight, vw = innerWidth;
+  function measure() {
+    vh = innerHeight; vw = innerWidth;
+    pins.forEach((s) => { s.top = s.el.getBoundingClientRect().top + scrollY; s.h = s.el.offsetHeight; s.last = -1; });
+    buildPath();
+  }
+  let mx = .5, my = .5, tmx = .5, tmy = .5;
+  addEventListener('pointermove', (e) => { tmx = e.clientX / vw; tmy = e.clientY / vh; }, { passive: true });
+
+  const draw = {
+    door(p, stick) {
+      const t1 = pr(p, .02, .14);
+      const copy = $('.hero-copy', stick);
+      copy.style.opacity = 1 - t1; copy.style.transform = `translateY(${-t1 * 40}px)`;
+      $('.cue', stick).style.opacity = 1 - pr(p, 0, .06);
+      const turn = io(pr(p, .1, .18));
+      $('.hdl', stick).style.transform = `rotate(${turn * 28}deg)`;
+      const open = io(pr(p, .16, .58));
+      $('.leaf', stick).style.transform = `rotateY(${-open * 106}deg)`;
+      $('.leaf', stick).style.filter = `brightness(${1 - open * .45})`;
+      $('.spill', stick).style.opacity = open;
+      // the foyer wakes as the door swings: panes light in turn, then Thikana says hello
+      $$('.tw i', stick).forEach((pn, i) => pn.classList.toggle('on', open > .18 + i * .14));
+      $('.tw-glow', stick).style.opacity = pr(open, .3, .9);
+      $('.pool', stick).style.opacity = pr(open, .3, .9);
+      $('.sign', stick).style.opacity = pr(open, .55, .85);
+      const hi = eo(pr(p, .4, .5)) * (1 - pr(p, .66, .74));
+      const hello = $('.hello', stick);
+      hello.style.opacity = hi; hello.style.transform = `translate(-50%, ${(1 - hi) * 6}px)`;
+      $('.leak', stick).style.opacity = 1 - open;
+      const push = io(pr(p, .52, 1));
+      const s = 1 + Math.pow(push, 2.4) * 11;
+      $('.scene', stick).style.transform = `scale(${s}) translate(${(mx - .5) * -14 * (1 - push)}px, ${(my - .5) * -10 * (1 - push)}px)`;
+      $('.floor', stick).style.opacity = 1 - push;
+      $('.whiteout', stick).style.opacity = pr(p, .9, 1);
+      const torch = $('.torch', stick);
+      torch.style.opacity = RM ? 0 : (1 - pr(p, .1, .35)) * .95;
+    },
+    noise(p, stick) {
+      $$('.layer', stick).forEach((l) => {
+        const d = +l.dataset.depth;
+        const blur = pr(p, .8, .95) * 6 * d;
+        l.style.transform = `translate(${(mx - .5) * -30 * d}px, ${-p * vh * 1.25 * d}px)`;
+        l.style.filter = blur > .2 ? `blur(${blur}px)` : 'none';
+        l.style.opacity = 1 - pr(p, .82, .97) * .6;
+      });
+      toasts.forEach(({ el, at }) => {
+        const k = eo(pr(p, at, at + .06)) * (1 - pr(p, .82, .9));
+        el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 18}px) scale(${lerp(.92, 1, k)})`;
+      });
+      says.forEach(({ el, a, b, words }) => {
+        const vis = p >= a - .01 && p < b + .02;
+        el.style.visibility = vis ? 'visible' : 'hidden';
+        const local = pr(p, a, a + (b - a) * .6);
+        words.forEach((w, i) => { const k = clamp(local * words.length * 1.15 - i); w.style.opacity = lerp(.08, 1, k); });
+        el.style.opacity = 1 - pr(p, b - .03, b);
+      });
+      $('.noise-dim', stick).style.opacity = pr(p, .93, 1);
+    },
+    turn(p, stick) {
+      const c = io(pr(p, 0, .3));
+      shards.forEach((s) => {
+        s.el.style.transform = `translate(-50%,-50%) translate(${s.x * (1 - c)}vw, ${s.y * (1 - c)}vh) rotate(${s.r * (1 - c)}deg) scale(${s.sc * lerp(1, .05, c)})`;
+        s.el.style.opacity = 1 - pr(p, .24, .32);
+      });
+      const win = $('.win', stick);
+      $('.fr', win).style.strokeDashoffset = 1 - io(pr(p, .26, .44));
+      $('.mu', win).style.strokeDashoffset = 1 - io(pr(p, .38, .5));
+      $$('.pa', win).forEach((pa, i) => (pa.style.opacity = eo(pr(p, .48 + i * .03, .58 + i * .03))));
+      $('.glow', stick).style.opacity = pr(p, .48, .7);
+      const tc = $('.turn-copy', stick), tk = eo(pr(p, .54, .68));
+      tc.style.opacity = tk * (1 - pr(p, .8, .86)); tc.style.transform = `translateY(${(1 - tk) * 30}px)`;
+      const po = Math.pow(io(pr(p, .82, 1)), 2);
+      win.style.transform = `translate(-50%,-50%) scale(${1 + po * 40})`;
+      $('.portal', stick).style.opacity = pr(p, .93, 1);
+    },
+    way(p, stick) {
+      const span = trackW - vw;
+      const x = p * span;
+      track.style.transform = `translateX(${-x}px)`;
+      $('#far').style.transform = `translateX(${-x * .18}px)`;
+      $('#near').style.transform = `translateX(${-x * .42}px)`;
+      const dotX = x + vw * (vw < 860 ? .5 : .32);
+      $('#pathClipRect').setAttribute('width', dotX);
+      const svgTop = $('#pathSvg').offsetTop;
+      const tr = $('#traveller');
+      tr.style.left = dotX + 'px';
+      tr.style.top = (svgTop + 60 + pathY(dotX)) + 'px';
+      skyLights.forEach(({ r, t }) => r.setAttribute('opacity', t < p * 1.3 ? 1 : .08));
+      panels.forEach((pa) => {
+        const step = pa.dataset.step; if (!step) return;
+        const l = pr(dotX, pa.offsetLeft - vw * .05, pa.offsetLeft + pa.offsetWidth * .55);
+        const ui = $('.ui', pa);
+        if (step === 'tell') {
+          const s = 'A quiet 2-bed in Uttara under ৳70 lakh, near a good school';
+          $('.typed', ui).textContent = s.slice(0, Math.round(s.length * pr(l, .05, .85)));
+        } else if (step === 'ask') {
+          $('[data-c]', ui).classList.toggle('on', l > .62);
+        } else if (step === 'search') {
+          $$('.step', ui).forEach((st, i) => st.classList.toggle('on', l > .15 + i * .14));
+          $('.bar b', ui).style.width = `${pr(l, .1, .85) * 100}%`;
+        } else if (step === 'explain') {
+          const k = eo(pr(l, .1, .6)); ui.style.transform = `translateY(${(1 - k) * 40}px) rotate(${(1 - k) * 3}deg)`; ui.style.opacity = .3 + k * .7;
+        } else if (step === 'compare') {
+          $$('.cmp div', ui).forEach((c, i) => c.classList.toggle('on', l > .05 + Math.floor(i / 4) * .14));
+        } else if (step === 'yes') {
+          const done = l > .62;
+          $('.form', ui).style.opacity = done ? 0 : 1; $('.form', ui).style.transform = done ? 'scale(.97)' : 'none';
+          $('.done', ui).style.opacity = done ? 1 : 0; $('.done', ui).style.transform = done ? 'none' : 'scale(.96)';
+        }
+      });
+    },
+    map(p, stick) {
+      const B = clamp(Math.min(vw / 1440, vh / 860), .42, 1.25);
+      const rp = io(pr(p, .16, .8));
+      const pt = routeEl.getPointAtLength(routeLen * rp);
+      const E = { x: 1260, y: 900, s: .5, t: 50, r: -14 };
+      const F = { x: pt.x, y: pt.y, s: 1.15, t: 62, r: lerp(-26, -8, rp) };
+      const Z = { x: 1260, y: 860, s: .56, t: 34, r: 0 };
+      const mix = (A, C, k) => ({ x: lerp(A.x, C.x, k), y: lerp(A.y, C.y, k), s: lerp(A.s, C.s, k), t: lerp(A.t, C.t, k), r: lerp(A.r, C.r, k) });
+      let c = mix(E, F, io(pr(p, .08, .2)));
+      c = mix(c, Z, io(pr(p, .8, .95)));
+      const descend = 1 - io(pr(p, 0, .14)); // drop down through the clouds
+      const s = c.s * B * (1 - descend * .35), tilt = c.t - descend * 12;
+      const plane = $('#plane');
+      plane.style.transformOrigin = `${c.x}px ${c.y}px`;
+      plane.style.transform = `translate(${-c.x}px, ${-c.y}px) rotateX(${tilt}deg) rotateZ(${c.r}deg) scale(${s})`;
+      mapStands.forEach((st, i) => {
+        const q = eo(pr(p, .06 + i * .015, .16 + i * .015));
+        st.style.transform = `rotateZ(${-c.r}deg) rotateX(${-tilt}deg) scale(${(.95 / s) * clamp(B * 1.1, .62, 1) * lerp(.4, 1, q)})`;
+        st.style.opacity = q;
+      });
+      routeEl.style.strokeDashoffset = 1 - rp;
+      const mk = $('#marker');
+      mk.style.left = pt.x + 'px'; mk.style.top = pt.y + 'px';
+      mk.style.opacity = pr(p, .14, .18);
+      clouds.forEach(({ el, d, dir }) => {
+        const k = pr(p, 0, .16);
+        el.style.transform = `translate(${dir * k * vw * .5 * d}px, ${-k * vh * 1.2 * d}px) scale(${1 + k * d})`;
+        el.style.opacity = 1 - k;
+      });
+      const title = $('.city-title', stick);
+      title.style.opacity = eo(pr(p, .0, .04)) * (1 - pr(p, .1, .16));
+      title.style.transform = `translateY(${-pr(p, .08, .16) * 40}px)`;
+      const live = pr(p, .14, .2) * (1 - pr(p, .8, .86));
+      const clock = $('.clock', stick);
+      clock.style.opacity = live;
+      const mins = 40 + Math.round(rp * 40);
+      $('#clockT').textContent = mins < 60 ? `7:${String(mins).padStart(2, '0')}` : `8:${String(mins - 60).padStart(2, '0')}`;
+      narrs.forEach(({ el, at }, i) => {
+        const next = narrs[i + 1] ? narrs[i + 1].at : 2;
+        const on = rp >= at - .03 && rp < next - .03 && live > .5;
+        el.style.opacity = on ? 1 : 0;
+        el.style.transform = on ? 'none' : 'translateY(14px)';
+        el.style.transition = 'opacity .5s, transform .5s';
+      });
+      $('.city-end', stick).style.opacity = pr(p, .88, .95);
+    },
+    vows(p) {
+      tales.forEach((t, i) => {
+        const a = i / 3, b = (i + 1) / 3;
+        const q = pr(p, a, b);
+        const fadeIn = i === 0 ? 1 : pr(p, a - .015, a + .015);
+        const fadeOut = i === 2 ? 1 : 1 - pr(p, b - .015, b + .015);
+        t.el.style.opacity = fadeIn * fadeOut;
+        t.el.style.visibility = fadeIn * fadeOut > 0 ? 'visible' : 'hidden';
+        t.lns.forEach((l) => l.classList.toggle('on', q > +l.dataset.q));
+        $$('[data-q]', $('.art', t.el)).forEach((b2) => b2.classList.toggle('on', q > +b2.dataset.q));
+        const v = eo(pr(q, .62, .74));
+        t.vow.style.opacity = v;
+        $('.seal', t.vow).style.transform = `rotate(${(1 - v) * -90}deg) scale(${lerp(1.6, 1, v)})`;
+        if (i === 0) {
+          const nr = $('.nr', t.el);
+          nr.classList.toggle('pulse', q > .48 && q < .62);
+        }
+        if (i === 1) {
+          const art = $('.art', t.el), W = art.offsetWidth, Hh = art.offsetHeight;
+          const cw = hcs[0].offsetWidth;
+          const spread = eo(pr(q, .02, .18));
+          [0, 1, 2].forEach((k) => {
+            hcs[k].style.transform = `translate(${W / 2 - cw / 2 + (k - 1) * lerp(20, cw * .62, spread)}px, ${Hh * .08 + Math.abs(k - 1) * 16}px) rotate(${(k - 1) * 6 * spread}deg)`;
+          });
+          const arrive = eo(pr(q, .2, .34)), divert = io(pr(q, .44, .6));
+          const gx = lerp(W + 40, W / 2 - cw / 2, arrive), gy = lerp(Hh * .05, Hh * .5, divert);
+          hcs[3].style.transform = `translate(${gx}px, ${gy}px) rotate(${lerp(10, divert ? 0 : -4, arrive) * (1 - divert)}deg) scale(${lerp(1.05, .92, divert)})`;
+          hcs[3].style.zIndex = 3;
+          $('.flag', hcs[3]).style.opacity = pr(q, .5, .58);
+          $('.tray', art).style.opacity = pr(q, .4, .5);
+          [0, 1, 2].forEach((k) => (hcs[k].style.opacity = lerp(1, .85, divert)));
+        }
+        if (i === 2) {
+          const card = $('.reqc', t.el), f = $('.finger', card), btn = $('#approveBtn');
+          const move = io(pr(q, .3, .42)), tap = pr(q, .44, .48) - pr(q, .48, .52), done = q > .52;
+          f.style.left = (btn.offsetLeft + btn.offsetWidth / 2 - 27 + (1 - move) * 120) + 'px';
+          f.style.top = (btn.offsetTop + btn.offsetHeight / 2 - 27 + (1 - move) * 90) + 'px';
+          f.style.opacity = move * (done ? 0 : 1);
+          f.style.transform = `scale(${1 - tap * .25})`;
+          btn.style.transform = `scale(${1 - tap * .06})`;
+          $('.pane1', card).style.opacity = done ? 0 : 1; $('.pane1', card).style.transform = done ? 'scale(.97)' : 'none';
+          $('.pane2', card).style.opacity = done ? 1 : 0; $('.pane2', card).style.transform = done ? 'none' : 'scale(.96)';
+        }
+      });
+    },
+    build(p, stick) {
+      const N = logs.length;
+      const cur = pr(p, .03, .88) * (N - 1);
+      logs.forEach((lg, i) => {
+        const lift = i === N - 1 ? 0 : io(pr(cur, i + .45, i + 1));
+        const d = clamp(i - cur, 0, 3);
+        lg.style.zIndex = N - i;
+        if (lift > 0) {
+          lg.style.transform = `translateY(${-lift * 115}vh) rotateX(${lift * 55}deg) rotateZ(${-lift * 9 + logTilt[i] * (1 - lift)}deg)`;
+          lg.style.opacity = 1 - pr(lift, .7, 1);
+        } else {
+          lg.style.transform = `translateY(${d * 26}px) scale(${1 - d * .05}) rotateZ(${logTilt[i] * Math.min(1, d)}deg)`;
+          lg.style.opacity = i > cur + 3 ? 0 : 1;
+        }
+      });
+      $('#logN').textContent = String(Math.min(N, Math.floor(cur + .55) + 1)).padStart(2, '0');
+      draftLines.forEach((l, i) => l.setAttribute('stroke-dashoffset', (1 - io(pr(p, .02 + i * .045, .12 + i * .045))).toFixed(3)));
+      $$('.dt', stick).forEach((t) => (t.style.opacity = pr(p, .5, .6)));
+      $('.draft', stick).style.transform = `translateY(calc(-50% + ${(p - .5) * -80}px)) rotate(${(p - .5) * 6}deg)`;
+      $('.build-head', stick).style.opacity = 1 - pr(p, .93, .99) * .0;
+      $('.build-facts', stick).style.opacity = pr(p, .9, .97);
+    },
+    home(p, stick) {
+      const lit = pr(p, .05, .5);
+      wins.forEach((w) => { w.el.classList.toggle('lit', w.t < lit && w.t < 1); });
+      const focus = pr(p, .5, .62);
+      wins[YOU].el.classList.toggle('you', focus > 0);
+      wins.forEach((w, i) => { if (i !== YOU) w.el.style.opacity = lerp(1, .45, focus); });
+      const block = $('#block');
+      const fac = $('#facade');
+      const you = wins[YOU].el;
+      const cx = you.offsetLeft + you.offsetWidth / 2, cy = you.offsetTop + you.offsetHeight / 2;
+      const bw = fac.offsetWidth, bh = fac.offsetHeight;
+      const zoom = Math.pow(io(pr(p, .64, .95)), 2.2);
+      const s0 = Math.min(1.1, (vh * .92) / bh, (vw * .9) / bw);
+      const s = lerp(s0, 26, zoom);
+      const rise = lerp(vh * .35, 0, eo(pr(p, 0, .45)));
+      // screen-space offsets from the stage centre: building sits on the ground, then "your" window flies to the centre
+      const tx = lerp(-bw / 2 * s, -cx * s, zoom);
+      const ty = lerp(vh / 2 - bh * s + rise, -cy * s, zoom);
+      block.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      block.style.transformOrigin = '0 0';
+      block.style.left = '50%'; block.style.top = '50%'; block.style.bottom = 'auto';
+      const tag = $('#youTag');
+      tag.style.left = (vw < 600 ? you.offsetLeft - tag.offsetWidth - 14 : you.offsetLeft + you.offsetWidth + 14) + 'px'; tag.style.top = (you.offsetTop + 14) + 'px';
+      tag.style.opacity = eo(pr(p, .56, .62)) * (1 - pr(p, .66, .72));
+      $$('.street', stick).forEach((st, i) => {
+        st.style.transform = `translateY(${lerp(vh * .2, 0, eo(pr(p, 0, .45)))}px) translateX(${(i % 2 ? 1 : -1) * zoom * vw * .6 * (i < 2 ? -1 : 1)}px)`;
+        st.style.opacity = 1 - pr(p, .66, .82);
+      });
+      $('.finale', stick).style.opacity = pr(p, .86, .96);
+    },
+  };
+
+  const hudPanes = $$('.hud .pane');
+  function frame() {
+    mx += (tmx - mx) * .08; my += (tmy - my) * .08;
+    document.documentElement.style.setProperty('--mx', (mx * 100).toFixed(2) + '%');
+    document.documentElement.style.setProperty('--my', (my * 100).toFixed(2) + '%');
+    const y = scrollY;
+    for (const s of pins) {
+      if (y + vh < s.top - 50 || y > s.top + s.h + 50) continue;
+      const p = clamp((y - s.top) / (s.h - vh));
+      if (Math.abs(p - s.last) < .0004 && s.el.id !== 'door') continue;
+      s.last = p;
+      draw[s.el.id](p, $('.stick', s.el));
+    }
+    // free sections: principles fill as they pass the reading line, cards drift
+    fills.forEach(({ el, words }) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const k = pr(vh * .82 - r.top, 0, r.height + vh * .3);
+      words.forEach((w, i) => (w.style.opacity = lerp(.12, 1, clamp(k * words.length * 1.2 - i))));
+    });
+    speeds.forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      el.style.transform = `translateY(${(r.top + r.height / 2 - vh / 2) * -(+el.dataset.speed) * (RM ? 0 : 1)}px)`;
+    });
+    // HUD: chapter + window panes light as the story progresses
+    let cur = chapters[0];
+    chapters.forEach((c) => { if (c.getBoundingClientRect().top < vh * .5) cur = c; });
+    const idx = chapters.indexOf(cur);
+    $('#chapNum').textContent = String(idx + 1).padStart(2, '0');
+    $('#chapName').textContent = cur.dataset.chap;
+    const total = document.documentElement.scrollHeight - vh;
+    const f = y / total;
+    hudPanes.forEach((pn, i) => (pn.style.opacity = f > i / 4 + .02 ? .95 : .14));
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', measure);
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
