@@ -55,7 +55,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`cirrus`](cirrus/) | Cirrus — see your subscription revenue from above | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cirrus/](https://lab.designmonks.co/projects/cirrus/) |
 | [`corevia`](corevia/) | Corevia — AI for modern healthcare | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/corevia/](https://lab.designmonks.co/projects/corevia/) |
 | [`dentra-dental-motion`](dentra-dental-motion/) | Dentra – Dental AI Agent Dashboard Motion | designmonks | [claude.ai](https://claude.ai/artifact/LX8KgETVv1KrXcS2xXtAGZ) |
-| [`dm-bytes`](dm-bytes/) | DM Bytes · The daily paper from Monks News |  | [lab/projects/dm-bytes/](https://lab.designmonks.co/projects/dm-bytes/) |
+| [`dm-bytes`](dm-bytes/) | DM Bytes · The daily paper from Monks News | [@atiq31416](https://github.com/atiq31416) | [lab/projects/dm-bytes/](https://lab.designmonks.co/projects/dm-bytes/) |
 | [`dueline`](dueline/) | Dueline Prototype | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/dueline/](https://lab.designmonks.co/projects/dueline/) |
 | [`fairhollow`](fairhollow/) | Fairhollow — Private Golf Estate | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/fairhollow/](https://lab.designmonks.co/projects/fairhollow/) |
 | [`heatline`](heatline/) | Heatline | [@adar2378](https://github.com/adar2378) | [lab/projects/heatline/](https://lab.designmonks.co/projects/heatline/) |
