@@ -66,6 +66,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`northline`](northline/) | Northline Homepage v5 | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/northline/](https://lab.designmonks.co/projects/northline/) |
 | [`obscura`](obscura/) | OBSCURA Pictures — Film & Commercial Production | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/obscura/](https://lab.designmonks.co/projects/obscura/) |
 | [`oclea`](oclea/) | Oclea | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/oclea/](https://lab.designmonks.co/projects/oclea/) |
+| [`ordexa-order-motion`](ordexa-order-motion/) | Ordexa Order Motion | designmonks | [claude.ai](https://claude.ai/artifact/EzgFJFTKGaCXzX1ThcPAvZ) |
 | [`orvane`](orvane/) | Orvane Scout | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/orvane/](https://lab.designmonks.co/projects/orvane/) |
 | [`ossia`](ossia/) | Ossia — Jewels for the Wrist and the Hand | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/ossia/](https://lab.designmonks.co/projects/ossia/) |
 | [`paceform`](paceform/) | Paceform · The AI coach that reads your body | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/paceform/](https://lab.designmonks.co/projects/paceform/) |
