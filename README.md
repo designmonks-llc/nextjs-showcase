@@ -77,5 +77,6 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`paceform`](paceform/) | Paceform · The AI coach that reads your body | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/paceform/](https://lab.designmonks.co/projects/paceform/) |
 | [`stride-fitness-motion`](stride-fitness-motion/) | Stride Fitness Dashboard Motion | designmonks | [claude.ai](https://claude.ai/artifact/4W5htWWZWyvdagKtTNemEn) |
 | [`talkie`](talkie/) | Talkie — Conversational AI Agent Builder | Atiqur Rahaman | [lab/projects/talkie/](https://lab.designmonks.co/projects/talkie/) |
+| [`thikana`](thikana/) | Thikana Case Study · An AI home agent for families in Dhaka | [@atiq31416](https://github.com/atiq31416) | [lab/projects/thikana/](https://lab.designmonks.co/projects/thikana/) |
 | [`web3-crypto-swap-motion`](web3-crypto-swap-motion/) | Web3 Crypto Dashboard – Swap Motion | designmonks | [claude.ai](https://claude.ai/artifact/CG2BFXiuXgfYREJYUvxK9D) |
 <!-- lab:projects:end -->
