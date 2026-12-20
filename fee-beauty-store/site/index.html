@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fee. Botanéa Skincare, an Online Beauty Store Concept</title>
+  <meta name="description" content="Fee. is an online beauty store landing page concept: plant-powered skincare, categories, featured serums and a calm, warm look. A Design Monks concept.">
+  <meta name="theme-color" content="#371E10">
+  <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="header-left">
+        <a class="logo" href="#top" aria-label="Fee. home">Fee.</a>
+        <nav class="nav" aria-label="Main">
+          <a href="#shop">Shop</a>
+          <a href="#bestsellers">Bestsellers</a>
+          <a href="#about">About</a>
+          <a href="#benefits">Benefits</a>
+        </nav>
+      </div>
+      <div class="header-tools">
+        <button class="icon-btn" type="button" aria-label="Shopping bag"><img src="img/bag.svg" alt="" width="24" height="24"><span class="bag-count" hidden>0</span></button>
+        <span class="tools-divider" aria-hidden="true"></span>
+        <button class="icon-btn" type="button" aria-label="Account"><img src="img/user.svg" alt="" width="24" height="24"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-label="Botanéa by Fee.">
+      <div class="hero-stage">
+        <h1 class="hero-title" aria-label="Botanéa"><span aria-hidden="true">Botanéa</span></h1>
+        <img class="hero-photo" src="img/hero.webp" alt="A woman with long brown hair brushing powder onto her cheek and holding a compact" width="1024" height="683" fetchpriority="high">
+        <p class="hero-title hero-title--line" aria-hidden="true">Botanéa</p>
+        <div class="hero-copy">
+          <p class="hero-tagline">Glow Naturally Feel Exceptionally</p>
+          <a class="btn btn--light" href="#shop">Shop Now</a>
+        </div>
+        <figure class="hero-video">
+          <div class="hero-video-thumb">
+            <img src="img/video.webp" alt="A smiling woman holding a pink cream jar" width="400" height="400" loading="lazy">
+            <span class="hero-video-play" aria-hidden="true"><img src="img/play.svg" alt="" width="18" height="18"></span>
+          </div>
+          <figcaption>Because beauty should feel as good.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section categories" aria-labelledby="cat-title">
+      <div class="wrap">
+        <div class="cat-head">
+          <h2 class="display ritual" id="cat-title" data-reveal>Skincare isn’t just a <span class="chips" aria-hidden="true"><span class="chip chip--spark"><img src="img/chrome.webp" alt="" width="140" height="140"></span><span class="chip chip--face"><img src="img/avatar.webp" alt="" width="180" height="136"></span></span> routine it’s a ritual. A quiet pause between chaos and calm.</h2>
+          <div class="arrows" data-reveal>
+            <button class="arrow arrow--prev" type="button" aria-label="Previous categories" data-scroll="cat-track" data-dir="-1"><img src="img/arrow.svg" alt="" width="24" height="24"></button>
+            <button class="arrow" type="button" aria-label="Next categories" data-scroll="cat-track" data-dir="1"><img src="img/arrow.svg" alt="" width="24" height="24"></button>
+          </div>
+        </div>
+      </div>
+      <div class="track-wrap">
+        <ul class="track cat-track" id="cat-track">
+          <li class="cat-card" data-reveal>
+            <div class="cat-media cat-media--cleansers"><img src="img/cat-cleansers.webp" alt="A pale pump bottle of cleanser" width="760" height="760" loading="lazy"></div>
+            <div class="cat-foot"><p class="cat-name"><span>the</span> Cleansers</p><a class="arrow arrow--white" href="#shop" aria-label="Shop cleansers"><img src="img/arrow.svg" alt="" width="24" height="24"></a></div>
+          </li>
+          <li class="cat-card" data-reveal>
+            <div class="cat-media cat-media--exfoliator"><img src="img/cat-exfoliator.webp" alt="A foundation bottle on swatches of tinted cream" width="1100" height="733" loading="lazy"></div>
+            <div class="cat-foot"><p class="cat-name"><span>the</span> Exfoliator</p><a class="arrow arrow--white" href="#shop" aria-label="Shop exfoliators"><img src="img/arrow.svg" alt="" width="24" height="24"></a></div>
+          </li>
+          <li class="cat-card" data-reveal>
+            <div class="cat-media cat-media--suncare"><img src="img/cat-suncare.webp" alt="An open pink cream jar with a gold lid" width="1000" height="667" loading="lazy"></div>
+            <div class="cat-foot"><p class="cat-name"><span>the</span> Sun Care</p><a class="arrow arrow--white" href="#shop" aria-label="Shop sun care"><img src="img/arrow.svg" alt="" width="24" height="24"></a></div>
+          </li>
+          <li class="cat-card" data-reveal>
+            <div class="cat-media cat-media--toners"><img src="img/cat-toners.webp" alt="A frosted bottle of facial serum" width="1000" height="1000" loading="lazy"></div>
+            <div class="cat-foot"><p class="cat-name"><span>the</span> Toners</p><a class="arrow arrow--white" href="#shop" aria-label="Shop toners"><img src="img/arrow.svg" alt="" width="24" height="24"></a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Farewell -->
+    <section class="section farewell" id="about" aria-labelledby="farewell-title">
+      <div class="wrap farewell-row">
+        <div class="farewell-main">
+          <div class="farewell-copy">
+            <h2 class="display" id="farewell-title" data-reveal>Say farewell to tired, lifeless skin and welcome a radiance that feels as good as it looks.</h2>
+            <a class="btn btn--dark" href="#shop" data-reveal>Shop Now</a>
+          </div>
+          <img class="farewell-img" src="img/farewell.webp" alt="A pink serum bottle resting in rippling water" width="960" height="1200" loading="lazy" data-reveal>
+        </div>
+        <div class="arrows arrows--deco" aria-hidden="true">
+          <span class="arrow arrow--prev"><img src="img/arrow.svg" alt="" width="24" height="24"></span>
+          <span class="arrow"><img src="img/arrow.svg" alt="" width="24" height="24"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Effortless -->
+    <section class="section effortless" aria-labelledby="effortless-title">
+      <div class="wrap effortless-row">
+        <img class="effortless-img" src="img/effortless.webp" alt="Glass jars of cream and powder among orange daisies on a blue stone surface" width="904" height="1200" loading="lazy" data-reveal>
+        <div class="effortless-copy">
+          <h2 class="display display--light" id="effortless-title" data-reveal>Because You Deserve Effortless Beauty</h2>
+          <p class="lead" data-reveal>Gentle yet effective formulas tailored to every skin concern. No harsh chemicals, no hidden compromises</p>
+          <a class="btn btn--light btn--green" href="#shop" data-reveal>Shop Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulas -->
+    <section class="section formulas" id="benefits" aria-labelledby="formulas-title">
+      <div class="wrap">
+        <h2 class="display center formulas-title" id="formulas-title" data-reveal>Lightweight, breathable formulas that work with your skin, not against it</h2>
+        <div class="formulas-row">
+          <div class="formulas-left">
+            <div class="formulas-side">
+              <div class="crop crop--fl" data-reveal><img src="img/formula-left.webp" alt="A pink cream jar on a shelf" width="1200" height="673" loading="lazy"></div>
+              <p class="side-copy" data-reveal>True beauty starts beneath the surface in how you feel, how you care, and how you treat yourself.</p>
+            </div>
+            <div class="crop crop--fm" data-reveal><img src="img/formula-main.webp" alt="Close up of a face with round swatches of clay masks in green, white and yellow" width="800" height="1200" loading="lazy"></div>
+          </div>
+          <div class="formulas-side formulas-side--right">
+            <p class="side-copy" data-reveal>We believe that glowing skin is a reflection of how well you’re treating yourself inside and out.</p>
+            <div class="crop crop--fr" data-reveal><img src="img/formula-right.webp" alt="A peach cream jar with a silver lid in soft light" width="700" height="700" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="center-btn"><a class="btn btn--dark" href="#shop" data-reveal>Shop Now</a></div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section products" id="shop" aria-labelledby="products-title">
+      <div class="wrap">
+        <h2 class="display products-title" id="products-title" data-reveal>Your skin deserves more than a routine it deserves a ritual rooted in care, clarity, and confidence.</h2>
+        <div class="zigzag">
+          <div class="zz-row">
+            <article class="product" data-reveal>
+              <div class="crop product-img"><img style="height:237.07%;top:-34.69%" src="img/p-lumidrop.webp" alt="Amber serum bottles beside a wooden box" width="903" height="1200" loading="lazy"></div>
+              <div class="product-info">
+                <h3>LumiDrop</h3>
+                <p>LumiDrop is a lightweight, fast-absorbing serum infused with powerful brightening agents like Vitamin C.</p>
+                <p class="price">$720</p>
+              </div>
+              <div class="product-actions"><button class="buy" type="button">Buy Now</button><button class="heart" type="button" aria-pressed="false" aria-label="Save LumiDrop"><img src="img/heart-white.svg" alt="" width="24" height="24"></button></div>
+            </article>
+            <img class="zz-curve" src="img/curve.svg" alt="" width="458" height="487" aria-hidden="true">
+          </div>
+          <div class="zz-row zz-row--right">
+            <aside class="zz-side" data-reveal>
+              <img class="star" src="img/star.svg" alt="" width="50" height="50">
+              <p class="zz-quote">Beyond routine your skin deserves a ritual of gentle care, clear intention, and quiet confidence.</p>
+              <div class="crop zz-img"><img style="height:145.24%;top:-3.5%" src="img/side-1.webp" alt="Portrait of a woman with glowing, dewy skin" width="520" height="924" loading="lazy"></div>
+              <p class="zz-caption">It deserves a mindful ritual infused with care, clarity, and lasting confidence. Give your skin.</p>
+            </aside>
+            <article class="product" data-reveal>
+              <div class="crop product-img"><img style="height:237.07%;top:-78.91%" src="img/p-lunarglow.webp" alt="Dark glass serum bottles with dried flowers" width="898" height="1200" loading="lazy"></div>
+              <div class="product-info">
+                <h3>LunarGlow</h3>
+                <p>LunarGlow is an indulgent overnight serum designed to restore and renew your skin while you rest.</p>
+                <p class="price">$1000</p>
+              </div>
+              <div class="product-actions"><button class="buy" type="button">Buy Now</button><button class="heart" type="button" aria-pressed="false" aria-label="Save LunarGlow"><img src="img/heart-white.svg" alt="" width="24" height="24"></button></div>
+            </article>
+          </div>
+          <div class="zz-row">
+            <article class="product" data-reveal>
+              <div class="crop product-img"><img style="height:238.39%;top:-56.05%" src="img/p-purekin.webp" alt="Two pump bottles of cleanser beside green leaves" width="898" height="1200" loading="lazy"></div>
+              <div class="product-info">
+                <h3>PureKin</h3>
+                <p>Discover the power of nature with PureKin, your skin’s first step toward purity and clarity.</p>
+                <p class="price">$800</p>
+              </div>
+              <div class="product-actions"><button class="buy" type="button">Buy Now</button><button class="heart" type="button" aria-pressed="false" aria-label="Save PureKin"><img src="img/heart-white.svg" alt="" width="24" height="24"></button></div>
+            </article>
+            <img class="zz-curve zz-curve--low" src="img/curve.svg" alt="" width="458" height="487" aria-hidden="true">
+          </div>
+          <div class="zz-row zz-row--right">
+            <aside class="zz-side" data-reveal>
+              <img class="star" src="img/star.svg" alt="" width="50" height="50">
+              <p class="zz-quote">More than just steps your skincare should be a ritual of self-respect, radiant clarity, and unshakable confidence.</p>
+              <div class="crop zz-img zz-img--flip"><img style="height:120.15%;width:118.05%;left:-9.03%;top:-1.36%" src="img/side-2.webp" alt="Portrait of a woman with smooth, clear skin" width="620" height="775" loading="lazy"></div>
+              <p class="zz-caption">Your skin isn’t a task it’s a canvas. Treat it with care, clarity, and confidence every day.</p>
+            </aside>
+            <article class="product" data-reveal>
+              <div class="crop product-img"><img class="cover" src="img/p-botaglow.webp" alt="A row of skincare bottles and a brush on a stone shelf" width="1200" height="1200" loading="lazy"></div>
+              <div class="product-info">
+                <h3>BotaGlow</h3>
+                <p>BotaGlow is your skin’s daily glow ritual a plant-powered serum infused with nature’s most nourishing.</p>
+                <p class="price">$550</p>
+              </div>
+              <div class="product-actions"><button class="buy" type="button">Buy Now</button><button class="heart" type="button" aria-pressed="false" aria-label="Save BotaGlow"><img src="img/heart-white.svg" alt="" width="24" height="24"></button></div>
+            </article>
+          </div>
+        </div>
+        <div class="center-btn"><a class="btn btn--dark" href="#bestsellers" data-reveal>Show More</a></div>
+      </div>
+    </section>
+
+    <!-- Glow carousel -->
+    <section class="section glow" id="bestsellers" aria-labelledby="glow-title">
+      <div class="wrap">
+        <h2 class="display center" id="glow-title" data-reveal>Unleash your inner glow with Fee, the beauty essential that brings out the luminous, confident muse within you.</h2>
+        <div class="arrows arrows--end" data-reveal>
+          <button class="arrow arrow--prev" type="button" aria-label="Previous products" data-scroll="glow-track" data-dir="-1"><img src="img/arrow-2.svg" alt="" width="24" height="24"></button>
+          <button class="arrow" type="button" aria-label="Next products" data-scroll="glow-track" data-dir="1"><img src="img/arrow-2.svg" alt="" width="24" height="24"></button>
+        </div>
+      </div>
+      <div class="track-wrap">
+        <ul class="track glow-track" id="glow-track">
+          <li class="glow-card" data-reveal>
+            <img class="glow-bg" src="img/glow-1.webp" alt="An open cream jar in pink rippling water" width="960" height="1200" loading="lazy">
+            <div class="glow-top"><span class="tag">$550</span><button class="heart heart--pink" type="button" aria-pressed="false" aria-label="Save cream jar"><img src="img/heart-light.svg" alt="" width="24" height="24"></button></div>
+            <button class="glow-buy" type="button">Buy Now</button>
+          </li>
+          <li class="glow-card" data-reveal>
+            <img class="glow-bg" src="img/glow-2.webp" alt="A pale green bottle in soft green foam" width="900" height="1200" loading="lazy">
+          </li>
+          <li class="glow-card" data-reveal>
+            <img class="glow-bg" src="img/glow-3.webp" alt="A blue bottle in lilac rippling water" width="900" height="1200" loading="lazy">
+            <div class="glow-top glow-top--end"><button class="heart heart--lilac" type="button" aria-pressed="false" aria-label="Save blue bottle"><img src="img/heart-light.svg" alt="" width="24" height="24"></button></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials" aria-labelledby="t-title">
+      <div class="wrap">
+        <h2 class="display center t-title" id="t-title" data-reveal>What Our Glow Getters Are Saying</h2>
+        <figure class="t-card" data-reveal>
+          <div class="t-copy">
+            <span class="t-mark" aria-hidden="true">“</span>
+            <blockquote>I’m absolutely in love with this product. From the very first use, I noticed a visible difference in the texture and glow of my skin. It feels lightweight, absorbs quickly.</blockquote>
+            <figcaption><span class="t-name">Leabarto Fecus</span><span class="t-role">CEO Of Mango Digify</span></figcaption>
+          </div>
+          <img class="t-img" src="img/testimonial.webp" alt="Portrait of a woman with a dark bob in a floral shirt" width="938" height="1199" loading="lazy">
+        </figure>
+        <div class="arrows arrows--center arrows--deco" aria-hidden="true">
+          <span class="arrow arrow--prev"><img src="img/arrow-2.svg" alt="" width="24" height="24"></span>
+          <span class="arrow"><img src="img/arrow-2.svg" alt="" width="24" height="24"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="logo">Fee.</p>
+          <p class="footer-tag">Become a Part of the Fee. Family Where Your Coaching Journey Begins with Purpose</p>
+          <a class="btn btn--cream" href="#top">Community</a>
+        </div>
+        <ul class="socials">
+          <li><a href="#top"><img src="img/instagram.svg" alt="" width="24" height="24">Instagram</a></li>
+          <li><a href="#top"><img src="img/facebook.svg" alt="" width="24" height="24">Facebook</a></li>
+          <li><a href="#top"><img src="img/x.svg" alt="" width="24" height="24">Twitter</a></li>
+        </ul>
+      </div>
+      <hr class="footer-rule">
+      <div class="footer-cols">
+        <div class="fcol"><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#shop">Product</a></li><li><a href="#top">Find Us</a></li><li><a href="#t-title">Testimonials</a></li></ul></div>
+        <div class="fcol"><h3>Explore</h3><ul><li><a href="#benefits">Services</a></li><li><a href="#top">Career</a></li><li><a href="#top">Blog</a></li></ul></div>
+        <div class="fcol fcol--support"><h3>Support</h3><ul><li><a href="#top">Shipping &amp; Return</a></li><li><a href="#top">Terms Of Sale</a></li><li><a href="#top">Privacy Policy</a></li><li><a href="#top">Cookies Settings</a></li></ul></div>
+        <div class="fcol fcol--utility"><h3>Utility Pages</h3><ul><li><a href="#top">License</a></li><li><a href="#top">404 Page</a></li></ul></div>
+        <div class="fcol fcol--touch"><h3>Keep in Touch</h3><ul><li>Address: 24A Kingstone Las Vegas NC 85862, USA</li><li>Email: support@fee.com</li><li>Phone: (+55) 252 638 565</li></ul></div>
+      </div>
+      <p class="concept-note">A landing page concept by Design Monks. Fee. is a fictional brand.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
