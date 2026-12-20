@@ -58,6 +58,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`dm-bytes`](dm-bytes/) | DM Bytes · The daily paper from Monks News | [@atiq31416](https://github.com/atiq31416) | [lab/projects/dm-bytes/](https://lab.designmonks.co/projects/dm-bytes/) |
 | [`dueline`](dueline/) | Dueline Prototype | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/dueline/](https://lab.designmonks.co/projects/dueline/) |
 | [`fairhollow`](fairhollow/) | Fairhollow — Private Golf Estate | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/fairhollow/](https://lab.designmonks.co/projects/fairhollow/) |
+| [`fee-beauty-store`](fee-beauty-store/) | Fee. Botanéa Skincare, an Online Beauty Store Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/fee-beauty-store/](https://lab.designmonks.co/projects/fee-beauty-store/) |
 | [`heatline`](heatline/) | Heatline | [@adar2378](https://github.com/adar2378) | [lab/projects/heatline/](https://lab.designmonks.co/projects/heatline/) |
 | [`icosa`](icosa/) | Icosa — The operating layer for your company | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/icosa/](https://lab.designmonks.co/projects/icosa/) |
 | [`image-generation-workflow-motion`](image-generation-workflow-motion/) | Image Generation Workflow — Motion | designmonks | [claude.ai](https://claude.ai/artifact/8Z1nNvEQagMk58PwPRBY23) |
