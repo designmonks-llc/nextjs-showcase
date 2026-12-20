@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eytra, an Eyewear Store Landing Page Concept</title>
+  <meta name="description" content="Eytra is an eyewear store landing page concept with prescription glasses, sunglasses and blue-cut lenses. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#9fd3f2">
+  <link rel="preload" href="fonts/pragati-narrow-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jaro-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head" id="top">
+    <div class="head-row">
+      <a class="logo" href="#top" aria-label="Eytra home">EYTRA</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#technology">Technology</a>
+        <a href="#products">Featured products</a>
+        <a href="#footer">Blog</a>
+      </nav>
+      <a class="pill pill-white head-cta" href="#footer">
+        <span>Talk to our expert</span>
+        <span class="circ circ-dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#technology">Technology</a>
+      <a href="#products">Featured products</a>
+      <a href="#footer">Blog</a>
+      <a href="#footer">Talk to our expert</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-bg" src="img/hero.webp" alt="Smiling woman wearing round black eyeglasses against a blue sky" width="2160" height="1502" fetchpriority="high">
+      <div class="hero-intro" data-intro>
+        <ul class="tags" aria-label="Style">
+          <li>Modern</li><li>Quirky</li><li>Luxurious</li>
+        </ul>
+        <p>Discover eyewear that defines your identity — combining precision design, cutting-edge comfort, and a bold fashion statement.</p>
+      </div>
+      <div class="hero-main" data-intro>
+        <h1 id="hero-title">See the World Through a New Lens</h1>
+        <a class="pill pill-white" href="#products">
+          <span>Explore products</span>
+          <span class="circ circ-dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+      <div class="exp-card-wrap" data-intro>
+        <span class="bell" aria-hidden="true"><img src="img/icons/bell.svg" alt="" width="20" height="22"></span>
+        <span class="exp-glow" aria-hidden="true"></span>
+        <a class="exp-card" href="#experience">
+          <img class="crop" src="img/man.webp" alt="" style="--w:217.76%;--h:280.16%;--l:-50.18%;--t:-22.54%">
+          <span class="exp-shade" aria-hidden="true"></span>
+          <span class="exp-title">Experience</span>
+          <span class="exp-photo"><img class="crop" src="img/man.webp" alt="Man trying on orange tinted sunglasses" style="--w:374.79%;--h:471.1%;--l:-122.49%;--t:-71.98%"></span>
+          <span class="exp-link">Get your fit gui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="intro wrap" id="about" aria-label="About Eytra">
+      <div class="intro-row" data-reveal>
+        <div class="intro-side">
+          <h2 class="label">eytra’s<br>intro</h2>
+          <a class="pill pill-lime" href="#experience">
+            <span>Eytra’s journey</span>
+            <span class="circ circ-white" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+        <p class="intro-big">Eytra blend craftsman ship with trend-<span>savvy design to bring you frame that feel custom-made.</span></p>
+      </div>
+      <div class="intro-row sat" data-reveal>
+        <h2 class="label">eytra’s<br>Satisfaction</h2>
+        <div class="sat-body">
+          <div class="sat-quote">
+            <div class="avatars" aria-hidden="true">
+              <img src="img/av1.webp" alt="" width="48" height="48"><img src="img/av2.webp" alt="" width="48" height="48"><img src="img/av3.webp" alt="" width="48" height="48">
+            </div>
+            <p>I wear my Eytra blue-cut glasses daily at work and switch to the ‘Skyline’ shades for weekends. Stylish + functional — best combo! — <strong>Sara M., Digital Marketer</strong></p>
+          </div>
+          <a class="text-link" href="#products">More reviews <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="collections" aria-labelledby="col-title">
+      <h2 class="sr-only" id="col-title">Where two collections. One purpose. Better vision, better live</h2>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span><em>Where two collections. One purpose</em> — Better vision, better live</span>
+          <span><em>Where two collections. One purpose</em> — Better vision, better live</span>
+        </div>
+      </div>
+      <div class="col-grid wrap">
+        <article class="col-card" data-reveal>
+          <img class="crop" src="img/focus.webp" alt="" style="--w:109.18%;--h:176.28%;--l:-0.18%;--t:-1.29%" loading="lazy">
+          <span class="col-tint" aria-hidden="true"></span>
+          <div class="col-top"><h3>FocusMax</h3><a class="tour" href="#technology">Take a virtual tour <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <div class="col-frame"><img class="crop" src="img/focus.webp" alt="Woman wearing thin metal eyeglasses" style="--w:167.66%;--h:270.69%;--l:-29.42%;--t:-32.11%" loading="lazy"></div>
+          <p>Lightweight and glare-resistant, built to reduce digital eye strain during long screen hours.</p>
+        </article>
+        <article class="col-card nova" data-reveal>
+          <img class="crop flip" src="img/nova.webp" alt="" style="--w:106.8%;--h:153.95%;--l:-3.29%;--t:14.72%" loading="lazy">
+          <span class="col-tint" aria-hidden="true"></span>
+          <div class="col-top"><h3>NovaFit</h3><a class="tour" href="#technology">Take a virtual tour <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <div class="col-frame soft"><img class="crop flip" src="img/nova.webp" alt="Woman wearing blue-cut eyeglasses" style="--w:170.09%;--h:245.17%;--l:-34.93%;--t:-5.86%" loading="lazy"></div>
+          <p>Versatile eyewear blending protective lenses with everyday fashion, ideal for both work and weekend wear.</p>
+        </article>
+        <article class="col-card" data-reveal>
+          <img class="crop" src="img/city.webp" alt="" style="--w:349%;--h:223.68%;--l:-148.11%;--t:0.12%" loading="lazy">
+          <span class="col-tint" aria-hidden="true"></span>
+          <div class="col-top"><h3>CityStyle</h3><a class="tour" href="#technology">Take a virtual tour <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <div class="col-frame mid"><img class="crop" src="img/city.webp" alt="Woman wearing round tinted sunglasses" style="--w:566%;--h:353.92%;--l:-271.31%;--t:-29.69%" loading="lazy"></div>
+          <p>Urban-edge frames designed for bold looks and 100% UV protection — your perfect outdoor companion.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience wrap" id="experience" aria-labelledby="exp-title">
+      <div class="exp-text">
+        <div data-reveal>
+          <p class="label">eytra’s<br>Experience</p>
+          <h2 class="h-48" id="exp-title">Our process is designed for joy — from discovering your frame to wearing it</h2>
+          <a class="pill pill-lime" href="#technology">
+            <span>Get your fit gui</span>
+            <span class="circ circ-white" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+        <ul class="ticks" data-reveal>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14.5s1.5 0 3.5 3.5c0 0 5.56-9.17 10.5-11"/></svg>Virtual try-on technology</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14.5s1.5 0 3.5 3.5c0 0 5.56-9.17 10.5-11"/></svg>Free home trial (Selected locations)</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14.5s1.5 0 3.5 3.5c0 0 5.56-9.17 10.5-11"/></svg>Easy exchanges within 7 days</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14.5s1.5 0 3.5 3.5c0 0 5.56-9.17 10.5-11"/></svg>Vision expert chat support</li>
+        </ul>
+      </div>
+      <div class="exp-media" data-reveal>
+        <div class="exp-photo-big">
+          <img class="crop" src="img/man.webp" alt="Man wearing square sunglasses with orange lenses" style="--w:232.66%;--h:327.19%;--l:-57.19%;--t:-42.87%" loading="lazy">
+        </div>
+        <div class="scan-card">
+          <img class="crop" src="img/scanbg.webp" alt="" style="--w:110.8%;--h:81.47%;--l:-5.4%;--t:19.12%" loading="lazy">
+          <span class="scan-tint" aria-hidden="true"></span>
+          <div class="scan-photo"><img class="crop" src="img/scan.webp" alt="Face scan with fitting lines for a virtual try-on" style="--w:137.33%;--h:166.02%;--l:-18.66%;--t:-18.94%" loading="lazy"></div>
+          <ul class="chips">
+            <li>Water repellent</li><li>Easy clean</li><li>Smudge resistant</li><li>Anti dust</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech" id="technology" aria-labelledby="tech-title">
+      <div class="tech-box" data-reveal>
+        <div class="tech-text">
+          <p class="label light">eytra’s<br>techonology</p>
+          <h2 class="h-48" id="tech-title">Your eyes do more than see — they connect, feel, and guide.</h2>
+          <p class="tech-copy">That’s why every Eytra lens is designed with them in mind. From filtering harmful light to enhancing clarity, our technology works quietly to protect what matters most — your vision.</p>
+          <a class="pill pill-soft" href="#products">
+            <span>Learn more</span>
+            <span class="circ circ-navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+        <div class="eye-card">
+          <img class="crop" src="img/eye.webp" alt="Close-up of a hazel eye" style="--w:102.23%;--h:133.18%;--l:-1.11%;--t:-15.63%" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights wrap" id="products" aria-labelledby="hl-title">
+      <div class="hl-head" data-reveal>
+        <div class="hl-left">
+          <p class="label">eytra’s<br>Highlights</p>
+          <h2 class="h-48" id="hl-title">Our process is designed for joy — from discovering your frame to wearing it</h2>
+        </div>
+        <div class="hl-right">
+          <p>Our lenses are engineered with advanced blue-light filtering technology, anti-glare coating, and all-day comfort — ideal for students, professionals, gamers, and anyone spending hours on screens.</p>
+          <div class="hl-btns">
+            <a class="pill pill-lime sm" href="#products">
+              <span>Explore all</span>
+              <span class="circ circ-white" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+            <a class="pill pill-white sm" href="#footer">
+              <span>Talk to expert</span>
+              <span class="circ circ-dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="products">
+        <article class="prod" style="--fw:454" data-reveal>
+          <img class="crop" src="img/prescription.webp" alt="" style="--w:100%;--h:241.57%;--l:0%;--t:-23.09%" loading="lazy">
+          <span class="prod-tint" style="background:#96a0b203" aria-hidden="true"></span>
+          <div class="prod-frame" style="--fl:14.1%;--fwid:71.8%;--fh:62.3%">
+            <img class="crop" src="img/prescription.webp" alt="Woman wearing clear rimless eyeglasses" style="--w:139.26%;--h:387.94%;--l:-19.94%;--t:-67.84%" loading="lazy">
+          </div>
+          <div class="prod-top"><h3>Prescription Eyeglasses</h3><button class="save is-on" type="button" aria-pressed="true" aria-label="Save Prescription Eyeglasses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5c-1 0-1.7-.5-3.2-1.6C4.6 15.8 2.8 12.6 3 9.6 3.2 6.9 5 5 7.4 4.7c1.8-.2 3.3.6 4.6 1.9 1.3-1.3 2.8-2.1 4.6-1.9C19 5 20.8 6.9 21 9.6c.2 3-1.6 6.2-5.8 9.3-1.5 1.1-2.2 1.6-3.2 1.6Z"/></svg></button></div>
+          <div class="prod-bottom"><span class="price">$199.00</span><a class="tour" href="#footer">Detailes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        </article>
+        <article class="prod" style="--fw:333" data-reveal>
+          <img class="crop" src="img/anti-dust.webp" alt="" style="--w:100%;--h:132.05%;--l:0%;--t:-6.04%" loading="lazy">
+          <span class="prod-tint" style="background:#96a0b205" aria-hidden="true"></span>
+          <div class="prod-frame" style="--fl:19.2%;--fwid:61.6%;--fh:61.7%">
+            <img class="crop" src="img/anti-dust.webp" alt="Woman wearing brown tinted cat eye sunglasses" style="--w:162.44%;--h:214.11%;--l:-31.22%;--t:-40.87%" loading="lazy">
+          </div>
+          <div class="prod-top"><h3>Anti dust sunglass</h3><button class="save" type="button" aria-pressed="false" aria-label="Save Anti dust sunglass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5c-1 0-1.7-.5-3.2-1.6C4.6 15.8 2.8 12.6 3 9.6 3.2 6.9 5 5 7.4 4.7c1.8-.2 3.3.6 4.6 1.9 1.3-1.3 2.8-2.1 4.6-1.9C19 5 20.8 6.9 21 9.6c.2 3-1.6 6.2-5.8 9.3-1.5 1.1-2.2 1.6-3.2 1.6Z"/></svg></button></div>
+          <div class="prod-bottom"><span class="price">$289.00</span><a class="tour" href="#footer">Detailes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        </article>
+        <article class="prod" style="--fw:248" data-reveal>
+          <img class="crop" src="img/photosun.webp" alt="" style="--w:121.37%;--h:135.12%;--l:-16.68%;--t:-8.42%" loading="lazy">
+          <span class="prod-tint" style="background:#4b526130" aria-hidden="true"></span>
+          <div class="prod-frame" style="--fl:25.4%;--fwid:48.8%;--fh:62%">
+            <img class="crop" src="img/photosun.webp" alt="Man wearing light photochromic glasses" style="--w:245.86%;--h:215.48%;--l:-83.96%;--t:-43.98%" loading="lazy">
+          </div>
+          <div class="prod-top"><h3>photosun</h3><button class="save is-on" type="button" aria-pressed="true" aria-label="Save Photosun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5c-1 0-1.7-.5-3.2-1.6C4.6 15.8 2.8 12.6 3 9.6 3.2 6.9 5 5 7.4 4.7c1.8-.2 3.3.6 4.6 1.9 1.3-1.3 2.8-2.1 4.6-1.9C19 5 20.8 6.9 21 9.6c.2 3-1.6 6.2-5.8 9.3-1.5 1.1-2.2 1.6-3.2 1.6Z"/></svg></button></div>
+          <div class="prod-bottom"><span class="price">$159.00</span><a class="tour" href="#footer">Detailes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        </article>
+        <article class="prod" style="--fw:301" data-reveal>
+          <img class="crop" src="img/blue-cut.webp" alt="" style="--w:248.5%;--h:167.07%;--l:-75.58%;--t:0%" loading="lazy">
+          <span class="prod-tint" style="background:#00000026" aria-hidden="true"></span>
+          <div class="prod-frame" style="--fl:21.3%;--fwid:57.5%;--fh:62%">
+            <img class="crop" src="img/blue-cut.webp" alt="Woman adjusting round blue-cut eyeglasses" style="--w:435.6%;--h:271.58%;--l:-170.86%;--t:-31.97%" loading="lazy">
+          </div>
+          <div class="prod-top"><h3>Blue-Cut Lenses</h3><button class="save" type="button" aria-pressed="false" aria-label="Save Blue-Cut Lenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5c-1 0-1.7-.5-3.2-1.6C4.6 15.8 2.8 12.6 3 9.6 3.2 6.9 5 5 7.4 4.7c1.8-.2 3.3.6 4.6 1.9 1.3-1.3 2.8-2.1 4.6-1.9C19 5 20.8 6.9 21 9.6c.2 3-1.6 6.2-5.8 9.3-1.5 1.1-2.2 1.6-3.2 1.6Z"/></svg></button></div>
+          <div class="prod-bottom"><span class="price">$120.00</span><a class="tour" href="#footer">Detailes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="footer">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <p class="logo">EYTRA</p>
+        <p>Protective meets progressive. We design eyewear that doesn’t just look good — it cares for your vision. Whether it’s a sunny stroll or a screen-filled day, we’re here to help you see life more clearly.</p>
+        <div class="socials">
+          <a href="#top" aria-label="Facebook"><img src="img/icons/facebook.svg" alt="" width="20" height="20"></a>
+          <a href="#top" aria-label="Instagram"><img src="img/icons/instagram.svg" alt="" width="20" height="20"></a>
+          <a href="#top" aria-label="LinkedIn"><img src="img/icons/linkedin.svg" alt="" width="20" height="20"></a>
+          <a href="#top" aria-label="X"><img src="img/icons/x.svg" alt="" width="20" height="20"></a>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h2>Quick links</h2>
+          <ul><li><a href="#products">Shop all</a></li><li><a href="#products">Sunglasses</a></li><li><a href="#products">Eyewear</a></li><li><a href="#technology">Technology</a></li><li><a href="#footer">FAQs</a></li><li><a href="#footer">Contact</a></li><li><a href="#about">About us</a></li></ul>
+        </div>
+        <div class="foot-col">
+          <h2>Customer Support</h2>
+          <ul><li><a href="#footer">Customer care</a></li><li><a href="#footer">Shipping &amp; delivery</a></li><li><a href="#footer">Return policy</a></li><li><a href="#footer">Track your order</a></li><li><a href="#footer">Lens guide</a></li><li><a href="#footer">Help center</a></li></ul>
+        </div>
+        <div class="foot-col wide">
+          <h2>Contact Info</h2>
+          <ul><li>Address:<br>Eytra HQ, Dhaka, Bangladesh</li><li>Phone:<br>+880 123 456 789</li><li>Email:<br>support@lenzora.com</li></ul>
+        </div>
+        <div class="foot-col last">
+          <div>
+            <h2>Contact Info</h2>
+            <ul><li><a href="#footer">Privacy policy</a></li><li><a href="#footer">Terms &amp; conditions</a></li><li><a href="#footer">Accessibility</a></li></ul>
+          </div>
+          <p class="copy">© 2023 — Copyright</p>
+        </div>
+      </div>
+    </div>
+    <p class="f-note">Eytra is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
