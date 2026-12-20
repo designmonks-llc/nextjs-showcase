@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1312" height="308" viewBox="0 0 1312 308" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 3383">
+<path id="Vector 13" d="M0 306.5H419L675 160.5L949.53 2H1312" stroke="url(#paint0_radial_10002_964)"/>
+<circle id="Ellipse 263" cx="668" cy="168" r="28.5" stroke="url(#paint1_radial_10002_964)"/>
+<foreignObject x="551" y="51" width="234" height="234"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(48px);clip-path:url(#bgblur_0_10002_964_clip_path);height:100%;width:100%"></div></foreignObject><circle id="Ellipse 264" opacity="0.77" data-figma-bg-blur-radius="96" cx="668" cy="168" r="21" fill="url(#paint2_radial_10002_964)"/>
+<circle id="Ellipse 265" cx="668" cy="168" r="14" fill="white"/>
+<rect id="Rectangle 1696" y="305" width="55" height="3" rx="1.5" fill="url(#paint3_radial_10002_964)"/>
+<rect id="Rectangle 1697" x="1257" width="55" height="4" rx="2" fill="url(#paint4_radial_10002_964)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_10002_964_clip_path" transform="translate(-551 -51)"><circle cx="668" cy="168" r="21"/>
+</clipPath><radialGradient id="paint0_radial_10002_964" cx="0" cy="0" r="1" gradientTransform="matrix(33.2787 304.5 -1312 17.2102 622.721 2)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EAC26A"/>
+<stop offset="1" stop-color="#D25C28"/>
+</radialGradient>
+<radialGradient id="paint1_radial_10002_964" cx="0" cy="0" r="1" gradientTransform="matrix(1.47116 58 -58 3.27814 666.529 139)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6DEA9"/>
+<stop offset="1" stop-color="#F0C3AE"/>
+</radialGradient>
+<radialGradient id="paint2_radial_10002_964" cx="0" cy="0" r="1" gradientTransform="matrix(1.06532 42 -42 2.37383 666.935 147)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EAC26A"/>
+<stop offset="1" stop-color="#D25C28"/>
+</radialGradient>
+<radialGradient id="paint3_radial_10002_964" cx="0" cy="0" r="1" gradientTransform="matrix(1.39507 3 -55 0.169559 26.1049 305)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EAC26A"/>
+<stop offset="1" stop-color="#D25C28"/>
+</radialGradient>
+<radialGradient id="paint4_radial_10002_964" cx="0" cy="0" r="1" gradientTransform="matrix(1.39507 4 -55 0.226079 1283.1 -1.6581e-08)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EAC26A"/>
+<stop offset="1" stop-color="#D25C28"/>
+</radialGradient>
+</defs>
+</svg>

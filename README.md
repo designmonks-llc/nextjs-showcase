@@ -50,6 +50,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 
 | Project | Title | By | Lab |
 |---|---|---|---|
+| [`ai-landing-page`](ai-landing-page/) | NeuroNest, an AI Platform Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/ai-landing-page/](https://lab.designmonks.co/projects/ai-landing-page/) |
 | [`airborne`](airborne/) | Airborne — Cloud Drift running shoes | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/airborne/](https://lab.designmonks.co/projects/airborne/) |
 | [`cairn`](cairn/) | Cairn Motors Concept | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cairn/](https://lab.designmonks.co/projects/cairn/) |
 | [`cirrus`](cirrus/) | Cirrus — see your subscription revenue from above | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cirrus/](https://lab.designmonks.co/projects/cirrus/) |
