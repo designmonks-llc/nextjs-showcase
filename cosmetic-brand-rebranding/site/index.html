@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beauty Monk, a Natural Cosmetic Brand Concept</title>
+  <meta name="description" content="Beauty Monk is a cosmetic brand rebranding landing page concept with natural skincare, makeup and fragrance. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#79B35F">
+  <link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero-portrait.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head" id="top">
+    <p class="topbar">Free shipping to USA on all orders above $250</p>
+    <div class="nav-row wrap">
+      <nav class="nav" aria-label="Main">
+        <a href="#top">Home</a>
+        <a href="#products">Makeup</a>
+        <a href="#products">Best Sellers</a>
+        <a href="#collection">Skin Care</a>
+        <a href="#spotlight">Fragrance</a>
+      </nav>
+      <a class="logo" href="#top" aria-label="Beauty Monk home">BEAUTY MONK</a>
+      <div class="head-actions">
+        <button class="icon-btn" type="button" aria-label="Search"><img src="img/icons/search.svg" alt="" width="24" height="24"></button>
+        <button class="icon-btn" type="button" aria-label="Notifications"><img src="img/icons/bell.svg" alt="" width="24" height="24"></button>
+        <button class="icon-btn" type="button" aria-label="Bag"><img src="img/icons/bag.svg" alt="" width="24" height="24"></button>
+        <button class="icon-btn" type="button" aria-label="Account"><img src="img/icons/user.svg" alt="" width="24" height="24"></button>
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#top">Home</a>
+      <a href="#products">Makeup</a>
+      <a href="#products">Best Sellers</a>
+      <a href="#collection">Skin Care</a>
+      <a href="#spotlight">Fragrance</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-label="Beauty Meets Luxury">
+      <div class="wrap hero-inner">
+        <figure class="natural-card intro intro-2">
+          <div class="natural-media">
+            <img src="img/hero-portrait.webp" alt="Model holding a lipstick against an orange backdrop" width="669" height="792" fetchpriority="high">
+            <button class="play" type="button" aria-label="Play brand film"><img src="img/icons/play.svg" alt="" width="29" height="29"></button>
+          </div>
+          <figcaption><span class="script">100%</span><span class="natural-word">Natural</span></figcaption>
+        </figure>
+
+        <div class="hero-main">
+          <div class="hero-top intro intro-1">
+            <h1 class="hero-title">Beauty Meets <span class="nobr">Luxury <span class="pill" aria-hidden="true"><img src="img/hero-pill.webp" alt="" width="568" height="170"></span></span></h1>
+            <a class="cta" href="#products"><span class="cta-label">Shop Now</span><span class="cta-dot"><img src="img/icons/arrow-white.svg" alt="" width="28" height="28"></span></a>
+          </div>
+          <div class="mini-cards intro intro-3">
+            <article class="mini-card">
+              <img class="mini-img" src="img/card-soothe.webp" alt="Model holding a Soothé Vera bottle" width="346" height="318" loading="lazy">
+              <div class="mini-body">
+                <h2 class="mini-name">Soothé Vera</h2>
+                <div class="stars stars-sm" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="mini-reviews"><b>12,00</b> Review</p>
+                <button class="heart" type="button" aria-label="Save Soothé Vera"><img src="img/icons/heart.svg" alt="" width="20" height="20"></button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <img class="mini-img" src="img/card-lumea.webp" alt="Model holding a Luméa Vera lipstick" width="346" height="318" loading="lazy">
+              <div class="mini-body">
+                <h2 class="mini-name">Luméa Vera</h2>
+                <div class="stars stars-sm" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="mini-reviews"><b>10,00</b> Review</p>
+                <button class="heart" type="button" aria-label="Save Luméa Vera"><img src="img/icons/heart.svg" alt="" width="20" height="20"></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="sec-head split" data-reveal>
+          <h2 class="h2" id="products-title">Our Product Your Glow</h2>
+          <p class="lead cap">Let your skin bloom with the calming, restorative power of Aloe Vera. Thoughtfully formulated with nature’s purest elements, our skincare nourishes.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Product type" data-reveal>
+          <button class="tab is-active" type="button" role="tab" aria-selected="true">Skin Care</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Makeup</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Fragrance</button>
+        </div>
+        <div class="grid">
+          <article class="product" data-reveal>
+            <div class="p-media"><img src="img/product-1.webp" alt="White pump bottle on a grey table" width="832" height="840" loading="lazy"><button class="add" type="button"><img src="img/icons/cart.svg" alt="" width="24" height="24">Add To Cart</button></div>
+            <h3 class="p-name">Match Stix Natural Contour Skin Sculpt Stick</h3>
+            <div class="rating"><div class="stars" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div><span>12,00 Review</span></div>
+            <p class="price">$50.00</p>
+          </article>
+          <article class="product" data-reveal>
+            <div class="p-media"><img src="img/product-2.webp" alt="Dark pump bottle in soft shadow" width="754" height="745" loading="lazy"><button class="add" type="button"><img src="img/icons/cart.svg" alt="" width="24" height="24">Add To Cart</button></div>
+            <h3 class="p-name">Stix Precision Contour Facial Definition Balm</h3>
+            <div class="rating"><div class="stars" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div><span>10,00 Review</span></div>
+            <p class="price">$80.00</p>
+          </article>
+          <article class="product" data-reveal>
+            <div class="p-media"><img src="img/product-3.webp" alt="Slim gradient bottle on a white table" width="832" height="720" loading="lazy"><button class="add" type="button"><img src="img/icons/cart.svg" alt="" width="24" height="24">Add To Cart</button></div>
+            <h3 class="p-name">Seamless Contour Skin-Perfecting Cream Stick</h3>
+            <div class="rating"><div class="stars" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div><span>9,00 Review</span></div>
+            <p class="price">$45.00</p>
+          </article>
+          <article class="product" data-reveal>
+            <div class="p-media"><img src="img/product-4.webp" alt="Tall brown bottle with a gold cap" width="624" height="630" loading="lazy"><button class="add" type="button"><img src="img/icons/cart.svg" alt="" width="24" height="24">Add To Cart</button></div>
+            <h3 class="p-name">Match Stix SkinSculpt Contou Highlight Duo Stick</h3>
+            <div class="rating"><div class="stars" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div><span>11,00 Review</span></div>
+            <p class="price">$55.00</p>
+          </article>
+          <article class="product" data-reveal>
+            <div class="p-media"><img src="img/product-5.webp" alt="Blush pink pump bottle" width="832" height="840" loading="lazy"><button class="add" type="button"><img src="img/icons/cart.svg" alt="" width="24" height="24">Add To Cart</button></div>
+            <h3 class="p-name">Match Stix Pro-Contour Skin Enhancer Stick</h3>
+            <div class="rating"><div class="stars" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div><span>8,00 Review</span></div>
+            <p class="price">$89.00</p>
+          </article>
+          <article class="product" data-reveal>
+            <div class="p-media"><img src="img/product-6.webp" alt="Cream pump bottle in window light" width="832" height="840" loading="lazy"><button class="add" type="button"><img src="img/icons/cart.svg" alt="" width="24" height="24">Add To Cart</button></div>
+            <h3 class="p-name">Match Stix Natural Shadow Sculpt Stick</h3>
+            <div class="rating"><div class="stars" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></div><span>10,00 Review</span></div>
+            <p class="price">$60.00</p>
+          </article>
+        </div>
+        <div class="center" data-reveal><a class="btn" href="#collection">Show More</a></div>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section class="collection" id="collection" aria-labelledby="collection-title">
+      <div class="wrap">
+        <div class="sec-head stack" data-reveal>
+          <h2 class="h2" id="collection-title">The Ultimate Skincare Collection</h2>
+          <p class="lead cap">Let your skin bloom with the calming, restorative power of Aloe Vera. Thoughtfully formulated with nature’s purest elements, our skincare nourishes.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-media" data-reveal><img src="img/lumi-dew.webp" alt="Lumi Dew serum bottle beside orange berries" width="673" height="540" loading="lazy"></div>
+          <div class="feature-body" data-reveal>
+            <div>
+              <h3 class="h3">Lumi Dew<br>Hydrating Glow Serum</h3>
+              <p class="lead cap">Infused with botanical hydration for a dewy, radiant glow. Naturally beautiful skin, every day.</p>
+            </div>
+            <div class="ingredients-wrap">
+              <h4 class="ing-title">Key Ingredients of Lumi Dew – Hydrating Glow Serum</h4>
+              <ul class="ingredients">
+                <li><span class="ing-icon"><img src="img/icons/aloe.svg" alt="" width="40" height="36"></span>Aloe Vera Extract</li>
+                <li><span class="ing-icon"><img src="img/icons/chamomile.svg" alt="" width="40" height="40"></span>Chamomile</li>
+                <li><span class="ing-icon"><img src="img/icons/rose.svg" alt="" width="40" height="40"></span>Rose Water</li>
+              </ul>
+              <div class="buy-row">
+                <p class="big-price">$156.00</p>
+                <a class="btn-outline" href="#collection"><img src="img/icons/bag-white.svg" alt="" width="24" height="24">Add To Cart</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spotlight -->
+    <section class="spotlight" id="spotlight" aria-label="Product spotlight">
+      <div class="wrap">
+        <div class="spot-row">
+          <div class="spot-media first" data-reveal><img src="img/natura-drop.webp" alt="Natura Drop face mist bottles on a sunny shelf" width="885" height="855" loading="lazy"></div>
+          <div class="spot-copy" data-reveal>
+            <h2 class="h2">Natura Drop – Hydrating Face Mist</h2>
+            <p class="lead cap">Experience a refreshing surge of botanical hydration with every spritz. Instantly revive tired skin, lock in moisture, and reveal your natural glow, no matter where life takes you.</p>
+            <a class="btn" href="#products">Buy Now</a>
+          </div>
+        </div>
+        <div class="spot-row reverse">
+          <div class="spot-copy" data-reveal>
+            <h2 class="h2">Shine Shot – Glow Boosting Serum</h2>
+            <p class="lead cap">Shine Shot delivers concentrated radiance with every drop. Formulated to brighten dull, tired skin, visibly even out tone, and enhance your complexion’s natural luminosity.</p>
+            <a class="btn" href="#products">Buy Now</a>
+          </div>
+          <div class="spot-media second" data-reveal><img src="img/shine-shot.webp" alt="Shine Shot serum with a towel and a cream jar" width="872" height="840" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="blog" aria-labelledby="blog-title">
+      <div class="wrap">
+        <div class="blog-head" data-reveal>
+          <h2 class="h2" id="blog-title">Latest Insights from the Blog</h2>
+          <div class="arrows">
+            <button class="arrow prev" type="button" aria-label="Previous articles"><img src="img/icons/arrow-dark.svg" alt="" width="28" height="28"></button>
+            <button class="arrow next" type="button" aria-label="Next articles"><img src="img/icons/arrow-dark.svg" alt="" width="28" height="28"></button>
+          </div>
+        </div>
+      </div>
+      <div class="blog-track" tabindex="0" aria-label="Articles">
+        <article class="post" data-reveal>
+          <img src="img/blog-1.webp" alt="Skincare bottle among stones and leaves" width="664" height="434" loading="lazy">
+          <div class="post-body">
+            <span class="tag t-orange">Products</span>
+            <h3 class="post-title">Why are BeautyMonk products good for you?</h3>
+            <p class="post-text">Your skin deserves more than just care it deserves nourishment. Beauty Monk products are crafted...</p>
+            <a class="read" href="#top">READ ARTICLE<img src="img/icons/arrow-up-right.svg" alt="" width="24" height="24"></a>
+          </div>
+        </article>
+        <article class="post" data-reveal>
+          <img src="img/blog-2.webp" alt="Close up of a face with a cream cleanser" width="664" height="434" loading="lazy">
+          <div class="post-body">
+            <span class="tag t-pink">Radiant Skin</span>
+            <h3 class="post-title">Why BeautyMonk is a<br>Game Changer.</h3>
+            <p class="post-text">Beauty Monk isn’t just a beauty brand it’s a quiet revolution. A movement redefining how we see...</p>
+            <a class="read" href="#top">READ ARTICLE<img src="img/icons/arrow-up-right.svg" alt="" width="24" height="24"></a>
+          </div>
+        </article>
+        <article class="post" data-reveal>
+          <img src="img/blog-3.webp" alt="Woman applying a pink face mask" width="664" height="434" loading="lazy">
+          <div class="post-body">
+            <span class="tag t-yellow">Glow Naturally</span>
+            <h3 class="post-title">Why are BeautyMonk products good for you?</h3>
+            <p class="post-text">More than skincare, Beauty Monk is a mindful commitment to your inner and outer well-being. With every product...</p>
+            <a class="read" href="#top">READ ARTICLE<img src="img/icons/arrow-up-right.svg" alt="" width="24" height="24"></a>
+          </div>
+        </article>
+        <article class="post" data-reveal>
+          <img src="img/blog-4.webp" alt="Woman applying cream from a white tube" width="664" height="434" loading="lazy">
+          <div class="post-body">
+            <span class="tag t-green">Self care starts</span>
+            <h3 class="post-title">Discover the Magic of BeautyMonk.</h3>
+            <p class="post-text">This is the magic of Beauty Monk where innovation blooms into beauty, and your skin begins to tell a...</p>
+            <a class="read" href="#top">READ ARTICLE<img src="img/icons/arrow-up-right.svg" alt="" width="24" height="24"></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Confidence -->
+    <section class="confidence" aria-labelledby="conf-title">
+      <div class="wrap narrow" data-reveal>
+        <h2 class="h2" id="conf-title">Where Beauty Meets Confidence</h2>
+        <p class="lead cap">We celebrate more than just flawless skin. We honor the unique journeys behind every glow. From everyday confidence to transformative self-care.</p>
+      </div>
+      <div class="glow-row">
+        <img class="tall" src="img/glow-1.webp" alt="Glossy skin close up" width="576" height="712" loading="lazy" data-reveal>
+        <img class="short" src="img/glow-2.webp" alt="Serum dropper near an eye" width="576" height="566" loading="lazy" data-reveal>
+        <img class="tall" src="img/glow-3.webp" alt="Face with a clear gel mask" width="576" height="712" loading="lazy" data-reveal>
+        <img class="short" src="img/glow-4.webp" alt="Dewy cheek and blue eye" width="576" height="566" loading="lazy" data-reveal>
+        <img class="tall" src="img/glow-5.webp" alt="Close up of glossy lips" width="576" height="712" loading="lazy" data-reveal>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <h2 class="h2 reviews-title" id="reviews-title" data-reveal>What Our Clients Are Saying</h2>
+      </div>
+      <div class="review-track">
+        <figure class="review" data-reveal>
+          <img src="img/review-1.webp" alt="Portrait of Rina K." width="800" height="815" loading="lazy">
+          <div class="review-body">
+            <blockquote>My skin has never felt this smooth and glowy! The hydration lasts all day, and it just feels so lightweight and fresh.</blockquote>
+            <figcaption><b>Rina K.</b><span>CEO Of LordsChatic</span></figcaption>
+          </div>
+        </figure>
+        <figure class="review" data-reveal>
+          <img src="img/review-2.webp" alt="Portrait of Mehnoka" width="800" height="815" loading="lazy">
+          <div class="review-body">
+            <blockquote>My skin has never felt this smooth and glowy! The hydration lasts all day, and it just feels so lightweight and fresh.</blockquote>
+            <figcaption><b>Mehnoka</b><span>CEO Of LordsChatic</span></figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="f-top">
+        <div class="f-media" data-reveal>
+          <img src="img/footer-face.webp" alt="Woman applying serum with a dropper" width="946" height="652" loading="lazy">
+          <img class="dots" src="img/icons/dots.svg" alt="" width="80" height="14">
+        </div>
+        <div class="f-card" data-reveal>
+          <div>
+            <h2 class="f-title">Feel Alive In Every BeautyStep</h2>
+            <p class="cap">From the first touch to the final glow. Awaken your senses, nourish your skin, and embrace every moment of your beauty ritual.</p>
+          </div>
+          <div class="f-actions">
+            <a class="btn-white" href="#contact">Contact</a>
+            <div class="socials">
+              <a href="#contact" aria-label="Facebook"><img src="img/icons/facebook.svg" alt="" width="27" height="27"></a>
+              <a href="#contact" aria-label="LinkedIn"><img src="img/icons/linkedin.svg" alt="" width="27" height="27"></a>
+              <a href="#contact" aria-label="Instagram"><img src="img/icons/instagram.svg" alt="" width="27" height="27"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <p class="copy">2025 <img src="img/icons/copyright.svg" alt="copyright" width="16" height="16"> Beauty Monk. All rights reserved</p>
+        <nav class="f-nav" aria-label="Footer">
+          <a href="#products">Makeup</a>
+          <a href="#products">Best Sellers</a>
+          <a href="#collection">Skin Care</a>
+          <a href="#spotlight">Fragrance</a>
+        </nav>
+      </div>
+      <p class="f-note">Beauty Monk is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
