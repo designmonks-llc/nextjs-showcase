@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Grok_logo_without_text logo">
+<g clip-path="url(#clip0_14002_1367)">
+<g id="rect5">
+<path d="M44.4037 0H0V43.5963H44.4037V0Z" fill="white" fill-opacity="0.7"/>
+<use xlink:href="#stroke0_14002_1367" stroke="white" stroke-opacity="0.7"/>
+<use xlink:href="#stroke0_14002_1367" stroke="white" stroke-opacity="0.7"/>
+</g>
+<g id="polygon7">
+<path d="M10.5136 34.4405H15.9334L33.936 9.19922H28.5162L10.5136 34.4405Z" fill="#171527"/>
+<mask id="stroke1_14002_1367" fill="white">
+<path d="M10.5136 34.4405H15.9334L33.936 9.19922H28.5162L10.5136 34.4405Z"/>
+</mask>
+<path d="M10.5136 34.4405H15.9334L33.936 9.19922H28.5162L10.5136 34.4405Z" stroke-width="0.964779" stroke="white" stroke-opacity="0.7" mask="url(#stroke1_14002_1367)"/>
+<path d="M10.5136 34.4405H15.9334L33.936 9.19922H28.5162L10.5136 34.4405Z" stroke-width="0.964779" stroke="white" stroke-opacity="0.7" mask="url(#stroke1_14002_1367)"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_14002_1367">
+<rect width="44" height="44" rx="9.6482" fill="white"/>
+</clipPath>
+<path id="stroke0_14002_1367" d="M0.241195 0.241195H44.1625V43.3551H0.241195V0.241195Z" stroke-width="0.482389"/>
+</defs>
+</svg>

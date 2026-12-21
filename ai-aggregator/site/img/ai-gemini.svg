@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="google-gemini logo" clip-path="url(#clip0_14002_1394)">
+<g id="Vector">
+<use xlink:href="#stroke0_14002_1394" fill="white" fill-opacity="0.7"/>
+<mask id="stroke1_14002_1394" fill="white">
+<use xlink:href="#stroke0_14002_1394"/>
+</mask>
+<path d="M48 24.0478C35.1094 24.8353 24.8344 35.1103 24.0469 48.0009H23.9531C23.1656 35.1103 12.8906 24.8353 0 24.0478V23.9541C12.8906 23.1666 23.1656 12.8916 23.9531 0.000936101H24.0469C24.8344 12.8916 35.1094 23.1666 48 23.9541V24.0478Z" stroke-width="0.201348" stroke="white" stroke-opacity="0.7" mask="url(#stroke1_14002_1394)"/>
+<path d="M48 24.0478C35.1094 24.8353 24.8344 35.1103 24.0469 48.0009H23.9531C23.1656 35.1103 12.8906 24.8353 0 24.0478V23.9541C12.8906 23.1666 23.1656 12.8916 23.9531 0.000936101H24.0469C24.8344 12.8916 35.1094 23.1666 48 23.9541V24.0478Z" stroke-width="0.201348" stroke="white" stroke-opacity="0.7" mask="url(#stroke1_14002_1394)"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_14002_1394">
+<rect width="48" height="48" fill="white"/>
+</clipPath>
+<path id="stroke0_14002_1394" d="M48 24.0478C35.1094 24.8353 24.8344 35.1103 24.0469 48.0009H23.9531C23.1656 35.1103 12.8906 24.8353 0 24.0478V23.9541C12.8906 23.1666 23.1656 12.8916 23.9531 0.000936101H24.0469C24.8344 12.8916 35.1094 23.1666 48 23.9541V24.0478Z"/>
+</defs>
+</svg>
