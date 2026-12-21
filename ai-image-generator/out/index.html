@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imegen, an AI Image Generator Landing Page Concept</title>
+  <meta name="description" content="Imegen is an AI image generator landing page concept with a fanned card hero, a five step guide, feature panels, testimonials and an FAQ. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#f8e8e0">
+  <link rel="preload" href="fonts/phudu-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/card-7.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="hero-wrap" id="top">
+    <header class="hero">
+      <div class="hex hex-right" aria-hidden="true"><img src="img/hex-right.svg" alt=""></div>
+      <div class="hex hex-left" aria-hidden="true"><img src="img/hex-left.svg" alt=""></div>
+
+      <nav class="nav intro" aria-label="Main">
+        <a class="nav-logo" href="#top" aria-label="Imegen home"><img src="img/logo.svg" alt="" width="82" height="24"></a>
+        <ul class="nav-links">
+          <li><a href="#how">Clothes</a></li>
+          <li><a href="#features">Bags</a></li>
+          <li><a href="#faq">Accessories</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="nav-login" href="#cta">Log in</a>
+          <a class="btn-dark" href="#cta"><img src="img/spiral.svg" alt="" width="24" height="24">Sign up</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+        </div>
+        <div class="mobile-nav" id="mobile-nav" hidden>
+          <a href="#how">Clothes</a>
+          <a href="#features">Bags</a>
+          <a href="#faq">Accessories</a>
+          <a href="#cta">Log in</a>
+        </div>
+      </nav>
+
+      <div class="hero-copy">
+        <h1 class="hero-title intro" style="--d:.08s">Turn words into <span class="accent">beautiful</span> <span class="pill" aria-hidden="true"><img src="img/pill.webp" alt="" width="100" height="60"></span> AI images</h1>
+        <p class="hero-sub intro" style="--d:.16s">Our AI instantly generates a high-quality image based on your prompt. It’s fast, easy, and endlessly creative.</p>
+        <a class="btn-orange intro" style="--d:.24s" href="#cta">Get Started, It’s Free <img src="img/arrow-right.svg" alt="" width="24" height="24"></a>
+      </div>
+
+      <div class="fan" aria-hidden="true">
+        <div class="fan-stage">
+          <div class="card c1"><div class="card-in sh-l"><img src="img/card-1.webp" alt=""></div></div>
+          <div class="card c2"><div class="card-in sh-l"><img src="img/card-2.webp" alt=""></div></div>
+          <div class="card c3"><div class="card-in sh-l"><img src="img/card-3.webp" alt=""></div></div>
+          <div class="card c4"><div class="card-in sh-r"><img src="img/card-4.webp" alt=""></div></div>
+          <div class="card c5"><div class="card-in sh-r"><img src="img/card-2.webp" alt=""></div></div>
+          <div class="card c6"><div class="card-in sh-r"><img src="img/card-6.webp" alt=""></div></div>
+          <div class="card c7"><div class="card-in"><img src="img/card-7.webp" alt=""></div></div>
+        </div>
+      </div>
+      <div class="fade fade-1" aria-hidden="true"><img src="img/fade-1.svg" alt=""></div>
+      <div class="fade fade-2" aria-hidden="true"><img src="img/fade-2.svg" alt=""></div>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="logos" aria-label="Brands">
+      <p class="logos-title" data-reveal>We answer over 1 Million every day.</p>
+      <div class="marquee" data-reveal>
+        <div class="marquee-track">
+          <ul class="logo-row">
+            <li><img src="img/logo-blend.svg" alt="blend" width="71" height="32"></li>
+            <li><img src="img/logo-cameo.svg" alt="cameo" width="108" height="27"></li>
+            <li><img src="img/logo-bitpanda.svg" alt="bitpanda" width="115" height="28"></li>
+            <li><img src="img/logo-hippo.svg" alt="hippo" width="79" height="30"></li>
+            <li><img src="img/logo-blend.svg" alt="blend" width="71" height="32"></li>
+            <li><span class="cerebral" role="img" aria-label="Cerebral"><img class="cb-c" src="img/cerebral-c.svg" alt=""><img class="cb-b" src="img/cerebral-b.svg" alt=""><img class="cb-a" src="img/cerebral-a.svg" alt=""></span></li>
+            <li><img src="img/logo-blend.svg" alt="blend" width="71" height="32"></li>
+            <li><img src="img/logo-hippo.svg" alt="hippo" width="79" height="30"></li>
+            <li><img src="img/logo-cameo.svg" alt="cameo" width="108" height="27"></li>
+            <li><span class="cerebral" role="img" aria-label="Cerebral"><img class="cb-c" src="img/cerebral-c.svg" alt=""><img class="cb-b" src="img/cerebral-b.svg" alt=""><img class="cb-a" src="img/cerebral-a.svg" alt=""></span></li>
+            <li><img src="img/logo-bitpanda.svg" alt="bitpanda" width="115" height="28"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="how-head">
+        <h2 class="mega" id="how-title" data-reveal>How It <span class="accent">Works</span></h2>
+        <div class="how-desc" data-reveal>
+          <p>Describe what you want to see. It could be anything, from “a futuristic city at sunset” to “a cat dressed as a pirate.”</p>
+          <a class="btn-dark btn-lg" href="#cta"><img src="img/spiral.svg" alt="" width="24" height="24">Get started</a>
+        </div>
+      </div>
+      <div class="how-main">
+        <ol class="steps">
+          <li class="step is-active" data-reveal>
+            <span class="step-num">1</span>
+            <div><h3>Describe your image</h3><p>Briefly describe your image in the input field. Don’t worry, we got some handy tools for keywords, inspiration.</p></div>
+          </li>
+          <li class="step" data-reveal><span class="step-num">2</span><div><h3>Pick your battles</h3></div></li>
+          <li class="step-line" aria-hidden="true"></li>
+          <li class="step" data-reveal><span class="step-num">3</span><div><h3>Generate it</h3></div></li>
+          <li class="step" data-reveal><span class="step-num">4</span><div><h3>Edit your image</h3></div></li>
+          <li class="step" data-reveal><span class="step-num">5</span><div><h3>Download</h3></div></li>
+        </ol>
+        <figure class="how-visual" data-reveal><img src="img/how.webp" alt="Abstract AI artwork of a face in green and orange ripples" width="736" height="465" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <h2 class="mega mega-x" id="features-title" data-reveal>Powerful <span class="accent">Features</span> Apart</h2>
+      <div class="feature-block">
+        <article class="feature f1" data-reveal>
+          <div class="feature-text">
+            <h3>Increase the resolution of your images</h3>
+            <p>Imegen’s AI image generator is the perfect tool for sharpening images that are a little blurry or too small</p>
+          </div>
+          <div class="v1" aria-hidden="true">
+            <div class="v1-small"><img src="img/res-small.webp" alt="" loading="lazy"></div>
+            <img class="v1-arrow" src="img/dash-arrow.svg" alt="">
+            <div class="v1-big"><img src="img/res-big.webp" alt="" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="feature f2" data-reveal>
+          <div class="v2" aria-hidden="true">
+            <div class="prompt">
+              <div class="prompt-top"><span class="prompt-text">A pop-art inspired room with neon colors,</span><span class="caret-line"></span></div>
+              <div class="prompt-bottom"><span>Web</span><span class="prompt-icons"><img src="img/mic.svg" alt="" width="20" height="20"><img src="img/send.svg" alt="" width="20" height="20"></span></div>
+            </div>
+            <div class="pyramid">
+              <div class="row"><span class="av round"><img src="img/style-1.webp" alt="" loading="lazy"></span></div>
+              <div class="row"><span class="av round warm"><img src="img/style-2.webp" alt="" loading="lazy"></span><span class="av"><img src="img/style-3.webp" alt="" loading="lazy"></span></div>
+              <div class="row"><span class="av"><img src="img/style-4.webp" alt="" loading="lazy"></span><span class="av"><img src="img/style-5.webp" alt="" loading="lazy"></span><span class="av round"><img src="img/style-6.webp" alt="" loading="lazy"></span></div>
+            </div>
+          </div>
+          <div class="feature-text">
+            <h3>Explore endless creative styles</h3>
+            <p>From photorealistic portraits to dreamy illustrations and abstract art, choose from a wide range of styles to suit any project.</p>
+          </div>
+        </article>
+
+        <article class="feature f3" data-reveal>
+          <div class="feature-text">
+            <h3>Modify your AI graphics endlessly</h3>
+            <p>Set the similarity slider to 100% for a nearly identical image or closer to 0% for an almost new image.</p>
+          </div>
+          <div class="v3" aria-hidden="true">
+            <div class="v3-small"><img src="img/modify.webp" alt="" loading="lazy"></div>
+            <div class="v3-big"><img src="img/modify.webp" alt="" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="testimonials" aria-labelledby="t-title">
+      <h2 class="mega mega-c" id="t-title" data-reveal>Testimonials</h2>
+      <div class="t-panel" data-reveal>
+        <img class="swoosh s1" src="img/swoosh-1.svg" alt="" aria-hidden="true">
+        <img class="swoosh s2" src="img/swoosh-2.svg" alt="" aria-hidden="true">
+        <div class="t-track" tabindex="0" aria-label="Testimonials, scroll sideways for more">
+          <figure class="t-card"><div class="t-in">
+            <blockquote>“I created visuals for an entire ad campaign in a single afternoon. Game-changing!”</blockquote>
+            <figcaption><span class="t-av"><img src="img/avatar-1.webp" alt="" width="56" height="56" loading="lazy"></span><span><b>Jammie Andy</b><small>Digital Marketer</small></span></figcaption>
+          </div></figure>
+          <figure class="t-card"><div class="t-in">
+            <blockquote>“As a designer, it’s like having a second brain. Great for concept generation.”</blockquote>
+            <figcaption><span class="t-av"><img src="img/avatar-2.webp" alt="" width="56" height="56" loading="lazy"></span><span><b>Obidul</b><small>Graphic Designer</small></span></figcaption>
+          </div></figure>
+          <figure class="t-card"><div class="t-in">
+            <blockquote>“This tool turned my book ideas into scenes I could never have drawn myself.”</blockquote>
+            <figcaption><span class="t-av"><img src="img/avatar-3.webp" alt="" width="56" height="56" loading="lazy"></span><span><b>James</b><small>Author</small></span></figcaption>
+          </div></figure>
+        </div>
+        <div class="t-nav">
+          <button class="t-btn t-prev" type="button" aria-label="Previous testimonial"><img src="img/arrow-left-dark.svg" alt="" width="32" height="32"></button>
+          <button class="t-btn t-next" type="button" aria-label="Next testimonial"><img src="img/arrow-right-light.svg" alt="" width="32" height="32"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="mega faq-title" id="faq-title" data-reveal>FAQ</h2>
+      <div class="faq-list">
+        <div class="qa" data-reveal>
+          <h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">How does an AI copywriting tool work?<span class="caret" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a1" role="region" aria-labelledby="q1" hidden><p>You type a short brief, and the tool suggests text that you can edit, shorten or rewrite before you use it.</p></div>
+        </div>
+        <div class="qa is-open" data-reveal>
+          <h3><button type="button" aria-expanded="true" aria-controls="a2" id="q2">What is an AI copywriting tool?<span class="caret" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a2" role="region" aria-labelledby="q2"><p>An AI copywriting tool uses AI to help create written content like ads, blog posts, and emails quickly.</p></div>
+        </div>
+        <div class="qa" data-reveal>
+          <h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">Can AI copywriting tools replace human writers?<span class="caret" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a3" role="region" aria-labelledby="q3" hidden><p>They help with first drafts and fresh ideas. A person still sets the tone, checks the facts and makes the final call.</p></div>
+        </div>
+        <div class="qa" data-reveal>
+          <h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">Are AI-generated copies free?<span class="caret" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a4" role="region" aria-labelledby="q4" hidden><p>This page is a design concept, so there is no live product or price behind it.</p></div>
+        </div>
+        <div class="qa" data-reveal>
+          <h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">How can AI copywriting tools benefit businesses?<span class="caret" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a5" role="region" aria-labelledby="q5" hidden><p>They speed up first drafts, help teams try more ideas and keep content moving between launches.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="cta" aria-labelledby="cta-title">
+      <div class="cta-box">
+        <div class="hex hex-right cta-hex" aria-hidden="true"><img src="img/hex-right-cta.svg" alt=""></div>
+        <div class="hex hex-left cta-hex" aria-hidden="true"><img src="img/hex-left-cta.svg" alt=""></div>
+        <div class="cta-copy">
+          <h2 id="cta-title" data-reveal>Ready to Create Something <span class="accent">Amazing</span></h2>
+          <p data-reveal>Join thousands of creators turning words into visuals with the power of AI.</p>
+          <a class="btn-orange" href="#top" data-reveal>Get Started, It’s Free <img src="img/arrow-right.svg" alt="" width="24" height="24"></a>
+        </div>
+      </div>
+      <p class="bigword" aria-hidden="true" data-reveal>Imegen</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-left">
+      <img src="img/logo-orange.svg" alt="Imegen" width="82" height="24">
+      <hr>
+      <div class="foot-cols">
+        <div><h4>Product</h4><ul><li><a href="#top">AI Image Generator</a></li><li><a href="#how">Demo</a></li><li><a href="#features">API Access</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="#top">About Us</a></li><li><a href="#top">Blog</a></li><li><a href="#top">Careers</a></li><li><a href="#cta">Contact</a></li></ul></div>
+        <div><h4>Legal</h4><ul><li><a href="#top">Terms of Service</a></li><li><a href="#top">Privacy Policy</a></li><li><a href="#top">License</a></li></ul></div>
+      </div>
+    </div>
+    <div class="foot-right">
+      <ul class="socials">
+        <li><a href="#top" aria-label="Twitter"><img src="img/twitter.svg" alt="" width="38" height="38"></a></li>
+        <li><a href="#top" aria-label="LinkedIn"><span class="in">in</span></a></li>
+        <li><a href="#top" aria-label="Instagram"><img src="img/instagram.svg" alt="" width="39" height="39"></a></li>
+      </ul>
+      <a class="btn-dark btn-lg btn-black" href="#cta"><img src="img/spiral.svg" alt="" width="24" height="24">Contact us</a>
+    </div>
+    <p class="concept">Imegen is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The brand logos, the usage line, the testimonials and the FAQ are sample content. The FAQ answers other than the open one were written for this concept.</p>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
