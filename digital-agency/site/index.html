@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zylo, a Digital Agency Landing Page Concept</title>
+  <meta name="description" content="Zylo is a digital agency landing page concept with services, a studio philosophy, a case study grid and a contact form. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#043434">
+  <link rel="preload" href="fonts/inclusive-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 32 32"><path d="M31.998 0H23.998V8H31.998V0Z"/><path d="M32 16 24 8 16 0H8V8H24V24H32V16Z" fill-rule="evenodd"/><path d="M8 24V8H0V24H8V32H24V24H8ZM20 20V12H12V20H20Z" fill-rule="evenodd"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M18 18V6H6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-lg" viewBox="0 0 32 32"><path d="M8 24 24 8M24 24V8H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page-glow" aria-hidden="true"><img src="img/hero-bg.webp" alt="" width="1440" height="1090"></div>
+
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Zylo home">
+        <svg class="brand-mark" width="32" height="32" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span>Zylo</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#philosophy">About</a></li>
+        <li><a href="#work">Case Study</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Pricing</a></li>
+      </ul>
+      <a class="btn btn-lime nav-cta" href="#contact">Get a Quick Demo <svg width="24" height="24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg class="ic-open" width="24" height="24" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="ic-close" width="24" height="24" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#philosophy">About</a>
+      <a href="#work">Case Study</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Pricing</a>
+      <a class="btn btn-lime" href="#contact">Get a Quick Demo <svg width="24" height="24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="hero-copy">
+      <p class="badge intro"><img src="img/star-circle.svg" alt="" width="22" height="22"> <span>4.7 reviewed on</span> <img class="clutch" src="img/clutch.svg" alt="Clutch" width="49" height="16"></p>
+      <h1 class="intro">Design. Develop. Disrupt.</h1>
+      <p class="lead intro">At Zylo Studio, we craft pixel-perfect digital experiences that drive real-world results. From sleek brand identities to scalable web platforms, we make ideas click.</p>
+      <div class="hero-actions intro">
+        <a class="btn btn-ghost" href="#work">View Our Works</a>
+        <a class="btn btn-lime" href="#contact">Let’s Build Something Great <svg width="24" height="24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="hero-shots intro">
+      <img src="img/hero-1.webp" alt="A banking app shown on a phone resting on soft stone blocks" width="1024" height="683">
+      <img src="img/hero-2.webp" alt="A gold cosmetic tube standing in a swirl of cream" width="1024" height="683">
+      <img src="img/hero-3.webp" alt="" width="480" height="480">
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="clients" aria-labelledby="clients-title">
+      <div class="clients-intro" data-reveal>
+        <div>
+          <h2 id="clients-title" class="h-md">Selected Clients</h2>
+          <div class="rating">
+            <div class="stars" aria-hidden="true">
+              <img src="img/star.svg" alt="" width="28" height="27"><img src="img/star.svg" alt="" width="28" height="27"><img src="img/star.svg" alt="" width="28" height="27"><img src="img/star.svg" alt="" width="28" height="27"><img src="img/star-half.svg" alt="" width="28" height="27">
+            </div>
+            <p>Rated 4.5/5.0</p>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="#work">Read Their Stories</a>
+      </div>
+      <ul class="logos">
+        <li data-reveal><img src="img/client-1.svg" alt="Fictional brand logo" width="180" height="40"></li>
+        <li data-reveal><img src="img/client-2.svg" alt="Fictional brand logo" width="166" height="40"></li>
+        <li data-reveal><img src="img/client-3.svg" alt="Fictional brand logo" width="149" height="40"></li>
+        <li data-reveal><img src="img/client-4.svg" alt="Fictional brand logo" width="152" height="40"></li>
+        <li data-reveal><img src="img/client-5.svg" alt="Fictional brand logo" width="164" height="40"></li>
+        <li data-reveal><img src="img/client-6.svg" alt="Fictional brand logo" width="158" height="40"></li>
+      </ul>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services-side">
+        <h2 id="services-title" class="h-lg" data-reveal>Solutions That Scale with You</h2>
+        <div class="services-photo" data-reveal><img src="img/team.webp" alt="Three designers reviewing work on a laptop in a bright studio" width="1024" height="611" loading="lazy"></div>
+      </div>
+      <ul class="service-list">
+        <li class="service" data-reveal><img src="img/i-layers.svg" alt="" width="32" height="32"><div><h3>UI/UX Design</h3><p>Interfaces that wow and workflows that work.</p></div><svg class="service-arrow" width="32" height="32" aria-hidden="true"><use href="#i-arrow-lg"/></svg></li>
+        <li class="service" data-reveal><img src="img/i-code.svg" alt="" width="32" height="32"><div><h3>Web Development</h3><p>Responsive, robust, and built to scale.</p></div><svg class="service-arrow" width="32" height="32" aria-hidden="true"><use href="#i-arrow-lg"/></svg></li>
+        <li class="service" data-reveal><img src="img/i-mobile.svg" alt="" width="32" height="32"><div><h3>Mobile App Development</h3><p>Native and cross-platform apps that connect and convert.</p></div><svg class="service-arrow" width="32" height="32" aria-hidden="true"><use href="#i-arrow-lg"/></svg></li>
+        <li class="service" data-reveal><img src="img/i-brand.svg" alt="" width="32" height="32"><div><h3>Brand Strategy &amp; Identity</h3><p>From logo to voice, make your brand unforgettable.</p></div><svg class="service-arrow" width="32" height="32" aria-hidden="true"><use href="#i-arrow-lg"/></svg></li>
+        <li class="service" data-reveal><img src="img/i-seo.svg" alt="" width="32" height="32"><div><h3>SEO &amp; Performance Optimization</h3><p>Speed, structure, and visibility, all tuned for growth.</p></div><svg class="service-arrow" width="32" height="32" aria-hidden="true"><use href="#i-arrow-lg"/></svg></li>
+        <li class="service" data-reveal><img src="img/i-custom.svg" alt="" width="32" height="32"><div><h3>Custom Web Solutions</h3><p>CRMs, portals, dashboards. You name it, we build it.</p></div><svg class="service-arrow" width="32" height="32" aria-hidden="true"><use href="#i-arrow-lg"/></svg></li>
+      </ul>
+    </section>
+
+    <section class="philosophy" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="philosophy-copy">
+        <div data-reveal>
+          <h2 id="philosophy-title" class="h-lg">The Zylo Philosophy</h2>
+          <p class="body-lg">We’re your digital product partners. Founded by designers and developers who care deeply about craft, we combine art and engineering to deliver seamless, beautiful, and bulletproof digital experiences.</p>
+        </div>
+        <ul class="facts">
+          <li data-reveal><img src="img/check.svg" alt="" width="24" height="24">Remote-first, globally connected</li>
+          <li data-reveal><img src="img/check.svg" alt="" width="24" height="24">12+ cross-functional experts</li>
+          <li data-reveal><img src="img/check.svg" alt="" width="24" height="24">Over 150 projects shipped</li>
+        </ul>
+      </div>
+      <div class="philosophy-photo" data-reveal><img src="img/philosophy.webp" alt="Two team members talking at a white table in a calm office" width="611" height="1024" loading="lazy"></div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work-head" data-reveal>
+        <h2 id="work-title" class="h-lg">Our Work Speaks Louder Than Words</h2>
+        <a class="btn btn-ghost" href="#work">View Portfolio</a>
+      </div>
+      <ul class="work-grid">
+        <li class="case" data-reveal><div class="case-img"><img src="img/work-1.webp" alt="Several phone screens of a messaging app floating in a row" width="996" height="662" loading="lazy"></div><div class="case-row"><h3>GlowUp App</h3><span class="tag">App Design &amp; Development</span></div><p>Redesigned &amp; rebuilt a social beauty platform from the ground up</p></li>
+        <li class="case" data-reveal><div class="case-img"><img src="img/work-2.webp" alt="A fashion poster with a large serif title hanging in a gallery" width="1000" height="750" loading="lazy"></div><div class="case-row"><h3>Craftwell Agency</h3><span class="tag">Branding</span></div><p>Full-stack web platform and brand revamp</p></li>
+        <li class="case" data-reveal><div class="case-img"><img src="img/work-3.webp" alt="A clean website layout with black and white line art" width="1000" height="750" loading="lazy"></div><div class="case-row"><h3>EcoBite</h3><span class="tag">Custom Web Solutions</span></div><p>Custom food delivery dashboard and mobile ordering system</p></li>
+        <li class="case" data-reveal><div class="case-img"><img src="img/work-4.webp" alt="A glass dropper bottle on a soft beige backdrop" width="1000" height="1000" loading="lazy"></div><div class="case-row"><h3>GreenPlate</h3><span class="tag">Branding</span></div><p>Comprehensive digital solution and brand transformation</p></li>
+        <li class="case" data-reveal><div class="case-img"><img src="img/work-5.webp" alt="Fashion app screens layered over a phone" width="996" height="662" loading="lazy"></div><div class="case-row"><h3>Radiance Tracker</h3><span class="tag">UIUX Design</span></div><p>Overhauled a social beauty community platform from scratch</p></li>
+        <li class="case" data-reveal><div class="case-img"><img src="img/work-6.webp" alt="A laptop showing a web platform on a light desk" width="1000" height="750" loading="lazy"></div><div class="case-row"><h3>Artistry Hub</h3><span class="tag">Branding</span></div><p>Comprehensive web platform development and brand refresh</p></li>
+      </ul>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-head" data-reveal>
+        <h2 id="contact-title" class="h-lg">Have a Project in Mind</h2>
+        <p class="body-lg">Got a project? We’d love to hear from you.</p>
+      </div>
+      <form class="contact-form" data-reveal novalidate>
+        <label class="sr" for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" placeholder="Name" autocomplete="name">
+        <label class="sr" for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email">
+        <label class="sr" for="f-type">Project Type</label>
+        <input id="f-type" name="type" type="text" placeholder="Project Type">
+        <label class="sr" for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" placeholder="Message" rows="4"></textarea>
+        <button class="btn btn-lime" type="submit">Send Message <svg width="24" height="24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cta" data-reveal>
+      <h2 class="h-lg">Need to Talk? We’re 24/7 Available</h2>
+      <a class="btn btn-lime" href="#contact">Call on WhatsApp <svg width="24" height="24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <hr>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Zylo home"><svg class="brand-mark" width="32" height="32" aria-hidden="true"><use href="#i-logo"/></svg><span>Zylo</span></a>
+        <p>We’re your digital partners. Founded by designers and developers</p>
+        <ul class="contact-lines">
+          <li><img src="img/pin.svg" alt="" width="14" height="14">Based in Toronto, working globally</li>
+          <li><img src="img/phone.svg" alt="" width="14" height="14">Phone: (+62) 4444-4444</li>
+        </ul>
+      </div>
+      <div class="footer-cols">
+        <nav aria-label="About"><h3>About</h3><ul><li><a href="#philosophy">Our Story</a></li><li><a href="#philosophy">Our Team</a></li><li><a href="#philosophy">Our Philosophy</a></li><li><a href="#contact">FAQs</a></li><li><a href="#work">Blog</a></li></ul></nav>
+        <nav aria-label="Services"><h3>Services</h3><ul><li><a href="#services">UI/UX Design</a></li><li><a href="#services">App Development</a></li><li><a href="#services">Web Development</a></li><li><a href="#services">Branding</a></li><li><a href="#services">Custom Web Solutions</a></li></ul></nav>
+        <nav aria-label="Quick links"><h3>Quick Links</h3><ul><li><a href="#work">Case Studies</a></li><li><a href="#contact">Pricing</a></li><li><a href="#contact">Query</a></li><li><a href="#clients-title">Client Stories</a></li></ul></nav>
+        <div><h3>Contact</h3><ul><li>hello@pixelcrunch.studio</li><li>@pixelcrunchdesign</li><li>LinkedIn</li><li>Instagram</li></ul></div>
+      </div>
+    </div>
+    <p class="concept">Zylo is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The rating, client logos, case studies, team facts and contact details are sample content from the design.</p>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

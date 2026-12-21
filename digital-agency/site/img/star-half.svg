@@ -1,0 +1,17 @@
+<svg overflow="visible" width="27.5209" height="26.6869" viewBox="0 0 27.5209 26.6869" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Star x2">
+<rect width="27.5209" height="26.6869" fill="url(#paint0_linear_26142_297)"/>
+<path id="Shape" d="M13.7604 19.4749L18.8337 18.1165L20.9534 25.019L13.7604 19.4749ZM25.4359 10.5531H16.5056L13.7604 1.66793L11.0153 10.5531H2.08491L9.31262 16.0604L6.56747 24.9455L13.7952 19.4382L18.243 16.0604L25.4359 10.5531Z" fill="#043434"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_26142_297" x1="0" y1="13.3434" x2="27.5209" y2="13.3434" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E6FD88"/>
+<stop offset="0.5" stop-color="#E6FD88"/>
+<stop offset="0.5001" stop-color="#E6FD88" stop-opacity="0"/>
+<stop offset="0.5002" stop-color="white"/>
+<stop offset="0.9998" stop-color="white"/>
+<stop offset="0.9999" stop-color="#E6FD88" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>
