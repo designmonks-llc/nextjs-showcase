@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NestCRM, a Real Estate CRM and Lead Management Landing Page Concept</title>
+  <meta name="description" content="NestCRM is a real estate CRM landing page concept: a dark hero with a lead tracking card, four lead problems, two feature cards, a video still, an about block and a call to action. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#192c37">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/helvetica-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-italic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="NestCRM home"><img src="img/logo.svg" alt="" width="40" height="40"><span>NestCRM</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="pill" href="#features">Features</a></li>
+        <li><a class="pill" href="#get-started">Pricing</a></li>
+        <li><a class="pill" href="#about">About us</a></li>
+        <li><a class="pill" href="#clients">Top clients</a></li>
+        <li class="nav-cta-mobile"><a class="btn btn-blue" href="#get-started">Contact Us</a></li>
+      </ul>
+      <a class="btn btn-blue nav-cta" href="#get-started">Contact Us</a>
+    </nav>
+
+    <div class="hero-visual intro intro-late" aria-hidden="true">
+      <img class="hero-photo" src="img/hero-visual.webp" alt="" width="1034" height="899" fetchpriority="high">
+      <img class="lead-card" src="img/lead-card.webp" alt="" width="312" height="128">
+      <img class="cursor" src="img/cursor.png" alt="" width="38" height="38">
+      <img class="tag" src="img/tag-charles.webp" alt="" width="81" height="28">
+    </div>
+
+    <div class="hero-copy">
+      <h1 class="intro">The innovative CRM built to close more <em>real estate deals</em> <em>efficiently</em></h1>
+      <p class="hero-lead intro">Helping real estate professionals effectively organize their leads, automate timely follow-ups, and ultimately close more deals, all without the chaos that often comes with managing multiple clients.</p>
+      <div class="btn-group intro">
+        <a class="btn btn-blue btn-lg" href="#get-started">Get Started</a>
+        <a class="btn btn-white btn-lg" href="#get-started">Get a Free Demo <img src="img/arrow.svg" alt="" width="24" height="24" class="arrow"></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="problems" id="clients" aria-labelledby="problems-title">
+      <div class="clients reveal">
+        <p class="clients-title">From our top clients</p>
+        <ul class="logos" aria-label="Client logos (fictional)">
+          <li><img src="img/logo-netdot.webp" alt="Netdot" width="128" height="32"></li>
+          <li><img src="img/logo-sparkweb.webp" alt="Sparkweb" width="176" height="32"></li>
+          <li><img src="img/logo-pixelpath.webp" alt="Pixelpath" width="176" height="32"></li>
+          <li><img src="img/logo-codeline.webp" alt="CodeLine" width="153" height="32"></li>
+          <li><img src="img/logo-digitech.webp" alt="Digitech" width="176" height="32"></li>
+        </ul>
+      </div>
+
+      <div class="problems-inner">
+        <div class="head reveal">
+          <h2 id="problems-title">Tired of losing leads in <em>spreadsheets?</em></h2>
+          <p>Keep every lead organized and follow up faster, without the mess of manual tracking.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="pcard pcard-wide reveal">
+            <img src="img/card-customers.webp" alt="Chart card showing total customers" width="266" height="235" loading="lazy">
+            <div class="pcard-text">
+              <h3>Disorganized Follow-ups</h3>
+              <p>Leads slip through the cracks when follow-up tasks are scattered across spreadsheets, sticky notes, or inboxes. Without a centralized system, it's easy to forget key conversations or miss crucial client milestones, costing you valuable deals.</p>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <img src="img/card-pipeline.webp" alt="Deal progress card with six stages" width="304" height="125" loading="lazy">
+            <div class="pcard-text">
+              <h3>Difficult Pipeline Tracking</h3>
+              <p>Manually managing lead stages or deal progress can quickly become confusing. Without visual clarity into where leads stand or what action is needed next, your sales pipeline becomes a black hole instead of a growth engine.</p>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <img src="img/card-calls.webp" alt="Team avatars and call app icons" width="300" height="125" loading="lazy">
+            <div class="pcard-text">
+              <h3>Missed Client Messages</h3>
+              <p>Inconsistent communication channels often lead to unread messages or delayed replies. Whether it's a forgotten text, a buried email, or a missed call, these lapses can damage trust and push potential buyers to competitors.</p>
+            </div>
+          </article>
+          <article class="pcard pcard-wide reveal">
+            <img src="img/card-revenue.webp" alt="Chart card showing total revenue" width="266" height="241" loading="lazy">
+            <div class="pcard-text">
+              <h3>Performance insight.</h3>
+              <p>Without visibility into what your team is doing (who's closing deals, who's falling behind, and what's in the pipeline), it's impossible to coach, manage, or grow effectively. You're left guessing instead of making data-driven decisions.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="head head-light reveal">
+        <h2 id="features-title">Everything you need to <em>sell smarter</em></h2>
+        <p>NestCRM gives you all the tools in one clean platform.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="fcard reveal">
+          <h3>Property &amp; deal management</h3>
+          <p class="fcard-lead">Efficiently organize all your property listings, offers, and deal progress within a single, unified system that streamlines your workflow and enhances productivity.</p>
+          <ul class="checks">
+            <li>Customer Behavior Analysis.</li>
+            <li>Sales Performance Monitoring.</li>
+            <li>Forecasting and Predictive Analysis.</li>
+          </ul>
+          <a class="btn btn-blue btn-sm" href="#get-started">Get Started <img src="img/arrow.svg" alt="" width="24" height="24" class="arrow arrow-light"></a>
+          <img class="fcard-visual" src="img/feat-progress.webp" alt="Average progress card with a bar chart for January to March" width="556" height="395" loading="lazy">
+        </article>
+        <article class="fcard reveal">
+          <h3>Project collaboration tools</h3>
+          <p class="fcard-lead">Real-time collaboration is a game-changing feature in productivity manage in SaaS that enables teams to work together.</p>
+          <div class="sub-features">
+            <div>
+              <h4>Real-time Collaboration</h4>
+              <p>Real-time collaboration is a game-changing feature in productivity manage in SaaS that enables teams to work together.</p>
+            </div>
+            <div>
+              <h4>Schedule Meeting</h4>
+              <p>Real-time collaboration is a game-changing feature in productivity manage in SaaS that enables teams to work together.</p>
+            </div>
+          </div>
+          <a class="btn btn-blue btn-sm" href="#get-started">Learn More</a>
+          <img class="fcard-visual" src="img/feat-schedule.webp" alt="Time schedule card with team avatars and meeting slots" width="556" height="384" loading="lazy">
+        </article>
+      </div>
+    </section>
+
+    <section class="video" aria-label="Product video">
+      <div class="video-frame reveal">
+        <img src="img/video.webp" alt="Glass office tower seen from below against a blue sky" width="1248" height="664" loading="lazy">
+        <button class="play" type="button" aria-label="Play video (concept preview, no video attached)"><img src="img/play.webp" alt="" width="99" height="99"></button>
+        <p class="play-note" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-media reveal">
+        <img class="about-photo" src="img/about-portrait.webp" alt="Smiling real estate professional with crossed arms" width="510" height="594" loading="lazy">
+        <div class="mission">
+          <span class="mission-icon"><img src="img/target.svg" alt="" width="30" height="30"></span>
+          <h3>Our Mission</h3>
+          <p>We understand that real estate isn't one-size-fits-all. That's why we've built flexible tools that work for you, not the other way around.</p>
+        </div>
+      </div>
+      <div class="about-copy reveal">
+        <h2 id="about-title">Built for every <em>real estate professional</em></h2>
+        <p>Whether you're a solo agent, part of a growing team, or managing an entire brokerage, our platform is designed with your unique needs in mind. We understand that real estate isn't one-size-fits-all.</p>
+        <ul class="for-list">
+          <li>For Brokers and Managers</li>
+          <li>For Solo Agents</li>
+          <li>For Real Estate Teams</li>
+          <li>For Commercial Pros and Investors</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="cta-wrap">
+    <section class="cta" id="get-started" aria-labelledby="cta-title">
+      <div class="cta-copy reveal">
+        <h2 id="cta-title"><em>Supercharge sales</em> and elevate your business!</h2>
+        <p>Stop juggling leads across spreadsheets. Simplify and scale your real estate business.</p>
+        <div class="btn-group">
+          <a class="btn btn-blue btn-lg" href="#top">Book a Demo</a>
+          <a class="btn btn-dark btn-lg" href="#top">Get Started <img src="img/arrow.svg" alt="" width="24" height="24" class="arrow arrow-light"></a>
+        </div>
+      </div>
+      <div class="cta-photo reveal">
+        <img src="img/cta-photo.webp" alt="Two colleagues reviewing work on a laptop in a bright office" width="473" height="341" loading="lazy">
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand brand-lg" href="#top" aria-label="NestCRM home"><img src="img/logo.svg" alt="" width="69" height="69"><span>NestCRM</span></a>
+      <p class="footer-lead">Helping real estate professionals organize leads, automate follow-ups, and close more deals, without the chaos.</p>
+      <ul class="footer-links">
+        <li><a class="pill pill-footer" href="#features">Features</a></li>
+        <li><a class="pill pill-footer" href="#get-started">Pricing</a></li>
+        <li><a class="pill pill-footer" href="#about">About us</a></li>
+        <li><a class="pill pill-footer" href="#clients">Top clients</a></li>
+      </ul>
+      <ul class="socials">
+        <li><a class="social" href="#top" aria-label="Facebook (concept link)"><img src="img/facebook.svg" alt="" width="12" height="20"></a></li>
+        <li><a class="social social-plain" href="#top" aria-label="Twitter (concept link)"><img src="img/twitter.svg" alt="" width="46" height="46"></a></li>
+        <li><a class="social" href="#top" aria-label="Instagram (concept link)"><img src="img/instagram.svg" alt="" width="18" height="18"></a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>© Copyright 2024, All Rights Reserved by NestCRM</p>
+      <p class="concept">NestCRM is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The client logos, people, numbers and product screens are sample content from the design.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
