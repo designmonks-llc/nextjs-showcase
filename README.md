@@ -51,6 +51,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | Project | Title | By | Lab |
 |---|---|---|---|
 | [`ai-aggregator`](ai-aggregator/) | Zotur, an AI Aggregator Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/ai-aggregator/](https://lab.designmonks.co/projects/ai-aggregator/) |
+| [`ai-consulting-services`](ai-consulting-services/) | Curelytics, an AI Consulting Services Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/ai-consulting-services/](https://lab.designmonks.co/projects/ai-consulting-services/) |
 | [`ai-image-generator`](ai-image-generator/) | Imegen, an AI Image Generator Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/ai-image-generator/](https://lab.designmonks.co/projects/ai-image-generator/) |
 | [`ai-landing-page`](ai-landing-page/) | NeuroNest, an AI Platform Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/ai-landing-page/](https://lab.designmonks.co/projects/ai-landing-page/) |
 | [`airborne`](airborne/) | Airborne — Cloud Drift running shoes | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/airborne/](https://lab.designmonks.co/projects/airborne/) |
