@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bracket, a Sports Tournament Landing Page Concept</title>
+  <meta name="description" content="Bracket is a sports tournament landing page concept with a big wordmark hero, tournament highlights, player stories, live stats and leaderboards and an FAQ. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#4f87b7">
+  <link rel="preload" href="fonts/sf-pro-display-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero-bg.webp" as="image">
+  <link rel="preload" href="img/hero-player.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <img class="hero-bg" src="img/hero-bg.webp" alt="" width="1536" height="1024">
+    <img class="hero-word" src="img/bracket-hero.svg" alt="" width="1312" height="224">
+    <img class="hero-player" src="img/hero-player.webp" alt="A basketball player jumps with the ball against a blue sky" width="1536" height="1024">
+
+    <nav class="nav intro" aria-label="Main">
+      <a class="logo" href="#top" aria-label="Bracket home">Bracket</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#highlights">For Participant</a></li>
+        <li><a href="#faq">For Organizer</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#live">Live</a></li>
+      </ul>
+      <a class="btn-dark" href="#cta"><img src="img/cart.svg" alt="" width="24" height="24">Get a premium membership</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#about">About</a>
+        <a href="#highlights">For Participant</a>
+        <a href="#faq">For Organizer</a>
+        <a href="#stories">Stories</a>
+        <a href="#live">Live</a>
+        <a href="#cta">Get a premium membership</a>
+      </div>
+    </nav>
+
+    <div class="hero-copy intro">
+      <h1>Organize and Join The Tournaments</h1>
+      <a class="btn-pill glass" href="#cta"><span>Create a Tournament</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+
+    <a class="hero-card intro" href="#highlights">
+      <img src="img/hero-card.webp" alt="Volleyball players celebrate a point on an indoor court" width="246" height="132">
+      <span class="hero-card-title">G. Volleyball Championship</span>
+      <span class="btn-pill glass small"><span>Explore tournament</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="about wrap" id="about" aria-label="About Bracket">
+      <div class="about-row">
+        <div class="trust-card" data-reveal>
+          <span class="faces" aria-hidden="true"><img src="img/avatar-1.webp" alt="" width="30" height="30"><img src="img/avatar-2.webp" alt="" width="31" height="30"><img src="img/avatar-3.webp" alt="" width="30" height="30"></span>
+          <p>Trusted by 50+ Sports Organizations</p>
+        </div>
+        <p class="about-lead" data-reveal>Dive into the world of thrilling tournaments categorized by their unique features, <span>rich historical significance, and unforgettable experiences that await you.</span></p>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="highlight wrap" id="highlights" aria-labelledby="hl-title">
+      <div class="hl-text">
+        <div class="hl-top" data-reveal>
+          <ul class="chips" aria-label="Tournament categories">
+            <li class="chip is-active">Highlighting</li>
+            <li class="chip">Basketball</li>
+            <li class="chip">Football</li>
+            <li class="chip">Volleyball</li>
+          </ul>
+          <h2 id="hl-title">Tennis Clash: The Ultimate Showdown!</h2>
+        </div>
+        <div class="hl-bottom" data-reveal>
+          <p>Get ready for Tennis Clash: an exciting series of tournaments with fierce competition and unforgettable moments!</p>
+          <div class="arrows">
+            <button class="round light hl-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="round dark hl-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="hl-media" data-reveal>
+        <figure class="hl-big"><img src="img/tennis-main.webp" alt="A tennis player stretches for a backhand on a blue court" width="998" height="1144" loading="lazy"></figure>
+        <figure class="hl-small"><img src="img/tennis-small.webp" alt="A tennis ball rests on the strings of a racket" width="431" height="440" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="stories wrap" id="stories" aria-labelledby="st-title">
+      <div class="sec-head">
+        <h2 id="st-title" data-reveal>Organizers, Players, and Visitors Who Found Our Services Beneficial.</h2>
+        <p data-reveal>A brief overview of how our services have helped organizers, players, and visitors.</p>
+      </div>
+      <div class="story-row">
+        <article class="story-main" data-reveal>
+          <div class="story-quote">
+            <blockquote>“Bracket transformed tournaments. Bulk uploads, easy schedules, and real-time scores save time. QR check-ins simplify registrations”</blockquote>
+            <a class="btn-pill blue" href="#live"><span>Explore tournaments</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+          </div>
+          <figure class="story-media">
+            <img src="img/story-basketball.webp" alt="A player dunks a basketball on an outdoor hoop" width="848" height="1006" loading="lazy">
+            <img class="play" src="img/play.svg" alt="" width="80" height="80" aria-hidden="true">
+            <figcaption><strong>James Patel,</strong><span>Tournament Organizer, City Basketball League</span></figcaption>
+          </figure>
+        </article>
+        <article class="story-side" data-reveal>
+          <figure class="story-media">
+            <img src="img/story-football.webp" alt="A football player in blue socks stands beside a ball on grass" width="662" height="755" loading="lazy">
+            <img class="play" src="img/play.svg" alt="" width="80" height="80" aria-hidden="true">
+            <figcaption><strong>Sarah Patel,</strong><span>Footballer, Aura Football Club</span></figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Bracket in numbers">
+      <div class="stats-band">
+        <img class="stats-img" src="img/stats-player.webp" alt="A basketball player holds the ball low and looks ahead" width="2136" height="1127" loading="lazy">
+        <div class="stats-copy">
+          <p class="stats-quote" data-reveal>Success is often the result of bold decisions that not only shape our present but also pave the way for a brighter future.</p>
+          <ul class="stat-cards">
+            <li class="stat-card" data-reveal>
+              <span class="logos" aria-hidden="true">
+                <span class="logo-flash"><img src="img/logo-ring.svg" alt=""><img class="fa" src="img/logo-flash-a.svg" alt=""><img class="fb" src="img/logo-flash-b.svg" alt=""></span><img src="img/logo-2.svg" alt=""><img src="img/logo-3.svg" alt="">
+              </span>
+              <p>1,500+ Tournaments Hosted</p>
+            </li>
+            <li class="stat-card" data-reveal>
+              <span class="logos people" aria-hidden="true"><img src="img/people-1.svg" alt=""><img src="img/people-2.svg" alt=""><img src="img/people-3.svg" alt=""></span>
+              <p>2.1M+ Participants Engaged</p>
+            </li>
+            <li class="stat-card" data-reveal>
+              <span class="logos faces" aria-hidden="true"><img src="img/avatar-4.webp" alt=""><img src="img/avatar-5.webp" alt=""><img src="img/avatar-6.webp" alt=""></span>
+              <p>Trusted by 50+ Sports Organizations</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="live wrap" id="live" aria-labelledby="live-title">
+      <div class="live-green" data-reveal>
+        <img class="arcs" src="img/arcs.svg" alt="" width="636" height="636" aria-hidden="true">
+        <div class="live-top">
+          <div class="live-meta">
+            <span class="live-pill"><img src="img/live.svg" alt="" width="20" height="20">12 live matches</span>
+            <span class="flags"><span class="flag-stack" aria-hidden="true"><img src="img/flag-1.webp" alt=""><img src="img/flag-2.webp" alt=""><img src="img/flag-3.webp" alt=""></span>and More...</span>
+          </div>
+          <h2 id="live-title">Live Stats &amp; Leaderboards</h2>
+        </div>
+        <div class="live-bottom">
+          <p>Stay up-to-date with the latest tournament action! Our live stats and leaderboard preview give you real-time updates on top teams, leading scorers, and live match progress. Whether you're a player, coach, or fan, this section keeps you engaged and connected to the game.</p>
+          <a class="btn-pill glass soft" href="#live-board"><span>Watch live match</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        </div>
+      </div>
+      <div class="live-dark" data-reveal>
+        <div class="board" id="live-board">
+          <div class="board-head"><h3>Live Stats</h3><span>Updated 2 min ago</span></div>
+          <div class="board-group">
+            <h4>Top Teams</h4>
+            <ol>
+              <li><span class="rank gold">1</span><span class="crest flash" aria-hidden="true"><img class="fa" src="img/team-flash-a.svg" alt=""><img class="fb" src="img/team-flash-b.svg" alt=""></span><span class="name">Flash FC</span><span class="score">9 w 1</span></li>
+              <li><span class="rank">2</span><span class="crest" aria-hidden="true"><img src="img/team-thunder.svg" alt="" width="30" height="32"></span><span class="name">Thunder United</span><span class="score">8 w 2</span></li>
+            </ol>
+          </div>
+          <div class="board-group">
+            <h4>Top Scorers</h4>
+            <ol>
+              <li><span class="rank gold">1</span><span class="crest" aria-hidden="true"><img src="img/player-craig.svg" alt="" width="24" height="32"></span><span class="name">Craig Benson</span><span class="score">12 goals</span></li>
+              <li><span class="rank">2</span><span class="crest" aria-hidden="true"><img src="img/player-jared.svg" alt="" width="24" height="32"></span><span class="name">Jared Cannon</span><span class="score">10 goals</span></li>
+            </ol>
+          </div>
+          <div class="match">
+            <span class="match-live"><i aria-hidden="true"></i>LIVE</span>
+            <div class="team"><span class="crest flash" aria-hidden="true"><img class="fa" src="img/team-flash-a.svg" alt=""><img class="fb" src="img/team-flash-b.svg" alt=""></span><span>Flash FC</span></div>
+            <div class="clock"><span>67: 21</span><strong aria-label="Score 1 to 1">1 - 1</strong></div>
+            <div class="team"><span class="crest" aria-hidden="true"><img src="img/team-thunder.svg" alt="" width="30" height="32"></span><span>T United</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-reveal>Guide to Setting Up Events, Tracking Progress, and Managing Participants.</h2>
+      <div class="faq-card" data-reveal>
+        <div class="faq-body">
+          <div class="qa">
+            <h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">How do I create a tournament on Bracket?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="answer" id="a1" role="region" aria-labelledby="q1" hidden><p>Pick a sport, add a name and dates, then choose a format such as knockout or league. Bracket builds the schedule and you can share the sign-up link with players.</p></div>
+          </div>
+          <div class="qa">
+            <h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Can I upload multiple teams at once?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="answer" id="a2" role="region" aria-labelledby="q2" hidden><p>Yes. Add teams in bulk from a spreadsheet and review the list before the draw is made.</p></div>
+          </div>
+          <div class="qa">
+            <h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">What if I need support during my tournament?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="answer" id="a3" role="region" aria-labelledby="q3" hidden><p>Send a message from your dashboard and the support team will help you keep matches on track.</p></div>
+          </div>
+          <a class="btn-pill blue" href="#cta"><span>Ask other question</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        </div>
+        <figure class="faq-img"><img src="img/faq-football.webp" alt="A player in green socks balances a football on the boot" width="1508" height="922" loading="lazy"></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="cta">
+    <div class="cta" data-reveal>
+      <p>Ready to host your next tournament?</p>
+      <p class="cta-big">Let’s Go!</p>
+    </div>
+    <div class="foot-main wrap">
+      <div class="foot-brand">
+        <a class="logo dark" href="#top">Bracket</a>
+        <p>Bracket simplifies organizing and managing sports tournaments. Whether local or professional, we provide tools for registration, match tracking, and scoring. Join our community to bring your tournaments to life!</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <div><h3>Legal</h3><ul><li><a href="#cta">Privacy Policy</a></li><li><a href="#cta">Terms and Conditions</a></li><li><a href="#cta">Cookie Policy</a></li><li><a href="#cta">Insights</a></li></ul></div>
+        <div><h3>Resource</h3><ul><li><a href="#cta">Inspiration</a></li><li><a href="#cta">Blogs</a></li><li><a href="#cta">News</a></li><li><a href="#cta">Insights</a></li></ul></div>
+        <div><h3>Quick Links</h3><ul><li><a href="#about">Features</a></li><li><a href="#cta">Pricing</a></li><li><a href="#faq">How it Works</a></li><li><a href="#cta">Contact Us</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="foot-bottom wrap">
+      <p>© 2026 Bracket. All rights reserved.</p>
+      <ul class="socials">
+        <li><a href="#cta" aria-label="Bracket on X"><img src="img/x.svg" alt="" width="24" height="24"></a></li>
+        <li><a href="#cta" aria-label="Bracket on Facebook"><img src="img/facebook.svg" alt="" width="24" height="24"></a></li>
+        <li><a href="#cta" aria-label="Bracket on LinkedIn"><img src="img/linkedin.svg" alt="" width="24" height="24"></a></li>
+      </ul>
+    </div>
+    <p class="concept wrap">Bracket is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The numbers, testimonials, teams and players are sample content, and the FAQ answers were written for this concept.</p>
+    <div class="foot-word" aria-hidden="true"><img src="img/bracket-footer.svg" alt="" width="1440" height="246" loading="lazy"></div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
