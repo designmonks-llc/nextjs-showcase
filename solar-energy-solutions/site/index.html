@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solynt, a Solar Energy Landing Page Concept</title>
+  <meta name="description" content="Solynt is a solar energy landing page concept with services, a homeowner story, a case study and a quote call to action. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#e7ede9">
+  <link rel="preload" href="fonts/at-gambit-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 32 32"><path d="M31.998 0H23.998V8H31.998V0Z"/><path d="M32 16 24 8 16 0H8V8H24V24H32V16Z" fill-rule="evenodd"/><path d="M8 24V8H0V24H8V32H24V24H8ZM20 20V12H12V20H20Z" fill-rule="evenodd"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 49 48"><path d="M26 16.5 33.5 24 26 31.5M33.5 24H15.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-diag" viewBox="0 0 32 32"><path d="M10.4 10.4h10.6V21M21 10.4 8.3 23.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 18 15 12 9 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 19.5 19.5"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" transform="matrix(1 0 0 -1 0 19.5)"><path d="M.75.75h18v18h-18z"/><path d="M14.75 13.75h-5v-13M7.75 7.75h5"/></g></symbol>
+    <symbol id="i-ig" viewBox="0 0 19.5 19.5"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" transform="matrix(1 0 0 -1 0 19.5)"><path d="M.75.75h18v18h-18z" stroke-linecap="square"/><circle cx="9.75" cy="9.75" r="4.5"/><path d="M15.26 15.25h-.01" stroke-width="2" stroke-linecap="square"/></g></symbol>
+    <symbol id="i-in" viewBox="0 0 19.5 19.5"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" transform="matrix(1 0 0 -1 0 19.5)"><path d="M4.75 12.75v-8"/><path d="M8.75 8.75v-4m0 4a3 3 0 0 0 6 0v-4m-6 4v4"/><path d="M4.76 14.75h-.01" stroke-width="2" stroke-linecap="round"/><path d="M.75.75h18v18h-18z" stroke-linecap="square"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 20.93 20.12"><path d="M11.92 8.61 19.47 1.06M9.02 11.51l5.45 7.55h5L11.92 8.61 6.47 1.06h-5l7.55 10.45ZM1.47 19.06l7.55-7.55" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="img/hero.webp" alt="" width="1600" height="1067" fetchpriority="high">
+      <span class="hero-shade"></span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Solynt home">
+        <svg class="brand-mark" width="32" height="32" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span>Solynt</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#case-study">Case Study</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#quote">Pricing</a></li>
+        </ul>
+        <a class="btn-dark" href="#quote">Send a Query</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg class="i-open" width="24" height="24" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="i-shut" width="24" height="24" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#about">About</a>
+        <a href="#case-study">Case Study</a>
+        <a href="#services">Services</a>
+        <a href="#quote">Pricing</a>
+        <a class="btn-dark" href="#quote">Send a Query</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="hero-copy intro">
+        <h1>Energizing a Radiant Tomorrow</h1>
+        <p class="hero-lead">A property with solar panels harnessing energy and batteries storing electricity.</p>
+        <a class="btn" href="#quote"><span>Get Started for Free</span><svg class="btn-icon" width="49" height="48" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-card intro">
+        <img class="hero-card-img" src="img/hero-card.webp" alt="Modern glass house with solar panels in the mountains" width="280" height="280" loading="lazy">
+        <div class="hero-card-body">
+          <div class="hero-card-top">
+            <span class="avatars" aria-hidden="true">
+              <img src="img/avatar-1.webp" alt="" width="40" height="40"><img src="img/avatar-2.webp" alt="" width="40" height="40"><img src="img/avatar-3.webp" alt="" width="40" height="40"><img src="img/avatar-4.webp" alt="" width="40" height="40">
+            </span>
+            <strong>120K+</strong>
+          </div>
+          <p>Discover our eco-friendly solar solution designed to pave the way for a cleaner, greener tomorrow.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-left" data-reveal>
+        <p class="eyebrow">About Us</p>
+        <h2 id="about-title" class="about-title">Solynt helps you harness solar energy, saving over $2,000 a year and reducing your environmental impact</h2>
+        <a class="btn" href="#services"><span>Our Journey</span><svg class="btn-icon" width="49" height="48" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <span class="about-divider" aria-hidden="true"></span>
+      <div class="about-right">
+        <div class="about-top">
+          <p class="about-lead" data-reveal>Harnessing solar energy is smart, eco-friendly, and economical. With Solynt, convert sunlight into savings, lower energy costs, and boost your property's value while helping the environment.</p>
+          <div class="stats">
+            <div class="stat" data-reveal><p class="stat-num">130K</p><p class="stat-text">Residences energized by sustainable power via EcoWatt.</p></div>
+            <div class="stat" data-reveal><p class="stat-num">34%</p><p class="stat-text">Users saw quick drops in energy costs.</p></div>
+          </div>
+        </div>
+        <a class="link-arrow link-lg" href="#quote" data-reveal><span>Switch to Solynt and be part of the renewable future.</span><svg width="33" height="31" aria-hidden="true"><use href="#i-diag"/></svg></a>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services-side">
+        <div class="services-head" data-reveal>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title" class="title">Tailored Solar Solutions Designed Just for You</h2>
+          <p class="lead">We create solar solutions that blend innovation with design.</p>
+          <a class="btn" href="#quote"><span>Get a Custom Estimate</span><svg class="btn-icon" width="49" height="48" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure class="photo services-photo tint" data-reveal>
+          <img src="img/services-main.webp" alt="Solar engineer in a hard hat holding a tablet next to solar panels" width="1024" height="683" loading="lazy">
+        </figure>
+      </div>
+      <ul class="service-list">
+        <li class="service" data-reveal>
+          <figure class="photo service-img tint"><img src="img/service-1.webp" alt="Technician kneeling on a large rooftop solar array" width="900" height="600" loading="lazy"></figure>
+          <div class="service-body">
+            <h3>Reliable Solar Energy Solutions</h3>
+            <p>We provide sustainable energy solutions for homes and businesses, emphasizing innovation.</p>
+            <a class="link-arrow" href="#quote"><span>Learn More</span><svg width="33" height="31" aria-hidden="true"><use href="#i-diag"/></svg><span class="sr">about reliable solar energy solutions</span></a>
+          </div>
+        </li>
+        <li class="service" data-reveal>
+          <figure class="photo service-img tint tint-deep"><img src="img/service-2.webp" alt="Rows of solar panels on a commercial solar farm" width="479" height="538" loading="lazy"></figure>
+          <div class="service-body">
+            <h3>Commercial Systems</h3>
+            <p>Scalable energy solutions that power your operations while shrinking your carbon footprint.</p>
+            <a class="link-arrow" href="#quote"><span>Learn More</span><svg width="33" height="31" aria-hidden="true"><use href="#i-diag"/></svg><span class="sr">about commercial systems</span></a>
+          </div>
+        </li>
+        <li class="service" data-reveal>
+          <figure class="photo service-img tint tint-fade"><img src="img/service-3.webp" alt="Cutaway 3D model of a house with rooftop solar and wiring" width="600" height="680" loading="lazy"></figure>
+          <div class="service-body">
+            <h3>3D Energy Modeling</h3>
+            <p>Advanced simulations that let you visualize solar performance and ROI before installation.</p>
+            <a class="link-arrow" href="#quote"><span>Learn More</span><svg width="33" height="31" aria-hidden="true"><use href="#i-diag"/></svg><span class="sr">about 3D energy modeling</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="story" aria-labelledby="story-title">
+      <div class="story-media" data-reveal>
+        <figure class="photo story-photo tint tint-strong">
+          <img src="img/testimonial.webp" alt="White family home with a wooden garage door and solar panels on the roof" width="1024" height="683" loading="lazy">
+        </figure>
+        <div class="profile">
+          <img src="img/taylor.webp" alt="" width="58" height="58" loading="lazy">
+          <div><p class="profile-name">Taylor Evans</p><p class="profile-role">Homeowner · Austin, TX</p></div>
+        </div>
+      </div>
+      <div class="story-content">
+        <div class="story-head" data-reveal>
+          <div class="story-brand">
+            <img src="img/villa-mark.svg" alt="" width="42" height="40">
+            <h2 id="story-title">Evans Villa</h2>
+          </div>
+          <div class="arrows" aria-hidden="true">
+            <span class="arrow arrow-ghost"><svg width="24" height="24"><use href="#i-chev"/></svg></span>
+            <span class="arrow arrow-soft"><svg width="24" height="24"><use href="#i-chev"/></svg></span>
+          </div>
+        </div>
+        <blockquote class="quote" data-reveal>
+          <p>“Switching to solar with Solynt was the smartest investment we’ve made. Our energy bills dropped immediately, and the system paid for itself faster than expected. The entire process, from consultation to installation, was seamless and professional.”</p>
+        </blockquote>
+        <div class="story-stats">
+          <div class="stat" data-reveal><p class="stat-num">4.2X</p><p class="stat-label">Return on Investment</p><p class="stat-small">Clean energy that pays for itself</p></div>
+          <div class="stat" data-reveal><p class="stat-num">92%</p><p class="stat-label">Energy Cost Reduction</p><p class="stat-small">Measured across 12 months</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cases" id="case-study" aria-labelledby="cases-title">
+      <div class="cases-head">
+        <div class="cases-intro" data-reveal>
+          <p class="eyebrow">Case Studies</p>
+          <h2 id="cases-title" class="title">Case Studies of our Latest Project</h2>
+          <p class="lead">For every project at first we start from a case study that helps us to understand customer needs, pain points, trends and so on.</p>
+        </div>
+        <div class="cases-actions" data-reveal>
+          <div class="arrows" aria-hidden="true">
+            <span class="arrow arrow-ghost"><svg width="24" height="24"><use href="#i-chev"/></svg></span>
+            <span class="arrow arrow-white"><svg width="24" height="24"><use href="#i-chev"/></svg></span>
+          </div>
+          <div class="cases-row">
+            <ul class="socials" aria-label="Social links (sample)">
+              <li><a href="#top" aria-label="Facebook"><svg width="18" height="18" aria-hidden="true"><use href="#i-fb"/></svg></a></li>
+              <li><a href="#top" aria-label="Instagram"><svg width="18" height="18" aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+              <li><a href="#top" aria-label="LinkedIn"><svg width="18" height="18" aria-hidden="true"><use href="#i-in"/></svg></a></li>
+              <li><a href="#top" aria-label="X"><svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+            </ul>
+            <a class="btn" href="#quote"><span>Get in Touch</span><svg class="btn-icon" width="49" height="48" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <article class="case">
+        <div class="case-copy" data-reveal>
+          <h3>Solar Home Installation in Austin, TX</h3>
+          <p class="case-service"><span>Service:</span> <strong>Solar Design &amp; Installation</strong></p>
+          <p class="case-text">Solynt partnered with contractors to provide a solar energy solution for a new eco-home in Austin. We integrated rooftop solar panels, battery storage, and smart home features, helping homeowners cut energy bills by over 70%.</p>
+          <dl class="case-meta">
+            <div><dt>Date</dt><dd>June 2025</dd></div>
+            <div><dt>Location</dt><dd>Austin, TX</dd></div>
+          </dl>
+        </div>
+        <figure class="photo case-photo" data-reveal>
+          <img src="img/case-study.webp" alt="Father holding his daughter and pointing at their new solar roof" width="908" height="1024" loading="lazy">
+        </figure>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer" id="quote">
+    <div class="cta">
+      <h2 class="cta-title" data-reveal>Join Homeowners and Businesses Switching to Clean Energy</h2>
+      <div class="cta-side" data-reveal>
+        <ul class="ticks">
+          <li>Free consultation</li>
+          <li>Zero upfront cost</li>
+          <li>Custom plans for homes and business</li>
+        </ul>
+        <a class="btn" href="#top"><span>Get a Free Quote</span><svg class="btn-icon" width="49" height="48" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="foot">
+      <div class="foot-main">
+        <a class="foot-brand" href="#top" aria-label="Solynt home" data-reveal>
+          <svg class="foot-mark" width="149" height="149" aria-hidden="true"><use href="#i-logo"/></svg>
+          <span>Solynt</span>
+        </a>
+        <div class="foot-cols" data-reveal>
+          <div><p class="foot-head">Quick Links</p><ul><li><a href="#top">Blog</a></li><li><a href="#quote">Contact</a></li><li><a href="#about">Our team</a></li></ul></div>
+          <div><p class="foot-head">Nav Item</p><ul><li><a href="#quote">Pricing</a></li><li><a href="#services">Service</a></li><li><a href="#case-study">Case studies</a></li></ul></div>
+          <div><p class="foot-head">Office</p><address>123 Solar Lane,<br>Austin, TX 78701</address></div>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <p>© 2025 Solynt. All rights reserved. <span class="sep">|</span> Privacy Policy <span class="sep">|</span> Terms of Service</p>
+        <ul class="socials socials-light" aria-label="Social links (sample)">
+          <li><a href="#top" aria-label="Facebook"><svg width="18" height="18" aria-hidden="true"><use href="#i-fb"/></svg></a></li>
+          <li><a href="#top" aria-label="Instagram"><svg width="18" height="18" aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+          <li><a href="#top" aria-label="LinkedIn"><svg width="18" height="18" aria-hidden="true"><use href="#i-in"/></svg></a></li>
+          <li><a href="#top" aria-label="X"><svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+        </ul>
+      </div>
+      <p class="concept">Solynt is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The numbers, the homeowner story, the case study and the address are sample content from the design.</p>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
