@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zotur, an AI Aggregator Landing Page Concept</title>
+  <meta name="description" content="Zotur is an AI aggregator landing page concept: every AI tool under one roof for one monthly price, with a tool directory, a price comparison, testimonials and app links. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preload" href="fonts/gotham-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/gotham-book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="lights" aria-hidden="true">
+    <span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span><span class="beam b4"></span>
+  </div>
+
+  <header class="nav-bar" id="top">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="logo" href="#top" aria-label="Zotur home"><img src="img/logo.svg" alt="" width="107" height="25"></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#footer">Affiliate</a></li>
+        </ul>
+        <div class="nav-btns">
+          <a class="btn btn-ghost" href="#cta">Sign In</a>
+          <a class="btn btn-primary" href="#pricing">Get Full access</a>
+        </div>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#tools">Tools</a>
+        <a href="#footer">Affiliate</a>
+        <a href="#cta">Sign In</a>
+        <a href="#pricing">Get Full access</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy intro">
+        <div class="hero-text">
+          <h1 id="hero-title">All your AI tools Under One roof - In <span class="grad">Only $15.</span></h1>
+          <p class="lead">Discover top-rated tools at unbeatable prices, only at Zotur. Quality doesn’t have to come with a high price tag. Choose the best!</p>
+        </div>
+        <div class="hero-row">
+          <form class="email-pill" action="#" novalidate>
+            <label class="sr-only" for="email">Your email</label>
+            <input id="email" name="email" type="email" placeholder="Type your E-mail" autocomplete="email">
+            <button class="btn btn-primary" type="submit">Get Full access</button>
+          </form>
+          <div class="social-proof">
+            <div class="avatars">
+              <img src="img/avatar-1.webp" alt="" width="32" height="32">
+              <img src="img/avatar-2.webp" alt="" width="32" height="32">
+              <img src="img/avatar-3.webp" alt="" width="32" height="32">
+              <img src="img/avatar-4.webp" alt="" width="32" height="32">
+            </div>
+            <p>Join 120K happy customers world wide</p>
+          </div>
+        </div>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="logo-cols" aria-hidden="true">
+        <div class="logo-col">
+          <img src="img/ai-grok.svg" alt="" width="48" height="48">
+          <img src="img/ai-perplexity.svg" alt="" width="41" height="48">
+          <img src="img/ai-v0.svg" alt="" width="48" height="48">
+          <img src="img/ai-suno.svg" alt="" width="91" height="22">
+          <img src="img/ai-claude.svg" alt="" width="48" height="48">
+          <img src="img/ai-gemini.svg" alt="" width="48" height="48">
+          <img src="img/ai-copilot.svg" alt="" width="53" height="48">
+          <img src="img/ai-gemini.svg" alt="" width="48" height="48">
+        </div>
+        <div class="logo-col col-2">
+          <img src="img/ai-chatgpt.svg" alt="" width="48" height="48">
+          <img src="img/ai-midjourney.svg" alt="" width="58" height="48">
+          <img src="img/ai-gemini-2.svg" alt="" width="52" height="52">
+          <img src="img/ai-grok-2.svg" alt="" width="44" height="44">
+          <img src="img/ai-copilot-2.svg" alt="" width="48" height="44">
+          <img src="img/ai-chatgpt.svg" alt="" width="48" height="48">
+          <img src="img/ai-gemini.svg" alt="" width="48" height="48">
+        </div>
+      </div>
+    </section>
+
+    <section class="tools wrap" id="tools" aria-labelledby="tools-title">
+      <div class="tools-card" data-reveal>
+        <span class="glow-line" aria-hidden="true"></span>
+        <div class="sec-head">
+          <h2 id="tools-title">Every <span class="grad">AI tools</span> you’ll ever need</h2>
+          <p>One platform for all AI related tools</p>
+        </div>
+        <ul class="tabs" aria-label="Tool categories">
+          <li class="tab is-active" aria-current="true"><img src="img/tab-writing.svg" alt="" width="24" height="24">Writing</li>
+          <li class="tab"><img src="img/tab-research.svg" alt="" width="24" height="24">Research &amp; Design</li>
+          <li class="tab"><img src="img/tab-video.svg" alt="" width="24" height="24">Video</li>
+          <li class="tab"><img src="img/tab-art.svg" alt="" width="24" height="24">Art</li>
+          <li class="tab"><img src="img/tab-coding.svg" alt="" width="24" height="24">Coding</li>
+          <li class="tab"><img src="img/tab-personal.svg" alt="" width="24" height="24">Personal</li>
+        </ul>
+        <div class="tool-grid" aria-label="Writing tools">
+          <article class="tool"><img src="img/tool-chatgpt.svg" alt="" width="48" height="48"><h3>ChatGPT (OpenAI)</h3><p>Your projects smarter with AI-driven tools.</p></article>
+          <article class="tool"><img src="img/tool-jasper.svg" alt="" width="82" height="46"><h3>Jasper</h3><p>AI into your apps and platforms with friendly APIs</p></article>
+          <article class="tool"><img src="img/tool-writesonic.svg" alt="" width="48" height="48"><h3>Writesonic</h3><p>Get 24/7 assistance and multilingual support</p></article>
+          <article class="tool"><img src="img/tool-copyai.svg" alt="" width="48" height="48"><h3>Copy.ai</h3><p>From automation to analytics - a rich library</p></article>
+          <article class="tool"><img src="img/tool-notion.svg" alt="" width="46" height="48"><h3>Notion AI</h3><p>Your projects smarter with AI-driven tools.</p></article>
+          <article class="tool"><img src="img/tool-sudowrite.svg" alt="" width="48" height="48"><h3>Sudowrite</h3><p>AI into your apps and platforms with friendly APIs</p></article>
+          <article class="tool"><img src="img/tool-grammarly.svg" alt="" width="41" height="41"><h3>GrammarlyGO</h3><p>Get 24/7 assistance and multilingual support</p></article>
+          <article class="tool"><img class="flip" src="img/tool-quillbot.svg" alt="" width="49" height="49"><h3>Quillbot</h3><p>From automation to analytics - a rich library</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap pricing-inner">
+        <div class="sec-head" data-reveal>
+          <h2 id="pricing-title">Save Big with Zotur</h2>
+          <p class="narrow">Why pay for multiple subscriptions when you can get everything for $15/mo?</p>
+        </div>
+        <div class="plans">
+          <article class="plan plan-old" data-reveal>
+            <span class="chip"><img src="img/dot-red.svg" alt="" width="12" height="12">The Old way</span>
+            <div class="plan-top">
+              <h3>Other ways</h3>
+              <p>If you subscribe to each service individually, you’d pay at least:</p>
+            </div>
+            <p class="price"><strong>$340</strong><span>/Month</span></p>
+            <div class="plan-list">
+              <h4>You will get:</h4>
+              <ul>
+                <li>Megatron<span>$20/Month</span></li>
+                <li>GPT-4<span>$20/Month</span></li>
+                <li>Elixir<span>$20/Month</span></li>
+                <li>RCNN<span>$20/Month</span></li>
+                <li>VGGNet<span>$20/Month</span></li>
+                <li>CycleGAN<span>$20/Month</span></li>
+                <li>DeepDream<span>$20/Month</span></li>
+                <li>MobileNet<span>$20/Month</span></li>
+                <li>Attention Mechanism<span>$20/Month</span></li>
+                <li>Detective<span>$20/Month</span></li>
+                <li>GuardDuty<span>$20/Month</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="plan plan-zotur" data-reveal>
+            <span class="chip"><img src="img/dot-green.svg" alt="" width="12" height="12">The Zotur way</span>
+            <div class="plan-top">
+              <h3>With Zotur</h3>
+              <p>One Zotur plan gives you every tool below for one monthly price:</p>
+            </div>
+            <p class="price"><strong>$15</strong><span>/Month</span></p>
+            <div class="plan-list">
+              <h4>You will get:</h4>
+              <ul class="checks">
+                <li>Megatron<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>GPT-4<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>Elixir<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>RCNN<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>VGGNet<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>CycleGAN<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>DeepDream<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>MobileNet<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>Attention Mechanism<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>Detective<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+                <li>GuardDuty<img src="img/check.svg" alt="Included" width="28" height="28"></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <a class="btn btn-white" href="#cta" data-reveal>Get full access for only $15</a>
+      </div>
+    </section>
+
+    <section class="efficiency wrap" id="efficiency" aria-labelledby="eff-title">
+      <div class="sec-head" data-reveal>
+        <h2 id="eff-title">Be 95% efficient with <span class="grad">Zotur</span></h2>
+        <p>Unlock Your Workflow with 100+ Powerful AI Tools</p>
+      </div>
+      <div class="features">
+        <article class="feature" data-reveal><img src="img/eff-management.svg" alt="" width="60" height="60"><h3>Management</h3><p>Your projects smarter with AI-driven tools.</p></article>
+        <article class="feature" data-reveal><img src="img/eff-api.svg" alt="" width="60" height="60"><h3>API &amp; SDK</h3><p>AI into your apps and platforms with friendly APIs</p></article>
+        <article class="feature" data-reveal><img src="img/eff-globe.svg" alt="" width="60" height="60"><h3>Global support</h3><p>Get 24/7 assistance and multilingual support</p></article>
+        <article class="feature" data-reveal><img src="img/eff-tools.svg" alt="" width="60" height="60"><h3>100+ AI tools</h3><p>From automation to analytics - a rich library</p></article>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap reviews-inner">
+        <div class="reviews-head" data-reveal>
+          <div class="sec-head left">
+            <h2 id="reviews-title">Trusted by <span class="grad">Businesses</span></h2>
+            <p>Loved by thousands of professionals all over the world</p>
+          </div>
+          <div class="slider-nav">
+            <button class="round prev" type="button" aria-label="Previous review" disabled><img src="img/arrow-prev.svg" alt="" width="20" height="20"></button>
+            <p class="count" aria-live="polite"><span class="cur">1</span> of <span class="total">2</span></p>
+            <button class="round next" type="button" aria-label="Next review"><img src="img/arrow-next.svg" alt="" width="20" height="20"></button>
+          </div>
+        </div>
+        <div class="track-wrap" data-reveal>
+          <div class="track">
+            <figure class="review r1">
+              <div class="photo"><img src="img/person-1.webp" alt="Portrait of a smiling young man in a green sweater" width="640" height="770" loading="lazy"></div>
+              <div class="review-body">
+                <blockquote><p>Best platform for managing a multi-subscription model for AI tools that's easy to use.</p></blockquote>
+                <figcaption><strong>Rafid Anmon</strong><span>Product designer</span></figcaption>
+              </div>
+            </figure>
+            <figure class="review r2">
+              <div class="photo"><img src="img/person-2.webp" alt="Portrait of a smiling young woman with long hair" width="640" height="770" loading="lazy"></div>
+              <div class="review-body">
+                <blockquote><p>Best platform for a multi-subscription model for AI tools. It is easy to use and pretty reasonable.</p></blockquote>
+                <figcaption><strong>Rafid Anmon</strong><span>Product designer</span></figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <a class="btn btn-primary btn-lg" href="#pricing" data-reveal>Get Full access to Zotur<img src="img/arrow-next.svg" alt="" width="20" height="20"></a>
+      </div>
+    </section>
+
+    <section class="simpler" id="cta" aria-labelledby="simpler-title">
+      <div class="wrap simpler-inner">
+        <div class="sec-head" data-reveal>
+          <h2 id="simpler-title">A simpler <span class="grad">Solution</span></h2>
+          <p>Unlock Your Workflow with 100+ Powerful AI Tools</p>
+        </div>
+        <ul class="apps" aria-label="Apps you can reach through Zotur" data-reveal>
+          <li><img src="img/app-01.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-02.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-03.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-04.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-05.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-06.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-07.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-08.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-09.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-10.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-11.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-12.webp" alt="" width="60" height="60"></li>
+          <li class="row-break" aria-hidden="true"></li>
+          <li><img src="img/app-13.webp" alt="Dropbox" width="60" height="60"></li>
+          <li><img src="img/app-14.webp" alt="TikTok" width="60" height="60"></li>
+          <li><img src="img/app-15.webp" alt="Twitter" width="60" height="60"></li>
+          <li><img src="img/app-16.webp" alt="Discord" width="60" height="60"></li>
+          <li><img src="img/app-17.webp" alt="" width="60" height="60"></li>
+          <li><img src="img/app-18.webp" alt="" width="60" height="60"></li>
+        </ul>
+        <a class="btn btn-white glow" href="#pricing" data-reveal>Get full access for only $15</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <img src="img/logo.svg" alt="Zotur" width="107" height="25">
+          <p>Unlock Your Workflow with 100+ Powerful AI Tools</p>
+          <div class="badges">
+            <a href="#top" aria-label="Download on the App Store (concept link)"><img src="img/badge-app-store.webp" alt="" width="223" height="70"></a>
+            <a href="#top" aria-label="Get it on Google Play (concept link)"><img src="img/badge-google-play.webp" alt="" width="209" height="71"></a>
+          </div>
+        </div>
+        <div class="foot-links">
+          <div>
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#top">Jobs</a></li>
+              <li><a href="#top">Employer</a></li>
+              <li><a href="#top">Careers</a></li>
+              <li><a href="#top">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>About us</h3>
+            <ul>
+              <li><a href="#top">Company milestone</a></li>
+              <li><a href="#top">Web mail</a></li>
+              <li><a href="#top">Employer</a></li>
+              <li><a href="#top">Board of Directors</a></li>
+              <li><a href="#top">Senior Management</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>©2026 All rights reserved</p>
+        <div class="socials">
+          <a href="#top" aria-label="Instagram"><img src="img/social-1.svg" alt="" width="26" height="26"></a>
+          <a href="#top" aria-label="Telegram"><img src="img/social-2.svg" alt="" width="26" height="26"></a>
+          <a href="#top" aria-label="TikTok"><img src="img/social-3.svg" alt="" width="26" height="26"></a>
+          <a href="#top" aria-label="YouTube"><img src="img/social-4.svg" alt="" width="24" height="24"></a>
+        </div>
+      </div>
+      <p class="concept">Zotur is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The prices, customer numbers and testimonials are sample content from the design, and the tool names only show how a directory could look.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
