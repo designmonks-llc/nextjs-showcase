@@ -82,6 +82,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`ossia`](ossia/) | Ossia — Jewels for the Wrist and the Hand | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/ossia/](https://lab.designmonks.co/projects/ossia/) |
 | [`paceform`](paceform/) | Paceform · The AI coach that reads your body | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/paceform/](https://lab.designmonks.co/projects/paceform/) |
 | [`real-estate-agency`](real-estate-agency/) | Homora, a Nature Real Estate Agency Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/real-estate-agency/](https://lab.designmonks.co/projects/real-estate-agency/) |
+| [`solar-energy-solutions`](solar-energy-solutions/) | Solynt, a Solar Energy Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/solar-energy-solutions/](https://lab.designmonks.co/projects/solar-energy-solutions/) |
 | [`stride-fitness-motion`](stride-fitness-motion/) | Stride Fitness Dashboard Motion | designmonks | [claude.ai](https://claude.ai/artifact/4W5htWWZWyvdagKtTNemEn) |
 | [`talkie`](talkie/) | Talkie — Conversational AI Agent Builder | Atiqur Rahaman | [lab/projects/talkie/](https://lab.designmonks.co/projects/talkie/) |
 | [`thikana`](thikana/) | Thikana Case Study · An AI home agent for families in Dhaka | [@atiq31416](https://github.com/atiq31416) | [lab/projects/thikana/](https://lab.designmonks.co/projects/thikana/) |
