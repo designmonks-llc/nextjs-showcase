@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onleads, a CRM and Lead Manager Landing Page Concept</title>
+  <meta name="description" content="Onleads is a CRM and lead manager landing page concept with lead capture, pipeline management, analytics and a feature based pricing card. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#f0f7f7">
+  <link rel="preload" href="fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/editorial-ultrabold-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 32 32"><circle cx="9" cy="9" r="7.4"/><circle cx="23" cy="9" r="7.4"/><circle cx="9" cy="23" r="7.4"/><circle cx="23" cy="23" r="7.4"/><rect x="9" y="9" width="14" height="14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 28 28"><circle cx="14" cy="9.3" r="4.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.3 23.3c.9-4.3 4.4-6.6 8.7-6.6s7.8 2.3 8.7 6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-hier" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 8.6 7.6 15.4M13.6 8.6l2.8 6.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3.5 5h17l-1.6 3.5H5.1L3.5 5ZM6.3 11.5h11.4l-1.7 3.6H8l-1.7-3.6ZM9.4 18h5.2L13 21h-2l-1.6-3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 16.5 5.5-5.5 4 4L21 6.5M15.5 6.5H21V12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20.5h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 7.3v3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="5.2" r=".75" fill="currentColor"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 16 16"><path d="m3.3 8.4 2.9 2.9 6.5-6.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 20 20"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 20 20"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 8.2h-1.6c-1.2 0-1.9.8-1.9 2V21M9.5 13h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 10.5V17M11.5 17v-6.5M11.5 13.3c0-1.6 1.2-2.8 2.6-2.8s2.4 1 2.4 2.8V17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="7.5" cy="7.6" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M3.5 3.5h5l12 17h-5l-12-17ZM20.5 3.5l-6.9 7.4M10.4 13.1 3.5 20.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="hero-scene" aria-hidden="true">
+      <img class="hero-sky" src="img/mountain.webp" alt="" width="2160" height="1940">
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Onleads home">
+        <svg class="brand-mark" width="32" height="32"><use href="#i-logo"/></svg>
+        <span>Onleads</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#roles">Product <svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#benefits">Resource <svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#pricing">Pricing <svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#features">Features <svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+      </ul>
+      <a class="btn btn-ghost btn-sm nav-signin" href="#cta">Sign in</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg width="24" height="24" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#roles">Product</a>
+        <a href="#benefits">Resource</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#features">Features</a>
+        <a href="#cta">Sign in</a>
+      </div>
+    </nav>
+
+    <div class="hero-copy">
+      <h1 class="intro">Your all-in-one CRM &amp; Lead Manager built to <em>convert</em> more</h1>
+      <p class="hero-sub intro">Track leads, close deals, and manage your pipeline with a dashboard.</p>
+      <div class="btn-row intro">
+        <a class="btn btn-ghost" href="#features">See in an Action</a>
+        <a class="btn btn-primary" href="#pricing">Start Free Trial <span class="btn-dot"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+
+    <div class="dash intro">
+      <img src="img/dashboard.webp" alt="Onleads dashboard with a customer list, search, sort and an Add Lead button" width="2386" height="1132">
+      <span class="dash-logo" aria-hidden="true"><svg width="32" height="32"><use href="#i-logo"/></svg>Onleads</span>
+    </div>
+
+    <div class="hills" aria-hidden="true"><img src="img/hills-hero.svg" alt=""></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+  </header>
+
+  <ul class="brands" aria-label="Sample brand logos from the design">
+    <li data-reveal><img src="img/logo-coinbase.svg" alt="Coinbase" width="131" height="38"></li>
+    <li data-reveal><img src="img/logo-spotify.svg" alt="Spotify" width="131" height="38"></li>
+    <li data-reveal class="b-slack"><img src="img/logo-slack.svg" alt="Slack" width="96" height="24"></li>
+    <li data-reveal><img src="img/logo-dropbox.svg" alt="Dropbox" width="131" height="38"></li>
+    <li data-reveal><img src="img/logo-webflow.svg" alt="Webflow" width="131" height="38"></li>
+  </ul>
+
+  <main id="main">
+    <section class="roles wrap" id="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title" class="h2 roles-title" data-reveal>Designed for every <em>growth</em>-focused role</h2>
+      <div class="faces" aria-hidden="true" data-reveal>
+        <img src="img/avatar-138.webp" alt="" style="--x:0;--y:0;--s:87">
+        <img src="img/avatar-137.webp" alt="" style="--x:198.5;--y:5;--s:34">
+        <img src="img/avatar-133.webp" alt="" style="--x:393;--y:20;--s:31">
+        <img src="img/avatar-134.webp" alt="" style="--x:268;--y:24;--s:99">
+        <img src="img/avatar-130.webp" alt="" style="--x:606;--y:22;--s:87">
+        <img src="img/avatar-132.webp" alt="" style="--x:463;--y:28;--s:55">
+        <img src="img/avatar-136.webp" alt="" style="--x:103.5;--y:49;--s:93">
+        <img src="img/avatar-129.webp" alt="" style="--x:508;--y:102;--s:75">
+        <img src="img/avatar-128.webp" alt="" style="--x:369;--y:109;--s:101">
+        <img src="img/avatar-139.webp" alt="" style="--x:20;--y:116;--s:61">
+        <img src="img/avatar-135.webp" alt="" style="--x:228.5;--y:142;--s:68">
+        <img src="img/avatar-131.webp" alt="" style="--x:644;--y:142;--s:41">
+        <img src="img/avatar-140.webp" alt="" style="--x:120;--y:176;--s:34">
+        <span class="faces-fade"></span>
+      </div>
+      <ul class="role-grid">
+        <li class="role is-active" data-reveal>
+          <span class="role-icon"><svg width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></span>
+          <h3>Sales Reps</h3>
+          <p>Stay on top of follow-ups and close deals faster</p>
+        </li>
+        <li class="role" data-reveal>
+          <span class="role-icon"><svg width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></span>
+          <h3>Marketing Teams</h3>
+          <p>Capture and route leads without the handoff hassle</p>
+        </li>
+        <li class="role" data-reveal>
+          <span class="role-icon"><svg width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></span>
+          <h3>Sales Managers</h3>
+          <p>Visualize performance and forecast accurately</p>
+        </li>
+        <li class="role" data-reveal>
+          <span class="role-icon"><svg width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></span>
+          <h3>SMB Owners</h3>
+          <p>Get the full picture of your customer funnel</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="benefits wrap" id="benefits" aria-labelledby="benefits-title">
+      <div class="benefits-box">
+        <header class="sec-head" data-reveal>
+          <span class="chip">Benefits</span>
+          <h2 id="benefits-title" class="h2">You need to grow <em>sales</em></h2>
+          <p class="sec-sub">Discover tools to enhance your sales performance.</p>
+        </header>
+        <div class="bcards">
+          <article class="bcard" data-reveal>
+            <span class="b-icon"><svg width="21" height="21" aria-hidden="true"><use href="#i-hier"/></svg></span>
+            <h3>Smart Lead Capture</h3>
+            <p>Automatically collect leads from forms, emails, and socials</p>
+            <img class="vis" src="img/card-b1.webp" alt="Lead table with Green Solutions, Digital Innovations and Stark Industries" width="341" height="159" loading="lazy">
+          </article>
+          <article class="bcard" data-reveal>
+            <span class="b-icon"><svg width="21" height="21" aria-hidden="true"><use href="#i-funnel"/></svg></span>
+            <h3>Pipeline Management</h3>
+            <p>Drag-and-drop deals across customizable stages</p>
+            <img class="vis" src="img/card-b2.webp" alt="Pipeline board with qualified deal columns" width="341" height="159" loading="lazy">
+          </article>
+          <article class="bcard bcard-3" data-reveal>
+            <span class="b-icon"><svg width="21" height="21" aria-hidden="true"><use href="#i-trend"/></svg></span>
+            <h3>Analytics That Drive Results</h3>
+            <p>Real-time performance insights for teams</p>
+            <img class="vis" src="img/card-b3.webp" alt="Profit and cost summary widget" width="341" height="159" loading="lazy">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features wrap" id="features" aria-labelledby="features-title">
+      <header class="sec-head" data-reveal>
+        <span class="chip">Functionalities</span>
+        <h2 id="features-title" class="h2">Built for sales <em>teams</em></h2>
+        <p class="sec-sub">Empowering your sales force with innovative strategies.</p>
+      </header>
+      <div class="fgrid">
+        <article class="fcard f1" data-reveal>
+          <div class="ftxt"><h3>Smart Lead Capture</h3><p>Automatically collect leads from forms, email, chat, and more. No manual entry needed.</p></div>
+          <img class="vis" src="img/card-f1.webp" alt="Lead list with Active and Inactive status tags and an Add Lead button" width="582" height="292" loading="lazy">
+        </article>
+        <article class="fcard f2" data-reveal>
+          <div class="ftxt"><h3>Tools Integration</h3><p>Connect your inbox to track conversations, send follow-ups, and manage email from your CRM.</p></div>
+          <img class="vis" src="img/card-f2.webp" alt="Connected app icons orbiting the CRM" width="302" height="267" loading="lazy">
+        </article>
+        <article class="fcard f3" data-reveal>
+          <div class="ftxt"><h3>Task Automation</h3><p>Automate lead assignment, follow-ups, and pipeline actions to save time and reduce manual work.</p></div>
+          <img class="vis" src="img/card-f3.webp" alt="Task timeline from 08:00 AM to 12:00 PM" width="302" height="264" loading="lazy">
+        </article>
+        <article class="fcard f4" data-reveal>
+          <div class="ftxt"><h3>Team Collaboration</h3></div>
+          <img class="vis" src="img/card-f4.webp" alt="Micro Team card with a New Assignee button" width="294" height="215" loading="lazy">
+        </article>
+        <article class="fcard f5" data-reveal>
+          <div class="ftxt"><h3>Pipeline Overview</h3><p>Get a clear view of your sales funnel with customizable stages</p></div>
+          <img class="vis" src="img/card-f5.webp" alt="Pipeline overview with qualified columns" width="324" height="167" loading="lazy">
+        </article>
+        <article class="fcard f6" data-reveal>
+          <div class="ftxt">
+            <h3>Mobile CRM Access</h3>
+            <p>Manage leads, tasks, and conversations on the go with full mobile access to your CRM.</p>
+            <img class="store" src="img/google-play.png" alt="Get it on Google Play badge (sample)" width="97" height="34" loading="lazy">
+          </div>
+          <img class="vis" src="img/card-phone.webp" alt="Onleads mobile app with leads, tasks and deals" width="286" height="293" loading="lazy">
+        </article>
+      </div>
+    </section>
+
+    <section class="feedback wrap" aria-labelledby="feedback-title">
+      <div class="fb-head" data-reveal>
+        <h2 id="feedback-title" class="h2">Customer <em>feedback</em></h2>
+        <img class="fb-quote" src="img/quote.svg" alt="" width="84" height="84">
+      </div>
+      <blockquote data-reveal>
+        <p>“We reduced lead response time by 60% and increased conversions by 30% in just 3 months. This CRM changed how we sell.”</p>
+      </blockquote>
+      <div class="fb-foot" data-reveal>
+        <div class="fb-person">
+          <img src="img/leslie.webp" alt="" width="63" height="63" loading="lazy">
+          <div><strong>Leslie Alexander</strong><span>Business Owner</span></div>
+        </div>
+        <div class="fb-arrows" aria-hidden="true">
+          <span class="fb-arrow"><svg width="20" height="20"><use href="#i-left"/></svg></span>
+          <span class="fb-arrow is-on"><svg width="20" height="20"><use href="#i-right"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="pricing-scene" aria-hidden="true">
+        <img class="pricing-sky" src="img/mountain.webp" alt="" width="2160" height="1940" loading="lazy">
+        <div class="hills hills-p"><img src="img/hills-pricing.svg" alt="" loading="lazy"></div>
+        <div class="pricing-fade"></div>
+      </div>
+      <div class="pricing-in">
+        <header class="sec-head" data-reveal>
+          <span class="chip">Pricing</span>
+          <h2 id="pricing-title" class="h2 pricing-title">Smart pricing for smart sales <em>teams</em></h2>
+        </header>
+        <div class="price-card" data-reveal>
+          <ul class="toggles">
+            <li><span>Smart lead capture <svg class="info" width="16" height="16" aria-hidden="true"><use href="#i-info"/></svg></span><label class="switch"><input type="checkbox" aria-label="Smart lead capture"><i></i></label></li>
+            <li><span>Task automation <svg class="info" width="16" height="16" aria-hidden="true"><use href="#i-info"/></svg></span><label class="switch"><input type="checkbox" aria-label="Task automation"><i></i></label></li>
+            <li><span>Pipeline management</span><label class="switch"><input type="checkbox" aria-label="Pipeline management"><i></i></label></li>
+            <li><span>Real-time analytics</span><label class="switch"><input type="checkbox" checked aria-label="Real-time analytics"><i></i></label></li>
+            <li><span>Email sync <svg class="info" width="16" height="16" aria-hidden="true"><use href="#i-info"/></svg></span><label class="switch"><input type="checkbox" checked aria-label="Email sync"><i></i></label></li>
+            <li><span>Lead import/export</span><label class="switch"><input type="checkbox" checked aria-label="Lead import/export"><i></i></label></li>
+            <li><span>Role-based access <svg class="info" width="16" height="16" aria-hidden="true"><use href="#i-info"/></svg></span><label class="switch"><input type="checkbox" checked aria-label="Role-based access"><i></i></label></li>
+          </ul>
+          <div class="bill">
+            <div>
+              <p class="bill-label">Total Bill <svg class="info" width="16" height="16" aria-hidden="true"><use href="#i-info"/></svg></p>
+              <p class="bill-price"><strong>$230</strong> <span>/Month</span></p>
+              <ul class="bill-list">
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>No hidden fees</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>Flexible billing</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>Cancel anytime</li>
+              </ul>
+            </div>
+            <a class="btn btn-white" href="#cta">Get Started Free <span class="btn-dot"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="cta" id="cta">
+        <h2 class="h1" data-reveal>Ready to close more <em>leads</em> in less time?</h2>
+        <p class="hero-sub" data-reveal>Start your free 14-day trial, No credit card required.</p>
+        <div class="btn-row" data-reveal>
+          <a class="btn btn-ghost" href="#top">Book a Live Demo</a>
+          <a class="btn btn-primary" href="#pricing">Get Started Free <span class="btn-dot"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Onleads home"><svg class="brand-mark" width="32" height="32"><use href="#i-logo"/></svg><span>Onleads</span></a>
+        <p>A powerful, customizable CRM platform designed to help sales teams capture, track, and convert leads with ease. From smart automation to real-time insights.</p>
+        <ul class="socials">
+          <li><a href="#top" aria-label="Facebook (sample link)"><svg width="24" height="24"><use href="#i-fb"/></svg></a></li>
+          <li><a href="#top" aria-label="Instagram (sample link)"><svg width="24" height="24"><use href="#i-ig"/></svg></a></li>
+          <li><a href="#top" aria-label="LinkedIn (sample link)"><svg width="24" height="24"><use href="#i-in"/></svg></a></li>
+          <li><a href="#top" aria-label="X (sample link)"><svg width="24" height="24"><use href="#i-x"/></svg></a></li>
+        </ul>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h3>Solutions</h3><ul><li><a href="#roles">For Sales Reps</a></li><li><a href="#roles">For Sales Managers</a></li><li><a href="#roles">For Marketing Teams</a></li><li><a href="#roles">For SMBs</a></li><li><a href="#pricing">Custom Enterprise Plans</a></li></ul></div>
+        <div><h3>Resources</h3><ul><li><a href="#top">Blog</a></li><li><a href="#top">Help Center</a></li><li><a href="#top">Case Studies</a></li><li><a href="#top">Webinars</a></li><li><a href="#top">API Docs</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="#top">About Us</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Contact</a></li><li><a href="#top">Partner Program</a></li><li><a href="#top">Press &amp; Media</a></li></ul></div>
+      </nav>
+      <p class="copy">© 2025 Onleads. All Rights Reserved.</p>
+    </div>
+    <p class="concept">Onleads is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The quote, price and brand logos are sample content from the design.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
