@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curelytics, an AI Consulting Services Landing Page Concept</title>
+  <meta name="description" content="Curelytics is an AI consulting services landing page concept: a red glowing hero with a 3D cyborg head, a services slider, two industry cards, a four part approach grid, client quotes and a call to action. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#921610">
+  <link rel="icon" href="img/brain.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/darker-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero-head.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">Curelytics</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#top" aria-current="page">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">About</a></li>
+        <li><a href="#footer">Resources</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta-mobile"><a class="btn btn-outline" href="#contact">Let's Talk</a></li>
+      </ul>
+      <a class="btn btn-outline nav-cta" href="#contact">Let's Talk</a>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-top intro">
+          <p class="eyebrow"><img src="img/brain.svg" alt="" width="24" height="24">Innovate with Intelligence</p>
+          <h1 class="hero-title">Cutting Edge AI Solutions</h1>
+          <a class="btn btn-white" href="#contact">Free Consultation</a>
+        </div>
+        <p class="hero-text intro">Transforming businesses through next-gen AI strategies and custom solutions. Empowering forward-thinking companies with scalable, data-driven intelligence</p>
+      </div>
+
+      <div class="hero-head intro-head"><img src="img/hero-head.webp" alt="A glossy 3D cyborg head with a glowing sensor on the forehead" width="496" height="699" fetchpriority="high"></div>
+
+      <div class="hero-side">
+        <img class="hero-line intro" src="img/hero-line.svg" alt="" width="441" height="56">
+        <div class="hero-card intro">
+          <img src="img/hero-card.webp" alt="A medical microscope arm in a red tinted video still" width="212" height="322">
+          <button class="play" type="button" aria-label="Play video (concept preview, no video attached)"></button>
+          <p class="play-note" role="status" aria-live="polite"></p>
+        </div>
+        <div class="trust intro">
+          <p class="score">5/5 <img src="img/star.svg" alt="" width="24" height="24"></p>
+          <p class="trust-text">Explore Our Trust Score<br>&amp; Customer Reviews</p>
+          <div class="faces">
+            <img src="img/avatar-1.webp" alt="" width="52" height="52">
+            <img src="img/avatar-2.webp" alt="" width="52" height="52">
+            <span class="face-plus"><img src="img/plus.svg" alt="" width="24" height="24"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="head reveal">
+        <h2 class="h2" id="services-title"><span class="silver">End-to-End AI</span> <span class="orange">Consulting Services</span></h2>
+        <p class="sub">Your one-stop partner for building, integrating, and scaling AI solutions. Start smart, scale fast All under one roof.</p>
+      </div>
+      <div class="slider reveal" data-slider>
+        <div class="track">
+          <article class="service-card">
+            <div class="service-copy">
+              <h3><span class="dim">Seamless AI Integration Without</span> <span class="white">Workflow Disruption</span></h3>
+              <p>Our solutions are designed to enhance your current systems, enabling smarter operations, faster decisions, and scalable growth all without the need for major overhauls.</p>
+            </div>
+            <img class="service-tile" src="img/service-tile.webp" alt="A glass app tile with a glowing blue face inside orange rings" width="339" height="382" loading="lazy">
+          </article>
+        </div>
+        <div class="controls" aria-label="Services slider">
+          <button class="arrow prev" type="button" aria-label="Previous"><img src="img/arrow-left.svg" alt="" width="24" height="24"></button>
+          <button class="arrow next" type="button" aria-label="Next"><img src="img/arrow-left.svg" alt="" width="24" height="24"></button>
+          <div class="bar"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="industries" id="industries" aria-labelledby="industries-title">
+      <h2 class="statement reveal" id="industries-title"><span class="grey">Empowering Industries Through Intelligent In an era defined by rapid digital transformation, industries are no longer driven solely</span> <span class="orange">by manpower machinery or even market trends.</span></h2>
+      <div class="slider reveal" data-slider>
+        <div class="track cards-2">
+          <article class="ind-card ind-orange">
+            <img class="ind-art" src="img/card-marketing.webp" alt="A copper 3D target with a dart in the center" width="378" height="297" loading="lazy">
+            <h3>AI-Powered Marketing Solutions</h3>
+            <p>Boost targeting, automate campaigns, and analyze performance in real-time AI tools.</p>
+            <a class="btn btn-outline" href="#contact">Let's Talk</a>
+          </article>
+          <article class="ind-card ind-dark">
+            <img class="ind-art" src="img/card-logistics.webp" alt="A silver 3D handshake inside a glass frame" width="304" height="295" loading="lazy">
+            <h3>AI-Optimized Logistics Solutions</h3>
+            <p>Enhance efficiency, reduce operational costs, and gain real-time visibility across your logistics.</p>
+            <a class="btn btn-outline" href="#contact">Let's Talk</a>
+          </article>
+        </div>
+        <div class="controls" aria-label="Industry slider">
+          <button class="arrow prev" type="button" aria-label="Previous"><img src="img/arrow-left.svg" alt="" width="24" height="24"></button>
+          <button class="arrow next" type="button" aria-label="Next"><img src="img/arrow-left.svg" alt="" width="24" height="24"></button>
+          <div class="bar"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <h2 class="statement reveal" id="approach-title"><span class="grey">At the heart of our AI consulting approach lies a to solving real problems with intelligent operations and</span> <span class="orange">unlocking deep insights to building future-ready.</span></h2>
+      <div class="grid">
+        <article class="box reveal">
+          <span class="icon"><img src="img/icon-solutions.webp" alt="" width="82" height="82" loading="lazy"></span>
+          <h3>AI Solutions</h3>
+          <p>We design strategies that match your specific goals and workflows, ensuring every AI solution aligns with your business vision, integrates seamlessly goals are met efficiently, and your team is empowered to scale with confidence.</p>
+        </article>
+        <article class="box reveal">
+          <span class="icon"><img src="img/icon-support.webp" alt="" width="80" height="80" loading="lazy"></span>
+          <h3>End-to-End Support</h3>
+          <p>From ideation to deployment we’re with you at every step, guiding your team through strategic planning, data model development, testing, and real-world implementation.</p>
+        </article>
+        <article class="box reveal">
+          <span class="icon"><img src="img/icon-expertise.webp" alt="" width="84" height="84" loading="lazy"></span>
+          <h3>Industry Expertise</h3>
+          <p>Our team brings deep, cross-industry expertise from revolutionizing patient care in healthcare and enhancing risk management in finance to optimizing customer experiences.</p>
+        </article>
+        <article class="box reveal">
+          <span class="icon"><img src="img/icon-architecture.webp" alt="" width="92" height="92" loading="lazy"></span>
+          <h3>Scalable Architecture</h3>
+          <p>Build once, scale as you grow with future-ready AI frameworks engineered for flexibility, performance, and long term success. Our solutions are designed to evolve.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="clients" id="clients" aria-labelledby="clients-title">
+      <div class="head reveal">
+        <h2 class="h2" id="clients-title"><span class="silver">Client Experiences That</span> <span class="orange">Speak Volumes</span></h2>
+        <p class="sub">Discover how our AI-driven solutions have transformed businesses, empowered teams, and delivered measurable results across industries.</p>
+      </div>
+      <div class="slider reveal" data-slider>
+        <div class="track quotes">
+          <figure class="quote">
+            <img src="img/client-1.webp" alt="" width="74" height="74" loading="lazy">
+            <figcaption><span class="name">Samantha Blake</span><span class="role">Founder, MindWell</span></figcaption>
+            <blockquote>What impressed us most was the clarity and transparency throughout the entire process. From the initial consultation to deployment, their team communicated every step with precision and honesty.</blockquote>
+          </figure>
+          <figure class="quote">
+            <img src="img/client-2.webp" alt="" width="74" height="74" loading="lazy">
+            <figcaption><span class="name">Ray Gallaghar</span><span class="role">Founder, LoveDesign</span></figcaption>
+            <blockquote>They didn’t just deliver an AI solution they helped us rethink how we operate. Efficiency is up, costs are down, and our decision making is smarter.</blockquote>
+          </figure>
+        </div>
+        <div class="controls" aria-label="Client quotes slider">
+          <button class="arrow prev" type="button" aria-label="Previous quote"><img src="img/arrow-left.svg" alt="" width="24" height="24"></button>
+          <button class="arrow next" type="button" aria-label="Next quote"><img src="img/arrow-left.svg" alt="" width="24" height="24"></button>
+          <div class="bar"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact" aria-labelledby="cta-title">
+      <div class="cta-inner reveal">
+        <h2 class="cta-title" id="cta-title"><span class="silver">Let’s Build the</span> <span class="orange">Future, Together</span></h2>
+        <p class="sub">Collaborate with our AI experts to design innovative, scalable solutions that drive impact, growth, and long-term success.</p>
+        <div class="cta-btns">
+          <a class="btn btn-white" href="#footer">Book a Demo</a>
+          <a class="btn btn-outline" href="#footer">Let's Talk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="foot-top">
+      <div class="foot-about">
+        <p class="foot-brand">Curelytics</p>
+        <p>Have questions, concerns, or just want to say hello? We’d love to hear from you. Reach out to our dedicated support team using the options below.</p>
+        <form class="news" novalidate>
+          <label for="news-email">Subscribe to newsletter</label>
+          <div class="field">
+            <input id="news-email" type="email" name="email" placeholder="Email" autocomplete="email">
+            <button type="submit" aria-label="Subscribe"><img src="img/chevron.svg" alt="" width="24" height="24"></button>
+          </div>
+          <p class="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <nav class="foot-col" aria-label="Quick links">
+        <p class="foot-title">Quick Links</p>
+        <ul>
+          <li><a href="#industries">Health &amp; wellness</a></li>
+          <li><a href="#industries">Logistics</a></li>
+          <li><a href="#industries">Marketing</a></li>
+          <li><a href="#services">Machine Learning</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Resources">
+        <p class="foot-title">Resources</p>
+        <ul>
+          <li><a href="#top">Mobile app</a></li>
+          <li><a href="#top">Blog</a></li>
+          <li><a href="#contact">Let’s Talk</a></li>
+          <li><a href="#top">Roadmap</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col foot-contact">
+        <p class="foot-title">Contact</p>
+        <ul>
+          <li><img src="img/call.svg" alt="" width="20" height="20">+8565 232 565</li>
+          <li><img src="img/sms.svg" alt="" width="20" height="20">customer.support@meditrust.com</li>
+          <li><img src="img/location.svg" alt="" width="20" height="20">126/2 Los Catos creep California, United State</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="copy">Copyright <img src="img/copyright.svg" alt="©" width="16" height="16"> 2025 curelytics. All rights reserved</p>
+      <p class="legal"><a href="#top">Terms of service</a><a href="#top">Privacy Policy</a></p>
+    </div>
+    <p class="concept">Curelytics is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The people, quotes, ratings and contact details are sample content from the design.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
