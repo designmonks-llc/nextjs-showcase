@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Innovibe, an Event Planning Agency Landing Page Concept</title>
+  <meta name="description" content="Innovibe is an event planning agency landing page concept: a teal auditorium hero, four service cards, an upcoming events schedule, a guest lineup, a grid of venues, questions and a booking line. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dmsans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <picture class="hero-bg">
+      <source media="(max-width: 600px)" srcset="img/hero-small.webp">
+      <img src="img/hero.webp" alt="" width="2400" height="1480" fetchpriority="high">
+    </picture>
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Innovibe, back to top"><img src="img/logo.svg" alt="" width="50" height="41"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#events">Events</a></li>
+        <li><a href="#services">Growth</a></li>
+        <li><a href="#spots">Sponsors</a></li>
+        <li><a href="#guests">Community</a></li>
+      </ul>
+      <a class="cta" href="#booking"><span>Become a member</span><i class="tile" aria-hidden="true"></i></a>
+    </nav>
+
+    <ul class="social hero-social" aria-label="Social channels">
+      <li><img src="img/facebook.svg" alt="Facebook" width="40" height="40"></li>
+      <li><img src="img/skype.svg" alt="Skype" width="40" height="41"></li>
+      <li><img src="img/twitter.svg" alt="Twitter" width="40" height="40"></li>
+      <li><img src="img/linkedin.svg" alt="LinkedIn" width="40" height="40"></li>
+    </ul>
+
+    <div class="hero-copy wrap">
+      <p class="hero-text intro">Transform events into unforgettable experiences that captivate guests and leave a lasting impression.</p>
+      <h1 class="hero-title intro">Innovibe</h1>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="services wrap" id="services" aria-labelledby="services-title">
+      <div class="services-head reveal">
+        <p class="label">[ Our Services ]</p>
+        <h2 class="h2" id="services-title">Tailored Event <em>Solutions</em></h2>
+      </div>
+      <div class="cards grid">
+        <a class="card card-big reveal" href="#booking">
+          <span class="card-img"><img src="img/service-conferences.webp" alt="A speaker talks in front of a seated audience" width="708" height="688" loading="lazy">
+            <span class="pills"><span>Event Logistics</span><span>Guest Management</span></span></span>
+          <span class="card-name">Conferences &amp; Seminars<i class="arrow" aria-hidden="true"></i></span>
+        </a>
+        <a class="card reveal" href="#booking">
+          <span class="card-img"><img src="img/service-weddings.webp" alt="A bride and groom face each other with a wildflower bouquet" width="700" height="681" loading="lazy">
+            <span class="pills pills-dim"><span>Custom Weddings</span></span></span>
+          <span class="card-name">Weddings<i class="arrow" aria-hidden="true"></i></span>
+        </a>
+        <a class="card reveal" href="#booking">
+          <span class="card-img"><img src="img/service-parties.webp" alt="Two glasses of sparkling wine on a window sill" width="700" height="681" loading="lazy">
+            <span class="pills"><span>Celebration in Style</span></span></span>
+          <span class="card-name">Private parties<i class="arrow" aria-hidden="true"></i></span>
+        </a>
+        <a class="card reveal" href="#booking">
+          <span class="card-img"><img src="img/service-corporate.webp" alt="Friends in evening wear raise their glasses" width="700" height="681" loading="lazy">
+            <span class="pills"><span>Professional Events</span></span></span>
+          <span class="card-name">Corporate events<i class="arrow" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="events" id="events" aria-labelledby="events-title">
+      <div class="events-left">
+        <div class="events-head">
+          <p class="label">[ Upcoming Events ]</p>
+          <h2 class="h2 reveal" id="events-title">Upcoming <em>Events</em></h2>
+        </div>
+        <p class="events-text reveal">We specialize in creating seamless, bespoke events that leave a lasting impression.</p>
+        <img class="wave-dark" src="img/wave-dark.webp" alt="" width="1000" height="272" loading="lazy">
+        <img class="wave-blue" src="img/wave-blue.webp" alt="" width="760" height="866" loading="lazy">
+      </div>
+      <div class="events-right">
+        <ul class="schedule">
+          <li class="reveal">
+            <div class="when">
+              <p class="date">20th Sep</p>
+              <p class="time">10.00 &nbsp;-&nbsp; 4.00 pm</p>
+              <a class="more" href="#booking" aria-label="Event details: AI and Machine Learning">Event details<img src="img/arrow-cyan.svg" alt="" width="20" height="20"></a>
+            </div>
+            <div class="what">
+              <h3>AI and Machine Learning</h3>
+              <p>Artificial Intelligence (AI) and Machine Learning (ML) are transformative technologies that enable systems</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="when">
+              <p class="date">21st Sep</p>
+              <p class="time">9.00 &nbsp;-&nbsp; 3.00 pm</p>
+              <a class="more" href="#booking" aria-label="Workshop details: Design Thinking">Workshop details<img src="img/arrow-cyan.svg" alt="" width="20" height="20"></a>
+            </div>
+            <div class="what">
+              <h3>Design Thinking</h3>
+              <p>A hands-on workshop focusing on the principles of Design Thinking, a user-centered approach</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="when">
+              <p class="date">15th Oct</p>
+              <p class="time">11.00 &nbsp;-&nbsp; 5.00 pm</p>
+              <a class="more" href="#booking" aria-label="Seminar details: Blockchain Technology">Seminar details<img src="img/arrow-cyan.svg" alt="" width="20" height="20"></a>
+            </div>
+            <div class="what">
+              <h3>Blockchain Technology</h3>
+              <p>Explore the fundamentals of Blockchain technology, its applications, and its potential to disrupt various industries</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guests" id="guests" aria-labelledby="guests-title">
+      <div class="wrap">
+        <p class="label">[ Upcoming guests ]</p>
+        <h2 class="h2 reveal" id="guests-title">Upcoming Guests to <em>Look Forward to</em></h2>
+        <div class="gallery reveal" role="group" aria-label="Guest portraits">
+          <span class="word word-l" aria-hidden="true">Guest</span>
+          <span class="word word-r" aria-hidden="true">Innovibe</span>
+          <figure class="g1"><img src="img/guest-1.webp" alt="Guest in a dark jacket over a white shirt" width="390" height="465" loading="lazy"></figure>
+          <figure class="g2"><img src="img/guest-2.webp" alt="Guest with a full beard in a cream coat" width="580" height="701" loading="lazy"></figure>
+          <figure class="g3"><img src="img/guest-3.webp" alt="Guest in a brown coat with a sheepskin collar on a sky blue backdrop" width="740" height="932" loading="lazy"></figure>
+          <figure class="g4"><img src="img/guest-4.webp" alt="Guest in a black suit with a dark red tie" width="580" height="701" loading="lazy"></figure>
+          <figure class="g5"><img src="img/guest-5.webp" alt="Smiling guest in a dark sweater" width="390" height="465" loading="lazy"></figure>
+        </div>
+        <p class="guests-text reveal">Get ready for an exciting lineup of guests that you won't want to miss! We have a variety of incredible personalities joining us, each bringing their unique flair and insights. Stay tuned for more details!</p>
+      </div>
+    </section>
+
+    <section class="spots" id="spots" aria-labelledby="spots-title">
+      <div class="wrap">
+        <div class="split reveal">
+          <h2 class="h2" id="spots-title">Stunning and <em>Picturesque Spots</em></h2>
+          <div class="side">
+            <p class="label">[ Our spots ]</p>
+            <p>We specialize in creating unique and unforgettable events set in breathtaking locations</p>
+          </div>
+        </div>
+        <div class="spot-grid">
+          <div class="spot s-big reveal">
+            <img src="img/spot-restaurant.webp" alt="A restaurant with long green leather booths and warm ceiling lights" width="1400" height="1387" loading="lazy">
+            <a class="explore" href="#booking"><span class="small">San Francisco</span><i class="dot" aria-hidden="true"></i><span class="strong">Explore this</span><i class="tile" aria-hidden="true"></i></a>
+            <ul class="tags"><li>Corporate Events</li><li>Professional Meetup</li><li>Networking Event</li></ul>
+          </div>
+          <div class="spot s-lake reveal">
+            <img src="img/spot-lake.webp" alt="A couple kisses on a lakeside terrace between stone columns" width="774" height="771" loading="lazy">
+            <ul class="tags"><li>Wedding</li><li>Venue</li></ul>
+          </div>
+          <div class="spot s-circus reveal">
+            <img src="img/spot-circus.webp" alt="Red and white striped tents with string lights at dusk" width="774" height="771" loading="lazy">
+            <ul class="tags"><li>Party</li><li>Private Party</li></ul>
+          </div>
+          <div class="spot s-terrace reveal">
+            <img src="img/spot-terrace.webp" alt="A covered terrace with green cushions and rattan chairs" width="774" height="771" loading="lazy">
+            <ul class="tags"><li>Professional Seminar</li><li>Meetups</li></ul>
+          </div>
+          <div class="spot s-hall reveal">
+            <img src="img/spot-hall.webp" alt="Rows of folding seats in a wood panelled hall" width="774" height="771" loading="lazy">
+            <ul class="tags"><li>Council</li><li>Conferences &amp; Seminars</li></ul>
+          </div>
+          <div class="spot s-light reveal">
+            <img src="img/spot-light.webp" alt="A glowing column of paper lanterns in a dark room" width="774" height="771" loading="lazy">
+            <ul class="tags"><li>Celebration</li><li>Birthday</li><li>Anniversary</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="split reveal">
+          <h2 class="h2" id="faq-title">Answers to <em>Your Questions</em></h2>
+          <div class="side">
+            <p class="label">[ faq ]</p>
+            <p>We focus on crafting unique, unforgettable events that truly resonate with attendees.</p>
+          </div>
+        </div>
+        <div class="faq-grid grid">
+          <details class="reveal"><summary>What event management services do we provide?</summary><p>Conferences and seminars, weddings, private parties and corporate events, with event logistics and guest management.</p></details>
+          <details class="reveal"><summary>How can I tailor my event with your help?</summary><p>Start with the kind of event and the spot you like, then call us and shape the details together.</p></details>
+          <details class="reveal"><summary>What events do we focus on managing?</summary><p>Professional seminars, meetups, weddings, birthdays, anniversaries and private parties.</p></details>
+          <details class="reveal"><summary>Can we assist with both small and large events?</summary><p>The spots on this page go from a private party to a full conference hall.</p></details>
+          <details class="reveal"><summary>What’s the booking process for your services?</summary><p>Pick a spot, note the date you have in mind and use the booking line below.</p></details>
+          <details class="reveal"><summary>Do we offer on-site support during events?</summary><p>Sample answer for this concept. The design leaves this reply open.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking wrap" id="booking" aria-labelledby="booking-title">
+      <h2 class="h2 reveal" id="booking-title">Looking for a reliable <em>Booking</em></h2>
+      <a class="call reveal" href="tel:+13945984958"><span class="small">Call us now</span><i class="dot" aria-hidden="true"></i><span class="strong">+1-394-598-4958</span><i class="phone" aria-hidden="true"></i></a>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="wrap">
+      <div class="foot-row">
+        <a class="foot-brand" href="#top"><img src="img/logo.svg" alt="" width="50" height="41">Innovibe</a>
+        <ul class="foot-nav">
+          <li><a href="#events">Events</a></li>
+          <li><a href="#services">Growth</a></li>
+          <li><a href="#spots">Sponsors</a></li>
+          <li><a href="#guests">Community</a></li>
+        </ul>
+      </div>
+      <div class="foot-row foot-low">
+        <ul class="social" aria-label="Social channels">
+          <li><img src="img/facebook-dark.svg" alt="Facebook" width="31" height="31"></li>
+          <li><img src="img/skype-dark.svg" alt="Skype" width="31" height="32"></li>
+          <li><img src="img/twitter-dark.svg" alt="Twitter" width="31" height="31"></li>
+          <li><img src="img/linkedin-dark.svg" alt="LinkedIn" width="31" height="31"></li>
+        </ul>
+        <p class="copyright">© 2025 All Rights Reserved by Innovibe</p>
+      </div>
+      <p class="concept">Innovibe is a fictional brand. This page is a Design Monks concept, built from Figma as in-house R&amp;D. The events, guests, venues, phone number and answers are sample content.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
