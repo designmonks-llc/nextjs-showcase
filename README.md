@@ -72,6 +72,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`heatline`](heatline/) | Heatline | [@adar2378](https://github.com/adar2378) | [lab/projects/heatline/](https://lab.designmonks.co/projects/heatline/) |
 | [`icosa`](icosa/) | Icosa — The operating layer for your company | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/icosa/](https://lab.designmonks.co/projects/icosa/) |
 | [`image-generation-workflow-motion`](image-generation-workflow-motion/) | Image Generation Workflow — Motion | designmonks | [claude.ai](https://claude.ai/artifact/8Z1nNvEQagMk58PwPRBY23) |
+| [`interior-design`](interior-design/) | Château Élise, an Interior Design Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/interior-design/](https://lab.designmonks.co/projects/interior-design/) |
 | [`kairo`](kairo/) | Kairo — Your body speaks. Kairo translates. | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/kairo/](https://lab.designmonks.co/projects/kairo/) |
 | [`lode`](lode/) | Lode — Autonomous trucks for every road on earth | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/lode/](https://lab.designmonks.co/projects/lode/) |
 | [`monks-news-daily`](monks-news-daily/) | Monks News | [@ahp-011](https://github.com/ahp-011) | [monks-news.vercel.app](https://monks-news.vercel.app/) |
