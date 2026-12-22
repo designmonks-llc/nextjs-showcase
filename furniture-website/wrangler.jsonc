@@ -1,0 +1,11 @@
+{
+  // Marks this folder as a project in the lab (../lab/build.mjs): `npm run build:cf` builds it, and the lab serves
+  // `assets.directory` at /projects/<folder>/. Nothing deploys this folder on its own. See ../CLAUDE.md, "The lab".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm-furniture-website",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash"
+  }
+}
