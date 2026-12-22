@@ -65,6 +65,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`digital-agency`](digital-agency/) | Zylo, a Digital Agency Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/digital-agency/](https://lab.designmonks.co/projects/digital-agency/) |
 | [`dm-bytes`](dm-bytes/) | DM Bytes · The daily paper from Monks News | [@atiq31416](https://github.com/atiq31416) | [lab/projects/dm-bytes/](https://lab.designmonks.co/projects/dm-bytes/) |
 | [`dueline`](dueline/) | Dueline Prototype | [@UX-hridoy](https://github.com/UX-hridoy) | [lab/projects/dueline/](https://lab.designmonks.co/projects/dueline/) |
+| [`event-planning-agency`](event-planning-agency/) | Innovibe, an Event Planning Agency Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/event-planning-agency/](https://lab.designmonks.co/projects/event-planning-agency/) |
 | [`eyewear-store`](eyewear-store/) | Eytra, an Eyewear Store Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/eyewear-store/](https://lab.designmonks.co/projects/eyewear-store/) |
 | [`fairhollow`](fairhollow/) | Fairhollow — Private Golf Estate | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/fairhollow/](https://lab.designmonks.co/projects/fairhollow/) |
 | [`fee-beauty-store`](fee-beauty-store/) | Fee. Botanéa Skincare, an Online Beauty Store Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/fee-beauty-store/](https://lab.designmonks.co/projects/fee-beauty-store/) |
