@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EchoWay, a Tourism Experiences Landing Page Concept</title>
+  <meta name="description" content="EchoWay is a tourism experiences landing page concept: a mossy waterfall hero, two traveler stories, a full-width trailer frame, three local hosts, a photo wall of trips and a sign-up form. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#edebe0">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atgambit-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <div class="lines" aria-hidden="true"></div>
+
+    <header class="hero" id="top">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="#top" aria-label="EchoWay, back to top">EchoWay</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
+        <div class="nav-links" id="nav-links">
+          <ul>
+            <li><a href="#trailer">about</a></li>
+            <li><a href="#stories">stories</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+          </ul>
+          <ul>
+            <li><a href="#trailer">how it works</a></li>
+            <li><a href="#hosts">hosts</a></li>
+            <li><a class="line" href="#experiences">search</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="hero-bg"><img src="img/hero.webp" alt="" fetchpriority="high"></div>
+      <div class="hero-copy">
+        <h1 class="intro">Unforgettable experiences await</h1>
+        <div class="hero-actions intro intro-2">
+          <a class="btn" href="#experiences">Explore Experiences</a>
+          <a class="text-link" href="#trailer">watch the trailer</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="stories wrap" id="stories" aria-labelledby="stories-title">
+        <div class="stories-copy">
+          <h2 class="h-small reveal" id="stories-title">We make journeys unforgettable</h2>
+          <div class="quotes">
+            <figure class="quote reveal">
+              <img src="img/avatar-amara.webp" alt="" width="42" height="42" loading="lazy">
+              <div>
+                <figcaption>Amara T.</figcaption>
+                <blockquote>Felt like I was hanging out with old friends—except in a castle in Tuscany.</blockquote>
+              </div>
+            </figure>
+            <figure class="quote reveal">
+              <img src="img/avatar-jesse.webp" alt="" width="42" height="42" loading="lazy">
+              <div>
+                <figcaption>Jesse M.</figcaption>
+                <blockquote>We didn’t just tour Tokyo, we lived it for a day.</blockquote>
+              </div>
+            </figure>
+          </div>
+          <a class="btn reveal" href="#hosts">more stories</a>
+        </div>
+        <div class="stories-photo">
+          <div class="shot tint-gray reveal"><img src="img/story.webp" alt="Smiling guide in a blue helmet with a camera on top, facing a group in the forest" width="1000" height="928" loading="lazy"></div>
+          <div class="stat reveal">
+            <p class="stat-num">500K</p>
+            <p class="stat-label">More Than 500,000 Memories Made</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="trailer" id="trailer" aria-labelledby="trailer-title">
+        <img class="trailer-bg" src="img/trailer.webp" alt="A hiker in a yellow jacket waves to a friend across a forest stream" width="1440" height="825" loading="lazy">
+        <div class="fade" aria-hidden="true"></div>
+        <div class="wrap">
+          <h2 class="h-big reveal" id="trailer-title">Your Journey Begins Before You Arrive</h2>
+        </div>
+        <button class="play" type="button" aria-label="Play the trailer" aria-describedby="trailer-note">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 37.5v25a2.4 2.4 0 0 0 3.7 2l18.8-12.4a2.4 2.4 0 0 0 0-4.1L46.7 35.5a2.4 2.4 0 0 0-3.7 2Z" fill="#fff"/></svg>
+        </button>
+        <p class="trailer-note" id="trailer-note" role="status"></p>
+      </section>
+
+      <section class="hosts wrap" id="hosts" aria-labelledby="hosts-title">
+        <h2 class="h-big reveal" id="hosts-title">Led by locals who love it.</h2>
+        <div class="grid">
+          <article class="host reveal">
+            <div class="shot tint-green"><img src="img/host-antonio.webp" alt="Antonio in a red beanie and tan jacket, laughing in the woods" width="840" height="571" loading="lazy"></div>
+            <h3>Antonio</h3>
+            <p>“Lets explore the hidden history of this ancient c...”</p>
+            <a class="small-link" href="#experiences" aria-label="View all experience with Antonio">view all experience</a>
+          </article>
+          <article class="host reveal">
+            <div class="shot tint-green"><img src="img/host-yukiko.webp" alt="Yukiko in a dark cap and white shirt, smiling in tall grass" width="840" height="582" loading="lazy"></div>
+            <h3>Yukiko</h3>
+            <p>“I love sharing my favorite local dishes with new p...”</p>
+            <a class="small-link" href="#experiences" aria-label="View all experience with Yukiko">view all experience</a>
+          </article>
+          <article class="host reveal">
+            <div class="shot"><img src="img/host-daniel.webp" alt="Daniel in a felt hat holding a glass of red wine in the forest" width="840" height="571" loading="lazy"></div>
+            <h3>Daniel</h3>
+            <p>“Wine is so much more than just a drink!...”</p>
+            <a class="small-link" href="#experiences" aria-label="View all experience with Daniel">view all experience</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="booked wrap" id="experiences" aria-labelledby="booked-title">
+        <div class="col col-a">
+          <div class="booked-head">
+            <h2 class="h-big reveal" id="booked-title">Most Booked This Season</h2>
+            <a class="btn reveal" href="#join">browse all experience</a>
+          </div>
+          <article class="trip trip-falls reveal">
+            <img src="img/trip-falls.webp" alt="A traveler stands below a tall waterfall inside a dark canyon" width="840" height="1366" loading="lazy">
+            <div class="trip-card">
+              <h3>Sanctuary Beneath the Falls</h3>
+              <p><span>Rating:</span> ★ 4.9 · (321 reviews)</p>
+              <p><span>Price:</span> <b>From $45</b> <a class="small-link" href="#join">book now</a></p>
+            </div>
+          </article>
+        </div>
+        <div class="col col-b">
+          <div class="trip reveal"><img src="img/trip-coast.webp" alt="Four friends with backpacks walk down a trail to the sea" width="840" height="907" loading="lazy"></div>
+          <div class="trip reveal"><img src="img/trip-summit.webp" alt="A climber in red rests by a summit cross above misty peaks" width="840" height="907" loading="lazy"></div>
+        </div>
+        <div class="col col-c">
+          <div class="trip reveal"><img src="img/trip-headland.webp" alt="Rocky headland and winding paths seen from above" width="840" height="894" loading="lazy"></div>
+          <div class="trip reveal"><img src="img/trip-canyon.webp" alt="Two friends sit on a cliff edge over a green canyon" width="840" height="894" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="join" id="join" aria-labelledby="join-title">
+        <img class="join-bg" src="img/join.webp" alt="" width="1440" height="762" loading="lazy">
+        <div class="fade" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="join-lead reveal">Sign up to receive exclusive access to unforgettable local experiences, travel inspiration, and insider tips—delivered straight to your inbox.</p>
+          <div class="join-card reveal">
+            <p class="pill">Join our community</p>
+            <h2 class="h-small" id="join-title">Ready to Make Memories That Last a Lifetime?</h2>
+            <form class="panel" id="join-form">
+              <label class="field">Full name
+                <input type="text" name="name" autocomplete="name" placeholder="Ex. John M" required>
+              </label>
+              <label class="field">Email address
+                <input type="email" name="email" autocomplete="email" placeholder="Ex. john@example.com" required>
+              </label>
+              <label class="field wide">What Are You Interested In?
+                <select name="interest" required>
+                  <option value="" selected>Select your Preference</option>
+                  <option>Popular</option>
+                  <option>Nature &amp; outdoors</option>
+                  <option>Food &amp; culture</option>
+                  <option>Off the Beaten Path</option>
+                </select>
+              </label>
+              <button class="btn btn-dark wide" type="submit">Subscribe Now</button>
+              <p class="form-note wide" id="form-note" role="status"></p>
+            </form>
+            <p class="promise">* <span>We respect your inbox. No spam, ever.</span> Just curated travel stories and inspiration.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top wrap">
+        <p class="footer-brand">EchoWay</p>
+        <p class="footer-tag">Step Into the Story of Your Next Adventure</p>
+      </div>
+      <nav class="footer-links wrap" aria-label="Footer">
+        <div><h2>explore</h2><ul><li><a href="#experiences">browse experience</a></li><li><a href="#hosts">meet our hosts</a></li><li><a href="#stories">traveler reviews</a></li><li><a href="#hosts">become a host</a></li></ul></div>
+        <div><h2>experience</h2><ul><li><a href="#experiences">popular</a></li><li><a href="#experiences">nature &amp; outdoors</a></li><li><a href="#experiences">food &amp; culture</a></li><li><a href="#experiences">Off the Beaten Path</a></li></ul></div>
+        <div><h2>company</h2><ul><li><a href="#trailer">about us</a></li><li><a href="#stories">our story</a></li><li><a href="#top">sustainability</a></li><li><a href="#top">careers</a></li></ul></div>
+        <div><h2>experience</h2><ul><li><a href="#experiences">popular</a></li><li><a href="#experiences">nature &amp; outdoors</a></li><li><a href="#experiences">food &amp; culture</a></li><li><a href="#experiences">Off the Beaten Path</a></li></ul></div>
+        <div><h2>help</h2><ul><li><a href="#top">terms of service</a></li><li><a href="#join">contact support</a></li><li><a href="#top">privacy policy</a></li></ul></div>
+        <div><h2>support</h2><ul><li><a href="#top">accessibility</a></li><li><a href="#top">FAQs</a></li><li><a href="#top">cancellation policy</a></li><li><a href="#join">help center</a></li></ul></div>
+      </nav>
+      <div class="footer-bottom">
+        <div class="wrap">
+          <p>© 2025 Echoway. All rights reserved. | <a href="#top">Terms of Service</a></p>
+          <ul class="social">
+            <li><img class="flip" src="img/facebook.svg" alt="Facebook" width="20" height="20"></li>
+            <li><img class="flip" src="img/instagram.svg" alt="Instagram" width="20" height="20"></li>
+            <li><img class="flip" src="img/linkedin.svg" alt="LinkedIn" width="20" height="20"></li>
+            <li><img src="img/x.svg" alt="X" width="20" height="20"></li>
+          </ul>
+        </div>
+      </div>
+      <p class="concept wrap">A Design Monks concept. EchoWay is a fictional brand, made as in-house design work.</p>
+    </footer>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
