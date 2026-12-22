@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ekoa, a Furniture Website Landing Page Concept</title>
+  <meta name="description" content="Ekoa is a sustainable furniture landing page concept: a full-width chair hero, eco badges, a product slider, a gallery of six pieces and a newsletter footer. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#edebe0">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="img/hero.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="fonts/aeonik-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/mackinac-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/lyon-display-300-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar" id="top">
+    <div class="bar-in">
+      <form class="search" id="search" role="search">
+        <label class="sr" for="q">Search the pieces on this page</label>
+        <input id="q" name="q" type="search" placeholder="Search" autocomplete="off">
+        <button type="submit" aria-label="Search"><img src="img/search.svg" alt="" width="21" height="21"></button>
+      </form>
+      <a class="logo" href="#top" aria-label="Ekoa, back to top"><img src="img/logo-dark.svg" alt="" width="44" height="38"></a>
+      <nav class="bar-nav" aria-label="Main">
+        <a class="sale" href="#featured">On sale</a>
+        <a class="browse" href="#gallery">Browse collection</a>
+        <button type="button" aria-label="Cart" data-note="Your cart is empty. This is a design concept, so nothing is for sale."><img src="img/cart.svg" alt="" width="24" height="24"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-label="Ekoa">
+      <img class="hero-bg" src="img/hero.webp" alt="Modular chair in light wood with an arched back, a grey seat and a side shelf, shown from three angles" width="1024" height="574" fetchpriority="high">
+      <h1 class="intro"><img src="img/ekoa.svg" alt="Ekoa" width="673" height="234"></h1>
+    </section>
+    <ul class="badges" aria-label="Certifications">
+      <li><span class="badge" aria-hidden="true"></span>FSC Certified</li>
+      <li><span class="badge" aria-hidden="true"></span>Carbon Neutral</li>
+      <li><span class="badge" aria-hidden="true"></span>B Corp</li>
+    </ul>
+
+    <section class="why wrap" id="why" aria-labelledby="why-title">
+      <h2 class="reveal" id="why-title">Furniture with a <em>Lighter Footprint</em></h2>
+      <p class="label reveal">[ why ekoa ]</p>
+      <ul class="points">
+        <li class="p1">
+          <div class="duo">
+            <div class="ph a tint reveal"><img src="img/why-timber.webp" alt="Stacked planks of cut timber" width="546" height="516" loading="lazy"></div>
+            <div class="ph b reveal"><img src="img/why-armchair.webp" alt="Rounded wooden armchair with a slatted back" width="360" height="402" loading="lazy"></div>
+          </div>
+          <div class="copy reveal"><h3>100% Sustainable Materials</h3><p>Only FSC-certified wood, recycled metals, and organic fabrics.</p></div>
+        </li>
+        <li class="p2">
+          <div class="duo">
+            <div class="ph a tint reveal"><img src="img/why-parts.webp" alt="Wooden chair taken apart into many small pieces" width="462" height="516" loading="lazy"></div>
+            <div class="ph b reveal"><img src="img/why-chair.webp" alt="Simple wooden dining chair" width="320" height="312" loading="lazy"></div>
+          </div>
+          <div class="copy reveal"><h3>Built to Last</h3><p>Timeless craftsmanship designed for generations</p></div>
+        </li>
+        <li class="p3">
+          <div class="duo">
+            <div class="ph a reveal"><img src="img/why-turbine.webp" alt="White wind turbine against a pale green sky" width="462" height="516" loading="lazy"></div>
+            <div class="ph b reveal"><img src="img/why-swing.webp" alt="Hanging wooden seat in a sunlit room" width="554" height="538" loading="lazy"></div>
+          </div>
+          <div class="copy reveal"><h3>Carbon Neutral Production</h3><p>Offset emissions with renewable energy and tree planting</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="featured" id="featured" aria-labelledby="featured-title">
+      <div class="wrap featured-head">
+        <h2 class="reveal" id="featured-title">Crafted with <br><em>Nature in Mind</em></h2>
+        <p class="label reveal">[ newly featured ]</p>
+        <div class="arrows">
+          <button class="prev" type="button" aria-label="Previous pieces" aria-controls="track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11.5 3.5 3 12l8.5 8.5"/></svg></button>
+          <button class="next" type="button" aria-label="Next pieces" aria-controls="track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12.5 3.5 21 12l-8.5 8.5"/></svg></button>
+        </div>
+      </div>
+      <div class="track" id="track">
+        <ul class="grid">
+            <li class="card reveal">
+              <button class="card-btn" type="button" data-view="img/new-chairs.webp" data-alt="Two light wooden chairs on a brown backdrop" aria-label="View Lightweight chair" aria-haspopup="dialog">
+                <span class="card-head"><span class="card-name">Lightweight chair</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span>
+                <span class="shot"><img src="img/new-chairs.webp" alt="Two light wooden chairs on a brown backdrop" width="954" height="554" loading="lazy"></span>
+                <img class="dots" src="img/dots-1.svg" alt="" width="42" height="10">
+              </button>
+            </li>
+            <li class="card reveal">
+              <button class="card-btn" type="button" data-view="img/new-sofa.webp" data-alt="Rust velvet three-seater sofa in front of a slatted wood wall" aria-label="View Spacious three-seater sofa" aria-haspopup="dialog">
+                <span class="card-head"><span class="card-name">Spacious three-seater sofa</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span>
+                <span class="shot"><img src="img/new-sofa.webp" alt="Rust velvet three-seater sofa in front of a slatted wood wall" width="954" height="554" loading="lazy"></span>
+                <img class="dots" src="img/dots-2.svg" alt="" width="42" height="10">
+              </button>
+            </li>
+            <li class="card reveal">
+              <button class="card-btn" type="button" data-view="img/new-relax.webp" data-alt="Two low lounge chairs in a teal and coral room" aria-label="View Relaxing chair 2x" aria-haspopup="dialog">
+                <span class="card-head"><span class="card-name">Relaxing chair 2x</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span>
+                <span class="shot"><img src="img/new-relax.webp" alt="Two low lounge chairs in a teal and coral room" width="954" height="554" loading="lazy"></span>
+                <img class="dots" src="img/dots-3.svg" alt="" width="42" height="10">
+              </button>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <p class="label reveal">[ gallery ]</p>
+        <h2 class="reveal" id="gallery-title">Product that Loved by <em>Conscious Homes</em></h2>
+        <ul class="cells grid">
+          <li class="cell reveal">
+            <button class="cell-btn" type="button" data-view="img/g-relaxing.webp" data-alt="Angular wooden lounge chair with a green cushion" aria-label="View Modular relaxing chair" aria-haspopup="dialog">
+              <span class="shot"><img src="img/g-relaxing.webp" alt="Angular wooden lounge chair with a green cushion" width="924" height="756" loading="lazy"></span>
+              <span class="cell-foot"><span class="cell-name"><img src="img/dots-4.svg" alt="" width="45" height="8">Modular relaxing chair</span><span class="cell-arrow"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span></span>
+            </button>
+          </li>
+          <li class="cell reveal">
+            <button class="cell-btn" type="button" data-view="img/g-oak-chair.webp" data-alt="Curved wooden armchair with green upholstery" aria-label="View The Minimalist Oak Series" aria-haspopup="dialog">
+              <span class="shot"><img src="img/g-oak-chair.webp" alt="Curved wooden armchair with green upholstery" width="924" height="756" loading="lazy"></span>
+              <span class="cell-foot"><span class="cell-name"><img src="img/dots-5.svg" alt="" width="45" height="8">The Minimalist Oak Series</span><span class="cell-arrow"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span></span>
+            </button>
+          </li>
+          <li class="cell reveal">
+            <button class="cell-btn" type="button" data-view="img/g-cafe.webp" data-alt="Cafe with rounded wooden booths and green seats" aria-label="View Modern indoor cafe/ co working space" aria-haspopup="dialog">
+              <span class="shot"><img src="img/g-cafe.webp" alt="Cafe with rounded wooden booths and green seats" width="924" height="756" loading="lazy"></span>
+              <span class="cell-foot"><span class="cell-name"><img src="img/dots-6.svg" alt="" width="45" height="8">Modern indoor cafe/ co working space</span><span class="cell-arrow"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span></span>
+            </button>
+          </li>
+          <li class="cell reveal">
+            <button class="cell-btn" type="button" data-view="img/g-bed.webp" data-alt="Wooden four-poster bed with a patterned canopy" aria-label="View Solid Teak wood bed" aria-haspopup="dialog">
+              <span class="shot"><img src="img/g-bed.webp" alt="Wooden four-poster bed with a patterned canopy" width="924" height="756" loading="lazy"></span>
+              <span class="cell-foot"><span class="cell-name"><img src="img/dots-7.svg" alt="" width="45" height="8">Solid Teak wood bed</span><span class="cell-arrow"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span></span>
+            </button>
+          </li>
+          <li class="cell reveal">
+            <button class="cell-btn" type="button" data-view="img/g-oak-bed.webp" data-alt="Low oak platform bed in a calm bedroom with wooden shelves" aria-label="View The Minimalist Oak Series" aria-haspopup="dialog">
+              <span class="shot"><img src="img/g-oak-bed.webp" alt="Low oak platform bed in a calm bedroom with wooden shelves" width="924" height="756" loading="lazy"></span>
+              <span class="cell-foot"><span class="cell-name"><img src="img/dots-8.svg" alt="" width="45" height="8">The Minimalist Oak Series</span><span class="cell-arrow"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span></span>
+            </button>
+          </li>
+          <li class="cell reveal">
+            <button class="cell-btn" type="button" data-view="img/g-desk.webp" data-alt="White desk with a wooden stool under a wall cabinet" aria-label="View Minimalist office desk" aria-haspopup="dialog">
+              <span class="shot"><img src="img/g-desk.webp" alt="White desk with a wooden stool under a wall cabinet" width="924" height="756" loading="lazy"></span>
+              <span class="cell-foot"><span class="cell-name"><img src="img/dots-9.svg" alt="" width="45" height="8">Minimalist office desk</span><span class="cell-arrow"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></span></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="eco" id="eco" aria-labelledby="eco-title">
+      <h2 class="reveal" id="eco-title">Eco from Start <br><em>to Finish</em></h2>
+      <p class="label reveal">[ eco friendly effort ]</p>
+      <ul class="grid">
+          <li class="reveal"><a href="#join">Plastic free packaging<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></a></li>
+          <li class="reveal"><a href="#join">Zero waste logistics<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></a></li>
+          <li class="reveal"><a href="#join">End of life support<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.2 22.8 22.2 1.8M4 1.2h18.8V20"/></svg></a></li>
+      </ul>
+      <div class="ph reveal"><img src="img/eco.webp" alt="Worker in a white helmet fits a white wall cabinet" width="1054" height="1032" loading="lazy"></div>
+    </section>
+
+    <section class="quote" aria-label="Customer review">
+      <div class="quote-bg"><img src="img/quote-bg.webp" alt="" width="2481" height="1375" loading="lazy"></div>
+      <figure class="quote-card reveal">
+        <button type="button" aria-label="Previous review" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4-8 8 8 8"/></svg></button>
+        <div class="quote-in">
+          <img class="face" src="img/emily.webp" alt="" width="79" height="79" loading="lazy">
+          <blockquote>I love how I can furnish consciously without compromising aesthetics</blockquote>
+          <div class="stars" role="img" aria-label="5 out of 5 stars"><img src="img/star.svg" alt="" width="16" height="16"><img src="img/star.svg" alt="" width="16" height="16"><img src="img/star.svg" alt="" width="16" height="16"><img src="img/star.svg" alt="" width="16" height="16"><img src="img/star.svg" alt="" width="16" height="16"></div>
+          <figcaption>Emily T.</figcaption>
+          <img class="pager" src="img/pager.svg" alt="" width="56" height="8">
+        </div>
+        <button type="button" aria-label="Next review" data-note="This is a design concept with one sample review."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></button>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="foot" id="join">
+    <div class="foot-in">
+      <img class="foot-logo reveal" src="img/logo.svg" alt="" width="44" height="38" loading="lazy">
+      <h2 class="reveal">Join a community of eco forward thinkers. <em>Get design tips, exclusive drops, and sustainability stories.</em></h2>
+      <button class="subscribe reveal" type="button" data-note="This is a design concept, so there is no newsletter to join yet."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>Subscribe Now</button>
+      <nav aria-label="Footer">
+        <ul class="foot-nav">
+          <li><a href="#gallery">Shop</a></li>
+          <li><a href="#why">Our story</a></li>
+          <li><a href="#eco">Sustainability</a></li>
+          <li><button type="button" data-note="This is a design concept, so this page does not exist yet.">Blog</button></li>
+          <li><button type="button" data-note="This is a design concept, so this page does not exist yet.">Contact</button></li>
+          <li><button type="button" data-note="This is a design concept, so this page does not exist yet.">FAQs</button></li>
+          <li><button type="button" data-note="This is a design concept, so this page does not exist yet.">Terms and privacy</button></li>
+          <li><span>+1 (800) 000-ECOL</span></li>
+          <li><a href="#gallery">Browse collection</a></li>
+        </ul>
+      </nav>
+      <div class="foot-word">
+        <ul class="social">
+          <li><button type="button" aria-label="X" data-note="Ekoa is a fictional brand, so it has no social accounts."><img src="img/s-x.svg" alt="" width="20" height="20" loading="lazy"></button></li>
+          <li><button type="button" aria-label="Instagram" data-note="Ekoa is a fictional brand, so it has no social accounts."><img src="img/s-instagram.svg" alt="" width="20" height="20" loading="lazy"></button></li>
+          <li><button type="button" aria-label="LinkedIn" data-note="Ekoa is a fictional brand, so it has no social accounts."><img src="img/s-linkedin.svg" alt="" width="20" height="20" loading="lazy"></button></li>
+          <li><button type="button" aria-label="Threads" data-note="Ekoa is a fictional brand, so it has no social accounts."><img src="img/s-threads.svg" alt="" width="20" height="20" loading="lazy"></button></li>
+        </ul>
+        <div class="foot-ekoa"><img src="img/ekoa-footer.svg" alt="" width="1280" height="446" loading="lazy"></div>
+      </div>
+    </div>
+    <p class="concept">A Design Monks concept. Ekoa is a fictional brand.</p>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-name">
+    <img src="img/g-relaxing.webp" alt="" width="924" height="756" loading="lazy">
+    <div class="viewer-foot"><p id="viewer-name"></p><button type="button" class="close">Close</button></div>
+  </dialog>
+  <p class="toast" id="toast" role="status"></p>
+  <script src="script.js"></script>
+</body>
+</html>

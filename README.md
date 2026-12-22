@@ -69,6 +69,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`eyewear-store`](eyewear-store/) | Eytra, an Eyewear Store Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/eyewear-store/](https://lab.designmonks.co/projects/eyewear-store/) |
 | [`fairhollow`](fairhollow/) | Fairhollow — Private Golf Estate | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/fairhollow/](https://lab.designmonks.co/projects/fairhollow/) |
 | [`fee-beauty-store`](fee-beauty-store/) | Fee. Botanéa Skincare, an Online Beauty Store Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/fee-beauty-store/](https://lab.designmonks.co/projects/fee-beauty-store/) |
+| [`furniture-website`](furniture-website/) | Ekoa, a Furniture Website Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/furniture-website/](https://lab.designmonks.co/projects/furniture-website/) |
 | [`heatline`](heatline/) | Heatline | [@adar2378](https://github.com/adar2378) | [lab/projects/heatline/](https://lab.designmonks.co/projects/heatline/) |
 | [`icosa`](icosa/) | Icosa — The operating layer for your company | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/icosa/](https://lab.designmonks.co/projects/icosa/) |
 | [`image-generation-workflow-motion`](image-generation-workflow-motion/) | Image Generation Workflow — Motion | designmonks | [claude.ai](https://claude.ai/artifact/8Z1nNvEQagMk58PwPRBY23) |

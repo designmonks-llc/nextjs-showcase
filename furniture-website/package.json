@@ -1,0 +1,13 @@
+{
+  "name": "dm-furniture-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ekoa furniture website landing page concept, built from Figma as plain HTML, CSS and JS.",
+  "scripts": {
+    "dev": "npx --yes serve site",
+    "build:cf": "rm -rf out && cp -r site out"
+  },
+  "devDependencies": {
+    "wrangler": "4.155.0"
+  }
+}
