@@ -43,7 +43,7 @@
         if (!entry.isIntersecting) return;
         var el = entry.target, list = el.closest('.pills, .stats, .gallery ul');
         el.style.transitionDelay = (list ? Array.prototype.indexOf.call(list.children, el) * 80 : 0) + 'ms';
-        el.classList.add('in');
+        el.classList.add('seen');
         setTimeout(function () { el.style.transitionDelay = ''; }, 1400);
         io.unobserve(el);
       });
