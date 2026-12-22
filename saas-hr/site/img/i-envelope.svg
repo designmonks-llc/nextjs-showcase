@@ -1,0 +1,15 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Envelope" clip-path="url(#clip0_10002_1329)">
+<g>
+</g>
+<path d="M25.0013 5.99485L14.5013 15.9949L4.00125 5.99485" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#6E587B"/>
+<path d="M4.00125 5.99485H25.0013V21.106C25.0013 21.3417 24.9091 21.5678 24.745 21.7345C24.5809 21.9012 24.3583 21.9949 24.1263 21.9949H4.87625C4.64419 21.9949 4.42163 21.9012 4.25753 21.7345C4.09344 21.5678 4.00125 21.3417 4.00125 21.106V5.99485Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#6E587B"/>
+<path d="M12.0013 14.0007L4.00125 22.0007" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#6E587B"/>
+<path d="M24.0008 22.0007L16.0008 14.0007" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#6E587B"/>
+</g>
+<defs>
+<clipPath id="clip0_10002_1329">
+<rect width="28" height="28" fill="white"/>
+</clipPath>
+</defs>
+</svg>
