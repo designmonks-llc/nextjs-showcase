@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revme, a Google Reviews Landing Page Concept</title>
+  <meta name="description" content="Revme is a landing page concept for a tool that asks local customers for Google reviews: a location pin hero, three reasons to join, a founder note, four onboarding steps and a booking panel. A Design Monks concept with a fictional brand, built from Figma.">
+  <meta name="theme-color" content="#f3ebd8">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/rebond-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="hero-back" aria-hidden="true"><i class="pin"></i></div>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Revme, back to top"><img src="img/logo.svg" alt="" width="38" height="38"><span>Revme</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#expert">Expert</a></li>
+        <li><a href="#special">FAQs</a></li>
+      </ul>
+      <a class="btn" href="#book">Signup</a>
+    </nav>
+
+    <div class="hero-copy">
+      <h1 class="intro">Google reviews in <span class="orange">14 days</span> free to start</h1>
+      <p class="intro">Trusted by local service businesses who want to rank higher.</p>
+      <a class="btn btn-icon intro" href="#book"><img src="img/join.svg" alt="" width="40" height="40">Start My 14 Days Free Trial</a>
+    </div>
+
+    <div class="stage">
+      <i class="map" aria-hidden="true"></i>
+      <div class="ask" role="img" aria-label="A phone message that asks for a quick review, above a business listing with 4.9 stars and 1,368 reviews">
+        <div class="ask-top">
+          <p>Hey! Thanks for your visit — would you mind leaving us a quick review?</p>
+          <span class="btn">Leave a Review</span>
+        </div>
+        <div class="ask-list">
+          <i class="bar big"></i><i class="bar"></i><i class="bar short"></i>
+          <b>Jack Rabbit Silms Barbershop</b>
+          <span class="rate"><strong>4.9</strong><img src="img/stars-yellow.svg" alt="" width="73" height="14"><small>(1,368) reviews</small></span>
+          <i class="bar"></i><i class="bar short"></i>
+        </div>
+      </div>
+      <img class="hero-man" src="img/hero-man.webp" alt="A smiling man with a backpack holds his phone" width="1160" height="1101" fetchpriority="high">
+    </div>
+
+    <div class="systems">
+      <h2>Systems we connect with</h2>
+      <ul>
+        <li><img src="img/hubspot.webp" alt="HubSpot" width="283" height="80"></li>
+        <li><img src="img/zapier.svg" alt="Zapier" width="85" height="39"></li>
+        <li><img src="img/quickbooks.webp" alt="Intuit QuickBooks" width="280" height="54"></li>
+        <li><img src="img/xero.svg" alt="Xero" width="38" height="38"></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="trust" id="special" aria-labelledby="special-title">
+      <img class="trust-bg" src="img/trust.webp" alt="" width="1440" height="846" loading="lazy">
+      <div class="trust-in">
+        <h2 class="h2 reveal" id="special-title">Build trust faster, and finally automate their Google reviews</h2>
+        <p class="lead reveal">What made us special:</p>
+        <ul class="reasons grid">
+          <li class="reason reason-main reveal">
+            <span class="tile"><img src="img/icon-booking.svg" alt="" width="36" height="36"></span>
+            <h3>Works on prebooking system</h3>
+            <a class="btn btn-tilt" href="#book">Try It Now</a>
+          </li>
+          <li class="reason reveal">
+            <i class="ring ring-soft" aria-hidden="true"></i>
+            <span class="tile tile-gear"><img src="img/icon-gear.svg" alt="" width="34" height="37"></span>
+            <h3>100% compliant with all regulations</h3>
+          </li>
+          <li class="reason reveal">
+            <img class="arc" src="img/arc.svg" alt="" width="203" height="193">
+            <span class="tile"><img src="img/icon-done.svg" alt="" width="37" height="36"></span>
+            <h3>Done-for-you setup</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="feature" id="follow-ups" aria-labelledby="follow-title">
+      <h2 class="h3 reveal" id="follow-title">High converting follow-ups</h2>
+      <div class="panel panel-pink reveal">
+        <i class="ring" aria-hidden="true"></i>
+        <div class="panel-media"><img src="img/follow-up.webp" alt="A woman reads a message on her phone and smiles" width="1068" height="1068" loading="lazy"></div>
+        <div class="panel-copy">
+          <h3>Review requests go out automatically</h3>
+          <p>Personalised SMS &amp; emails are sent after each visit with your Google review link.</p>
+          <a class="btn" href="#book">Try It Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature feature-2" id="rank" aria-labelledby="rank-title">
+      <h2 class="h3 reveal" id="rank-title">Become the obvious choice in town</h2>
+      <p class="sub reveal">Google Reviews aren’t just for show. They boost your rankings on maps.</p>
+      <div class="panel panel-blue reveal">
+        <div class="panel-media"><img src="img/phone.webp" alt="A hand holds a phone that lists three local businesses by stars and review count" width="786" height="778" loading="lazy"></div>
+        <div class="panel-copy">
+          <h3>93% locals use Google Maps to choose which business to go with.</h3>
+          <a class="btn btn-tall" href="#book">Start Free Trial</a>
+          <p>Making you the go-to business in your area.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="try" id="trial" aria-labelledby="trial-title">
+      <div class="try-photo reveal">
+        <picture>
+          <source media="(max-width: 700px)" srcset="img/try-small.webp">
+          <img src="img/try.webp" alt="A woman with round glasses smiles at her laptop" width="2000" height="1120" loading="lazy">
+        </picture>
+        <div class="bubble">
+          <span class="brand"><img src="img/logo.svg" alt="" width="30" height="30"><span>Revme</span></span>
+          <p>Hey! Thanks for your visit — would you mind leaving us a quick review? Just click here!</p>
+        </div>
+        <div class="score"><strong>4.9</strong><img src="img/stars-orange.svg" alt="stars" width="102" height="20"><span>(1,368) Reviews</span></div>
+        <ul class="chips">
+          <li style="--c:#ebefff"><img src="img/check-blue.svg" alt="" width="35" height="35">Live support from Michael (Founder)</li>
+          <li style="--c:#fcefee"><img src="img/check-red.svg" alt="" width="35" height="35">Automated SMS &amp; email requests</li>
+          <li style="--c:#f2f7f4"><img src="img/check-green.svg" alt="" width="35" height="35">Google maps ranking boost</li>
+          <li style="--c:#faf7ef"><img src="img/check-gold.svg" alt="" width="35" height="35">14-day free trial</li>
+          <li style="--c:#fceef8"><img src="img/check-pink.svg" alt="" width="35" height="35">Done-for-you setup call</li>
+        </ul>
+      </div>
+      <div class="try-panel">
+        <i class="pin" aria-hidden="true"></i>
+        <h2 class="h2 reveal" id="trial-title">Try Revme free for 14 days get <span class="orange">50+ real reviews</span></h2>
+        <p class="sub reveal">Rank higher and build trust by automating review requests to your real, existing customers.</p>
+        <a class="btn btn-icon btn-small reveal" href="#book"><img src="img/join.svg" alt="" width="33" height="33">Book My Setup Call Now</a>
+      </div>
+    </section>
+
+    <section class="founder" id="expert" aria-labelledby="expert-title">
+      <div class="founder-card reveal">
+        <img class="quote" src="img/quote.svg" alt="" width="45" height="33">
+        <h2 id="expert-title">Hey, I’m Michael.</h2>
+        <p>I created Revme as a local growth platform for real-world businesses - not just to get more reviews, but to help them Rank Higher</p>
+        <p class="story">I started my career in Google marketing back in 2010, and over the past 15 years I've worked with thousands of local businesses and marketers</p>
+        <dl class="stats">
+          <div><dt>Years of digital marketing</dt><dd>15+</dd></div>
+          <div><dt>Worked with local business</dt><dd>1000+</dd></div>
+        </dl>
+      </div>
+      <div class="founder-photo reveal">
+        <i class="pin" aria-hidden="true"></i>
+        <img src="img/michael.webp" alt="Michael, a grey-haired man in a mustard jacket" width="1024" height="582" loading="lazy">
+      </div>
+    </section>
+
+    <section class="steps" id="process" aria-labelledby="process-title">
+      <h2 class="h2 reveal" id="process-title">What happens next</h2>
+      <ol class="step-grid grid">
+        <li class="step step-1 reveal" id="step-1">
+          <img src="img/step-1.webp" alt="A woman in a white shirt talks on the phone" width="884" height="1432" loading="lazy">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Book your free setup call</h3>
+          <p>We’ll connect your Google profile and booking system.</p>
+        </li>
+        <li class="step step-2 reveal" id="step-2">
+          <i class="ring" aria-hidden="true"></i>
+          <span class="num" aria-hidden="true">2</span>
+          <h3>We set everything for you</h3>
+          <p>You sit back — we handle the tech and message setup.</p>
+        </li>
+        <li class="step step-3 reveal" id="step-3">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Your past customers get review request</h3>
+          <p>We run a review boost campaign using your database.</p>
+        </li>
+        <li class="step step-4 reveal" id="step-4">
+          <i class="ring" aria-hidden="true"></i>
+          <span class="num" aria-hidden="true">4</span>
+          <h3>You start getting <span class="five">5★</span> reviews — fast</h3>
+          <p>Most clients see results in 24–48 hours. Trial runs for 14 days.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <i class="map" aria-hidden="true"></i>
+      <h2 class="reveal" id="book-title">Ready to get started?</h2>
+      <p class="book-text reveal">Pick a time below to book your free setup call. I’ll walk you through everything and get your 14-day trial live — fast and hassle-free.</p>
+      <button class="btn btn-icon reveal" type="button" id="book-btn"><img src="img/join.svg" alt="" width="40" height="40">Book My Free Setup Call Now</button>
+      <p class="spots" role="status" id="book-note"><i class="horn" aria-hidden="true"></i><span>Spots are Limited — I only onboard a few businesses each week</span></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="brand" href="#top" aria-label="Revme, back to top"><img src="img/logo.svg" alt="" width="59" height="59"><span>Revme</span></a>
+        <p>Trusted by local service businesses who want to rank higher, build trust faster, and finally automate their Google reviews.</p>
+        <ul class="social" aria-label="Social channels">
+          <li><img src="img/instagram.svg" alt="Instagram" width="20" height="20"></li>
+          <li><img src="img/x.svg" alt="X" width="20" height="20"></li>
+          <li><img src="img/linkedin.svg" alt="LinkedIn" width="20" height="20"></li>
+        </ul>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div><h2>Steps</h2><ul>
+          <li><a href="#step-1">Steps 1</a></li><li><a href="#step-2">Steps 2</a></li><li><a href="#step-3">Steps 3</a></li><li><a href="#step-4">Steps 4</a></li></ul></div>
+        <div><h2>Menu</h2><ul>
+          <li><a href="#top">Home</a></li><li><a href="#process">Process</a></li><li><a href="#special">FAQ</a></li><li><a href="#expert">Testimonials</a></li></ul></div>
+        <div><h2>Info</h2><ul>
+          <li>Terms</li><li>Privacy Policy</li><li>Support</li></ul></div>
+      </nav>
+    </div>
+    <div class="foot-end">
+      <p>Copyright © 2025 Revme All Rights Reserved</p>
+      <p class="concept">Revme is a Design Monks concept with a fictional brand.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
