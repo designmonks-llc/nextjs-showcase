@@ -1,0 +1,17 @@
+<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Coin" clip-path="url(#clip0_10002_1128)">
+<g>
+</g>
+<path opacity="0.2" d="M8.99979 10.6825C13.0384 10.6825 16.3123 9.17145 16.3123 7.30749C16.3123 5.44353 13.0384 3.93249 8.99979 3.93249C4.9612 3.93249 1.68729 5.44353 1.68729 7.30749C1.68729 9.17145 4.9612 10.6825 8.99979 10.6825Z" fill="#C05AFF"/>
+<path d="M16.3123 7.30749C16.3123 9.17145 13.0384 10.6825 8.99979 10.6825C4.9612 10.6825 1.68729 9.17145 1.68729 7.30749C1.68729 5.44353 4.9612 3.93249 8.99979 3.93249C13.0384 3.93249 16.3123 5.44353 16.3123 7.30749Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C05AFF"/>
+<path d="M8.99961 10.688V14.063" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C05AFF"/>
+<path d="M1.68729 7.31023V10.6852C1.68729 12.3727 4.49979 14.0602 8.99979 14.0602C13.4998 14.0602 16.3123 12.3727 16.3123 10.6852V7.31023" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C05AFF"/>
+<path d="M13.5012 9.99243V13.3674" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C05AFF"/>
+<path d="M4.50105 9.99243V13.3674" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#C05AFF"/>
+</g>
+<defs>
+<clipPath id="clip0_10002_1128">
+<rect width="18" height="18" fill="white"/>
+</clipPath>
+</defs>
+</svg>
