@@ -77,6 +77,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`interior-design`](interior-design/) | Château Élise, an Interior Design Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/interior-design/](https://lab.designmonks.co/projects/interior-design/) |
 | [`kairo`](kairo/) | Kairo — Your body speaks. Kairo translates. | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/kairo/](https://lab.designmonks.co/projects/kairo/) |
 | [`lode`](lode/) | Lode — Autonomous trucks for every road on earth | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/lode/](https://lab.designmonks.co/projects/lode/) |
+| [`mental-health-tool`](mental-health-tool/) | Neuro Pulse, a Mental Health Self-Assessment Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/mental-health-tool/](https://lab.designmonks.co/projects/mental-health-tool/) |
 | [`monks-news-daily`](monks-news-daily/) | Monks News | [@ahp-011](https://github.com/ahp-011) | [monks-news.vercel.app](https://monks-news.vercel.app/) |
 | [`monkspay-fintech`](monkspay-fintech/) | Monks Pay, a Fintech Payment App Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/monkspay-fintech/](https://lab.designmonks.co/projects/monkspay-fintech/) |
 | [`morrow`](morrow/) | Morrow — Testosterone care that rises with you | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/morrow/](https://lab.designmonks.co/projects/morrow/) |
