@@ -56,6 +56,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`ai-landing-page`](ai-landing-page/) | NeuroNest, an AI Platform Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/ai-landing-page/](https://lab.designmonks.co/projects/ai-landing-page/) |
 | [`aike`](aike/) | Aike, an Electric Scooter Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/aike/](https://lab.designmonks.co/projects/aike/) |
 | [`airborne`](airborne/) | Airborne — Cloud Drift running shoes | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/airborne/](https://lab.designmonks.co/projects/airborne/) |
+| [`below`](below/) | Below, the freediving institute | [@Saif-UI-Core](https://github.com/Saif-UI-Core) | [lab/projects/below/](https://lab.designmonks.co/projects/below/) |
 | [`besound-speaker`](besound-speaker/) | BeSound Balance, a Smart Speaker Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/besound-speaker/](https://lab.designmonks.co/projects/besound-speaker/) |
 | [`cairn`](cairn/) | Cairn Motors Concept | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cairn/](https://lab.designmonks.co/projects/cairn/) |
 | [`cirrus`](cirrus/) | Cirrus — see your subscription revenue from above | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/cirrus/](https://lab.designmonks.co/projects/cirrus/) |

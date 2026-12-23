@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Below, the freediving institute</title>
+<meta name="description" content="Learn to dive on one breath, join hosted dives in five seas, and find out what is down there.">
+<link rel="preload" href="fonts/FunnelDisplay-500.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/styles.css?v=132">
+</head>
+<body>
+<a class="skip" href="#places">Skip the dive</a>
+
+<header class="nav" id="nav">
+  <div class="bar" id="bar">
+    <a class="brand" href="#top" aria-label="Below, back to the surface"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/><circle id="navRing" cx="20" cy="20" r="18" stroke="#d3f498" stroke-width="2.500" stroke-linecap="round" transform="rotate(-90 20 20)"/><path d="M10.500 17c3.200-3.400 6.300-3.400 9.500 0s6.300 3.400 9.500 0M10.500 24c3.200-3.400 6.300-3.400 9.500 0s6.300 3.400 9.500 0" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg><span>Below</span></a>
+    <div class="fold f-now" aria-hidden="true"><div class="nv-now" id="navNow"><b id="nowBig">0 m</b><span id="nowSub" class="in">Surface</span></div></div>
+    <div class="fold f-links"><nav class="links" id="links" aria-label="Main">
+      <i class="glide" aria-hidden="true"></i>
+      <a href="#next">Events</a>
+      <a href="#gear">Gear</a>
+      <a href="#places">Places</a>
+      <a href="#contact">Contact</a>
+    </nav></div>
+    <button class="snd" id="sound" type="button" aria-pressed="false" aria-label="Turn the sound on"><i></i><i></i><i></i><i></i></button>
+    <a class="btn tag nav-book" href="#book">Book a dive</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+<!-- THE DIVE -->
+<section class="dive" id="dive" data-nav="light">
+  <div class="stage" id="stage">
+
+    <div class="scene s-surface" id="s1">
+      <img class="bg" src="img/surface.jpg" alt="" id="surfaceImg">
+      <canvas id="liquid" aria-hidden="true"></canvas>
+      <h1 id="h1"><span>One breath</span> <span>down</span></h1>
+      <div class="hero-foot">
+        <p>The freediving institute. Learn to dive, join hosted dives in five seas, and see what is down there.</p>
+        <button class="btn tag big down" data-go="1">Dive in</button>
+      </div>
+    </div>
+
+    <div class="scene wet" id="s2"><img class="bg" src="img/descent.jpg" alt=""><div class="rays" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <div class="scene wet" id="s3"><img class="bg" src="img/freefall.jpg" alt=""></div>
+    <canvas id="sea" role="img" aria-label="A coral reef with a green turtle, then a manta ray in open water"></canvas>
+    <canvas id="ecg" aria-hidden="true"></canvas>
+
+    <canvas id="trail" aria-hidden="true"></canvas>
+    <div class="scene wet" id="s4">
+      <img class="bg" src="img/bottom.jpg" alt="The round plate at the end of the line, almost in darkness">
+      <div class="torch" aria-hidden="true"></div>
+    </div>
+    <canvas id="swim" role="img" aria-label="A freediver who ducks under the surface, winds down past the reef and a manta ray, then stops at the bottom and holds the rope"></canvas>
+    <div class="scene wet calm" id="calm">
+      <div class="copy c4">
+        <h2 class="quiet">Quiet</h2>
+        <p>At 30 metres, your heartbeat is the loudest thing here.</p>
+        <dl class="quiet-n"><div><dt>depth</dt><dd>30 m</dd></div><div><dt>pressure</dt><dd>4×</dd></div><div><dt>heart</dt><dd>42 bpm</dd></div><div><dt>time down</dt><dd>1:04</dd></div></dl>
+      </div>
+      <button class="ltag take" id="take">Take the tag</button>
+    </div>
+
+    <div class="eyes" id="eyes">
+      <img class="nape" id="nape" src="img/head.webp" alt="">
+      <canvas id="dome" role="img" aria-label="Photos of past dives hang all around you, as seen through her mask"></canvas>
+      <div class="eyes-cap" id="eyesCap"><h2>What the last group saw</h2><p>Drag to look around. Tap a photo to open it.</p></div>
+      <div class="look" id="look" role="dialog" aria-label="Photo" aria-hidden="true"></div>
+    </div>
+
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="levels" id="levels"></div>
+    <div class="num bpm" id="bpmBox"><span id="bpm">70</span><span class="unit">bpm</span></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- THE GLOBE -->
+<section class="globe" id="globe" data-nav="light" data-link="next">
+  <i class="spot" id="next"></i>
+  <div class="g-stage">
+    <div class="rays" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas id="gfx" aria-hidden="true"></canvas>
+    <canvas id="earth" role="img" aria-label="A globe in the sea that turns from one hosted dive to the next"></canvas>
+    <h2 class="g-title" id="gTitle">Where we<br>dive next</h2>
+    <h2 class="g-small" id="gSmall" aria-hidden="true">Where we dive next</h2>
+    <div class="g-words" id="gWords"></div>
+    <div class="g-pins" id="gPins"></div>
+    <div class="g-steps" id="gSteps" aria-label="Dive dates"></div>
+  </div>
+</section>
+
+<!-- THE BOAT AND THE GEAR SHELF -->
+<section class="boat" id="boat" data-nav="light" data-link="gear">
+  <i class="spot" id="gear"></i>
+  <div class="s-stage">
+    <div class="room" id="room"><div class="cabin" id="cabin"><img src="img/gear-room.jpg?v=132" alt="The gear room on board" loading="lazy"><div class="bays" id="gearGrid"></div></div></div>
+    <canvas id="daysea" role="img" aria-label="A white dive yacht with two divers on deck sails in from the right across a calm blue sea"></canvas>
+    <h2 class="sail h-xl" id="sail">Come on board</h2>
+    <div class="cab-head" id="cabHead"><div><h2>What you need down there</h2><p>We lend you all of it on a course. Buy your own when you are ready.</p></div><button class="btn tag" id="kit">Full kit</button></div>
+    <div class="gcard" id="gearCard" role="dialog" aria-label="About this piece"></div>
+    <div class="bag" id="bag" hidden><p id="bagSay" aria-live="polite"></p><button class="btn tag" id="bagOpen">See your bag</button></div>
+  </div>
+</section>
+
+<!-- PLACES -->
+<section class="places" id="places" data-nav="dark">
+  <div class="mp-stage">
+    <canvas id="mapSea" role="img" aria-label="A relief map from the Mediterranean to the Philippines with the sea route between five dive places"></canvas>
+    <div class="mp-pins" id="mapPins"></div>
+    <h2 class="mp-title h-xl" id="mapTitle">Places to explore</h2>
+    <div class="atlas" id="atlas">
+      <article class="place" data-place="maldives"><img loading="lazy" src="img/maldives.jpg" alt="A palm island above, and a freediver and a manta ray in clear shallow water below"><h3 class="place-b"><span class="place-n">Maldives</span><span class="place-c">South Ari Atoll</span></h3><div class="place-t"><p>Step off the jetty onto the reef. Turtles most days, and mantas when the plankton is in.</p><div class="pt-row"><dl><div><dt>Water</dt><dd>27 to 30°</dd></div><div><dt>Go</dt><dd>Dec to Apr</dd></div></dl><button class="btn dark" data-place-dates="maldives">See dates</button></div></div></article>
+      <article class="place" data-place="dahab"><img src="img/dahab.jpg" alt="Coral wall dropping into deep blue" loading="lazy"><h3 class="place-b"><span class="place-n">Dahab</span><span class="place-c">Egypt</span></h3><div class="place-t"><p>A coral wall you can walk to from the beach, then nothing but blue under you.</p><div class="pt-row"><dl><div><dt>Water</dt><dd>22 to 28°</dd></div><div><dt>Go</dt><dd>All year</dd></div></dl><button class="btn dark" data-place-dates="dahab">See dates</button></div></div></article>
+      <article class="place" data-place="moalboal"><img src="img/moalboal.jpg" alt="A freediver inside a huge school of sardines" loading="lazy"><h3 class="place-b"><span class="place-n">Moalboal</span><span class="place-c">Philippines</span></h3><div class="place-t"><p>Sardines in their thousands, turning as one, a short swim from the shore.</p><div class="pt-row"><dl><div><dt>Water</dt><dd>26 to 30°</dd></div><div><dt>Go</dt><dd>Nov to May</dd></div></dl><button class="btn dark" data-place-dates="moalboal">See dates</button></div></div></article>
+      <article class="place" data-place="tulamben"><img src="img/tulamben.jpg" alt="Shipwreck covered in soft coral" loading="lazy"><h3 class="place-b"><span class="place-n">Tulamben</span><span class="place-c">Bali</span></h3><div class="place-t"><p>A cargo ship that became a reef. It starts in water shallow enough for a first dive.</p><div class="pt-row"><dl><div><dt>Water</dt><dd>26 to 29°</dd></div><div><dt>Go</dt><dd>Mar to Nov</dd></div></dl><button class="btn dark" data-place-dates="tulamben">See dates</button></div></div></article>
+      <article class="place" data-place="gozo"><img src="img/gozo.jpg" alt="Diver in a limestone sea tunnel" loading="lazy"><h3 class="place-b"><span class="place-n">Gozo</span><span class="place-c">Malta</span></h3><div class="place-t"><p>Limestone arches and tunnels, with light falling through them from late morning.</p><div class="pt-row"><dl><div><dt>Water</dt><dd>15 to 26°</dd></div><div><dt>Go</dt><dd>May to Oct</dd></div></dl><button class="btn dark" data-place-dates="gozo">See dates</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events" data-nav="light" data-link="none">
+  <div class="ev-track">
+    <div class="ev-pin">
+      <img class="ev-bg" src="img/night.jpg" alt="Three divers with torches under a full moon" loading="lazy">
+      <div class="wrap ev-lead">
+        <h2 class="h-xl">Dive by the light of the full moon</h2>
+        <div class="ev-when" id="evWhen"></div>
+        <button class="btn tag big" id="evBook">Join the night dive</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="sec questions" id="questions" data-nav="light" data-link="none">
+  <canvas id="fqSea" aria-hidden="true"></canvas><canvas id="fqSwim" aria-hidden="true"></canvas>
+  <div class="wrap"><h2 class="h-xl">What people ask before they dive</h2><div class="faq" id="faq"></div></div>
+</section>
+
+<!-- BOOK AND FOOTER, both in front of the cave -->
+<div class="cave" id="cave">
+<div class="cave-bg" aria-hidden="true"><canvas id="caveSea"></canvas></div>
+<section class="sec book" id="book" data-nav="light">
+  <div class="wrap">
+    <h2 class="h-xl">Pick your day</h2>
+    <div class="book-grid">
+      <form class="ticket" id="ticket" novalidate>
+        <div id="tkMain"></div>
+      </form>
+      <div class="cal-side">
+        <div class="cal-top"><h3 id="calM" aria-live="polite"></h3><button class="round" id="calP" aria-label="Earlier month">‹</button><button class="round" id="calN" aria-label="Later month">›</button></div>
+        <div class="cal-w" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="cal-d" id="calD"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="foot" id="contact" data-nav="light" role="contentinfo">
+  <div class="wrap foot-pass" id="footPass" hidden><div class="fp-bag" aria-hidden="true"></div><div class="fp-txt" id="fpText" aria-live="polite"></div></div>
+  <div class="wrap foot-in">
+    <div class="foot-ask"><h2>Questions? Write to us.</h2><a href="mailto:hello@below.example">hello@below.example</a><a href="tel:+20695550142">+20 69 555 0142</a></div>
+    <div class="foot-links"><a href="#next">Events</a><a href="#gear">Gear</a><a href="#places">Places</a><a href="#book">Dates</a></div>
+    <button class="btn" id="toTop">Back to the surface</button>
+    <p class="foot-note">Earth photo: NASA Earth Observatory</p>
+  </div>
+</footer>
+</div>
+
+</main>
+
+<dialog class="reader bagbox" id="bagBox" aria-label="Your bag"></dialog>
+<dialog class="reader" id="reader"><div class="reader-in"></div></dialog>
+
+<script src="js/data.js?v=132"></script>
+<script src="js/pictures.js?v=132"></script>
+<script src="js/swim.js?v=132"></script>
+<script src="js/route.js?v=132"></script>
+<script src="js/creatures.js?v=132"></script>
+<script src="js/eyes.js?v=132"></script>
+<script src="js/dive.js?v=132"></script>
+<script src="js/pouch.js?v=132"></script>
+<script src="js/site.js?v=132"></script>
+<script src="js/globe.js?v=132"></script>
+<script src="js/night.js?v=132"></script>
+<script src="js/gear.js?v=132"></script>
+<script src="js/map.js?v=132"></script>
+<script src="js/torch.js?v=132"></script>
+<script src="js/cave.js?v=132"></script>
+<script src="js/voyage.js?v=132"></script>
+<script src="js/nav.js?v=132"></script>
+<script src="js/sound.js?v=132"></script>
+<script src="js/edges.js?v=132"></script>
+</body>
+</html>
