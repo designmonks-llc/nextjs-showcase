@@ -1,0 +1,13 @@
+{
+  "name": "dm-below",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Below freediving institute landing page concept, a scroll-driven dive in plain HTML, CSS and JS.",
+  "scripts": {
+    "dev": "npx --yes serve site",
+    "build:cf": "rm -rf out && cp -r site out"
+  },
+  "devDependencies": {
+    "wrangler": "4.155.0"
+  }
+}
