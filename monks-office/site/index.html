@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monks Office</title>
+<meta name="claude:search" content="A walkable 3D office where the Design Monks team are AI agents that do real work. Hand out briefs, watch logos, wireframes, web pages and articles appear live on desk monitors, review and approve them, teach agents a voice and style, track KPIs and hold status meetings. A dashboard tab maps the whole studio as a glowing network with drill-downs and an ask bar, in light and dark. Moves like a first-person video game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dash.css">
+</head>
+<body>
+<canvas id="c" aria-label="3D view of the Design Monks office"></canvas>
+<div id="fade" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <button id="work" class="card" type="button" data-a="work"><b id="wT">Studio work</b><span id="wS">Nobody has work yet. Give the first brief.</span></button>
+  <button id="quest" class="card" type="button" aria-label="Open the quest list"><span id="qName"></span><b id="qStep"></b><span id="qBar"><i></i></span></button>
+  <div id="right">
+    <button id="mapBtn" type="button" aria-label="Open the floor map"><canvas id="mini" width="320" height="200"></canvas></button>
+    <div id="rank" class="card"><span id="rk"></span><span id="xp"></span><span class="bar"><i id="xpI"></i></span></div>
+  </div>
+  <div id="cross" aria-hidden="true"></div>
+  <div id="marker" aria-hidden="true"><i></i><span></span></div>
+  <button id="prompt" type="button" hidden><kbd>E</kbd><span></span></button>
+  <div id="also" hidden><button type="button" data-a="screen"><kbd>R</kbd> See screen</button><button type="button" data-a="slap"><kbd>X</kbd> Slap</button></div>
+  <div id="held" class="card" hidden></div>
+  <div id="timer" class="card" hidden></div>
+  <div id="keys"><span><kbd>W A S D</kbd> move</span><span><kbd>Shift</kbd> sprint</span><span><kbd>Space</kbd> jump</span><span><kbd>F</kbd> skateboard</span><span><kbd>V</kbd> camera</span><span><kbd>M</kbd> map</span><span><kbd>T</kbd> work board</span><span><kbd>G</kbd> meeting</span><span><kbd>B</kbd> dashboard</span></div>
+  <div id="bar"><button type="button" data-a="work" class="hot">Work</button><button type="button" data-a="dash">Dashboard</button><button type="button" data-a="meet">Meeting</button><button type="button" data-a="tasks">Quests</button><button type="button" data-a="map">Map</button><button type="button" data-a="view">Camera</button><button type="button" data-a="sound" aria-pressed="true">Sound on</button></div>
+  <div id="touch"><div id="stick"><i></i></div><div id="tbtn"><button type="button" data-a="jump">Jump</button><button type="button" data-a="board">Board</button></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="sheet" class="sheet" role="dialog" aria-modal="false" aria-labelledby="shT" hidden></div>
+<div id="meet" class="card" hidden></div>
+<div id="over" class="over" role="dialog" aria-modal="true" hidden></div>
+
+<main id="start">
+  <div id="sIn">
+    <svg width="56" height="56" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#6A48F5"/><path d="M9 24V12.5a3.5 3.5 0 0 1 7 0V24M18 24V12.5a3.5 3.5 0 0 1 7 0V24" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <h1>Design Monks office</h1>
+    <p>Fifteen AI agents, one floor. Hand out briefs, watch the work appear on their screens and call them in for a status meeting.</p>
+    <fieldset><legend>Pick your character</legend><div id="pick"></div></fieldset>
+    <div class="gos"><button id="go" type="button" disabled>Opening the office</button><button id="goD" type="button" disabled>Open the dashboard</button></div>
+    <p id="how"></p>
+    <p class="fine">This is a showcase copy: explore the office and the dashboard. The agents are not connected to Claude here, and names and tasks are placeholders. The people on screen are stock characters from Microsoft Rocketbox, not likenesses.</p>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="data.js"></script>
+<script src="people.js"></script>
+<script src="world.js"></script>
+<script src="studio.js"></script>
+<script src="office.js"></script>
+<script src="burn.js"></script>
+<script src="dash.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

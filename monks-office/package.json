@@ -1,0 +1,13 @@
+{
+  "name": "dm-monks-office",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A first-person 3D office where the studio team are AI agents, plus a dashboard that maps every team, person and task as a glowing network. The light and dark switch burns one theme away to reveal the other. Concept by Design Monks.",
+  "scripts": {
+    "dev": "npx --yes serve site",
+    "build:cf": "rm -rf out && cp -r site out"
+  },
+  "devDependencies": {
+    "wrangler": "4.155.0"
+  }
+}
