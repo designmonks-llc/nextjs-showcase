@@ -1,0 +1,75 @@
+const $=id=>document.getElementById(id),B='০১২৩৪৫৬৭৮৯',bn=n=>String(n),en=t=>t.replace(/[০-৯]/g,d=>B.indexOf(d)),all=(q,r=document)=>[...r.querySelectorAll(q)];
+const icons=()=>window.lucide&&lucide.createIcons();
+// day of the fiscal year in Bangladesh time, 0 is 1 July 2026
+const DAY=Math.max(0,Math.min(364,Math.floor((Date.now()+216e5)/864e5)-Date.UTC(2026,6,1)/864e5)),left=k=>k===0?'Today':k+(k===1?' day':' days')+' left';
+all('.d31').forEach(e=>e.textContent=DAY<=183?left(183-DAY):'Time is up');
+// larger text, remembered for the next visit
+{const z=on=>{document.documentElement.classList.toggle('big',on);$('tsz').textContent=on?'Smaller text':'Larger text';try{localStorage.setItem('nbrBig',on?1:'')}catch(e){}};let s='';try{s=localStorage.getItem('nbrBig')}catch(e){}if(s)z(true);$('tsz').onclick=()=>z(!document.documentElement.classList.contains('big'))}
+// menu
+{const N=all('#nav>button'),set=b=>N.forEach(x=>{const on=x===b;x.setAttribute('aria-expanded',on);$(x.getAttribute('aria-controls')).hidden=!on});let t;
+ N.forEach(b=>{b.onclick=()=>set(b.getAttribute('aria-expanded')==='true'&&!b.dataset.h?null:(delete b.dataset.h,b));b.onpointerenter=e=>{if(e.pointerType!=='mouse')return;clearTimeout(t);t=setTimeout(()=>{set(b);b.dataset.h=1},120)}});
+ document.querySelector('header').addEventListener('pointerleave',()=>{clearTimeout(t);t=setTimeout(()=>set(null),250)});all('.mm').forEach(m=>m.onpointerenter=()=>clearTimeout(t));
+ addEventListener('keydown',e=>{if(e.key!=='Escape')return;const m=document.activeElement.closest('.mm');set(null);if(m)document.querySelector('[aria-controls="'+m.id+'"]').focus()});document.addEventListener('click',e=>{if(!e.target.closest('header'))set(null)});
+ const mb=document.querySelector('.mb'),mob=o=>{$('mob').hidden=!o;if(o)$('mob').style.maxHeight=innerHeight-mb.closest('header').getBoundingClientRect().bottom+'px';mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Menu')};
+ // phone menu: the same button, Escape, a tap outside or picking a link closes it
+ mb.onclick=()=>mob($('mob').hidden);$('mob').addEventListener('click',e=>{if(e.target.closest('a'))mob(false)});document.addEventListener('click',e=>{if(!$('mob').hidden&&!e.target.closest('header'))mob(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mob').hidden){mob(false);mb.focus()}});matchMedia('(min-width:1200px)').addEventListener('change',()=>mob(false))}
+// ---- the e return page. both languages use this part as it is: P(bangla, english) picks the words
+const EN=document.documentElement.lang==='en',P=(b,e)=>EN?e:b,num=n=>EN?String(n):bn(n),f=n=>Math.round(n).toLocaleString(EN?'en-IN':'bn-BD'),q=(s,r=document)=>r.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)');
+// today: which quarter of the year it is decides the panel and the line above the title
+{const i=DAY<92?0:DAY<184?1:DAY<274?2:3,L=all('#bands li'),d=new Date(Date.UTC(2026,6,1)+DAY*864e5);
+ // the twelve months under their four bands, like the full year on the homepage: gone, now with a red line for today, to come
+ {const m=(d.getUTCMonth()+6)%12;all('#bands i').forEach((e,n)=>{e.className=n<m?'dn':n===m?'nw':'';if(n===m)e.insertAdjacentHTML('beforeend','<s style="left:'+(d.getUTCDate()-.5)/new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()*100+'%"><u>'+P('আজ','Today')+'</u></s>')})}
+ L.forEach((l,k)=>{const e=q('em',l);if(k<i){l.className='past';e.textContent=P('শেষ','Ended')}else if(k===i){l.className='cur';e.textContent=P('এখন','Now')}else e.remove()});
+ const h=q('b',L[i]).textContent,M=P(['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],['January','February','March','April','May','June','July','August','September','October','November','December'])[d.getUTCMonth()];
+ $('tHead').textContent=h;$('tToday').textContent=P('আজ '+num(d.getUTCDate())+' '+M+' দিলে','If you file today, '+num(d.getUTCDate())+' '+M);if(i>1){$('early').remove();q('.dl').innerHTML='<i></i>'+P('৩১ ডিসেম্বর পার হয়েছে, <b>এখন দিলে '+h+'</b>','31 December has passed, <b>file now: '+h+'</b>')}}
+// the header button points at the two ways to begin
+$('hb').onclick=e=>{e.preventDefault();const s=$('start');scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});s.classList.remove('lit');void s.offsetWidth;s.classList.add('lit');setTimeout(()=>s.classList.remove('lit'),2300);$('login').focus({preventScroll:true})};
+// checklist, remembered in this browser only. every tick puts one more paper in the file
+{const K='nbr-ereturn-docs',C=all('.ck input'),B=[...$('bar').children];let s=[];try{s=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+ for(let i=0;i<9;i++)new Image().src='img/file/'+i+'.webp';
+ const go=()=>{const n=C.filter(c=>c.checked).length;$('fim').src='img/file/'+n+'.webp';$('cnt').textContent=n===8?P('সব হাতের কাছে আছে','Everything is ready'):n?P('৮টির '+num(n)+'টি আছে',n+' of 8 ready'):P('যা আছে, টিক দিন','Tick what you have');$('prt').textContent=n&&n<8?P('বাকি '+num(8-n)+'টি ছাপুন','Print the other '+(8-n)):P('তালিকা ছাপুন','Print the list');B.forEach((b,k)=>b.classList.toggle('y',k<n));C.forEach(c=>c.closest('li').classList.toggle('got',c.checked&&n<8));try{localStorage.setItem(K,JSON.stringify(C.map(c=>c.checked)))}catch(e){}};
+ C.forEach((c,i)=>{c.checked=!!s[i];c.onchange=()=>{if(c.checked&&!calm.matches){const l=c.closest('.ck'),a=l.getBoundingClientRect(),b=$('fim').getBoundingClientRect(),f=document.createElement('span');f.className='fly';f.textContent=q('span',l).textContent;f.style.cssText='left:'+a.left+'px;top:'+a.top+'px;height:'+a.height+'px';document.body.append(f);const x=b.left+b.width*.5-a.left-f.offsetWidth/2,y=b.top+b.height*.3-a.top-a.height/2;f.animate([{transform:'none',opacity:1},{transform:`translate(${x*.6}px,${y*.6-50}px) scale(.9) rotate(-4deg)`,opacity:1,offset:.55},{transform:`translate(${x}px,${y}px) scale(.35)`,opacity:0}],{duration:620,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{f.remove();go()}}else go()}});go();$('prn').onclick=()=>print()}
+// four steps: they play by themselves while on screen, and stop for good at the first click, swipe or key
+{const B=all('#fx ol button'),D=all('.s4p'),F=all('.sx img'),T=4000;let i=0,t=0,last=0,off=calm.matches,over=false,seen=false;const pg=q('.scr');
+ const go=(k,me)=>{i=k;t=0;if(me)off=true;B.forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-expanded',j===k);b.classList.toggle('dn',j<k);b.parentNode.style.setProperty('--d',j<k||(off&&j===k)?1:0);b.parentNode.classList.toggle('dn',j<k)});[D,F].forEach(A=>A.forEach((d,j)=>{d.classList.toggle('on',j===k);d.setAttribute('aria-hidden',j!==k)}));pg.className='scr'+(k===1||k===2?' at':'');if(me)$('sSay').textContent=P('ধাপ ','Step ')+num(k+1)+', '+q('b',B[k]).textContent};
+ B.forEach((b,j)=>{b.onclick=()=>go(j,1);b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+4)%4;go(n,1);B[n].focus()}}});
+ const x=$('fx'),z=q('.pic');x.onmouseenter=()=>over=true;x.onmouseleave=()=>over=false;x.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))off=true});
+ let a=0,b=0;z.addEventListener('touchstart',e=>{a=e.touches[0].clientX;b=e.touches[0].clientY;over=true},{passive:true});z.addEventListener('touchend',e=>{over=false;const h=e.changedTouches[0].clientX-a,v=e.changedTouches[0].clientY-b,n=i+(h<0?1:-1);if(Math.abs(h)>48&&Math.abs(h)>2*Math.abs(v)&&n>=0&&n<4)go(n,1)},{passive:true});
+ new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.4}).observe(x);go(0);
+ // the list keeps the height of its longest step, so nothing below it moves. the picture always fills its place and the form stays on the glass
+ const fit=()=>{const L=q('ol',x),s=$('steps'),w=s.clientWidth;L.style.minHeight=B.reduce((n,b)=>n+b.offsetHeight,0)+Math.max(...D.map(d=>d.firstElementChild.scrollHeight))+"px";z.style.setProperty('--w',w<1200?Math.max(Math.min(w*2.9,1250),w*1.5):Math.max(w,s.offsetHeight*1.5))};
+ new ResizeObserver(fit).observe($('steps'));document.fonts.ready.then(fit);
+ const tick=n=>{const d=Math.min(n-last,100);last=n;if(!off&&!over&&seen){t+=d;B[i].parentNode.style.setProperty('--d',Math.min(t/T,1));const r=t/T;pg.className='scr'+(i===1||i===2?' at':'')+(r>.3?' k1':'')+(r>.55?' k2':'')+(r>.93?' k3':'');if(t>=T)go((i+1)%4)}if(!off)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+// questions: five first, all of them on request. a link from the top opens its own answer
+{const Q=all('.fq'),A=$('allq'),open=(x,on)=>Q.forEach(y=>{const o=y===x&&on;y.classList.toggle('on',o);q('button',y).setAttribute('aria-expanded',o)}),more=on=>{Q.forEach((x,i)=>x.hidden=i>4&&!on);A.setAttribute('aria-expanded',on);A.textContent=on?P('কম দেখুন','Show fewer'):P('সব প্রশ্ন','All questions')};
+ more(false);A.onclick=()=>{const on=A.getAttribute('aria-expanded')!=='true';more(on);if(!on)$('faq').scrollIntoView({block:'nearest'})};Q.forEach(x=>q('button',x).onclick=()=>open(x,!x.classList.contains('on')));
+ all('[data-q]').forEach(a=>a.onclick=e=>{e.preventDefault();const x=$(a.dataset.q);if(x.hidden)more(true);open(x,true);x.scrollIntoView({block:'center'});q('button',x).focus({preventScroll:true})})}
+all('#fb button').forEach(b=>b.onclick=()=>{$('fb').innerHTML=b.dataset.v==='1'?'<h3 tabindex="-1">'+P('ধন্যবাদ, জেনে ভালো লাগল','Thank you, glad it helped')+'</h3>':'<h3 tabindex="-1">'+P('দুঃখিত। কল সেন্টারে জানালে সাহায্য পাবেন','Sorry. The call centre can help you')+'</h3><a class="bt" href="tel:09643717171"><span class="n">09643717171</span></a>';q('#fb h3').focus()});
+// tax estimate: the same sums as the old page. rates from the NBR guide 2026 to 2027, printed pages 11, 56 to 59, 87 to 92
+function taxEst({src,inc,free,inv}){const ex=src==='job'?Math.min(inc/3,500000):0,ti=inc-ex;let left=Math.max(0,ti-free),tax=0;
+ for(const [w,r] of [[3e5,.1],[4e5,.15],[5e5,.2],[2e6,.25],[1/0,.3]]){const a=Math.min(left,w);tax+=a*r;left-=a}
+ const reb=Math.min(tax,.03*ti,.1*inv,750000);let pay=tax-reb,min=false;if(ti>free&&pay<5000){pay=5000;min=true}return{ti,tax,reb,pay,min,over:ti>free}}
+{const val=v=>+en(v).replace(/\D/g,'').slice(0,11)||0,LB={job:P('বছরে বেতন, ভাতা ও বোনাস','Yearly salary, allowances and bonus'),gov:P('বছরে মূল বেতন ও বোনাস','Yearly basic salary and bonus'),oth:P('বছরে আয়, ব্যবসার খরচ বাদে','Yearly income after business costs')},MX=5e6,R=[P('করমুক্ত','Tax free'),...[10,15,20,25,30].map(n=>num(n)+'%')],tk=P(' টাকা',' taka');
+ const S=[...$('cb').children],cr=$('cr'),ci=$('ci');let own=false,shown=0,raf=0,say=0;if(EN)ci.value=f(9e5);
+ const tween=to=>{cancelAnimationFrame(raf);const a=shown,t0=performance.now(),st=n=>{const k=calm.matches?1:Math.max(0,Math.min((n-t0)/300,1));shown=a+(to-a)*(1-(1-k)**3);q('#ct span').textContent=f(shown);if(k<1)raf=requestAnimationFrame(st)};st(t0)};
+ const run=()=>{const src=$('cs').value,inc=val(ci.value),free=+$('cw').value,x=taxEst({src,inc,free,inv:val($('cv').value)});$('cl').textContent=LB[src];const t=Math.min(1,Math.sqrt(inc/MX));if(document.activeElement!==cr)cr.value=Math.round(t*1000);cr.style.setProperty('--p2',t*100+'%');cr.setAttribute('aria-valuetext',f(inc)+tk);
+  let left=x.ti;const w=[free,3e5,4e5,5e5,2e6,1/0].map(c=>{const a=Math.min(left,c);left-=a;return a});w.push(Math.max(0,free-x.ti));const W=w.reduce((a,b)=>a+b,0);S.forEach((e,k)=>{const r=w[k]/W;e.style.flexGrow=r;e.textContent=k===6?(r>.34?P('সীমার নিচে','Below the limit'):''):r>(k?.14:.24)?R[k]:'';e.classList.toggle('z',!w[k])});
+  tween(x.pay);const head=!own?P('উদাহরণ, নিজের আয় দিন','An example. Enter your own income'):!inc?P('নিচে বছরের আয় দিন','Enter your yearly income'):x.over?P('আনুমানিক কর','Estimated tax'):P('কর লাগবে না','No tax to pay');$('ck').textContent=head;$('l1').textContent=f(x.ti);$('l2').textContent=f(free);$('l3').textContent=f(x.tax);$('l4').textContent=(x.reb?P('বাদ ','less '):'')+f(x.reb);
+  $('cd2').textContent=x.min?P('এটা ন্যূনতম কর, নতুন হলে ১,০০০ টাকা','This is the minimum tax. New taxpayers pay 1,000 taka'):x.over?'':src==='gov'?P('সরকারি চাকরিতে তবু রিটার্ন দিতে হবে','Government employees must still file a return'):P('অন্য কারণ থাকলে তবু রিটার্ন দিতে হবে','You may still have to file for another reason');
+  $('cb').setAttribute('aria-label',P('করযোগ্য আয়ের ভাগ: ','Parts of the taxable income: ')+w.slice(0,6).map((a,k)=>a?R[k]+' '+f(a)+tk:'').filter(Boolean).join(', '));if(own){clearTimeout(say);say=setTimeout(()=>$('csr').textContent=head+(x.over?' '+f(x.pay)+tk:'')+($('cd2').textContent?', '+$('cd2').textContent:''),700)}},go=()=>{own=true;run()};
+ cr.oninput=()=>{ci.value=f(Math.round(MX*(cr.value/1000)**2/1e4)*1e4);go()};
+ for(const e of [ci,$('cv')])e.oninput=()=>{const G=/[0-9০-৯]/g,k=(e.value.slice(e.selectionStart).match(G)||[]).length,n=val(e.value);e.value=n?f(n):'';let p=e.value.length,c=k;while(c>0&&p>0){p--;if(/[0-9০-৯]/.test(e.value[p]))c--}e.setSelectionRange(p,p);go()};
+ for(const e of [$('cs'),$('cw')])e.onchange=go;run();
+ const D=$('cd');let dn=false;const peek=()=>{const c=q('.c2'),b=$('cb').getBoundingClientRect(),t=c.getBoundingClientRect();c.style.setProperty('--sb',Math.round(b.bottom-t.top+16-t.height)+'px')};$('cop').onclick=()=>{D.showModal();D.scrollTop=0;peek()};addEventListener('resize',()=>D.open&&peek());$('cx').onclick=()=>D.close();D.onpointerdown=e=>dn=e.target===D;D.onclick=e=>{if(dn&&e.target===D)D.close()}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+icons();
+// the top shows the NBR building. a link with ?hero=2 still opens the room at home
+if(new URLSearchParams(location.search).get('hero')==='2'){const s=$('start'),I=q('.hfr',s);I.src=s.dataset.room;I.alt=P('ঘরে টেবিলের উপর খোলা ল্যাপটপ','An open laptop on a table at home');s.dataset.h=6}
+// red and green light passes once through a heading when it comes into view, and again on hover. titles inside rows and cards: on hover of the row. the words stay readable all the time
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const go=e=>{if(!e||e.classList.contains('go'))return;const c=getComputedStyle(e).color.match(/\d+/g);e.classList.toggle('lt',(+c[0]*3+ +c[1]*6+ +c[2])/10>140);e.classList.add('go')};
+ document.addEventListener('animationend',e=>{if(e.animationName==='pass')e.target.classList.remove('go','lt')});
+ const io=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);go(x.target)}}),{threshold:.8,rootMargin:'0px 0px -8% 0px'});all('h1,main h2').forEach(h=>io.observe(h));
+ const row='.nr,#sv a,.fq button,.cr,.eb>div,.nf,.fw p,.fc>div,h1,main h2',tt=r=>r.matches('h1,h2')?r:r.querySelector('h3,h4')||r.querySelector('b')||r.querySelector('span');
+ const on=e=>{const r=e.target.closest&&e.target.closest(row);if(r&&!r.contains(e.relatedTarget))go(tt(r))};
+ if(matchMedia('(hover:hover)').matches)document.addEventListener('mouseover',on);document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))on(e)})}

@@ -1,0 +1,163 @@
+/* English pages: the same layout, set in Montserrat. Loaded after soudho.css and ret.css.
+   every size and space is on the 4 px grid, nothing is under 16. line heights are written as --lh, the shared rule in soudho.css rounds them */
+
+/* 1 FONT, words, titles and figures alike. the up and down measures are balanced: capitals stand in the true middle of buttons, tabs and fields */
+@font-face{font-family:'Mont';font-weight:100 900;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body,.en,.n,h1,h2,.nf b,.nf i,.nf i span,.nf span,.cv b,.cv span,.rv h2 b,.ri dd b,#ct,#ct small,.bg b,.ld .or b,.s4 button i,.vs button,.lo small:not([lang=bn]){font-family:'Mont',Montserrat,'Noto Sans Bengali',sans-serif!important}
+[lang=bn]{font-family:'Noto Sans Bengali',sans-serif!important}
+
+/* 2 SIZES */
+:root{--k:1;--t1:3rem;--t2b:3rem;--t2:2.5rem;--t3:2rem;--t4:1.75rem;--t5:1.25rem}
+@media(max-width:599px){:root{--t1:2.25rem;--t2b:2.25rem;--t2:1.75rem;--t3:1.75rem;--t4:1.5rem}}
+@media(max-width:379px){:root{--t1:2rem;--t2b:2rem;--t2:1.75rem;--t3:1.5rem;--t4:1.25rem}}
+@media(max-width:344px){:root{--t1:1.75rem;--t2b:1.75rem;--t2:1.5rem}}
+
+/* 3 WEIGHT, LETTER SPACE, LINE. three steps: reading text 500, titles and menu 600, labels, buttons and card titles 700. the larger the text the tighter */
+body{font-weight:500;letter-spacing:-.02em;word-spacing:0;--lh:1.42}
+button,input,select{letter-spacing:inherit;word-spacing:inherit}
+h1,h2,#hero .hv h2,.nf b,.nf i span,.cv b,.rv h2 b,.ri dd b,#ct,.bg b,.ld .or b{font-weight:500!important;letter-spacing:-.056em!important;word-spacing:.05em;--lh:1.12}
+h3,.lo span,#sv b,.cr b,.fq button,.eb h3,.bt,.dl b,.dl .d31,.ch b,.hw p b,.fw p b,.kn a,.cf .on{font-weight:600!important}#nav>button,.cf button,.qk a,.sr select{font-weight:500}
+h3,.cr b,.fq button span,.ch b,.fw p b,.hw p b{letter-spacing:-.017em;--lh:1.28}
+#sv b{letter-spacing:-.03em;--lh:1.28}
+#sv span,.eb p,.et>p,.sb,.fa div,.fa li,.fw p,.nt span{--lh:1.4}
+.lo span{--lh:1.2;letter-spacing:-.025em}.lo small{font-weight:500}
+.bt,.cf button,#news .rv span,#news .rv b{letter-spacing:-.02em}
+.fc a,.fl a{--lh:1.3}
+.eb p,.ca p,.fw p b{text-wrap:balance}
+.ut b.en{opacity:1}.ut a[lang=bn]{opacity:.8}
+.fa ol{list-style:decimal}
+
+/* 4 HEADER. English menu words are wider: the name and the menu give the room, the button keeps its size */
+header .bt{flex:none}#nav>button{white-space:nowrap;letter-spacing:-.03em}
+@media(min-width:1200px){header>.w{gap:12px}header .lo{gap:8px}#nav>button{padding:0 4px;gap:4px}header .bt{--p:16px}}
+@media(min-width:600px) and (max-width:767px){header .lo span{white-space:normal}header .lo small{display:none}.mb{flex:none}.gv span{max-width:none}.ut .w{gap:16px}}
+@media(max-width:599px){header .lo span{white-space:normal!important;width:min-content!important;min-width:0!important}}
+
+/* 5 HOME */
+.hs{min-width:0}
+@media(min-width:1200px){#hero>.w{padding-top:clamp(88px,6.1vw,116px)}#hero .sb{margin-top:12px}}
+@media(max-width:429px){.hb{flex-wrap:wrap}.hb .bt{flex:1 1 100%}}
+@media(min-width:1200px){.et{padding-top:80px}.eb{margin-top:24px}.eb img{width:80px;margin-bottom:12px}}
+@media(min-width:1200px) and (max-width:1319px){.eb>div{padding:20px 16px}}
+.nr small[class]{white-space:nowrap}
+
+/* 6 RETURN PAGE */
+.kn b{flex:0 0 100%}@media(min-width:900px){.kn{margin-top:16px}}
+.ri dd b{margin-right:8px}
+
+/* 7 ROOM. words at 16 are wider than before: arrows, gaps and columns give way, never the size of the words */
+@media(min-width:1200px) and (max-width:1319px){#nav>button .lucide{display:none}#nav>button{padding:0 8px}}
+@media(min-width:1200px){html.big #nav>button .lucide,html.big header .lo small{display:none}html.big header .lo span{white-space:normal;width:min-content;min-width:132px}html.big #nav>button{padding:0 4px}}
+@media(min-width:600px){.rb{grid-template-columns:64px 1fr 136px}html.big .rb{grid-template-columns:76px 1fr 152px}}
+@media(max-width:599px){html.big .rb{grid-template-columns:76px 1fr auto}.qk{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:359px){.yb span{flex:1 1 auto!important;width:auto!important;padding:8px 4px;letter-spacing:-.04em}.m3 i{padding-left:4px!important;padding-right:0!important;letter-spacing:-.05em}}
+/* the checklist: long English lines wrap, two columns until there is room for three */
+.dg .ck{flex:0 1 auto}@media(min-width:600px) and (max-width:1199px){.dg li{flex-wrap:wrap;gap:0 12px;align-content:center}}
+@media(min-width:600px) and (max-width:1199px){.dg ul,.dg:first-child ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+
+/* header name at 16 like the menu; phones: two lines where the button leaves room */
+header .lo{font-size:1rem}
+@media(min-width:360px) and (max-width:599px){html:not(.big) header .lo span{min-width:120px!important;letter-spacing:-.035em}html:not(.big) header .bt{--p:8px;--w:0px;--f:0px;padding:0 8px}html:not(.big) header .bt:before,html:not(.big) header .bt:after{display:none}}
+/* hero: the tray is 44 wider so the six quick links keep 8 on their sides */
+@media(min-width:1200px){#hero>.w{grid-template-columns:minmax(0,624px)}html:not(.big) #hero .qk a{padding-left:8px;padding-right:8px}}
+/* new rules: date and kind on one line need a wider column */
+@media(min-width:600px){.nr,.nr:last-child{grid-template-columns:15rem minmax(0,1fr) 18px}.nr h3{padding-left:16px;padding-right:12px}}
+@media(min-width:1100px) and (max-width:1199px){.nr,.nr:last-child{grid-template-columns:8rem minmax(0,1fr) 18px}}
+.et>p{text-wrap:balance}
+@media(min-width:1200px){.fl{column-gap:16px;letter-spacing:-.03em}}
+/* return page */
+.go2 h2{font-size:1.5rem}@media(min-width:600px){.go2 h2{white-space:nowrap}}
+@media(min-width:1200px){.ww .wl .ld{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}.ld .or{letter-spacing:-.025em}}
+@media(min-width:600px){.dg+.dg ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+/* footer phone numbers sit right under their labels */
+@media(min-width:1200px){.fa1>a{justify-content:flex-start}html.big .fa1 small{white-space:normal}}
+@media(min-width:1200px) and (max-width:1319px){.fa1{gap:16px}}
+/* small phones: the button takes two lines beside the name; the long date tag stands under its words */
+@media(min-width:360px) and (max-width:389px){html:not(.big) header .bt{white-space:normal;width:min-content;min-width:96px;text-align:center;line-height:20px!important}}
+@media(min-width:360px) and (max-width:389px){.yb span{padding:8px 4px;letter-spacing:-.03em}}
+@media(max-width:599px){#when .sx2 b,#when .sx2 li+li b{position:static;margin-top:8px}}
+@media(max-width:389px){html.big .yb span,html.big .m3 i{font-size:16px!important}}
+@media(min-width:360px) and (max-width:389px){.m3 i{padding-left:8px!important;padding-right:4px!important;letter-spacing:-.03em}}
+@media(min-width:600px) and (max-width:1199px){.dt{grid-template-columns:minmax(0,1fr)!important;row-gap:24px}.dg{min-width:0}.dg .ck{max-width:100%}.dg .ck span{min-width:0}}
+/* labels (tabs, buttons, chips) are 16 and heavier, reading text is 16 and regular */
+.ht button{font-size:1rem;font-weight:600}.hi,#hero .hi,.fl a,.fb a{font-weight:inherit}
+@media(max-width:599px){html:not(.big) .rb{grid-template-columns:68px 1fr auto}}
+.s4 button b,.ph,.sh>p a,.fa1 b,.st dt{font-weight:600}
+.dl,.dl span:not(.d31),.nr>span b,.kn b,#when>.w p,#when small,#when p:first-child,.ba small,.ba .cur small,.c2>p{font-weight:500}.nr:first-child>span b{font-weight:600}
+section#when p,#when#when .sx2 small,#when#when em,#when#when>p{font-weight:500}#when#when .sx2 p{font-weight:600}
+/* the shared padding pushes Bangla letters down to the middle. English letters are already in the middle, so here top and bottom are equal */
+.cf button,.ht button,.qk a{padding-top:0!important;padding-bottom:0!important}
+.nr small[class],#when .sx2 b{padding-top:2px!important;padding-bottom:2px!important}#notices .sb{padding:2px 8px}
+.nr>span b,.nr h3{padding-top:0}.sh>p a .lucide{top:0}
+/* 20 px titles are 600, the same as the headings above them. the news list is dense, so its titles are 16 */
+.nr h3,.eb h3,.ca h3,.fk h3,#sv b,.ch b,.cr b,.fq button,.s4 button b,.st dt,.fa1 b,.fw p b,.ph,.sh>p a{font-weight:600!important}
+.nr h3{font-size:1rem}
+.s4p li .lucide{position:relative;top:-1px}
+/* the pinned notice: the same 28 as the Bangla page */
+.nf b{font-size:calc(var(--t4)*var(--k))}
+/* the top utility bar is 14, asked for by the user: the one size off the 4 px grid */
+.ut,.ut *{font-size:.875rem!important}
+/* audit: no single word left alone on a last line, and room between the warning and its buttons */
+.nr h3,.fq button span,.cr b,#sv b,.ca h3,.s4 button b,.dg li,.dg label,.c1 li,#who li,.g2 p,.g1 p,footer li a,.op li{text-wrap:balance}
+p,li{text-wrap:pretty}
+@media(min-width:900px){.fw{gap:12px}.fw p{margin-right:28px}.fw p b{max-width:640px}}
+@media(max-width:599px){#sv em{position:static;margin-top:4px}}
+@media(max-width:374px){.sr select{padding-left:12px;padding-right:32px}.sr .bt{padding-left:16px;padding-right:32px}}
+@media(max-width:351px){.sr select,.sr .bt{flex:0 0 calc(100% - 16px);margin:0 8px}.sr select{margin-bottom:8px}.sr .bt{margin-bottom:4px}}
+@media(max-width:359px){html:root header .bt{width:80px;min-width:0;flex:none;padding:0 4px!important}html:root header .lo{flex:none;width:auto;gap:4px}html:root header .lo img{width:28px;height:28px}html:root header .lo span{width:116px!important;font-size:16px;letter-spacing:-.035em}html:root header .bt{white-space:normal;text-align:center;line-height:20px!important}html:root header>.w{gap:8px}}
+.nf i span.d31{font-size:1rem;font-weight:600!important;letter-spacing:-.012em!important;word-spacing:0;--lh:1.5}
+/* one line height for each size: 48/52, 40/44, 32/36, 28/32, 24/28, 20/24, 16/24, 14/20. a 20 title and the 16 line under it sit 4 apart */
+.hw p b,.nr h3{--lh:1.5}.st dt,.fa1 b,.ca h3,.s4 button b,.sh .ph .n{--lh:1.2}.hc .ph{--lh:1.14}
+.g1 h2,.g2 h2{--lh:1.17}#when h2{--lh:1.12}
+#sv a span,.eb p,.ca p{margin-top:4px}.s4 button b,.st dt,.fw p b,.hw p b{padding-bottom:4px}.cr{gap:4px}
+.hc .ph{min-height:0;margin:4px 0 8px}.nr{padding-top:8px;padding-bottom:8px}
+@media(max-width:599px){.nr{padding-top:12px;padding-bottom:12px}}@media(min-width:1000px){.dg .ck{min-height:56px}}
+
+/* the menu bar button keeps its side room at every width, with normal and larger text */
+@media(min-width:600px){html[lang=en] header .bt.bt{--p:20px;padding:0 calc(var(--p) + var(--f)) 0 var(--p)}}
+@media(min-width:390px) and (max-width:599px){html[lang=en] header .bt.bt.bt{--w:0px;--f:0px;padding:0 16px}html[lang=en] header .bt.bt:before,html[lang=en] header .bt.bt:after{display:none}}
+@media(max-width:359px){html[lang=en] header .bt.bt.bt{width:88px;padding:0 12px!important}}
+
+/* larger text: the search panel is wider, so the quick actions stay on one line */
+@media(min-width:768px){html.big #hero>.w{grid-template-columns:minmax(0,704px)}html.big #hero .hs{max-width:none}html.big #hero .qk{flex-wrap:nowrap;gap:4px}html.big #hero .qk a{padding-left:8px;padding-right:8px;white-space:nowrap}}
+
+/* larger text on phones: the name keeps to two lines, so it stays inside the menu bar */
+@media(min-width:360px) and (max-width:599px){html[lang=en].big header .lo span{width:120px!important;min-width:120px!important;flex:none;font-size:16px;--lh:1.25;letter-spacing:-.035em}}
+@media(min-width:390px) and (max-width:413px){html[lang=en] header .lo.lo span{width:112px!important;min-width:112px!important;flex:none}html[lang=en].big header .bt.bt.bt{font-size:16px}}
+
+/* MONTSERRAT is about 7 parts in 100 wider than the font before it. the sizes stay, letters and columns take it up */
+h3,.cr b,.fq button span,.ch b,.fw p b,.hw p b{letter-spacing:-.024em}
+@media(min-width:1200px){.fc.fc{grid-template-columns:1fr 1.12fr 1.16fr 1.2fr 1.3fr;gap:24px}}
+@media(min-width:1360px){html:not(.big) #nav>button{padding:0 8px;letter-spacing:-.024em}}
+@media(min-width:1200px) and (max-width:1319px){#ereturn h3,.nr h3,.g1 p,.g2 p,#who .ld{letter-spacing:-.035em!important}.nr,.nr:last-child{grid-template-columns:14rem minmax(0,1fr) 18px}#news .ri h2{font-size:1.75rem}}
+.ch span,#news .rv p,#when p,.g1 p,.ct p,.sb{text-wrap:balance}
+/* phones: the name stands in two lines beside the button */
+@media(min-width:360px) and (max-width:599px){html[lang=en] header .lo.lo span{width:128px!important;min-width:128px!important;flex:none;letter-spacing:-.045em}}
+@media(min-width:390px) and (max-width:419px){html[lang=en] header .lo.lo span{width:120px!important;min-width:120px!important}html[lang=en] header .bt.bt.bt{padding:0 12px;letter-spacing:-.03em}}
+@media(max-width:359px){.nr>span b{white-space:nowrap;letter-spacing:-.04em}.nr small[class]{letter-spacing:-.04em;padding-left:6px!important;padding-right:6px!important}.sv b,#sv b,.ch b{letter-spacing:-.04em}}
+@media(min-width:600px) and (max-width:679px){html.big .gv>span{display:none}}
+@media(max-width:359px){html[lang=en] header .bt.bt.bt{padding:0 6px!important;letter-spacing:-.035em}html:root header .lo.lo span{width:124px!important;letter-spacing:-.05em}}
+/* dates: the five tabs stay on one line on a tablet */
+@media(min-width:760px) and (max-width:899px){html:not(.big) .cf button{padding-left:12px!important;padding-right:12px!important;letter-spacing:-.03em}html:not(.big) .cf{gap:6px}}
+@media(max-width:599px){.fl a{letter-spacing:-.035em}}
+@media(max-width:359px){html[lang=en].big header .lo.lo span{width:120px!important;min-width:0!important}html[lang=en].big header .bt.bt.bt{width:84px;padding:0 4px!important}}
+/* chips, one look on both pages: 14, weight 600, 20 high, 8 at the sides. "Today" is the same label with square corners */
+html[lang=en] :is(.nr small[class],#notices .sb,#when .sx2 b,#cYear em,#bands u){font-size:.875rem!important;font-weight:600!important;line-height:1.25rem!important;letter-spacing:-.012em!important;padding:0 8px!important}
+/* revenue: three calm steps. a quiet label, the figure, one line on the target. then room before the bars */
+#news .rv h2.big{font-size:1rem;font-weight:500!important;letter-spacing:-.02em!important;color:var(--mu2);margin:8px 0}
+#news .rv h2.big b{color:var(--ink);margin-right:8px}
+#news .lg2{margin-top:32px}
+/* footer words: near neutral greys in three steps in place of white and mint. titles and numbers, links, small labels. buttons keep white */
+html[lang=en] footer{color:#B3BAB7;--md:#929A96}
+footer .fw b,footer .fa1 b,footer .fc h3,footer .lo{color:#E6EAE8}
+/* a title and the line under it: 8 apart for 20 and 24 titles, 4 for 16 titles, so the line never reads as one more line of the title */
+#sv#sv a span,.eb.eb p,.ca.ca p,.go2 .g1 p,.go2 .g2 p{margin-top:8px}
+.fw.fw p b,.s4.s4 button b{padding-bottom:8px}
+#when#when .sx2 small{margin-top:4px}
+footer .lo.lo small{margin-top:4px}
+@media(max-width:599px){#calendar .ch span{margin-top:4px}}
+/* spacing that was off the 4 px grid */
+#calendar#calendar .ch{row-gap:4px}#news#news .ri dd{margin-top:4px}.cv.cv b{padding-top:16px}
+@media(min-width:600px){#sv#sv a{padding-bottom:24px}}@media(max-width:599px){#cList#cList .cr{padding-top:12px;padding-bottom:12px}}
+@media(min-width:600px){#who#who .bg{padding-top:4px}#who#who .or b{margin-top:4px}}footer .fa1.fa1>a,footer a.fa1{padding-top:4px}
+@media(max-width:1199px){.fc.fc a,.fl.fl a{padding-top:4px;padding-bottom:4px}}

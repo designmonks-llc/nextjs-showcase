@@ -1,0 +1,275 @@
+/* the e return page. soudho.css carries the type, colours, buttons, header, help and footer; only what is new on this page is here.
+   the same ladder: section edge 104 / 72, heading to content 40, stacked blocks 40, two groups 56, panel inside 32 / 20 */
+.bt:focus-visible{outline-offset:3px}
+/* 1 start: the room from the home page, one step closer */
+#start{position:relative;background:#D6D3CB;overflow:clip}#start>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 60%}
+#start>.w{position:relative;z-index:1;padding-top:24px;padding-bottom:88px;min-height:clamp(664px,46vw,900px)}
+.cb{display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--mu2);margin-bottom:44px}.cb li{display:flex;align-items:center;gap:8px}.cb a{position:relative}.cb a:after{content:'';position:absolute;inset:-12px -8px}.cb a:hover{color:var(--g);text-decoration:underline;text-underline-offset:5px}.cb .lucide{width:16px;height:16px}.cb [aria-current]{color:var(--ink);font-weight:500}
+#start .dl{margin-bottom:12px}
+.kn{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:16px 0 28px}.kn b{font-weight:400;color:var(--mu2)}.kn a{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--gd)}.kn a:hover{text-decoration:underline;text-underline-offset:5px}
+/* the two panels end 20 before the laptop: the picture is 2 to 1 and at least 1328 wide */
+.go2{display:grid;grid-template-columns:1fr 1fr;width:min(704px,100vw - .4*max(100vw,1328px) - var(--p) - 20px)}.go2>div{padding:28px 32px 32px;display:flex;flex-direction:column;align-items:flex-start}.go2 h2{font-size:calc(var(--t4)*var(--k));line-height:1.35;--lh:1.35}.go2 p{margin:4px 0 28px;color:var(--mu2)}.go2 small{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:1rem}.go2 small .lucide{width:16px;height:16px}.go2 .bt{margin-top:auto}
+#start .of{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0;padding:12px 32px;background:#DDEDE5;font-size:1rem;color:var(--mu2)}.of .lucide{width:16px;height:16px}
+.g1{background:var(--gd);color:#fff}.g1 p,.g1 small{color:#CFE3DA}.g1 h2{color:#fff}.g2{background:#fff}.g2 small{color:var(--mut)}.g2 .bt.wh{--b:#DDEDE5;--h:#C5DDD1}
+.lit .go2{animation:lit 1.1s 2}@keyframes lit{50%{box-shadow:0 0 0 6px #E8A33D}}
+/* 2 who and when */
+.ww{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:64px}.wl{margin-top:28px}.wl li{display:grid;grid-template-columns:24px 1fr;gap:16px;padding:20px 0 21px;border-top:1px solid var(--ln);align-items:start}.wl li .lucide{width:20px;height:20px;color:var(--g);margin-top:2px}
+#who{display:flex;flex-direction:column}.all{display:flex;align-items:center;gap:8px;min-height:56px;font-weight:600;color:var(--g);border-top:1px solid var(--ln)}.all .lucide{transition:transform .25s}.all:hover{color:var(--gd)}.all:hover .lucide{transform:translateX(4px)}
+.op{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.op summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-weight:600;cursor:pointer;list-style:none}.op summary::-webkit-details-marker{display:none}.op summary:hover{color:var(--g)}.op .lucide{width:20px;height:20px;color:var(--g);transition:transform .3s}.op[open] summary .lucide{transform:rotate(45deg)}.op li{position:relative;padding:3px 0 3px 20px;color:var(--mu2)}.op li:before{content:'';position:absolute;left:0;top:14px;width:6px;height:6px;background:#7FB39F}.op p{margin:12px 0 20px;color:var(--mut);font-size:1rem}
+.ca{display:grid;grid-template-columns:96px 1fr auto;gap:20px;align-items:center;background:#EAF3EE;padding:20px 24px;margin-top:auto}.ca img{width:96px;height:auto}.ca h3{line-height:1.35;--lh:1.35}.ca p{color:var(--mu2);margin-top:2px}.sp{flex:1;min-height:40px}
+#when{background:var(--gd);color:#fff;padding:32px;display:flex;flex-direction:column}#when h2{font-size:calc(var(--t3)*var(--k));color:#fff}#when>p{color:#CFE3DA;margin-bottom:4px}#when h3{font-size:1rem;font-weight:600;margin:32px 0 8px}
+.ba{margin:20px -32px 0;flex:1;display:flex;flex-direction:column}.ba li{flex:1}.ba li,.sx2 li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:13px 32px 16px;border-top:1px solid #2B6352}.ba span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.ba div,.sx2 b{text-align:right}.ba b{display:block;font-weight:600}.ba small,.sx2 small{display:block;font-size:1rem;color:var(--md)}.ba em{font-size:1rem;color:var(--md)}
+.ba .past b{font-weight:400;color:#CFE3DA}.ba .past span{color:#CFE3DA}.ba .cur{background:#0F6049;border-top-color:#0F6049}.ba .cur+li{border-top-color:#0F6049}.ba .cur span{font-weight:600}.ba .cur small{color:#CFE3DA}.ba .cur em{background:#C4283C;color:#fff;font-weight:600;line-height:24px!important;padding:0 8px}.ba li:last-child{border-bottom:1px solid #2B6352}
+.sx2{margin:0 -32px -16px}.sx2 li:first-child{border-top:0}.sx2 b{font-weight:600}
+/* 3 the reader's file */
+#docs{background:var(--con)}
+.ck{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 0;flex:1;cursor:pointer}.ck input{appearance:none;flex:none;width:20px;height:20px;margin:0;background:#fff;border:1.5px solid #6B7F75;cursor:pointer;transition:background .2s}.ck input:checked{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/17px no-repeat;border-color:var(--g)}.ck:hover input{border-color:var(--g)}.ck:hover{color:var(--g)}
+#bar{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;max-width:300px;margin:16px 0 24px}#bar i{height:6px;background:#C9D2CA;transition:background .3s}#bar .y{background:var(--g)}
+/* 4 four steps */
+#steps{background:var(--gd);color:#fff}#steps h2{color:#fff}
+.sa{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:40px}.sa a:not(.bt){display:flex;align-items:center;gap:8px;min-height:48px;font-weight:600}.sa a:not(.bt):hover{text-decoration:underline;text-underline-offset:5px}.sa>span{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 32px}
+#steps .bt.gl{--b:#0F6049;--h:#1A7459}
+/* 5 help: the panel and the list come from the home page */
+.fa a{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--g);width:fit-content}.fa a:hover{color:var(--gd)}.fa a .lucide,.fq.on .fa .lucide{width:20px;height:20px;transform:none}.fa p{margin-top:8px}#allq{margin-top:24px}
+.fk{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:56px;padding:20px 24px;min-height:88px;background:var(--con)}.fk h3{font-size:1.25rem}.fk div{display:flex;gap:12px}
+/* the tax estimate */
+#cd{width:min(880px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 40px);margin:auto;padding:0;border:0;background:#fff;color:var(--ink);overflow:auto}#cd::backdrop{background:rgba(2,21,16,.72)}#cd[open]{animation:up .25s}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.cw{display:grid;grid-template-columns:minmax(0,1fr) 340px}.c1{padding:24px 28px}.c1 h2{font-size:calc(var(--t4)*var(--k));margin-bottom:16px}.c1 label b,.c1>label{display:block;font-weight:500;margin-bottom:8px}.in{display:flex;align-items:center;border:1px solid #8FA398;height:48px;padding-right:16px;background:#fff}.in:focus-within{outline:2px solid var(--g);border-color:var(--g)}.in input{flex:1;min-width:0;height:100%;padding:0 16px;outline:0;font-weight:600;font-size:1.25rem}.in em{color:var(--mut)}
+#cr{appearance:none;display:block;width:100%;height:32px;margin:8px 0 0;background:linear-gradient(90deg,var(--g) var(--p2,40%),#C9D7CF 0) center/100% 6px no-repeat;cursor:pointer}#cr::-webkit-slider-thumb{appearance:none;width:24px;height:24px;background:var(--g);border:4px solid #fff;box-shadow:0 0 0 1.5px var(--g)}#cr::-moz-range-thumb{width:17px;height:17px;background:var(--g);border:4px solid #fff;border-radius:0;box-shadow:0 0 0 1.5px var(--g)}
+.tk{position:relative;height:24px;margin:0 12px;font-size:1rem;color:var(--mut)}.tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tk span:first-child{left:-12px!important;transform:none}.tk span:last-child{left:auto!important;right:-12px;transform:none}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.cs label:last-child{grid-column:1/-1}.cs select{width:100%;height:48px;border:1px solid #8FA398;text-overflow:ellipsis}.c1>p{margin-top:16px;font-size:1rem;color:var(--mut)}.c1>p a{color:var(--g);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.c2{background:var(--gd);color:#fff;padding:24px 28px;display:flex;flex-direction:column}.c2>p{color:#CFE3DA;padding-right:52px}#ct{display:block;font:400 calc(var(--t2b)*var(--k))/1.3 'Tiro Bangla','Noto Sans Bengali',serif;--lh:1.3;margin:4px 0 16px}#ct small{font:500 1.25rem 'Noto Sans Bengali',Inter,sans-serif;--lh:1.4}
+#cb{display:flex;height:32px;gap:2px;font-size:1rem;line-height:32px!important;text-align:center}#cb i{display:flex;align-items:center;justify-content:center;flex:0 1 0;min-width:0;overflow:hidden;white-space:nowrap;font-style:normal;transition:flex-grow .3s;color:#06281E;background:#DDEDE5}#cb i:nth-child(2){background:#A9D3C0}#cb i:nth-child(3){background:#7CBDA2}#cb i:nth-child(4){background:#F6DFA4}#cb i:nth-child(5){background:#F2BFA8}#cb i:nth-child(6){background:#E79A86}#cb i:nth-child(7){background:#1B5A47;color:#CFE3DA}#cb .z{display:none}
+.c2 dl{margin-top:16px}.c2 dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid #2B6352}.c2 dt{color:#CFE3DA}.c2 dd{margin:0;font-weight:600}#cd2{margin-top:auto;padding-top:16px;color:#F6DFA4}#cx{position:absolute;right:16px;top:12px;z-index:1;width:48px;height:48px;display:grid;place-items:center;color:#fff}#cx:hover{background:#0F6049}#cx .lucide{width:24px;height:24px}
+.th{white-space:nowrap}
+@media(min-width:1920px){#start>.w{padding-top:40px}}
+.sa>span{white-space:nowrap}
+@media(max-width:1319px){.kn{margin-top:12px}.kn b{flex:0 0 100%}.go2>div{padding:24px 24px 28px}#start .of{padding:12px 24px}.ww{grid-template-columns:minmax(0,1fr) 460px;gap:48px}}
+@media(max-width:1199px){.ww{grid-template-columns:1fr}.sp{min-height:32px}#bar{margin:16px 0 20px}
+ 
+ #start{display:flex;flex-direction:column}#start>.w{min-height:0;padding:16px var(--p) 0;width:100%}#start>img{order:2;position:static;height:480px;object-position:86% 100%;margin-top:-28px;-webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%)}.cb{margin-bottom:28px}.kn{margin:12px 0 20px}#start{background:linear-gradient(#D9D6CE,#CFCBC1)}.go2{width:100%}}
+@media(max-width:899px){#start>img{height:360px}.fk{order:4}.fk{margin-top:40px}
+ .sa>span{margin-left:0}.cw{grid-template-columns:minmax(0,1fr)}.c2{position:sticky;bottom:var(--sb,0px)}.c2{padding:28px 24px}.c1{padding:28px 24px}#cd{width:100%;max-width:560px}#cx{color:var(--ink);top:16px;right:12px;background:#fff}#cx:hover{background:var(--sky)}.c1 h2{padding-right:44px}.c2>p{padding:0}}
+@media(max-width:699px){.go2{grid-template-columns:1fr}}
+@media(max-width:599px){.go2>div{padding:20px 20px 20px}.go2 p{margin-bottom:16px}.go2 .bt,.ca .bt,.sa .bt,#allq{width:100%}.go2 small{margin-top:12px}#start .of{padding:12px 20px}.wl li{padding:16px 0 17px}.kn{gap:0 20px}#start>img{height:300px}
+ .ca{grid-template-columns:72px 1fr;gap:12px 16px;padding:20px}.ca img{width:72px}.ca .bt{grid-column:1/-1;margin-top:4px}.sp{min-height:24px}#when{padding:24px 20px;margin:0 -20px}.ba,.sx2{margin-left:-20px;margin-right:-20px}.ba li,.sx2 li{padding-left:20px;padding-right:20px;gap:12px}
+ #bar{margin:12px 0 20px;align-self:start}
+ 
+ 
+ .sa{margin-top:24px}.sa>span{margin:8px 0 0;gap:0 28px}.fk{padding:20px;flex-direction:column;align-items:flex-start}.fk div{width:100%}.fk .bt{flex:1}
+ .cs{grid-template-columns:minmax(0,1fr)}.c1,.c2{padding:24px 20px}#cd{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.tk .t2{display:none}}
+@media(max-width:359px){.go2 .bt{--p:12px}}
+@media print{body>*:not(main),main>*:not(#docs){display:none!important}#docs{background:none}}
+@media(prefers-reduced-motion:reduce){.lit .go2,#cd[open]{animation:none}}
+/* the close button stays in reach while the sheet scrolls */
+@media(max-width:899px){#cx{position:sticky;top:8px;right:auto;z-index:3;margin:12px 12px -60px auto}}
+@media(min-width:1200px){.ww:has(.op[open])>#when{align-self:start}}
+/* same button rule as the homepage cards: white on green, green on white, both the full width of the card */
+.go2 .bt{width:100%}
+/* who and when: one case leads, the income line, with its sum as the largest thing here. the other three are quiet rows under it. the panel opens with its answer and the tax year month by month */
+.ww .wl{display:grid;gap:4px;margin-top:28px}.ww .wl li{display:grid;grid-template-columns:24px 1fr;gap:16px;align-items:center;min-height:60px;padding:16px 24px;border:0;background:#EEF4F0;transition:background .2s}.ww .wl li .lucide{width:20px;height:20px;margin:0;stroke-width:2.5}
+.ww .wl .ld{display:block;padding:28px 28px 28px;background:#D5E7DD;position:relative}.ld p{color:var(--mu2)}.ld .bg{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:2px 0 20px;color:var(--gd)}.bg b{font:400 calc(5rem*var(--k,1))/1.12 'Tiro Bangla','Noto Sans Bengali',serif;--lh:1.12;letter-spacing:-.01em}.bg span{font-size:1.5rem;font-weight:500}
+.ld .or{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.or b{font-size:1.5rem;font-weight:600;line-height:1.3;--lh:1.3;color:var(--gd)}
+@media(hover:hover){.ww .wl li:not(.ld):hover{background:#DDEDE5}}
+.ww .all{border-top:0;margin-top:4px}.ca{grid-template-columns:1fr auto;background:#EEF4F0;padding:24px}
+#when h2{font-size:calc(2rem*var(--k,1));line-height:1.25;--lh:1.25}
+@media(max-width:599px){.ww .wl li{padding:16px 20px;align-items:start}.ww .wl li .lucide{margin-top:3px}.ww .wl .ld{padding:24px 20px 20px}.ld .bg{margin-bottom:16px}.bg b{font-size:calc(3.5rem*var(--k,1))}.bg span,.or b{font-size:1.25rem}.ca{grid-template-columns:1fr;gap:16px;padding:20px}#when h2{font-size:calc(1.75rem*var(--k,1))}.yr{gap:8px}}
+@media(max-width:359px){html.big .bg b{font-size:2.5rem}}
+/* four steps: numbers on one line that fills as you move along. steps, then the two buttons, stay in the left column; a wide gap keeps them off the preview */
+@media(min-width:1200px){
+.sa>span a{min-height:44px!important}}
+/* who must file: no tint. white ground, black text, one thin outline with cells, like the full year on the homepage */
+.ww .wl{gap:0;grid-template-columns:repeat(3,1fr);border:1px solid var(--ln)}
+.ww .wl li,.ww .wl .ld{background:none}.ww .wl .ld{grid-column:1/-1;border-bottom:1px solid var(--ln)}.ld .bg,.or b{color:var(--ink)}
+.ww .wl li:not(.ld){grid-template-columns:1fr;align-content:start;gap:12px;padding:20px 20px 24px}.ww .wl li:not(.ld)+li{border-left:1px solid var(--ln)}
+@media(hover:hover){.ww .wl li:not(.ld):hover{background:none}}
+.ca{background:none;border:1px solid var(--ln)}
+@media(max-width:599px){.ww .wl{grid-template-columns:1fr}.ww .wl li:not(.ld){grid-template-columns:20px 1fr;padding:16px 20px}.ww .wl li:not(.ld)+li:not(:nth-child(2)){border-left:0;border-top:1px solid var(--ln)}.ww .wl li:nth-child(2){border-left:0}}
+.ww .wl .ld+li{border-left:0}
+@media(min-width:600px){.ww .wl .ld{padding:24px 24px 28px}.ww .wl li:not(.ld){padding:24px 16px 24px 24px}.ca{padding:24px}}
+/* who must file, lower and calmer: the two income limits side by side, then one line per case with its check right beside the words */
+.ww .wl{grid-template-columns:1fr}
+.ww .wl li:not(.ld){grid-template-columns:20px 1fr;gap:12px;align-items:start;padding:17px 24px}.ww .wl li:not(.ld)+li{border-left:0;border-top:1px solid var(--ln)}.ww .wl li:not(.ld) .lucide{width:20px;height:20px;margin-top:2px}
+.ww .wl .ld{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;padding:0}.ld>p:first-child{padding:20px 24px 0}.ld .bg{grid-row:2;margin:0;padding:2px 24px 20px;gap:0 8px}.bg b{font-size:calc(2.5rem*var(--k,1));line-height:1.3;--lh:1.3}.bg span{font-size:1rem}
+.ld .or{grid-column:2;grid-row:1/3;display:grid;grid-template-rows:subgrid;padding:20px 24px 20px;border-left:1px solid var(--ln)}.ld .or b{font:400 calc(2.5rem*var(--k,1))/1.3 'Tiro Bangla','Noto Sans Bengali',serif;--lh:1.3;margin-top:2px}
+@media(max-width:599px){.ww .wl .ld{grid-template-columns:1fr;grid-template-rows:none;padding:0}.ld>p:first-child{padding:16px 20px 0}.ld .bg{padding:0 20px 12px;margin:0}.bg b,.ld .or b{font-size:calc(2.25rem*var(--k,1))}.bg span{font-size:1rem}.ld .or{grid-column:1;grid-row:auto;display:block;padding:12px 20px 12px;border-left:0;border-top:1px solid var(--ln)}.ld .or span,.ld .or b{display:block;margin:0}.ww .wl li:not(.ld){padding:15px 20px}}
+.ld .bg,.ld .or{line-height:24px!important}.ld .bg b,.ld .or b{display:block;line-height:calc(3.25rem*var(--k,1))!important}.ld .bg{align-content:start}.ld .bg span{line-height:1.5rem!important}.ld .or{row-gap:0;column-gap:0}.ld>p:first-child{line-height:24px!important}
+@media(min-width:600px){.ld .bg{padding-top:2px}.ld .or b{margin:2px 0 0;align-self:start}}
+@media(max-width:599px){.ld .bg{padding:0 20px 12px}.ld .or{padding-bottom:12px}.ww .wl .ld{row-gap:0}}
+@media(min-width:1200px){.ld>p:first-child,.ld .or{padding-top:24px}.ld .bg,.ld .or{padding-bottom:24px}.ww .wl li:not(.ld){padding:20px 24px}.ca{padding:32px 24px}}
+.ww .wl .ld,.ld .or{gap:0}
+/* who must file in three groups with air between them: the income limits, the other cases with the full list, the calculator */
+.ww .wl{border:0;margin-top:24px}.ww .wl .ld{border:1px solid var(--ln);margin-bottom:16px}.ww .wl li:not(.ld){border:1px solid var(--ln);border-bottom:0}.ww .wl li:not(.ld)+li{border-left:1px solid var(--ln)}
+.ww .all{margin:0;border:1px solid var(--ln);padding:12px 24px;gap:12px;min-height:60px;line-height:1.5;--lh:1.5}.ww .all .lucide{flex:none}.ww .all .lucide:first-child{width:20px;height:20px}.ww .all:hover .lucide:first-child{transform:none}
+.ca{grid-template-columns:104px 1fr auto;gap:20px;padding:16px 24px 16px 20px}.ca img{width:104px}.sp{min-height:24px}
+@media(max-width:599px){.ww .all{padding:12px 20px}.ca{grid-template-columns:80px 1fr;gap:12px 16px;padding:16px 20px 20px}.ca img{width:80px}}
+/* the tax year folded into four rows, drawn like the full year on the homepage: a coloured band says what filing costs, its three months stand under it, a red line marks today */
+.ba,.ba li,.ba li:last-child{border:0;padding:0}.ba{margin:20px 0 0;display:grid;gap:8px;flex:none}.ba li,.ba .cur{display:block;background:#fff;color:var(--ink)}
+.ba li>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:8px 12px;text-align:left;background:#F3DDD5;color:var(--br)}.ba li:nth-child(1)>div{background:var(--sky);color:var(--gd)}.ba li:nth-child(2)>div{background:var(--g);color:#fff}
+.ba b,.ba .past b{font-size:1rem;line-height:24px!important;font-weight:600;color:inherit}.ba small,.ba .cur small{margin-left:auto;color:inherit;line-height:24px!important}.ba em,.ba .cur em{line-height:24px!important;padding:0;background:none;color:inherit;font-weight:400}.ba .cur em{display:none}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.m3 i{position:relative;padding:8px 12px;min-height:40px;font-style:normal;font-size:1rem;line-height:24px!important;color:var(--mu2)}.m3 i+i{border-left:1px solid var(--ln)}
+.m3:has(.nw) i{min-height:64px}.m3 .nw{background:var(--con);color:var(--ink);font-weight:600}.m3 s{position:absolute;top:0;bottom:0;width:2px;background:#C4283C;text-decoration:none}.m3 s u{position:absolute;right:0;bottom:0;background:#C4283C;color:#fff;font-weight:600;line-height:24px!important;padding:0 8px;text-decoration:none;white-space:nowrap}
+#when h3{margin:24px 0 12px}
+@media(min-width:360px){.sx2{display:grid;grid-template-columns:1fr 1fr;margin:0;gap:0 24px;flex:none}.sx2 li,.sx2 li:first-child{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;padding:0;border:0}.sx2 li+li{border-left:1px solid #2B6352;padding-left:24px}.sx2 b{text-align:left}}
+@media(max-width:599px){.sx2{gap:0 16px}.sx2 li+li{padding-left:16px}.m3 i{padding:8px 8px}.ba li>div{padding:8px 12px}}
+@media(max-width:359px){.sx2 li+li{padding-left:20px}}
+@media(min-width:1200px){.ba{flex:1;align-content:space-between}}
+/* the year in greens: quiet rows on the dark panel, only today's row is lifted */
+.ba li,.ba .cur{background:#0A4B39;color:#fff}.ba li>div,.ba li:nth-child(1)>div{background:#115A45;color:#CFE3DA}.ba li:nth-child(n+3)>div{background:#115A45;color:#F6C9BB}.ba .cur,.ba .cur>div,.ba li.cur:nth-child(n)>div{background:#177257;color:#fff}.ba li.cur>div{background:#1C8264}
+.m3 i{color:#CFE3DA}.m3 i+i{border-left-color:#1F6651}.ba .cur .m3 i{color:#fff}.ba .cur .m3 i+i{border-left-color:#34876C}.m3 .nw{background:#00402F;color:#fff}
+/* keep at hand: one white sheet, two plain lists with air between them and no cells. the file stands on the same white behind one hairline */
+#docs>.w{padding-top:80px;padding-bottom:80px}.dk{display:grid;grid-template-columns:minmax(0,1fr) 320px;background:#fff}.dt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 56px;padding:32px}.dg h3{font-size:1rem;line-height:1.5;--lh:1.5;font-weight:500;color:var(--mu2);margin-bottom:8px}
+.dg ul{display:grid;gap:0 40px}.dg+.dg ul{grid-template:repeat(3,auto)/auto 1fr;grid-auto-flow:column}.dg li{display:flex;align-items:center;gap:20px}.dg .ck{flex:none;min-height:48px;padding:4px 0;gap:12px;font-weight:500;font-size:1rem;line-height:1.4;--lh:1.4}.dg .ck:hover{color:var(--g)}
+.dg li>a{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--g);white-space:nowrap}.dg li>a span{display:none}.dg li>a:hover{text-decoration:underline;text-underline-offset:5px}
+.df{position:relative;padding:72px 32px 32px;display:flex;flex-direction:column;justify-content:flex-end}.df:before{content:'';position:absolute;left:0;top:32px;bottom:32px;width:1px;background:var(--ln)}.df img{position:absolute;left:50%;top:-112px;width:184px;height:auto;transform:translateX(-50%)}.df p{color:var(--mu2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.df b{font-weight:600;color:var(--ink)}#bar{max-width:none;margin:12px 0 16px}#bar i{height:4px;background:#CBDDD3}.df .bt{width:100%}
+@media(max-width:1319px){.dt{gap:0 36px;padding:28px}.dg ul{gap:0 24px}.dk{grid-template-columns:minmax(0,1fr) 264px}.df{padding:72px 24px 28px}}
+@media(max-width:1199px){.dk{grid-template-columns:minmax(0,1fr)}.df{display:grid;grid-template-columns:128px 1fr auto;column-gap:28px;padding:20px 28px;align-items:center}.df:before{left:28px;right:28px;top:0;bottom:auto;width:auto;height:1px}.df img{position:static;transform:none;width:128px;grid-row:1/3}.df p{align-self:end}#bar{margin:12px 0 0;align-self:start}.df .bt{grid-column:3;grid-row:1/3;width:auto}}
+@media(max-width:899px){#docs>.w{padding-top:64px;padding-bottom:64px}.dt{grid-template-columns:1fr;gap:24px}.dg:first-child ul{grid-template-columns:1fr 1fr}}
+@media(max-width:599px){.dt{padding:20px 20px 16px;gap:20px}.dg .ck{flex:0 1 auto}.dg:first-child ul,.dg+.dg ul{display:block}.df{grid-template-columns:88px 1fr;column-gap:16px;padding:16px 20px 20px}.df:before{left:20px;right:20px}.df img{width:88px}.df .bt{grid-column:1/-1;grid-row:auto;width:100%;margin-top:16px}}
+.fly{position:fixed;z-index:9;pointer-events:none;background:#fff;color:var(--ink);font-weight:500;display:flex;align-items:center;padding:0 20px;box-shadow:0 14px 30px -12px rgba(16,35,28,.4)}
+@media print{.df,.dg li>a{display:none!important}.dk,.dt,.dg,.dg ul{display:block}.dg li,.dg li:nth-child(n){border:0;min-height:0}}
+/* four steps: the table at home in the morning. the list stands before the green wall, the form of the open step is live on the laptop. matrix: corners from 3d/out/den_screen.json on a 1440 wide picture */
+#steps{position:relative;overflow:hidden}#steps>.w{position:relative}.pic{--w:1440;position:absolute;left:50%;top:50%;width:calc(var(--w)*1px);aspect-ratio:3/2;transform:translate(-50%,-50%)}.pic>img{width:100%;height:100%}
+.scr{position:absolute;left:0;top:0;width:640px;height:414px;transform-origin:0 0;transform:scale(calc(var(--w)/1440)) matrix3d(0.402756,-0.0368592,0,-0.000105501,-0.132493,0.470588,0,-8.72575e-05,0,0,1,0,1002.78,492.723,0,1);pointer-events:none}
+.s4 ol{background:var(--gd)}.s4>ol>li>button{position:relative;display:grid;grid-template-columns:44px 1fr;gap:0 20px;width:100%;padding:16px 24px;text-align:left;align-items:center;transition:background .25s}.s4 button i{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;background:#0F6049;font:600 1.25rem/1 'Noto Sans Bengali',Inter,sans-serif;--lh:1;position:relative;z-index:1;transition:background .2s,color .2s}.s4 button b{font-weight:600;font-size:1.25rem;line-height:1.4;--lh:1.4}.s4 button small{font-size:1rem;line-height:1.5;--lh:1.5;color:#B9D5C9}
+.s4 button:not(.on):hover{background:#0A5540}.s4>ol>li:has(.on){background:#0D5943}.s4 .on small{color:#DCEBE4}.s4 .on i{background:#fff;color:var(--gd)}.s4 .dn i{background:#8FD3B4;color:var(--gd)}
+.s4p{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s,visibility 0s .35s}.s4p>div{overflow:hidden;padding:0 24px 0 88px}.s4p.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s}.s4p li{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:4px 0;line-height:1.5;--lh:1.5}.s4p .lucide{width:20px;height:20px;margin-top:3px;color:#8FD3B4}.s4p p{margin:12px 0 20px;padding-top:12px;border-top:1px solid #2F7560;color:#DCEBE4;line-height:1.5;--lh:1.5}.s4p p b{display:block;font-weight:600;color:#fff}
+.s4 u{position:absolute;left:0;top:0;bottom:0;width:3px;background:#8FD3B4;transform:scaleY(var(--d,0));transform-origin:top}.s4 .dn u{display:none}
+#steps .sa{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}#steps .sa .bt{width:100%;padding-left:12px;padding-right:12px}#steps .sa>span{grid-column:1/-1;margin:0;justify-content:space-between;gap:0 24px}#steps .bt.gl{--b:#006A4E;--h:#1A7459}
+@media(min-width:1200px){#steps>.w{padding-top:80px;padding-bottom:64px}.s4{width:440px}#steps .sh{margin-bottom:28px}}
+@media(min-width:1200px) and (max-width:1439px){.pic{left:auto;right:0;transform:translateY(-50%)}.s4{width:404px}}
+@media(max-width:1199px){#steps{display:flex;flex-direction:column}#steps>.w{display:contents}#steps .sh{order:0;padding:72px var(--p) 0;margin:0;position:relative;z-index:1}.pic{order:1;position:relative;left:max(calc(50% - var(--w)*.785px),calc(100% - var(--w)*1px));top:0;transform:none;flex:none;margin:calc(var(--w)*-.21px) 0 calc(var(--w)*-.075px);-webkit-mask:linear-gradient(transparent 32%,#000 46%);mask:linear-gradient(transparent 32%,#000 46%)}.s4{order:2;position:relative;background:var(--gd);padding:0 var(--p) 72px}.s4 ol{margin:0 calc(var(--p)*-1);padding:8px 0}.s4>ol>li>button{padding:16px var(--p)}.s4p>div{padding:0 var(--p) 0 calc(var(--p) + 62px)}}
+@media(max-width:899px){#steps .sh{padding-top:56px}.s4{padding-bottom:56px}}
+@media(max-width:599px){#steps .sa{grid-template-columns:1fr}.s4>ol>li>button{grid-template-columns:40px 1fr;gap:0 16px;padding-top:12px;padding-bottom:12px}.s4 button i{width:40px;height:40px}.s4p>div{padding-left:calc(var(--p) + 54px)}#steps .sa>span{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.s4p,.s4p.on{transition:none}}
+.ww .op{border:1px solid var(--ln);margin-top:16px;padding:0 24px}@media(max-width:599px){.ww .op{padding:0 16px}}
+@media(max-width:1199px){.dg li>a span{display:inline}}
+@media(min-width:1200px) and (max-width:1439px){html.big #steps .sa{grid-template-columns:1fr}}
+.ww .op+.ca{margin-top:16px}
+@media(min-width:1200px){.ww .sp{min-height:16px}}
+
+/* the sum: a pale green card with the shopkeeper's red account book instead of a calculator */
+.ww .ca{background:var(--sky);border:0;grid-template-columns:148px 1fr auto;gap:20px;padding:12px 24px 12px 16px}.ww .ca img{width:148px}@media(max-width:599px){.ww .ca{grid-template-columns:112px 1fr;gap:12px 16px;padding:16px 20px 20px 16px}.ww .ca img{width:112px}}
+.pic:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,48,34,.62),rgba(0,48,34,.28) 42%,transparent 62%);pointer-events:none}.scr{z-index:1}@media(max-width:1199px){.pic:after{display:none}}
+/* two buttons in the help card, as on the homepage */
+#help .hb #allq{width:auto;margin:0}
+@media(max-width:359px){html.big .dg li{flex-wrap:wrap;gap:0 12px}}
+/* who must file, compact: same parts, less air inside each */
+.ww .wl{margin-top:20px}.ww .wl .ld{margin-bottom:12px}.ww .wl li:not(.ld){padding:16px 24px}.ww .all{min-height:52px;padding:8px 24px}.ww .op{margin-top:12px}.op summary{min-height:52px}.ww .op+.ca{margin-top:12px}
+.ba{margin-top:16px;gap:8px}.ba li>div{padding:4px 12px}.m3 i{min-height:32px;padding:4px 12px}.m3:has(.nw) i{min-height:56px}#when h3{margin:20px 0 8px}
+@media(min-width:1200px){.ld>p:first-child,.ld .or{padding-top:16px}.ld .bg,.ld .or{padding-bottom:16px}.ww .sp{min-height:12px}.ww .ca{padding:8px 24px 8px 16px;grid-template-columns:132px 1fr auto}.ww .ca img{width:132px}}
+@media(max-width:599px){.ww .wl li:not(.ld){padding:12px 20px}.ww .all{padding:8px 20px}.ba li>div,.m3 i{padding-left:12px;padding-right:8px}}
+@media(min-width:600px){.ww .wl li:not(.ld){align-items:center}.ww .wl li:not(.ld) .lucide{margin-top:0}}
+/* the date card: larger words, and each separate deadline on one row with its date at the right */
+#when>#tToday{font-size:1.25rem;line-height:1.5;--lh:1.5;color:#fff}.ba b,.ba .past b{font-size:1rem}.ba small,.ba .cur small,.ba em,.ba .cur em{font-size:1rem}.m3 i{font-size:1rem;color:#fff}.m3 s u{font-size:1rem}#when h3{font-size:1.25rem;line-height:1.4;--lh:1.4;margin:20px 0 4px}
+#when .sx2{display:block}#when .sx2 li,#when .sx2 li:first-child{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:12px 0;border:0}#when .sx2 li+li{border-top:1px solid #2B6352;padding-bottom:0}#when .sx2 p{font-size:1rem;line-height:1.5;--lh:1.5}#when .sx2 small{font-size:1rem;line-height:1.5;--lh:1.5;color:#CFE3DA}#when .sx2 b{font-size:1rem;text-align:right;white-space:nowrap}
+@media(max-width:599px){#when .sx2 li,#when .sx2 li:first-child{display:block;position:relative}#when .sx2 b{position:absolute;right:0;bottom:10px;font-size:1rem;line-height:1.5;--lh:1.5}#when .sx2 li+li b{bottom:0}}
+@media(max-width:389px){#when .sx2 b,#when .sx2 li+li b{display:block;position:static;text-align:left}}
+@media(max-width:359px){.ba small,.ba .cur small,.m3 i{font-size:1rem}#when .sx2 p{font-size:1rem}}
+/* the two sides share the width more evenly, and the rows on the left take up what is left over */
+@media(min-width:1200px){.ww{grid-template-columns:minmax(0,1fr) 500px;gap:40px}#who .wl{flex:1}.ww .sp{flex:none}.ww .ca{grid-template-columns:116px 1fr auto;gap:16px;padding:12px 20px 12px 16px}.ww .ca img{width:116px}}
+@media(min-width:1320px){.ww{grid-template-columns:minmax(0,1fr) 556px;gap:48px}}
+#when .sx2{margin:0}.ww .wl li:not(.ld){align-content:center}
+@media(min-width:1320px){.ww .ca{grid-template-columns:108px 1fr auto;gap:16px;padding:12px 16px 12px 16px}.ww .ca img{width:108px}.ww .ca .bt{padding-left:16px}}
+/* order of reading in the date card: white answer, white rows, tinted date chips. the two small headings step back, every word in the bands is white */
+#when>#tToday,#when h3{font-size:1rem;line-height:1.5;--lh:1.5;font-weight:400;color:#A9CBBC}#when h3{margin:28px 0 8px}
+.ba li>div,.ba li:nth-child(n)>div,.ba .past b{color:#fff}
+#when .sx2 p{font-weight:600}#when .sx2 small{font-weight:400}#when .sx2 li,#when .sx2 li:first-child{padding:12px 0}#when .sx2 li+li{padding:16px 0 0}
+#when .sx2 b{background:#C4283C;color:#fff;border-radius:99px;font-size:1rem;line-height:24px!important;padding:3px 12px 1px;width:fit-content}
+@media(max-width:599px){#when .sx2 b{font-size:1rem;line-height:20px!important;padding:3px 12px 1px;bottom:12px}}
+@media(max-width:389px){#when .sx2 b,#when .sx2 li+li b{margin-top:8px}}
+@media(min-width:1200px){#who .wl{grid-template-rows:auto repeat(3,1fr)}#when{padding:28px}.ba{margin-top:12px;gap:4px}#when h3{margin:24px 0 4px}#when .sx2 li,#when .sx2 li:first-child{padding:12px 0}#when .sx2 li+li{padding:12px 0 0}}
+/* the date chips wear the same soft tints as the notice board */
+#when .sx2 b{background:rgba(246,223,164,.15);color:#FBE9B8}#when .sx2 li+li b{background:rgba(191,221,242,.15);color:#D6EBF9}
+#when .ba{gap:16px;margin-top:16px}
+/* the same 40 under this heading as under the others; the rows below give the space back */
+.ww .wl{margin-top:40px}.ww .wl li:not(.ld){min-height:52px;padding-top:12px;padding-bottom:12px}@media(max-width:1199px){.ww .sp{min-height:12px}}
+@media(max-width:599px){.ww .wl li:not(.ld){border-left:1px solid var(--ln)!important}.ww .ca{padding:16px}}
+/* four steps: the thin bar on the left runs down the whole open card, not only its first row. a mouse on the list holds it still */
+.s4>ol>li{position:relative}.s4>ol>li>button{position:static}.s4 u{z-index:1}
+@media(max-width:599px){#when .sx2 b,#when .sx2 li+li b{display:block;position:static;margin-top:8px;text-align:left}}
+
+/* the pages on the laptop: photographed and laid on the glass by 3d/steps_shots.py, so they share the light of the room. the pointer goes to the button and presses it, and only then does the next page open */
+.sx{position:absolute;left:67.8819%;top:50.8854%;width:26.3889%;height:26.6667%}.sx img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.sx .on{visibility:visible}
+/* the point lies on the part all eight buttons share, whatever their length. measure again if the window on the glass changes size */
+.scr .cur{position:absolute;left:455px;top:278px;width:20px;height:20px;opacity:0;transform:translate(-152px,4px);transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .2s;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}.k1 .cur{opacity:1!important}.k2 .cur{transform:none!important}.k3 .cur{transform:scale(.84)!important;transition-duration:.12s}
+/* four steps: more air in the open one, smaller numbers */
+.s4>ol>li>button{grid-template-columns:36px 1fr;padding:16px 24px}.s4>ol>li:has(.on){padding-top:8px}.s4 button i{width:36px;height:36px;font-size:1rem}.s4p>div{padding-left:80px}.s4p li+li{margin-top:4px}
+@media(max-width:1199px){.s4>ol>li>button{padding:16px var(--p)}.s4p>div{padding-left:calc(var(--p) + 56px)}}
+@media(max-width:599px){.s4>ol>li>button{grid-template-columns:32px 1fr;padding:16px var(--p)}.s4 button i{width:32px;height:32px}.s4p>div{padding-left:calc(var(--p) + 48px)}}
+.s4p ul{padding:4px 0 24px}
+/* hover: a white button on a pale panel turns green, it used to fade into the panel. on dark grounds and pictures it stays as it was */
+#help .bt.wh{--h:#006A4E}#help .bt.wh:hover{color:#fff}#help .bt.wh:hover:before,#help .bt.wh:hover:after{opacity:.2}
+.cb a:hover{color:var(--gd)}
+
+/* our own 3D calculator in the tax card, same height as the picture before it */
+.ww .ca img{width:88px}.ww .ca{grid-template-columns:88px 1fr auto}@media(max-width:599px){.ww .ca{grid-template-columns:88px 1fr}}
+
+/* the top of the page on one scale. --gp: between groups (path, title, questions, cards), 12 px inside a group. the question links are 48 px tall for touch with 24 px text, so 12 px of each gap is already in them */
+#start{--gp:40px}#start .cb{margin-bottom:var(--gp)}#start .dl{margin-bottom:12px}#start .kn{margin:var(--gp) 0 calc(var(--gp) - 12px)}#start .kn b{flex:0 0 100%}#start .kn a{min-height:48px}
+.go2>div.g1,.go2>div.g2{position:relative;padding:32px}.go2>div>img{width:88px;height:auto;margin-bottom:16px}.go2>div>p{margin:4px 0 24px}
+@media(max-width:1319px){#start{--gp:32px}.go2>div.g1,.go2>div.g2{padding:24px}}
+@media(max-width:699px){.go2>div.g1,.go2>div.g2{padding:20px}.go2>div.g1,.go2>div.g2{display:grid;grid-template-columns:1fr 72px;column-gap:12px}.go2>div>img{grid-column:2;grid-row:1/3;width:72px;margin:0;align-self:center}.go2>div>h2{grid-column:1;grid-row:1;align-self:end}.go2>div>p{grid-column:1;grid-row:2;margin-bottom:0;text-wrap:balance}.go2>div>.bt{grid-column:1/3;margin-top:16px}}
+/* the same gaps by eye: the title line has empty room under it */
+@media(min-width:700px){#start .kn{margin-top:calc(var(--gp) - 12px)}}
+/* the top with the NBR building: words and cards left, building right, the two cards stand on the foot of the picture. pictures: options/ereturn-hero/nbr.py, icon: icon_light.py
+   --dt: from the menu bar to the line above the title, the same sum as on the homepage */
+#start{background:#96C0E0;--dt:clamp(80px,(100vh - 588px)*.3,148px)}.hsc{position:absolute;inset:0;overflow:hidden}#start .hsc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.02);margin:0;-webkit-mask:none;mask:none}
+@media(min-width:1320px){#start>.w{display:flex;flex-direction:column;min-height:clamp(640px,44.444vw,800px);padding-top:24px;padding-bottom:0}#start .cb{margin-bottom:calc(var(--dt) - 48px)}#start h1{max-width:calc(624px*var(--k));text-wrap:balance;margin-bottom:32px}
+#start .go2{margin-top:auto;width:624px}#start .go2>div.g1,#start .go2>div.g2{padding:24px 24px 32px}}
+@media(max-width:1319px){#start{display:flex;flex-direction:column}#start>.w{min-height:0;padding-bottom:0}#start .dl{margin-bottom:12px}#start h1{margin-bottom:var(--gp)}#start>.hsc{order:2;position:relative;inset:auto;height:max(300px,50vw);margin-top:16px}#start .hsc>img{transform:none;object-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){#start .hsc>img{transform:none;transition:none}}
+@media(min-width:1320px){#start .hsc>img{object-position:50% 25%}}
+
+/* the title has the size and line height of the homepage title */
+html[lang=bn] #start h1{--lh:1.3333;line-height:1.3333}
+
+/* small switch for the top: 1 building, 2 shaheed minar, 3 building with both cards in one low row. wide screens only */
+.hsw{display:none}
+@media(min-width:1320px){.hsw{position:absolute;z-index:2;right:16px;top:50%;transform:translateY(-50%);display:grid;background:#fff}.hsw button{width:32px;height:32px;padding:0;border:0;background:none;color:var(--ink,#0B1F17);font:500 1rem/2rem inherit;font-family:inherit;cursor:pointer}.hsw button:hover{background:#DDEDE5}.hsw button[aria-pressed=true]{background:#00402F;color:#fff}.hsw button:focus-visible{outline:2px solid #00402F;outline-offset:2px}
+#start[data-h="3"]>.w{min-height:clamp(620px,43.333vw,800px);padding-bottom:48px}#start[data-h="3"] .cb{margin-bottom:32px}#start[data-h="3"] .go2{width:100%}#start[data-h="3"] .go2>div.g1,#start[data-h="3"] .go2>div.g2{display:grid;grid-template-columns:64px 1fr auto;column-gap:12px;align-items:center;align-content:center;padding:24px 20px}#start[data-h="3"] .go2>div>img{grid-row:1/3;width:64px;margin:0}#start[data-h="3"] .go2 h2{grid-column:2;grid-row:1}#start[data-h="3"] .go2>div>p{grid-column:2;grid-row:2;margin:4px 0 0}#start[data-h="3"] .go2 .bt{grid-column:3;grid-row:1/3;width:auto;margin:0}}
+@media print{.hsw{display:none}}
+
+/* tops 4 to 6 of the switch: 4 the building with air round it and two columns, 5 a table by the window and two rows, 6 the same rows in a room with a paddy field picture, the first time row deep green. from ret-hero.css. headings keep the sizes of the site */
+@media(min-width:1320px){
+#start:is([data-h="4"],[data-h="5"],[data-h="6"])>.w{display:block;padding-bottom:0}#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .hsc>img{transform:none}#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .go2,#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .go2>div{margin:0}#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .go2>div>img{display:none}
+#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .go2>div.g1,#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .go2>div.g2{background:none;color:var(--ink);position:relative}#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .go2 h2{color:var(--ink)}#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .go2>div>p{color:#33473E;margin:0}#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .g1 .bt.wh{--b:#006A4E;--h:#00402F;--m:#CFE3DA;--t:#fff}
+#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .g2 .bt{--b:transparent;--h:transparent;--t:#00402F;--p:0px;--f:0px;width:auto}#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .g2 .bt:before,#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .g2 .bt:after{display:none}#start:is([data-h="4"],[data-h="5"],[data-h="6"]) .g2 .bt:hover{text-decoration:underline;text-underline-offset:6px}#start:is([data-h="5"],[data-h="6"]){background:#D9D4C8}
+#start:is([data-h="5"],[data-h="6"])>.w{min-height:clamp(640px,46vw,880px)}#start:is([data-h="5"],[data-h="6"]) .hsc>img{object-position:100% 100%}#start:is([data-h="5"],[data-h="6"]) .g2 .bt{--b:#fff;--h:#F2F8F5;--m:#9CCBB8;--p:20px;--f:23.5px}#start:is([data-h="5"],[data-h="6"]) .g2 .bt:before,#start:is([data-h="5"],[data-h="6"]) .g2 .bt:after{display:block}
+#start:is([data-h="5"],[data-h="6"]) .g2 .bt:hover{text-decoration:none}#start:is([data-h="5"],[data-h="6"]) .go2 .bt{min-width:236px}#start:is([data-h="5"],[data-h="6"]) .go2{display:block;width:624px;margin-top:40px}#start:is([data-h="5"],[data-h="6"]) .go2>div.g1,#start:is([data-h="5"],[data-h="6"]) .go2>div.g2{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:20px}
+#start:is([data-h="5"],[data-h="6"]) .go2>div.g1{background:#fff}#start:is([data-h="5"],[data-h="6"]) .go2>div.g2{background:rgba(236,230,219,.8);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}#start:is([data-h="5"],[data-h="6"]) .go2 .bt{grid-column:2;grid-row:1/3;margin:0;width:auto}#start[data-h="4"]>.w{min-height:clamp(640px,45vw,880px)}
+#start[data-h="4"] .hsc>img{object-position:50% 0}#start[data-h="4"] .hsc>img:not(.hbk){object-position:100% 100%}#start[data-h="4"] .go2{display:grid;grid-template-columns:1fr 1fr;width:656px;margin-top:32px}#start[data-h="4"] .go2>div.g1,#start[data-h="4"] .go2>div.g2{padding:28px 32px 32px;display:flex}
+#start[data-h="4"] .go2>div.g1{background:#fff}#start[data-h="4"] .go2>div.g2{background:rgb(250,243,231);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}#start[data-h="4"] .go2>div>p{margin-bottom:28px}#start[data-h="4"] .go2 .bt{margin-top:auto;width:100%}
+#start[data-h="4"] .g2 .bt{--b:#fff;--h:#F2F8F5;--m:#9CCBB8;--t:#00402F;--p:20px;--f:23.5px}#start[data-h="4"] .g2 .bt:before,#start[data-h="4"] .g2 .bt:after{display:block}#start[data-h="4"] .g2 .bt:hover{text-decoration:none}
+}
+#start:is([data-h="5"],[data-h="6"]){background:#D9D4C8}
+#start[data-h="6"]{background:#D6D3C9}
+/* 6: the icons stay, the first time row is warm and solid so it stands clear of the pale wall */
+@media(min-width:1320px){#start[data-h="6"] .go2{width:680px}#start[data-h="6"] .go2>div.g1,#start[data-h="6"] .go2>div.g2{grid-template-columns:64px 1fr auto;column-gap:16px}#start[data-h="6"] .go2>div>img{display:block;grid-column:1;grid-row:1/3;width:64px;height:56px;object-fit:contain;margin:0}#start[data-h="6"] .go2>div>h2{grid-column:2;grid-row:1;align-self:end}#start[data-h="6"] .go2>div>p{grid-column:2;grid-row:2;align-self:start}#start[data-h="6"] .go2 .bt{grid-column:3}
+#start[data-h="6"] .go2>div.g2{background:#F5EDE0;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* large text: both buttons of the top keep one width, and both cards too */
+@media(min-width:1320px){html.big #start[data-h="6"] .go2{width:720px}html.big #start[data-h="6"] .go2 .bt{width:256px}html.big #start[data-h="4"] .go2{width:712px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the first card is white in this version on wide screens, so its icon is the green one. on smaller screens the card is green and the icon stays white */
+@media(min-width:1320px){#start[data-h="6"] .go2>.g1>img{content:url(img/icons/ret.webp)}}
+/* wide: 96 px from the header to the line above the title, the same as on the home page: 24 above the breadcrumb, 24 for it, 48 below */
+@media(min-width:1200px){#start#start .cb{height:24px;margin-bottom:48px}}
+/* the white "start registration" button turns green under the mouse, as the other green buttons, not grey */
+@media(min-width:1320px){#start#start:is([data-h="4"],[data-h="6"]) .g2 .bt:is(:hover,:active){--b:#006A4E;--h:#006A4E;--m:#CFE3DA;--t:#fff}#start#start:is([data-h="4"],[data-h="6"]) .g2 .bt{transition:background .2s,color .2s}}
+@media(max-width:599px){html[lang=bn] #when .sx2 b{padding:5px 12px 3px}} /* 28 high on phones too, like every other chip */
+/* phones: the NBR building a fifth bigger, standing on the same ground, so its roof comes up nearer the cards (asked by the user) */
+@media(max-width:599px){#start[data-h="4"] .hsc>img.hfr:not(.hbk){top:auto;bottom:0;height:min(360px,104vw)}}
+/* phones: the laptop comes up nearer "four steps", the empty wall between them is over a third shorter (asked by the user) */
+@media(max-width:599px){#steps .pic{margin-top:calc(var(--w)*-.26px);-webkit-mask:linear-gradient(transparent 37%,#000 42%);mask:linear-gradient(transparent 37%,#000 42%)}}
+/* large text audit: the row that opens keeps 12 above and below when its words take two lines */
+.op summary{padding-top:12px;padding-bottom:12px}
+/* phones and tablets: the two cards wear the same colours as on a computer. white with a green button, then warm with a pure white button (asked by the user) */
+@media(max-width:1319px){#start#start .go2>div.g1{background:#fff;color:var(--ink)}#start#start .go2>.g1 h2{color:var(--ink)}#start#start .go2>.g1 p{color:var(--mu2)}#start#start .go2>.g1>img{content:url(img/icons/ret.webp)}#start#start .go2>div.g2{background:#FAF3E7}#start#start[data-h="6"] .go2>div.g2{background:#F5EDE0}
+#start#start .g1 .bt{--b:#006A4E;--h:#00402F;--m:#CFE3DA;--t:#fff}#start#start .g2 .bt{--b:#fff;--h:#F2F8F5;--m:#9CCBB8;--t:#00402F}}
+/* Bangla, spacing audit: squares sit in the middle of their words, and every box has the same air above and below (asked by the user) */
+html[lang=bn] .op li:before{top:12px}
+html[lang=bn] .ww .op p{margin-bottom:12px}
+html[lang=bn] #fx ol ul{padding-bottom:16px}
+@media(min-width:600px){html[lang=bn] .ww .ld .bg,html[lang=bn] .ww .ld .or{padding-bottom:20px}}
+@media(min-width:1200px){html[lang=bn] .ww .ld .bg,html[lang=bn] .ww .ld .or{padding-bottom:12px}}
+@media(min-width:375px) and (max-width:599px){html[lang=bn] #when .ba li>div{padding-right:12px}}
