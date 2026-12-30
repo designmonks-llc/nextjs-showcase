@@ -1,0 +1,355 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Halden Depot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Jost:wght@300;400;500;600&family=Tenor+Sans&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Depot: one pinned 3D warehouse. Scrolling walks the camera through the building; every scroll stop is a lit podium holding one category, and that podium opens its catalogue. */
+.journey{position:relative;height:calc(100svh + 6 * 115svh)}
+.depot{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:#040404}
+#floor{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#floor.point{cursor:pointer}
+.depot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 48%,rgba(0,0,0,.72) 100%),linear-gradient(90deg,rgba(4,4,4,.72),transparent 46%),linear-gradient(transparent 60%,rgba(4,4,4,.8))}
+.hud{position:absolute;inset:0;z-index:2;pointer-events:none;padding:calc(88px + env(safe-area-inset-top,0px)) var(--gr) clamp(28px,6svh,60px) var(--gl);display:flex;flex-direction:column;justify-content:space-between;max-width:1440px;margin:0 auto}
+.hud__top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.hud__top h1{color:var(--dim)}
+.card3{max-width:520px;display:grid;gap:14px;justify-items:start;opacity:var(--o,1);transform:translateY(calc((1 - var(--o,1)) * 26px))}
+.card3 h2{font-size:clamp(2.6rem,6.6vw,5.4rem);white-space:nowrap;text-transform:uppercase;letter-spacing:.08em;line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+.card3 p.lede{color:var(--bone);max-width:36ch;text-shadow:0 2px 20px rgba(0,0,0,.9);font-weight:300;font-size:1.08rem}
+.card3 .meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--dim)}
+.card3 .meta b{color:var(--bone);font-weight:500}
+.ctl{display:flex;align-items:center;gap:10px;pointer-events:auto;flex-wrap:wrap;margin-top:6px}
+.rnd{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(6,6,6,.45);font-size:1rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .3s}
+.rnd:hover:not(:disabled){border-color:var(--amber)}
+.rnd:disabled{opacity:.3}
+.cue{color:var(--mute);margin-top:4px}
+.rail{position:absolute;z-index:3;right:var(--gr);top:50%;transform:translateY(-50%);display:grid;gap:4px;justify-items:end}
+.rail button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:7px 0;color:var(--mute);transition:color .4s}
+.rail button::after{content:"";width:14px;height:1px;background:currentColor;transition:width .5s var(--ease)}
+.rail button b{font-weight:500;color:inherit;opacity:.7}
+.rail button:hover{color:var(--bone)}
+.rail button.on{color:var(--amber)}
+.rail button.on::after{width:40px}
+.fallback{display:none;position:absolute;inset:0;z-index:1;place-content:center;gap:4px;padding:120px var(--gr) 40px var(--gl)}
+.fallback a{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--display);font-size:2rem;text-transform:uppercase;letter-spacing:.08em}
+.no3d .fallback{display:grid}
+.no3d .hud,.no3d #floor,.no3d .rail{display:none}
+.journey.no3d{height:auto}
+.journey.no3d .depot{position:relative}
+@media (max-width:760px){.rail{display:none}.hud__top h1{display:none}.depot::after{background:radial-gradient(120% 90% at 50% 45%,transparent 48%,rgba(0,0,0,.72) 100%),linear-gradient(transparent 48%,rgba(4,4,4,.88))}.card3 h2{letter-spacing:.05em}}
+
+section.band{padding-block:clamp(90px,14vw,180px);position:relative}
+.manifesto p{font-family:var(--display);font-size:clamp(1.9rem,5vw,4.4rem);line-height:1.16;max-width:20ch;text-wrap:balance}
+.manifesto p + p{margin:1.1em 0 0 auto;text-align:right}
+.manifesto .w{opacity:var(--o,1);transition:opacity .25s linear}
+.manifesto em{font-family:var(--accent);font-style:italic;font-weight:400;color:var(--amber);font-size:1.08em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;border-top:1px solid var(--line);margin:56px 0 0;padding:0}
+.steps li{list-style:none;padding:28px 0 36px;border-bottom:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.steps h3{font-family:var(--display);font-weight:400;font-size:1.7rem}
+.steps p{color:var(--dim);max-width:34ch;font-weight:300}
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.headrow h2{font-size:clamp(2.1rem,5vw,4rem)}
+.dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
+.card{text-decoration:none;display:grid;gap:12px;align-content:start}
+.card__img{aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:radial-gradient(circle at 50% 64%,#2e2821,#0a0a0a 72%);border:1px solid var(--line);position:relative}
+.card__img img{width:100%;height:100%;object-fit:contain;transition:transform 1.2s var(--ease)}
+.card:hover .card__img img{transform:scale(1.06)}
+.card__img .mono{position:absolute;left:12px;top:12px;color:var(--amber);font-size:.62rem}
+.card__txt{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.card__txt span{color:var(--dim);font-size:.88rem;display:block;font-weight:300}
+.card__txt b{font-weight:500}
+@media (max-width:900px){.dock{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<main id="main">
+  <section class="journey" id="journey" aria-label="The depot">
+    <div class="depot" id="depot">
+      <canvas id="floor" aria-label="A dark warehouse with seven lit podiums, one for each category. Use the list of bays to move between them."></canvas>
+      <div class="fallback"><p class="kicker">Choose a bay</p><div id="fbl"></div></div>
+      <div class="hud" id="hud">
+        <div class="hud__top"><h1 class="kicker">Halden · Depot 09 · Open after dark</h1></div>
+        <div class="card3" id="card">
+          <p class="kicker" id="cKick">Bay 01 · The floor</p>
+          <h2 class="display" id="cName" aria-live="polite">Shirts</h2>
+          <p class="lede" id="cLine"></p>
+          <p class="meta mono"><span><b id="cCount">6</b> pieces</span><span>From <b id="cFrom">$0</b></span></p>
+          <div class="ctl"><button class="btn btn--solid" id="open" type="button">Open the volume →</button><button class="rnd" type="button" id="prev" aria-label="Previous bay">↑</button><button class="rnd" type="button" id="next" aria-label="Next bay">↓</button></div>
+          <p class="cue mono" id="cue">Scroll to walk to the next bay</p>
+        </div>
+      </div>
+      <nav class="rail mono" id="rail" aria-label="Bays"></nav>
+    </div>
+  </section>
+
+  <section class="band manifesto" id="manifesto">
+    <div class="wrap">
+      <p class="kicker" data-in style="margin-bottom:40px">House rule</p>
+      <p data-words>We keep one of everything worth keeping.</p>
+      <p data-words>The rest of the building is <em>dark on purpose.</em></p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="headrow"><h2 class="display" data-in>How the depot <em>works</em></h2><p class="fine" data-in style="max-width:38ch">No menus and no departments. The building is the menu, and each bay keeps its own printed volume.</p></div>
+      <ol class="steps">
+        <li data-in style="--d:0"><span class="mono" style="color:var(--amber)">Step 01</span><h3>Walk the building</h3><p>Scroll and the depot moves around you. Each stop is one podium under one lamp.</p></li>
+        <li data-in style="--d:1"><span class="mono" style="color:var(--amber)">Step 02</span><h3>Open the volume</h3><p>Touch the piece on the podium to open that bay's catalogue. Not for you? Keep walking.</p></li>
+        <li data-in style="--d:2"><span class="mono" style="color:var(--amber)">Step 03</span><h3>Sign for it</h3><p>Check out on one page and choose how it reaches your door.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" id="dockband">
+    <div class="wrap">
+      <div class="headrow"><div><p class="kicker" data-in>New in the building</p><h2 class="display" data-in style="margin-top:14px">Signed in <em>this week</em></h2></div><a class="btn" href="catalogue.html" data-in>See every volume</a></div>
+      <div class="dock" id="dock"></div>
+    </div>
+  </section>
+</main>
+<div class="grain" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function () {
+  const { T, $, reduce, money, CATS, inCat, bySku, lin } = H;
+  H.chrome({ page: "depot" });
+  H.footer();
+  const journey = $("#journey"), depot = $("#depot"), cv = $("#floor"), N = CATS.length;
+  const go = id => { document.body.classList.add("leaving"); setTimeout(() => { location.href = "catalogue.html#" + id; }, reduce ? 0 : 720); };
+  addEventListener("pageshow", () => document.body.classList.remove("leaving"));
+  $("#fbl").innerHTML = CATS.map(c => '<a href="catalogue.html#' + c.id + '">' + c.name + "</a>").join("");
+  $("#rail").innerHTML = CATS.map((c, i) => '<button type="button" data-i="' + i + '"><b>' + c.bay + "</b>" + c.name + "</button>").join("");
+
+  /* ---------- featured row ---------- */
+  const picks = ["HD-S104", "HD-F402", "HD-B602", "HD-W702"];
+  $("#dock").innerHTML = picks.map((s, i) => { const p = bySku(s); return '<a class="card" data-in style="--d:' + i + '" href="catalogue.html#' + p.cat + '"><div class="card__img"><span class="mono">' + p.sku + '</span><img alt="' + p.name + ", " + p.colour + '" data-sku="' + s + '"></div><div class="card__txt"><div><b>' + p.name + "</b><span>" + p.colour + "</span></div><b>" + money(p.price) + "</b></div></a>"; }).join("");
+  const lenis = H.motion();
+  const dockIO = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; dockIO.disconnect(); H.loadAssets().then(() => document.querySelectorAll("#dock img").forEach((im, i) => setTimeout(() => { im.src = H.plate(im.dataset.sku, 560, 700); }, i * 60))); }, { rootMargin: "600px" });
+  dockIO.observe($("#dock"));
+
+  /* ---------- manifesto ---------- */
+  const words = [];
+  document.querySelectorAll("[data-words]").forEach(p => {
+    const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) { f.append(t); return; } const s = document.createElement("span"); s.className = "w"; s.textContent = t; words.push(s); f.append(s); }); c.replaceWith(f); } else walk(c); }); }; walk(p);
+  });
+  const mani = $("#manifesto");
+  function lightWords() { const r = mani.getBoundingClientRect(), vh = innerHeight, pr = Math.max(0, Math.min(1, (vh * .82 - r.top) / (r.height * .75 + vh * .1))); words.forEach((w, i) => w.style.setProperty("--o", Math.max(.14, Math.min(1, pr * (words.length + 2) - i)).toFixed(2))); }
+  if (!reduce) { addEventListener("scroll", lightWords, { passive: true }); lightWords(); }
+
+  /* ---------- the stop card ---------- */
+  let active = -1;
+  const card = $("#card"), rail = [...document.querySelectorAll("#rail button")];
+  function setCard(i) {
+    if (i === active) return; active = i; const c = CATS[i], ps = inCat(c.id);
+    $("#cKick").textContent = "Bay " + c.bay + " · " + c.zone; $("#cName").textContent = c.name.replace("-", "\u2011"); $("#cLine").textContent = c.line;
+    $("#cCount").textContent = ps.length; $("#cFrom").textContent = money(Math.min(...ps.map(p => p.price))); $("#open").textContent = "Open " + c.vol + " →";
+    $("#prev").disabled = i === 0; $("#next").disabled = i === N - 1; $("#cue").textContent = i === N - 1 ? "Last bay. Keep scrolling to leave the floor" : "Scroll to walk to the next bay";
+    rail.forEach((b, k) => { b.classList.toggle("on", k === i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  }
+  const span = () => journey.offsetHeight - innerHeight, stopY = i => journey.offsetTop + span() * i / (N - 1);
+  const walkTo = i => { i = Math.max(0, Math.min(N - 1, i)); const y = stopY(i); if (lenis) lenis.scrollTo(y, { duration: 1.7 }); else scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); };
+  $("#open").addEventListener("click", () => go(CATS[Math.max(0, active)].id));
+  $("#prev").addEventListener("click", () => walkTo(active - 1)); $("#next").addEventListener("click", () => walkTo(active + 1));
+  rail.forEach(b => b.addEventListener("click", () => walkTo(+b.dataset.i)));
+  setCard(0);
+  // settle on the nearest podium once scrolling stops
+  let idle = 0;
+  addEventListener("scroll", () => { clearTimeout(idle); idle = setTimeout(() => { const sp = span(), y = scrollY - journey.offsetTop; if (y < -2 || y > sp + 2) return; const s = y / sp * (N - 1), n = Math.round(s); if (Math.abs(s - n) > .012 && Math.abs(s - n) < .5) walkTo(n); }, 190); }, { passive: true });
+
+  try { if (!T) throw new Error("no 3d"); build(); } catch (e) { journey.classList.add("no3d"); depot.classList.add("no3d"); }
+
+  function build() {
+    const R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" });
+    R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.3;
+    R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+    const scene = new T.Scene(); scene.background = new T.Color(0x040404); scene.fog = new T.FogExp2(0x040404, .043);
+    scene.environment = H.makeEnv(R);
+    const cam = new T.PerspectiveCamera(38, 1, .1, 90), GAP = 14, DZ = -(N - 1) * GAP - 8;
+    const dim = m => { m.envMapIntensity = .12; return m; };
+    const add = (g, m, x, y, z) => { const me = new T.Mesh(g, m); me.position.set(x, y, z); scene.add(me); return me; };
+    const unit = new T.BoxGeometry(1, 1, 1), batches = new Map(), _m = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3();
+    const bat = (mat, w, h, d, x, y, z, ry, rz, parent) => { _e.set(0, ry || 0, rz || 0); _q.setFromEuler(_e); _m.compose(_p.set(x, y, z), _q, _s.set(w, h, d)); if (parent) _m.premultiply(parent); if (!batches.has(mat)) batches.set(mat, []); batches.get(mat).push(_m.clone()); };
+    const flush = () => batches.forEach((list, mat) => { const im = new T.InstancedMesh(unit, mat, list.length); list.forEach((m, i) => im.setMatrixAt(i, m)); im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; scene.add(im); });
+    const POD = CATS.map((c, i) => ({ x: i === N - 1 ? 0 : (i % 2 ? -1.7 : 1.7), z: -i * GAP }));
+
+    /* ---- shell ---- */
+    const conc = H.canvasTex("conc", 1024, (x, s) => {
+      x.fillStyle = "#5d5b57"; x.fillRect(0, 0, s, s);
+      for (let i = 0; i < 260; i++) { const r = 30 + Math.random() * 160, px = Math.random() * s, py = Math.random() * s, g = x.createRadialGradient(px, py, 0, px, py, r), v = Math.random() < .5 ? 0 : 255; g.addColorStop(0, "rgba(" + v + "," + v + "," + v + ",.07)"); g.addColorStop(1, "rgba(" + v + "," + v + "," + v + ",0)"); x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); }
+      for (let i = 0; i < 26000; i++) { const v = Math.random() * 255 | 0; x.fillStyle = "rgba(" + v + "," + v + "," + v + ",.06)"; x.fillRect(Math.random() * s, Math.random() * s, 1.6, 1.6); }
+      x.strokeStyle = "rgba(0,0,0,.5)"; x.lineWidth = 3; x.strokeRect(0, 0, s, s); x.beginPath(); x.moveTo(s / 2, 0); x.lineTo(s / 2, s); x.moveTo(0, s / 2); x.lineTo(s, s / 2); x.stroke();
+      x.strokeStyle = "rgba(0,0,0,.18)"; x.lineWidth = 1; for (let i = 0; i < 14; i++) { x.beginPath(); let px = Math.random() * s, py = Math.random() * s; x.moveTo(px, py); for (let k = 0; k < 8; k++) { px += (Math.random() - .5) * 90; py += (Math.random() - .5) * 90; x.lineTo(px, py); } x.stroke(); }
+    }, 1); conc.encoding = T.sRGBEncoding; conc.repeat.set(8, 24);
+    const floorM = new T.MeshStandardMaterial({ map: conc, roughnessMap: conc, roughness: .62, metalness: 0, color: lin(0xb9b6b0) }); floorM.envMapIntensity = .35;
+    const LEN = -DZ + 30, MID = DZ / 2 + 8;
+    const floor = add(new T.PlaneGeometry(40, LEN), floorM, 0, 0, MID); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+    const corr = H.canvasTex("corr", 256, (x, s) => { for (let i = 0; i < s; i += 16) { const g = x.createLinearGradient(i, 0, i + 16, 0); g.addColorStop(0, "#1c1c1d"); g.addColorStop(.5, "#3a3a3c"); g.addColorStop(1, "#141415"); x.fillStyle = g; x.fillRect(i, 0, 16, s); } for (let i = 0; i < 3000; i++) { x.fillStyle = "rgba(0,0,0,.2)"; x.fillRect(Math.random() * s, Math.random() * s, 2, 6); } }); corr.encoding = T.sRGBEncoding;
+    const wallM = rep => { const t = corr.clone(); t.needsUpdate = true; t.repeat.set(rep, 1); return dim(new T.MeshStandardMaterial({ map: t, roughness: .7, metalness: .5, color: lin(0x9a9a9a) })); };
+    add(new T.PlaneGeometry(LEN, 11), wallM(LEN / 2.3), -15, 5.5, MID).rotation.y = Math.PI / 2; add(new T.PlaneGeometry(LEN, 11), wallM(LEN / 2.3), 15, 5.5, MID).rotation.y = -Math.PI / 2;
+    add(new T.PlaneGeometry(30, 11), wallM(13), 0, 5.5, DZ);
+    const steel = dim(new T.MeshStandardMaterial({ color: lin(0x1b1b1d), roughness: .6, metalness: .7 }));
+    for (let z = DZ + 4; z <= 8; z += 7) { bat(steel, 30, .28, .2, 0, 8.6, z); bat(steel, 30, .1, .14, 0, 7.8, z); for (let x = -13.5; x <= 13.5; x += 3) bat(steel, .06, 1.3, .06, x, 8.2, z, 0, (Math.round(x / 3) % 2 ? 1 : -1) * .9); }
+
+    /* ---- racking ---- */
+    const beamM = dim(new T.MeshStandardMaterial({ color: lin(0xc0661a), roughness: .55, metalness: .4 })), postM = dim(new T.MeshStandardMaterial({ color: lin(0x25303a), roughness: .6, metalness: .5 }));
+    const boxT = H.canvasTex("carton", 256, (x, s) => { x.fillStyle = "#8a6a45"; x.fillRect(0, 0, s, s); for (let i = 0; i < 9000; i++) { x.fillStyle = "rgba(0,0,0," + Math.random() * .08 + ")"; x.fillRect(Math.random() * s, Math.random() * s, 3, 1); } x.fillStyle = "rgba(210,190,150,.5)"; x.fillRect(0, s * .46, s, s * .08); x.fillStyle = "rgba(0,0,0,.55)"; x.font = "600 22px monospace"; x.fillText("HALDEN · D09", 18, 60); x.fillRect(18, 74, 90, 8); }); boxT.encoding = T.sRGBEncoding;
+    const cartM = dim(new T.MeshStandardMaterial({ map: boxT, roughness: .9 }));
+    function rack(x, z, ry, n, fill) {
+      const pm = new T.Matrix4().compose(new T.Vector3(x, 0, z), new T.Quaternion().setFromEuler(new T.Euler(0, ry, 0)), new T.Vector3(1, 1, 1));
+      for (let i = 0; i <= n; i++) [-.5, .5].forEach(d => bat(postM, .09, 6.4, .09, i * 2.7, 3.2, d, 0, 0, pm));
+      [.25, 2.2, 4.15, 6.1].forEach((y, lv) => { [-.5, .5].forEach(d => bat(beamM, n * 2.7, .12, .06, n * 1.35, y, d, 0, 0, pm));
+        if (lv < 3) for (let i = 0; i < n; i++) { let px = i * 2.7 + .2; while (px < i * 2.7 + 2.2) { if (Math.random() < (fill || .8)) { const w = .7 + Math.random() * .7, h = .5 + Math.random() * 1.1; bat(cartM, w, h, .7 + Math.random() * .25, px + w / 2, y + .06 + h / 2, (Math.random() - .5) * .1, (Math.random() - .5) * .1, 0, pm); px += w + .08; } else px += .6; } } });
+    }
+    const stack = (x, z, n) => { for (let i = 0; i < n; i++) { const w = .7 + Math.random() * .3, h = .5 + Math.random() * .3; bat(cartM, w, h, w, x + (i % 2) * .85 - .4, .3 + Math.floor(i / 2) * .62, z + (Math.random() - .5) * .3, Math.random() * .5); } };
+    // bay 01: the floor
+    rack(-11, 3, Math.PI / 2, 4); rack(11, 3, Math.PI / 2, 4); stack(-5.2, 1.5, 5); stack(6.2, -2.6, 6); stack(-6.4, -4.2, 4);
+    // bay 02: aisle C, tight racking either side
+    rack(-4.6, -7.5, Math.PI / 2, 5); rack(4.6, -7.5, Math.PI / 2, 5); rack(-9.5, -7.5, Math.PI / 2, 5, .6); rack(9.5, -7.5, Math.PI / 2, 5, .6);
+    // bay 04: cross dock, pallets and floor stripes
+    stack(4.6, -40, 6); stack(6.6, -43.5, 8); stack(-6.2, -45, 6); stack(5.2, -47, 4); rack(-11, -36, Math.PI / 2, 4, .5); rack(11, -36, Math.PI / 2, 4, .5);
+    // bay 06: packing line
+    rack(-10.5, -64, Math.PI / 2, 5, .7);
+    const conv = dim(new T.MeshStandardMaterial({ color: lin(0x3a3d42), roughness: .45, metalness: .8 })), CX = 4.1;
+    bat(conv, .12, .1, 13, CX - .55, .82, -70); bat(conv, .12, .1, 13, CX + .55, .82, -70); for (let z = -76.4; z <= -63.6; z += .32) bat(conv, 1, .07, .09, CX, .82, z); for (let z = -76; z <= -64; z += 3) { bat(conv, .07, .8, .07, CX - .55, .4, z); bat(conv, .07, .8, .07, CX + .55, .4, z); }
+    for (let i = 0; i < 6; i++) { const w = .5 + Math.random() * .35; bat(cartM, w, .35 + Math.random() * .3, w, CX + (Math.random() - .5) * .15, 1.08, -65 - i * 2 - Math.random() * .6, Math.random() * .4); }
+    stack(7, -72, 6); stack(-6, -73, 5);
+    // bay 05: the cage, wire mesh enclosure
+    const wire = dim(new T.MeshStandardMaterial({ color: lin(0x7a7d82), roughness: .4, metalness: .9 })); wire.envMapIntensity = .5;
+    const fence = (x0, z0, x1, z1) => { const len = Math.hypot(x1 - x0, z1 - z0), n = Math.round(len / .16), ry = Math.atan2(x1 - x0, z1 - z0); for (let i = 0; i <= n; i++) { const f = i / n; bat(wire, .014, 3.4, .014, x0 + (x1 - x0) * f, 1.7, z0 + (z1 - z0) * f); } [.05, 1.7, 3.4].forEach(y => bat(wire, .04, .04, len, (x0 + x1) / 2, y, (z0 + z1) / 2, ry)); for (let i = 0; i <= Math.round(len / 2.4); i++) { const f = i / Math.round(len / 2.4); bat(wire, .06, 3.5, .06, x0 + (x1 - x0) * f, 1.75, z0 + (z1 - z0) * f); } };
+    fence(-7.5, -50, -2.6, -50); fence(2.6, -50, 7.5, -50); fence(-7.5, -62, -2.6, -62); fence(2.6, -62, 7.5, -62); fence(-7.5, -50, -7.5, -62); fence(7.5, -50, 7.5, -62);
+    for (let i = 0; i < 5; i++) { bat(dim(new T.MeshStandardMaterial({ color: lin(0x141414), roughness: .5 })), .5, .5, .5, -6.4 + (i % 2) * .6, .25 + Math.floor(i / 2) * .5, -53 - i * .5, .3); }
+    rack(-6.9, -59.5, Math.PI / 2, 2, .9); rack(6.9, -54, -Math.PI / 2, 2, .9);
+    flush();
+
+    /* ---- shared lamp parts ---- */
+    const glow = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, "rgba(255,214,150,1)"); g.addColorStop(.25, "rgba(255,170,80,.5)"); g.addColorStop(1, "rgba(255,150,60,0)"); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new T.CanvasTexture(c); })();
+    const coneMat = col => new T.ShaderMaterial({ uniforms: { uI: { value: 0 }, uC: { value: new T.Vector3(col[0], col[1], col[2]) } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+      vertexShader: "varying vec3 vN;varying vec3 vV;varying float vH;void main(){vH=uv.y;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}",
+      fragmentShader: "uniform float uI;uniform vec3 uC;varying vec3 vN;varying vec3 vV;varying float vH;void main(){float f=pow(abs(dot(normalize(vN),normalize(vV))),2.4);float a=f*mix(.012,.2,vH*vH)*smoothstep(0.,.12,vH)*uI;gl_FragColor=vec4(uC*a,a);}" });
+    const shadeM = new T.MeshStandardMaterial({ color: lin(0x101011), roughness: .4, metalness: .8, side: T.DoubleSide }), shadeG = new T.LatheGeometry([[.04, .46], [.09, .4], [.3, .12], [.44, 0]].map(p => new T.Vector2(p[0], p[1])), 48);
+    function lamp(parent, y) {
+      const cable = new T.Mesh(new T.CylinderGeometry(.012, .012, 5, 8), steel); cable.position.y = y + 2.9; parent.add(cable);
+      const shade = new T.Mesh(shadeG, shadeM); shade.position.y = y; parent.add(shade);
+      const bulb = new T.Mesh(new T.CircleGeometry(.3, 40), new T.MeshBasicMaterial({ color: new T.Color(0, 0, 0) })); bulb.rotation.x = Math.PI / 2; bulb.position.y = y + .1; parent.add(bulb);
+      const halo = new T.Sprite(new T.SpriteMaterial({ map: glow, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); halo.scale.set(2.6, 2.6, 1); halo.position.y = y + .02; parent.add(halo);
+      const cone = new T.Mesh(new T.CylinderGeometry(.34, 2.1, y, 64, 1, true), coneMat([1, .74, .42])); cone.position.y = y / 2; parent.add(cone);
+      return { set(v) { bulb.material.color.setRGB(6 * v, 4.2 * v, 2.4 * v); halo.material.opacity = v * .9; cone.material.uniforms.uI.value = v; } };
+    }
+
+    /* ---- the seven podiums ---- */
+    const stone = new T.MeshStandardMaterial({ color: lin(0x1a1a1b), roughness: .55, metalness: .1 }), topM = new T.MeshStandardMaterial({ color: lin(0x0b0b0c), roughness: .16, metalness: .4 });
+    const LY = 4.5, pods = CATS.map((c, i) => {
+      const P = POD[i], g = new T.Group(); g.position.set(P.x, 0, P.z); scene.add(g);
+      const body = new T.Mesh(new T.CylinderGeometry(.84, .88, .9, 96), stone); body.position.y = .45; body.castShadow = body.receiveShadow = true; g.add(body);
+      const cap = new T.Mesh(new T.CylinderGeometry(.86, .86, .05, 96), topM); cap.position.y = .925; cap.receiveShadow = cap.castShadow = true; g.add(cap);
+      const ring = new T.Mesh(new T.TorusGeometry(.865, .006, 8, 160), new T.MeshBasicMaterial({ color: new T.Color(0xf0a63a) })); ring.rotation.x = Math.PI / 2; ring.position.y = .895; g.add(ring);
+      const under = new T.Mesh(new T.PlaneGeometry(3.6, 3.6), new T.MeshBasicMaterial({ map: glow, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); under.rotation.x = -Math.PI / 2; under.position.y = .012; g.add(under);
+      const st = (() => { const cc = document.createElement("canvas"); cc.width = 1024; cc.height = 256; const q = cc.getContext("2d"); q.fillStyle = "#e9a23b"; q.font = "700 150px monospace"; q.textBaseline = "middle"; q.textAlign = "center"; q.fillText("BAY " + c.bay, 512, 130); q.globalCompositeOperation = "destination-out"; for (let k = 0; k < 2600; k++) { q.fillStyle = "rgba(0,0,0," + Math.random() * .8 + ")"; q.fillRect(Math.random() * 1024, Math.random() * 256, 1 + Math.random() * 12, 1 + Math.random() * 3); } const t = new T.CanvasTexture(cc); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t; })();
+      const dec = new T.Mesh(new T.PlaneGeometry(1.9, .48), new T.MeshStandardMaterial({ map: st, transparent: true, roughness: .8, depthWrite: false, opacity: .75 })); dec.material.envMapIntensity = 0; dec.rotation.x = -Math.PI / 2; dec.position.set(0, .011, 1.7); g.add(dec);
+      const L = lamp(g, LY), turn = new T.Group(); turn.position.y = .95; g.add(turn);
+      const hit = new T.Mesh(new T.CylinderGeometry(1.1, 1.1, 3.4, 12), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 1.7; hit.userData.i = i; g.add(hit);
+      return { P, c, L, under, ring, turn, hit, lit: 0, hover: 0 };
+    });
+    function dress(late) { // code-built pieces go on at once, the two loaded models when they arrive
+      pods.forEach(p => { const needs = bySku(p.c.hero).kind === "shoe" || bySku(p.c.hero).kind === "watch"; if (needs !== late || p.done) return; p.done = true; const prod = H.buildProduct(bySku(p.c.hero), true); prod.scale.setScalar(p.c.scale);
+        prod.traverse(m => { if (m.material && "envMapIntensity" in m.material && !p.c.flat) m.material.envMapIntensity = Math.min(m.material.envMapIntensity, .7); });
+        if (p.c.flat) { const tilt = new T.Group(); tilt.rotation.x = .62; tilt.position.y = .34; tilt.add(prod); const wedge = new T.Mesh(new T.BoxGeometry(.74, .04, 1.02), stone); wedge.position.y = -.03; wedge.castShadow = true; tilt.add(wedge); p.turn.add(tilt); } else p.turn.add(prod); });
+    }
+    dress(false); H.loadAssets().then(() => dress(true), () => dress(true));
+    const spots = [0, 1].map(() => { const s = new T.SpotLight(0xffd29a, 0, 22, .46, .65, 1.3); s.castShadow = true; s.shadow.mapSize.set(1024, 1024); s.shadow.bias = -.0006; s.shadow.radius = 4; s.shadow.camera.near = .6; s.shadow.camera.far = 7; scene.add(s, s.target); return s; });
+    const torch = new T.PointLight(0xffc98a, .5, 17, 1.5); scene.add(torch);
+    scene.add(new T.HemisphereLight(0x3a4250, 0x080706, .22));
+    const moon = new T.DirectionalLight(0x7f9fd8, .2); moon.position.set(6, 9, -10); scene.add(moon);
+    // overhead lamps between bays
+    const hang = []; for (let i = 0; i < N - 1; i++) { const g = new T.Group(); g.position.set(-POD[i].x * 1.9, 0, POD[i].z - GAP / 2); scene.add(g); hang.push({ z: g.position.z, L: lamp(g, 5.4), v: 0 }); }
+
+    /* ---- bay 03: the bench ---- */
+    const wood = dim(new T.MeshStandardMaterial({ color: lin(0x5a4026), roughness: .7 })), BX = -4.4, BZ = -29.5;
+    const bench = new T.Group(); bench.position.set(BX, 0, BZ); bench.rotation.y = .75; scene.add(bench);
+    const bm = (g, m, x, y, z) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; bench.add(o); return o; };
+    bm(new T.BoxGeometry(2.8, .09, 1.1), wood, 0, .92, 0); [[-1.3, -.45], [1.3, -.45], [-1.3, .45], [1.3, .45]].forEach(p => bm(new T.BoxGeometry(.09, .9, .09), steel, p[0], .45, p[1]));
+    bm(new T.BoxGeometry(2.8, 1.5, .05), dim(new T.MeshStandardMaterial({ color: lin(0x2a2622), roughness: .9 })), 0, 1.9, -.56);
+    for (let i = 0; i < 9; i++) bm(new T.BoxGeometry(.05, .22 + Math.random() * .3, .03), steel, -1.2 + i * .3, 2.0 + Math.random() * .2, -.52);
+    for (let i = 0; i < 6; i++) bm(new T.CylinderGeometry(.045, .045, .12, 16), dim(new T.MeshStandardMaterial({ color: lin([0xe9a23b, 0x8a1c1c, 0xefe9dd, 0x25303a][i % 4]), roughness: .7 })), -1.1 + i * .16, 1.03, -.36);
+    const jeans = H.buildProduct(bySku("HD-P302"), false); jeans.scale.setScalar(2.4); jeans.position.set(.35, .965, .02); jeans.rotation.y = .3; bench.add(jeans);
+    bm(new T.CylinderGeometry(.13, .13, 1.7, 20), dim(H.M.wool(0x1c2740)), 1.75, .85, -.35).rotation.z = .12; bm(new T.CylinderGeometry(.11, .11, 1.5, 20), dim(H.M.wool(0xb8ac96)), 1.98, .75, -.2).rotation.z = .2;
+    const bSpot = new T.SpotLight(0xffd9a8, 0, 12, .62, .7, 1.2); bSpot.position.set(BX + .6, 4, BZ + .8); bSpot.target.position.set(BX, .9, BZ); scene.add(bSpot, bSpot.target);
+    const bLampG = new T.Group(); bLampG.position.set(BX + .6, 0, BZ + .8); scene.add(bLampG); const bLamp = lamp(bLampG, 4);
+    // cross dock floor stripes
+    const haz = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 64; const x = c.getContext("2d"); x.fillStyle = "#e9a23b"; x.fillRect(0, 0, 512, 64); x.fillStyle = "#0a0a0a"; for (let i = -64; i < 512; i += 64) { x.beginPath(); x.moveTo(i, 64); x.lineTo(i + 32, 64); x.lineTo(i + 96, 0); x.lineTo(i + 64, 0); x.fill(); } const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = T.RepeatWrapping; t.repeat.set(3, 1); return t; })();
+    [-38.2, -46.6].forEach(z => { const hz = add(new T.PlaneGeometry(16, .45), new T.MeshStandardMaterial({ map: haz, roughness: .8, transparent: true, opacity: .7 }), 0, .012, z); hz.rotation.x = -Math.PI / 2; hz.material.envMapIntensity = 0; });
+
+    /* ---- bay 07: the vault ---- */
+    const VZ = DZ + .3, vsteel = new T.MeshStandardMaterial({ color: lin(0x8a8d93), roughness: .32, metalness: 1 }); vsteel.envMapIntensity = .6;
+    const vault = new T.Group(); vault.position.set(0, 3.1, VZ); scene.add(vault);
+    const vdoor = new T.Mesh(new T.CylinderGeometry(2.7, 2.7, .5, 96), vsteel); vdoor.rotation.x = Math.PI / 2; vault.add(vdoor);
+    const vrim = new T.Mesh(new T.TorusGeometry(2.95, .22, 16, 120), new T.MeshStandardMaterial({ color: lin(0x2a2b2e), roughness: .4, metalness: 1 })); vault.add(vrim);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, b = new T.Mesh(new T.CylinderGeometry(.11, .11, .16, 16), vsteel); b.rotation.x = Math.PI / 2; b.position.set(Math.cos(a) * 2.3, Math.sin(a) * 2.3, .3); vault.add(b); }
+    const wheel = new T.Group(); wheel.position.z = .45; vault.add(wheel);
+    wheel.add(new T.Mesh(new T.TorusGeometry(.8, .06, 12, 60), vsteel)); wheel.add(new T.Mesh(new T.CylinderGeometry(.2, .2, .3, 30), vsteel).rotateX(Math.PI / 2));
+    for (let i = 0; i < 5; i++) { const s = new T.Mesh(new T.CylinderGeometry(.035, .035, 1.6, 10), vsteel); s.rotation.z = i / 5 * Math.PI; wheel.add(s); }
+    const vSpot = new T.SpotLight(0xa9c6ff, 0, 26, .5, .7, 1); vSpot.position.set(0, 7.5, VZ + 9); vSpot.target.position.set(0, 3, VZ); scene.add(vSpot, vSpot.target);
+
+    /* ---- dust ---- */
+    const dn = 700, dp = new Float32Array(dn * 3), dr = new Float32Array(dn); for (let i = 0; i < dn; i++) { const p = pods[i % N].P, a = Math.random() * 6.28, y = Math.random() * LY, rr = (.3 + (1 - y / LY) * 1.6) * Math.sqrt(Math.random()); dp[i * 3] = p.x + Math.cos(a) * rr; dp[i * 3 + 1] = y; dp[i * 3 + 2] = p.z + Math.sin(a) * rr; dr[i] = Math.random(); }
+    const dg = new T.BufferGeometry(); dg.setAttribute("position", new T.BufferAttribute(dp, 3)); dg.setAttribute("aR", new T.BufferAttribute(dr, 1));
+    const dust = new T.Points(dg, new T.ShaderMaterial({ uniforms: { uT: { value: 0 }, uD: { value: 1 } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      vertexShader: "attribute float aR;uniform float uT,uD;varying float vA;void main(){vec3 p=position;p.y=mod(p.y-uT*(.02+aR*.05),4.4);p.x+=sin(uT*.3+aR*40.)*.06;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;vA=(.25+.75*pow(.5+.5*sin(uT*(.6+aR*2.)+aR*90.),3.))*smoothstep(16.,7.,-mv.z);gl_PointSize=(1.+aR*2.2)*uD*(7./-mv.z);}",
+      fragmentShader: "varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d)*vA*.5;gl_FragColor=vec4(vec3(1.,.82,.58)*a,a);}" })); dust.frustumCulled = false; scene.add(dust);
+
+    /* ---- camera: one resting point per podium, a smooth walk between ---- */
+    const KP = POD.map(() => new T.Vector3()), KL = POD.map(() => new T.Vector3()), cP = new T.CatmullRomCurve3(KP, false, "catmullrom", .5), cL = new T.CatmullRomCurve3(KL, false, "catmullrom", .5), vP = new T.Vector3(), vL = new T.Vector3();
+    function keys(tall) { POD.forEach((p, i) => { const side = p.x === 0 ? 0 : -Math.sign(p.x); KP[i].set(p.x + side * (1 - tall) * 3.1, 1.85 + tall * .55, p.z + 6.5 + tall * 2.4); KL[i].set(p.x + side * (1 - tall) * .9, 1.5 - tall * .55, p.z); }); }
+    const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const dwell = s => { const i = Math.min(N - 2, Math.floor(s)), f = s - i, t = Math.max(0, Math.min(1, (f - .16) / .68)); return i + t * t * t * (t * (t * 6 - 15) + 10); };
+
+    /* ---- state, input ---- */
+    let W = 1, Hh = 1, vis = true, raf = 0, t0 = performance.now(), last = t0, leaving = 0, sS = 0, down = null;
+    const ray = new T.Raycaster(), v2 = new T.Vector2();
+    function fit() { const r = depot.getBoundingClientRect(); W = r.width; Hh = r.height; const d = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.6); R.setPixelRatio(d); R.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); dust.material.uniforms.uD.value = d; keys(Math.max(0, Math.min(1, (1.15 - cam.aspect) / .6))); }
+    const pick = e => { const r = cv.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(pods.map(p => p.hit)); return h.length ? h[0].object.userData.i : -1; };
+    const settled = () => Math.abs(sS - Math.round(sS)) < .12;
+    cv.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY }; });
+    cv.addEventListener("pointerup", e => { if (!down) return; const m = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null; if (m > 8) return; const i = pick(e); if (i < 0) return; if (i === active && settled()) open(i); else walkTo(i); });
+    cv.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const i = pick(e); pods.forEach((p, k) => p.hover = k === i ? 1 : 0); cv.classList.toggle("point", i >= 0); });
+    addEventListener("keydown", e => { if (e.target.closest && e.target.closest("input,textarea,dialog")) return; const y = scrollY - journey.offsetTop; if (y < -2 || y > span() + 2) return; if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); walkTo(active + 1); } if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); walkTo(active - 1); } if (e.key === "Enter" && e.target === document.body) open(active); });
+    function open(i) { if (leaving) return; leaving = performance.now(); go(CATS[i].id); }
+    const flick = t => { const s = t - .5; if (s < 0) return 0; if (s > .9) return 1; return (Math.sin(s * 70) > .2 ? 1 : .15) * Math.min(1, s * 2.2) * (s > .55 ? 1 : .7); };
+
+    function frame(now) {
+      raf = 0; const t = (now - t0) / 1000, dt = Math.min(.12, (now - last) / 1000); last = now;
+      const s = Math.max(0, Math.min(N - 1, (scrollY - journey.offsetTop) / span() * (N - 1)));
+      sS = reduce ? s : sS + (s - sS) * (1 - Math.exp(-dt * 4.5));
+      const u = dwell(sS) / (N - 1), push = leaving ? Math.min(1, (now - leaving) / 700) : 0, near = Math.round(sS), off = Math.abs(sS - near);
+      cP.getPoint(u, vP); cL.getPoint(u, vL); const moving = ss(.1, .4, off); vP.x += Math.sin(t * .4) * .03; vP.y += Math.sin(t * 1.9) * .02 * moving;
+      if (push) vP.lerp(vL, push * .5);
+      cam.position.copy(vP); cam.lookAt(vL);
+      setCard(near); card.style.setProperty("--o", (1 - ss(.1, .32, off)).toFixed(3)); card.style.pointerEvents = off < .2 ? "" : "none";
+      const cz = cam.position.z, on0 = reduce ? 1 : flick(t);
+      pods.forEach((p, i) => { const d = Math.abs((cz - 6.5) - p.P.z) / GAP, want = (i ? 1 : on0) * Math.max(.06, 1 - d * 1.15) * (1 + p.hover * .2); p.lit += (want - p.lit) * (1 - Math.exp(-dt * 6));
+        p.L.set(p.lit); p.under.material.opacity = p.lit * .16; p.ring.material.color.setRGB(.94 * (.25 + p.lit), .65 * (.25 + p.lit), .23 * (.25 + p.lit));
+        if (p.c.flat) p.turn.rotation.y = Math.atan2(cam.position.x - p.P.x, cam.position.z - p.P.z) * .7 + Math.sin(t * .5 + i) * .12; else p.turn.rotation.y += dt * (.14 + p.lit * .3); });
+      const order = pods.slice().sort((a, b) => b.lit - a.lit);
+      spots.forEach((sp, k) => { const p = order[k]; sp.position.set(p.P.x, LY, p.P.z); sp.target.position.set(p.P.x, .9, p.P.z); sp.intensity = p.lit * (p.c.flat ? 3.4 : 5.2); });
+      torch.position.set(cam.position.x * .5, 3.2, cz - 4.5);
+      hang.forEach(h => { const want = Math.max(0, 1 - Math.abs(cz - 5 - h.z) / 12); h.v += (want - h.v) * (1 - Math.exp(-dt * 5)); h.L.set(h.v * .8); });
+      const bv = Math.max(0, 1 - Math.abs(cz - 6 - BZ) / 16); bSpot.intensity = bv * 4.2; bLamp.set(bv);
+      const vv = ss(VZ + 40, VZ + 18, cz); vSpot.intensity = vv * 3.2; wheel.rotation.z = t * .12;
+      dust.material.uniforms.uT.value = t;
+      R.render(scene, cam);
+      if (vis && !reduce) raf = requestAnimationFrame(frame);
+    }
+    fit();
+    if (reduce) { const re = () => [0, 300, 700].forEach(d => frame(performance.now() + d)); re(); addEventListener("scroll", re, { passive: true }); H.loadAssets().then(() => setTimeout(re, 50)); }
+    else raf = requestAnimationFrame(frame);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf && !reduce) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(journey);
+    let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); if (reduce) frame(performance.now()); }, 120); });
+  }
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "dm-halden-depot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A concept fashion store. Scroll through a dark 3D warehouse with seven lit podiums, one per category, open a page-turning catalogue and check out with an optional CEO delivery. Concept by Design Monks with a fictional brand.",
+  "scripts": {
+    "dev": "npx --yes serve site",
+    "build:cf": "rm -rf out && cp -r site out"
+  },
+  "devDependencies": {
+    "wrangler": "4.155.0"
+  }
+}

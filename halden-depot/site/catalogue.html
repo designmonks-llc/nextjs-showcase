@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Catalogue — Halden Depot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Jost:wght@300;400;500;600&family=Tenor+Sans&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Catalogue: a printed volume lying on a dark table. Pages are bone paper sized in container units so they scale like print; index tabs switch volumes. */
+:root{padding-top:env(safe-area-inset-top,0px)}
+main{padding-top:92px;background:radial-gradient(70% 46% at 50% 38%,rgba(240,166,58,.13),transparent 70%)}
+.intro{display:grid;gap:22px;padding-block:18px 0}
+.intro h1{font-size:clamp(2rem,4.6vw,3.4rem)}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-top:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;flex:0 0 auto}
+.tab{border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--char);color:var(--dim);padding:.7rem 1.1rem .8rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;transition:background .4s,color .4s,transform .4s var(--ease);transform:translateY(6px)}
+.tab b{color:var(--amber);font-weight:500;margin-right:.6em}
+.tab[aria-selected=true]{background:var(--paper);color:var(--paper-ink);transform:none}
+.tab[aria-selected=true] b{color:var(--amber-deep)}
+.tab:hover{transform:none}
+.table{position:relative;padding-bottom:34px}
+.book{position:relative;margin:0 auto;width:100%;max-width:min(1180px,calc((100svh - 400px) * 1.44));min-width:min(100%,760px);aspect-ratio:1.44;perspective:2600px;filter:drop-shadow(0 50px 60px rgba(0,0,0,.75));transition:opacity .45s ease,transform .6s var(--ease)}
+.book.swap{opacity:0;transform:translateY(24px) scale(.985)}
+.sheet,.leaf{position:absolute;top:0;bottom:0;width:50%}
+.sheet,.face{container-type:inline-size}
+.sheet--l{left:0}.sheet--r{left:50%}
+.sheet--l .page{border-radius:5px 0 0 5px;box-shadow:inset -34px 0 40px -30px rgba(0,0,0,.42),-3px 0 0 var(--paper-2),-6px 0 0 #cfc6b2}
+.sheet--r .page{border-radius:0 5px 5px 0;box-shadow:inset 34px 0 40px -30px rgba(0,0,0,.42),3px 0 0 var(--paper-2),6px 0 0 #cfc6b2}
+.leaf{z-index:5;transform-style:preserve-3d;display:none;will-change:transform}
+.leaf.fwd{left:50%;transform-origin:left center}
+.leaf.back{left:0;transform-origin:right center}
+.leaf.go{display:block}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face--b{transform:rotateY(180deg)}
+.face .page{box-shadow:inset 0 0 60px rgba(0,0,0,.18)}
+.page{position:absolute;inset:0;background:linear-gradient(100deg,#f1eadb,var(--paper) 45%,#e6dfcd);color:var(--paper-ink);overflow:hidden;display:flex;flex-direction:column;padding:6cqw 6.5cqw 4.4cqw;font-size:max(11.5px,2.45cqw);line-height:1.45}
+.page::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.page > *{position:relative}
+.page--ink{background:linear-gradient(120deg,#131314,#070707 60%);color:var(--bone)}
+.page--ink::before{opacity:.25;mix-blend-mode:screen}
+.pm{font-family:var(--mono);font-size:max(8.5px,1.65cqw);letter-spacing:.16em;text-transform:uppercase}
+.run{display:flex;justify-content:space-between;gap:2cqw;color:var(--paper-dim);border-bottom:1px solid rgba(22,19,14,.22);padding-bottom:1.8cqw;margin-bottom:3cqw}
+.folio{margin-top:auto;display:flex;justify-content:space-between;color:var(--paper-dim);padding-top:2.4cqw}
+.page--ink .run,.page--ink .folio{color:var(--mute);border-color:var(--line)}
+.pd{font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:-.01em}
+.pd em{font-family:var(--accent);font-style:italic;font-weight:500;color:var(--amber-deep)}
+.page--ink .pd em{color:var(--amber)}
+.plate{position:relative;background:radial-gradient(circle at 50% 66%,#35302a,#0c0c0c 70%);border-radius:.6cqw;overflow:hidden;border:0;padding:0;display:block;width:100%;cursor:zoom-in}
+.plate img{width:100%;height:100%;object-fit:contain;transition:transform 1.1s var(--ease),opacity .6s}
+.plate img:not([src]),.plate img[src=""]{opacity:0}
+.plate:hover img{transform:scale(1.05)}
+.plate .pm{position:absolute;left:2cqw;top:2cqw;color:var(--amber)}
+.plate .pm + .pm{left:auto;right:2cqw;color:var(--dim)}
+.pbtns{display:flex;gap:1.6cqw;flex-wrap:nowrap;align-items:center}
+.pb{white-space:nowrap;flex:0 1 auto;min-width:0;min-height:max(32px,6.4cqw);padding:0 2.8cqw;border-radius:999px;border:1px solid var(--paper-ink);background:none;color:var(--paper-ink);font-family:var(--ui);font-weight:600;font-size:max(9.5px,1.75cqw);letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s}
+.pb:hover{background:var(--paper-ink);color:var(--paper)}
+.pb--fill{background:var(--paper-ink);color:var(--paper)}
+.pb--fill:hover{background:var(--amber-deep);border-color:var(--amber-deep);color:#fff}
+/* cover */
+.cover{justify-content:space-between}
+.cover .pd{font-size:13cqw;text-transform:uppercase;letter-spacing:.06em;word-break:break-word}
+.cover .big{position:absolute;right:-3cqw;bottom:-9cqw;font-family:var(--display);font-size:62cqw;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(240,166,58,.35)}
+.cover .foil{color:var(--amber)}
+/* contents */
+.toc{list-style:none;margin:3cqw 0 0;padding:0;display:grid}
+.toc button{display:grid;grid-template-columns:auto 1fr auto;gap:2.4cqw;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(22,19,14,.2);padding:2.1cqw 0;color:inherit;font-size:max(12px,2.7cqw)}
+.toc button:hover{color:var(--amber-deep)}
+.toc i{font-style:normal;color:var(--paper-dim)}
+/* feature */
+.feat .plate{flex:1 1 0;min-height:0}
+.feat > *:not(.plate){flex:0 0 auto}
+.feat h3{font-size:6.6cqw;margin-top:3cqw}
+.feat .meta{display:flex;justify-content:space-between;gap:2cqw;align-items:baseline;margin:1cqw 0 1.6cqw}
+.price{font-family:var(--display);font-size:4.4cqw}
+.feat p{max-width:46ch;margin-bottom:2.6cqw}
+/* two-up */
+.duo{gap:0}
+.item{flex:1 1 0;min-height:0;overflow:hidden;display:grid;grid-template-columns:42% 1fr;grid-template-rows:minmax(0,1fr);gap:4cqw;padding-block:2.4cqw;align-items:stretch}
+.item + .item{border-top:1px solid rgba(22,19,14,.22)}
+.item .plate{height:100%}
+.item__t{display:flex;flex-direction:column;gap:1cqw;min-width:0;min-height:0;overflow:hidden}
+.item__t > *{flex:0 0 auto}
+.item__t ul{flex:0 1 auto;min-height:0;overflow:hidden}
+.item .pb--ghost{border:0;padding:0 1cqw;text-decoration:underline;text-underline-offset:.3em}
+.item .pb--ghost:hover{background:none;color:var(--amber-deep)}
+@container (max-width:470px){.item__t ul{display:none}}
+.item__t h3{font-size:5.2cqw;line-height:1.1}
+.item__t ul{list-style:none;margin:0;padding:0;color:var(--paper-dim);font-size:max(10px,2.05cqw)}
+.item__t li::before{content:"— "}
+.item__t .pbtns{margin-top:auto;padding-top:.6cqw}
+/* order form */
+.order h3{font-size:8cqw;margin-bottom:2cqw}
+.tariff{width:100%;border-collapse:collapse;margin:1.5cqw 0 3cqw}
+.tariff td{border-top:1px solid rgba(22,19,14,.22);padding:1.7cqw 0;vertical-align:baseline}
+.tariff td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tariff .star td{color:var(--amber-deep)}
+.slip{border:1px dashed rgba(22,19,14,.5);padding:3cqw;display:grid;gap:1.4cqw;margin-bottom:3cqw}
+.slip .row b{font-family:var(--display);font-size:5cqw;font-weight:400}
+.back{justify-content:center;gap:4cqw}
+.back a{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;text-decoration:none;border-top:1px solid var(--line);padding:2.6cqw 0;font-family:var(--display);font-size:7cqw}
+.back a span{font-family:var(--mono);font-size:max(9px,1.7cqw);letter-spacing:.16em;color:var(--amber)}
+.nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:30px}
+.nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:none;font-size:1.15rem;transition:border-color .3s,background .3s}
+.nav button:hover:not(:disabled){border-color:var(--amber);background:rgba(240,166,58,.08)}
+.nav button:disabled{opacity:.3}
+.nav span{min-width:9.5rem;text-align:center;color:var(--dim)}
+@media (max-width:860px){
+  .book{aspect-ratio:.7;max-width:520px;min-width:0}
+  .sheet--l{display:none}.sheet--r,.leaf.fwd,.leaf.back{left:0;width:100%}
+  .sheet--r .page{border-radius:5px;box-shadow:3px 3px 0 var(--paper-2),6px 6px 0 #cfc6b2}
+  .leaf.back{transform-origin:left center}
+  .tab{padding:.6rem .8rem .7rem;font-size:.64rem}
+}
+/* service strip */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line);margin-top:70px}
+.svc div{padding:26px 24px 60px 0;display:grid;gap:8px;align-content:start}
+.svc h3{font-family:var(--display);font-weight:400;font-size:1.6rem}
+.svc p{color:var(--dim);max-width:32ch}
+/* product sheet */
+.sheetdlg{border:0;padding:0;margin:auto;width:min(1120px,100vw);max-width:100vw;height:min(760px,100dvh);max-height:100dvh;background:var(--coal);color:var(--bone);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sheetdlg[open]{display:grid;grid-template-columns:1.15fr 1fr;animation:rise .6s var(--ease)}
+.sheetdlg::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.turn{position:relative;background:radial-gradient(circle at 50% 68%,#3a332b,#0a0a0a 72%);min-height:0;touch-action:none;cursor:grab}
+.turn canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.turn .pm{position:absolute;left:18px;bottom:16px;color:var(--dim);font-size:.66rem}
+.turn .pm + .pm{left:auto;right:18px;color:var(--amber)}
+.info{padding:34px 30px 28px;display:flex;flex-direction:column;gap:14px;overflow:auto;min-height:0}
+.info h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.info .price{font-size:2rem}
+.info ul{margin:0;padding:0;list-style:none;color:var(--dim);font-size:.9rem;display:grid;gap:4px}
+.info li::before{content:"— ";color:var(--amber)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.sizes legend{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;padding:0}
+.sizes label{position:relative}
+.sizes input{position:absolute;opacity:0;inset:0}
+.sizes span{display:grid;place-items:center;min-width:48px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:.84rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.sizes input:checked + span{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.sizes input:focus-visible + span{outline:2px solid var(--amber);outline-offset:2px}
+.buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.buy .btn{flex:1;min-width:180px}
+.said{min-height:1.4em;color:var(--amber);font-size:.9rem}
+.sheetdlg .x{position:absolute;right:14px;top:14px;z-index:3;background:rgba(6,6,6,.5)}
+@media (max-width:800px){.sheetdlg{height:100dvh;border-radius:0}.sheetdlg[open]{grid-template-columns:1fr;grid-template-rows:42dvh 1fr}.info{padding:22px 18px 20px}}
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="kicker">The catalogue · printed for the floor</p><h1 class="display" style="margin-top:12px">Seven volumes, <em>one shelf each</em></h1></div>
+      <div class="tabs" role="tablist" aria-label="Volumes" id="tabs"></div>
+    </div>
+    <div class="table">
+      <div class="book" id="book" role="tabpanel" aria-live="polite">
+        <div class="sheet sheet--l" id="pl"></div>
+        <div class="sheet sheet--r" id="pr"></div>
+        <div class="leaf" id="leaf"><div class="face face--f" id="ff"></div><div class="face face--b" id="fb"></div></div>
+      </div>
+      <div class="nav"><button type="button" id="prev" aria-label="Previous page">←</button><span class="mono" id="where">Cover</span><button type="button" id="next" aria-label="Next page">→</button></div>
+    </div>
+    <div class="svc">
+      <div data-in style="--d:0"><span class="kicker">On paper</span><h3>Paged, not scrolled</h3><p>Turn with the arrows, your keyboard or a swipe. Tap any plate to put the piece on a turntable.</p></div>
+      <div data-in style="--d:1"><span class="kicker">Delivery</span><h3>Free or fast</h3><p>Standard delivery is free and tracked. Express arrives the next working day.</p></div>
+      <div data-in style="--d:2"><span class="kicker">Returns</span><h3>Thirty days</h3><p>Send anything back unworn within thirty days and we refund the full amount.</p></div>
+    </div>
+  </div>
+</main>
+
+<dialog class="sheetdlg" id="sheet" aria-label="Product details">
+  <button type="button" class="x" id="sheetx" aria-label="Close">×</button>
+  <div class="turn" id="turn"><span class="pm">Drag to turn</span><span class="pm" id="tsku"></span></div>
+  <div class="info">
+    <p class="kicker" id="tcat"></p>
+    <h2 class="display" id="tname"></h2>
+    <div class="row"><span id="tcol" style="color:var(--dim)"></span><span class="price display" id="tprice"></span></div>
+    <p id="tnote"></p>
+    <ul id="tspec"></ul>
+    <fieldset class="sizes" id="tsizes"></fieldset>
+    <p class="said" id="said" role="status"></p>
+    <div class="buy"><button class="btn btn--solid" id="tadd" type="button">Add to bag</button><button class="btn" id="tbag" type="button">View bag</button></div>
+  </div>
+</dialog>
+<div class="grain" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function () {
+  const { $, reduce, money, CATS, inCat, bySku, bag } = H;
+  document.body.classList.add("arrive");
+  const ui = H.chrome({ page: "catalogue" }); H.footer(); H.motion();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("arrive")));
+
+  const book = $("#book"), pl = $("#pl"), pr = $("#pr"), leaf = $("#leaf"), ff = $("#ff"), fb = $("#fb");
+  const mq = matchMedia("(max-width: 860px)");
+  let cat = CATS[0], pages = [], at = 0, busy = false;
+  const PW = 640, PH = 800, cache = {};
+
+  /* ---------- plates develop a few at a time so the cover shows at once ---------- */
+  const img = (sku, alt) => '<img data-sku="' + sku + '" alt="' + alt + '"' + (cache[sku] ? ' src="' + cache[sku] + '"' : "") + ">";
+  function develop(list) {
+    const todo = list.filter(s => !cache[s]); let i = 0;
+    H.loadAssets().then(function step() { if (i >= todo.length) return; const s = todo[i++]; cache[s] = H.plate(s, PW, PH); build(); document.querySelectorAll('img[data-sku="' + s + '"]').forEach(im => { im.src = cache[s]; }); setTimeout(step, 30); });
+  }
+
+  /* ---------- page templates ---------- */
+  const run = (l, r) => '<div class="run pm"><span>' + l + "</span><span>" + r + "</span></div>";
+  const folio = n => '<div class="folio pm"><span>Halden · ' + cat.vol + "</span><span>" + String(n).padStart(2, "0") + "</span></div>";
+  const btns = (p, ghost) => '<div class="pbtns"><button class="pb pb--fill" type="button" data-add="' + p.sku + '">Add to bag</button><button class="pb' + (ghost ? " pb--ghost" : "") + '" type="button" data-inspect="' + p.sku + '">Turntable</button></div>';
+  const plate = (p, n) => '<button class="plate" type="button" data-inspect="' + p.sku + '" aria-label="Inspect ' + p.name + ", " + p.colour + '"><span class="pm">Plate ' + String(n).padStart(2, "0") + '</span><span class="pm">' + p.sku + "</span>" + img(p.sku, "") + "</button>";
+  const feat = (p, n, pg) => '<div class="page feat">' + run(cat.name, "Bay " + cat.bay) + plate(p, n) + '<h3 class="pd">' + p.name + '</h3><div class="meta"><span>' + p.colour + " · " + (p.sizes.length > 1 ? p.sizes[0] + "–" + p.sizes[p.sizes.length - 1] : p.sizes[0]) + '</span><span class="price">' + money(p.price) + "</span></div><p>" + p.note + "</p>" + btns(p) + folio(pg) + "</div>";
+  const item = (p, n) => '<div class="item">' + plate(p, n) + '<div class="item__t"><span class="pm" style="color:var(--amber-deep)">Plate ' + String(n).padStart(2, "0") + '</span><h3 class="pd">' + p.name + "</h3><span>" + p.colour + '</span><ul>' + p.spec.map(s => "<li>" + s + "</li>").join("") + '</ul><span class="price">' + money(p.price) + "</span>" + btns(p, true) + "</div></div>";
+  const duo = (a, b, n, pg) => '<div class="page duo">' + run(cat.name, "Bay " + cat.bay) + item(a, n) + item(b, n + 1) + folio(pg) + "</div>";
+  function build() {
+    const ps = inCat(cat.id), others = CATS.filter(c => c !== cat);
+    const spot = [2, 3, 3, 4, 4, 5];
+    pages = [
+      '<div class="page page--ink cover"><div class="pm" style="display:flex;justify-content:space-between"><span class="foil">Halden · Depot 09</span><span>' + cat.vol + '</span></div><div><p class="pm foil" style="margin-bottom:2.5cqw">Bay ' + cat.bay + ' · ' + ps.length + ' pieces</p><h2 class="pd">' + cat.name + '</h2><p style="max-width:30ch;margin-top:3cqw;color:var(--dim)">' + cat.line + '</p></div><span class="big" aria-hidden="true">' + cat.bay + '</span><div class="pm" style="color:var(--mute)">Turn the page →</div></div>',
+      '<div class="page">' + run("Contents", cat.vol) + '<h3 class="pd" style="font-size:9cqw">On the shelf <em>tonight</em></h3><ol class="toc">' + ps.map((p, i) => '<li><button type="button" data-goto="' + spot[i] + '"><i class="pm">' + String(i + 1).padStart(2, "0") + "</i><span>" + p.name + ", " + p.colour + "</span><span>" + money(p.price) + "</span></button></li>").join("") + '</ol><p style="margin-top:3cqw;color:var(--paper-dim);max-width:44ch">Every piece in this volume is in the building. Tap a plate to see it turn under the lamp before you sign for it.</p>' + folio(1) + "</div>",
+      feat(ps[0], 1, 2), duo(ps[1], ps[2], 2, 3), duo(ps[3], ps[4], 4, 4), feat(ps[5], 6, 5),
+      '<div class="page order">' + run("How to order", "Tariff") + '<h3 class="pd">Sign it <em>out</em></h3><div class="slip" id="slip"></div><p class="pm" style="color:var(--paper-dim)">Delivery tariff</p><table class="tariff"><tr><td>Standard, 3 to 5 working days</td><td>Free</td></tr><tr><td>Express, next working day</td><td>$25</td></tr></table><div class="pbtns"><a class="pb pb--fill" style="display:inline-grid;place-items:center;text-decoration:none" href="checkout.html">Proceed to checkout</a><button class="pb" type="button" data-bag>Open bag</button></div>' + folio(6) + "</div>",
+      '<div class="page page--ink back"><p class="pm" style="color:var(--amber)">Also on the floor</p><div>' + others.map(c => '<a href="#' + c.id + '" data-vol="' + c.id + '">' + c.name + "<span>" + c.vol + " · Bay " + c.bay + "</span></a>").join("") + '<a href="index.html">The depot floor<span>Back to the podiums</span></a></div><p class="pm" style="color:var(--mute)">Halden · Depot 09 · Open after dark</p></div>'
+    ];
+  }
+  function slip() { const el = $("#slip"); if (!el) return; const n = bag.count(); el.innerHTML = '<div class="row"><span class="pm">In your bag</span><span class="pm">' + n + (n === 1 ? " piece" : " pieces") + '</span></div><div class="row"><span>Subtotal</span><b>' + money(bag.subtotal()) + "</b></div>"; }
+
+  /* ---------- showing and turning ---------- */
+  const single = () => mq.matches;
+  const maxAt = () => single() ? pages.length - 1 : pages.length / 2 - 1;
+  function show() {
+    if (single()) { pr.innerHTML = pages[at]; pl.innerHTML = ""; } else { pl.innerHTML = pages[at * 2]; pr.innerHTML = pages[at * 2 + 1]; }
+    slip(); label();
+  }
+  function label() {
+    const first = single() ? at : at * 2, last = pages.length - 1;
+    $("#where").textContent = first === 0 ? "Cover" : (single() ? (first === last ? "Back cover" : "Page " + first + " of " + (last - 1)) : "Pages " + first + "–" + (first + 1) + " of " + last);
+    $("#prev").disabled = at === 0; $("#next").disabled = at >= maxAt();
+  }
+  function turn(dir, to) {
+    if (busy) return; const target = to === undefined ? at + dir : to; if (target < 0 || target > maxAt() || target === at) return;
+    dir = target > at ? 1 : -1;
+    if (reduce) { at = target; show(); return; }
+    busy = true; const one = single(), D = one ? 620 : 950;
+    leaf.className = "leaf " + (dir > 0 ? "fwd" : "back"); leaf.style.transition = "none";
+    if (one) {
+      if (dir > 0) { ff.innerHTML = pages[at]; fb.innerHTML = ""; pr.innerHTML = pages[target]; leaf.style.transform = "rotateY(0deg)"; leaf.style.opacity = 1; }
+      else { ff.innerHTML = pages[target]; fb.innerHTML = ""; leaf.style.transform = "rotateY(-100deg)"; leaf.style.opacity = 0; }
+    } else if (dir > 0) { ff.innerHTML = pages[at * 2 + 1]; fb.innerHTML = pages[target * 2]; pr.innerHTML = pages[target * 2 + 1]; leaf.style.transform = "rotateY(0deg)"; leaf.style.opacity = 1; }
+    else { ff.innerHTML = pages[at * 2]; fb.innerHTML = pages[target * 2 + 1]; pl.innerHTML = pages[target * 2]; leaf.style.transform = "rotateY(0deg)"; leaf.style.opacity = 1; }
+    leaf.classList.add("go"); void leaf.offsetWidth;
+    leaf.style.transition = "transform " + D + "ms cubic-bezier(.6,.05,.25,1), opacity " + D + "ms ease";
+    if (one) { leaf.style.transform = dir > 0 ? "rotateY(-100deg)" : "rotateY(0deg)"; leaf.style.opacity = dir > 0 ? 0 : 1; }
+    else leaf.style.transform = "rotateY(" + (dir > 0 ? -180 : 180) + "deg)";
+    setTimeout(() => { at = target; show(); leaf.classList.remove("go"); ff.innerHTML = fb.innerHTML = ""; busy = false; }, D + 30);
+  }
+  function openVolume(id, instant) {
+    const c = CATS.find(x => x.id === id) || CATS[0];
+    const apply = () => { cat = c; at = 0; build(); show(); book.classList.remove("swap"); develop(inCat(c.id).map(p => p.sku));
+      document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.id === c.id)); try { history.replaceState(null, "", "#" + c.id); } catch (e) {} document.title = c.name + " — Halden Depot"; };
+    if (instant || reduce) { apply(); return; } book.classList.add("swap"); setTimeout(apply, 380);
+  }
+
+  $("#tabs").innerHTML = CATS.map(c => '<button class="tab" role="tab" type="button" data-id="' + c.id + '" aria-selected="false"><b>' + c.bay + "</b>" + c.name + "</button>").join("");
+  $("#tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t && t.dataset.id !== cat.id) openVolume(t.dataset.id); });
+  $("#prev").addEventListener("click", () => turn(-1)); $("#next").addEventListener("click", () => turn(1));
+  addEventListener("keydown", e => { if ($("#sheet").open || $("#drawer").open) return; if (e.key === "ArrowRight") turn(1); if (e.key === "ArrowLeft") turn(-1); });
+  let sx = null, sy = 0;
+  book.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; });
+  book.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { book._swiped = true; turn(dx < 0 ? 1 : -1); setTimeout(() => book._swiped = false, 50); } });
+  book.addEventListener("click", e => {
+    if (book._swiped) { e.preventDefault(); return; }
+    const g = e.target.closest("[data-goto]"), a = e.target.closest("[data-add]"), i = e.target.closest("[data-inspect]"), v = e.target.closest("[data-vol]");
+    if (g) { const pg = +g.dataset.goto; turn(0, single() ? pg : Math.floor(pg / 2)); }
+    else if (a) { const p = bySku(a.dataset.add); if (p.sizes.length === 1) { bag.add(p.sku, p.sizes[0], 1); a.textContent = "Added"; setTimeout(() => { a.textContent = "Add to bag"; }, 1400); } else inspect(p.sku); }
+    else if (i) inspect(i.dataset.inspect);
+    else if (v) { e.preventDefault(); openVolume(v.dataset.vol); scrollTo({ top: 0, behavior: "smooth" }); }
+    else if (e.target.closest("[data-bag]")) ui.open();
+  });
+  document.addEventListener("bag", slip);
+  mq.addEventListener("change", () => { at = single() ? at * 2 : Math.floor(at / 2); show(); });
+  addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && id !== cat.id && CATS.some(c => c.id === id)) openVolume(id); });
+  openVolume(location.hash.slice(1), true);
+
+  /* ---------- product sheet with a live turntable ---------- */
+  const sheet = $("#sheet"), tw = $("#turn"); let cur = null, obj = null, yaw = -.5, pitch = .12, spin = true, traf = 0, drag = null, stamp = -1;
+  function inspect(sku) {
+    const p = bySku(sku), c = CATS.find(x => x.id === p.cat); cur = p;
+    $("#tsku").textContent = p.sku; $("#tcat").textContent = c.name + " · Bay " + c.bay; $("#tname").textContent = p.name; $("#tcol").textContent = p.colour; $("#tprice").textContent = money(p.price); $("#tnote").textContent = p.note;
+    $("#tspec").innerHTML = p.spec.map(s => "<li>" + s + "</li>").join(""); $("#said").textContent = "";
+    $("#tsizes").innerHTML = "<legend>" + (p.sizes.length > 1 ? "Size" : "Size") + "</legend>" + p.sizes.map((s, i) => '<label><input type="radio" name="size" id="size-' + i + '" value="' + s + '"' + (p.sizes.length === 1 ? " checked" : "") + "><span>" + s + "</span></label>").join("");
+    sheet.showModal();
+    try {
+      const S = H.getStudio(); if (obj) { S.holder.remove(obj); H.dispose(obj); }
+      obj = H.buildProduct(p, false); S.holder.add(obj); tw.append(S.canvas); yaw = -.5; pitch = .12; spin = true; stamp = -1;
+      if (!traf) traf = requestAnimationFrame(loop);
+    } catch (e) {}
+  }
+  function loop() {
+    traf = 0; if (!sheet.open || !obj) return; const S = H.getStudio(), w = tw.clientWidth, h = tw.clientHeight;
+    if (stamp !== (S.stamp || 0) || S.tw !== w || S.th !== h) { S.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); S.r.setSize(w, h, false); S.cam.aspect = w / h; S.tw = w; S.th = h; stamp = S.stamp || 0; }
+    if (spin && !reduce) yaw += .0045;
+    obj.rotation.y = yaw; obj.updateMatrixWorld(true); H.frame(S, obj, 0, pitch, cur.kind === "coat" ? 1.0 : 1.2); S.r.render(S.scene, S.cam);
+    traf = requestAnimationFrame(loop);
+  }
+  tw.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; spin = false; tw.setPointerCapture(e.pointerId); });
+  tw.addEventListener("pointermove", e => { if (!drag) return; yaw = drag.yaw + (e.clientX - drag.x) * .01; pitch = Math.max(-.1, Math.min(.9, drag.pitch + (e.clientY - drag.y) * .006)); });
+  tw.addEventListener("pointerup", () => { drag = null; });
+  const closeSheet = () => { sheet.close(); };
+  sheet.addEventListener("close", () => { try { const S = H.getStudio(); if (obj) { S.holder.remove(obj); H.dispose(obj); obj = null; } S.canvas.remove(); } catch (e) {} });
+  $("#sheetx").addEventListener("click", closeSheet); sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+  $("#tadd").addEventListener("click", () => { const s = sheet.querySelector("input[name=size]:checked"); if (!s) { $("#said").textContent = "Choose a size first."; return; } bag.add(cur.sku, s.value, 1); $("#said").textContent = cur.name + ", " + s.value + " is in your bag."; });
+  $("#tbag").addEventListener("click", () => { closeSheet(); ui.open(); });
+})();
+</script>
+</body>
+</html>
