@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marvaux MX 40</title>
+<meta name="claude:search" content="A luxury watch e-commerce site for a fictional Swiss house, built around one interactive 3D chronograph that turns, opens up into its parts and changes metal, dial and strap as you scroll. Visitors read the story, see the exploded calibre and power reserve, pick a reference, configure and size it on a wrist cushion, then add it to a bag and check out. Minimal light grey and near-black design with large thin type, in the style of a scroll-driven product launch page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Jost:wght@200;300;400;500&display=swap">
+<style>
+/* One look by choice: a light watch-studio grey that turns to night for the power reserve. Jost thin for display, Inter for reading. */
+:root{color-scheme:light;--bg:#f2f2f0;--ink:#111214;--mute:#62656a;--line:rgba(17,18,20,.14);--panel:#ffffff;--night:#0b0c0e;--nink:#eceae6;--nmute:#9a9da2;--accent:#22406b;--disp:"Jost","Futura","Avenir Next",sans-serif;--ui:"Inter","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--gut:max(20px,4vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;text-decoration:none;transition:transform .4s var(--ease),background .3s,color .3s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:28px;height:68px;padding:0 var(--gut);transition:color .5s}
+header .mark{font:400 22px/1 var(--disp);letter-spacing:.34em;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:26px;font-size:14px}
+header nav a{text-decoration:none;opacity:.72;transition:opacity .3s}
+header nav a:hover{opacity:1}
+#bagBtn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:14px;transition:background .4s,border-color .4s}
+#bagBtn b{min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:500;font-size:13px}
+body.night header{color:var(--nink)}
+body.night #bagBtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+body.night #bagBtn b{background:var(--nink);color:var(--night)}
+@media (max-width:760px){header nav{display:none}}
+</style>
+<header>
+  <a class="mark" href="#hero" data-go="hero">MARVAUX</a>
+  <nav><a href="#story" data-go="story">The watch</a><a href="#calibre" data-go="calibre">Calibre</a><a href="#collection" data-go="collection">Collection</a><a href="#tryon" data-go="tryon">Try it on</a></nav>
+  <button id="bagBtn" type="button" aria-label="Open bag">Bag <b id="bagN">0</b></button>
+</header>
+
+<style>
+.heroType{position:absolute;top:0;left:0;right:0;height:100svh;min-height:600px;z-index:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.heroType h1{font:200 clamp(120px,31vw,560px)/.8 var(--disp);letter-spacing:-.02em;display:flex;gap:.5em;white-space:nowrap;transform:translateY(calc(var(--hy,0) * 1px))}
+.heroType h1 span:first-child{letter-spacing:-.04em}
+.ring{position:absolute;left:50%;top:50%;width:min(72vh,78vw);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;transform:translate(-50%,-50%)}
+.ring::after{content:"";position:absolute;inset:7%;border:1px solid rgba(17,18,20,.07);border-radius:50%}
+@media (max-width:760px){.heroType h1{font-size:31vw;gap:.32em}}
+</style>
+<div class="heroType" aria-hidden="false"><div class="ring"></div><h1 id="bigType"><span>MX</span><span>40</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Marvaux MX 40 automatic chronograph</span></h1></div>
+<canvas id="gl" aria-label="The Marvaux MX 40 watch in 3D"></canvas>
+
+<main style="position:relative;z-index:2">
+
+<style>
+section{position:relative}
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.mk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+#hero{height:100svh;min-height:600px}
+#hero .wrap{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding-block:96px 36px}
+.heroTop{display:flex;justify-content:space-between;gap:20px}
+.heroTop p{font:300 15px/1.4 var(--disp);color:var(--mute)}
+.heroTop p b{display:block;font-weight:400;color:var(--ink);font-size:20px}
+.heroBot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.heroBot .lede{max-width:30ch;font-size:16px;color:var(--mute)}
+.heroBot .lede strong{display:block;color:var(--ink);font:400 26px/1.15 var(--disp);margin-bottom:8px}
+.buy{display:grid;gap:12px;justify-items:end;text-align:right}
+.buy .price{font:300 30px/1 var(--disp)}
+.buy .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{width:1px;height:34px;background:linear-gradient(var(--ink),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+#loadNote{transition:opacity .6s}
+@media (max-width:760px){.heroBot{flex-direction:column;align-items:stretch}.buy{justify-items:start;text-align:left}.buy .row{justify-content:flex-start}.cue{display:none}.heroBot .lede strong{font-size:22px}}
+</style>
+<section id="hero" data-drag>
+  <div class="mk" style="top:50%" data-pose='{"x":0,"y":-0.03,"rx":-0.12,"ry":0.34,"rz":-0.12,"s":0.72,"m":{"y":0.1,"s":0.74}}'></div>
+  <div class="wrap">
+    <div class="heroTop"><p><b>Calibre M.40</b>Automatic chronograph</p><p style="text-align:right" id="loadNote">Drag the watch to turn it</p></div>
+    <div></div>
+    <div class="heroBot">
+      <p class="lede"><strong>Forty millimetres of patience.</strong>An automatic chronograph in steel, assembled and regulated by one watchmaker.</p>
+      <div class="buy"><span class="small">From</span><span class="price" id="heroPrice">CHF 9,800</span><div class="row"><button class="btn ghost" type="button" data-go="tryon">Configure yours</button><button class="btn" type="button" id="heroAdd">Add to bag</button></div></div>
+    </div>
+  </div>
+  <div class="cue">Scroll<i></i></div>
+</section>
+
+<style>
+#story{min-height:230svh}
+#story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw}
+.chap{min-height:110svh;display:flex;flex-direction:column;justify-content:center;gap:28px;max-width:560px}
+.chap h2{font:300 clamp(46px,6.4vw,104px)/.98 var(--disp);letter-spacing:-.02em}
+.chap h2 span{display:block}
+.chap h2 .soft{color:var(--mute)}
+.chap p{font-size:17px;max-width:44ch;color:#33363a}
+.chap ul{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line);max-width:44ch}
+.chap li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chap li span{color:var(--mute)}
+.rise{transform:translateY(40px);transition:transform 1.4s var(--ease)}
+.rise.in{transform:none}
+html.still .rise{transform:none}
+@media (max-width:760px){#story .wrap{grid-template-columns:1fr}.chap{min-height:120svh;justify-content:flex-start;padding-top:96px}.chap h2{font-size:clamp(40px,12vw,64px)}}
+</style>
+<section id="story">
+  <div class="mk" style="top:24%" data-pose='{"x":0.52,"y":0,"rx":0.12,"ry":1.42,"rz":0,"s":0.7,"m":{"x":0,"y":-0.44,"s":0.62}}'></div>
+  <div class="mk" style="top:74%" data-pose='{"x":0.5,"y":0.02,"rx":0.1,"ry":3.06,"rz":0.12,"s":0.74,"band":0,"m":{"x":0,"y":-0.42,"s":0.66}}'></div>
+  <div class="wrap">
+    <div>
+      <div class="chap rise">
+        <h2><span>Made by hand</span><span class="soft">in the Vallée</span><span class="soft">de Joux</span></h2>
+        <p>Every MX 40 is assembled, regulated and cased by the same watchmaker, at one bench, over eleven days. Their initials are engraved under the rotor.</p>
+      </div>
+      <div class="chap rise">
+        <h2><span>Turn it over</span><span class="soft">and it is still</span><span class="soft">working for you</span></h2>
+        <p>A sapphire caseback shows Calibre M.40 at work: a gold rotor winding the barrels as you move, Côtes de Genève across the bridges, and a balance beating four times a second.</p>
+        <ul><li>Finishing<span>Côtes de Genève, perlage, blued screws</span></li><li>Rotor<span>Solid gold, engraved</span></li><li>Edition<span>Numbered, 1,000 a year</span></li></ul>
+      </div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<style>
+#calibre{height:380svh}
+.pin{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
+#calibre .pin .wrap{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding-block:96px 32px}
+#calibre h2{font:300 clamp(40px,5vw,76px)/1 var(--disp);letter-spacing:-.02em;max-width:12ch}
+#calibre .intro{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+#calibre .intro p{max-width:36ch;color:#33363a}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.figs div{padding:16px 0 0;display:grid;gap:2px}
+.figs b{font:300 clamp(34px,4.4vw,64px)/1 var(--disp)}
+.figs span{font-size:14px;color:var(--mute)}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;display:grid;gap:2px;width:max-content;max-width:165px;font-size:13px;line-height:1.35;color:var(--mute);opacity:0;transition:opacity .5s}
+.tag b{font:400 16px/1.2 var(--disp);color:var(--ink)}
+.tag::before{content:"";position:absolute;left:-14px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@media (max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}#calibre .intro p{display:none}.tag{max-width:150px}}
+</style>
+<section id="calibre">
+  <div class="mk" style="top:12%" data-pose='{"x":0.06,"y":-0.04,"rx":0.3,"ry":1.25,"rz":-0.08,"s":0.74,"band":0,"m":{"x":-0.3,"y":-0.02,"rx":-1.1,"ry":0.3,"rz":0,"s":0.62}}'></div>
+  <div class="mk" style="top:52%" data-pose='{"x":-0.02,"y":-0.06,"rx":0.3,"ry":1.25,"rz":-0.08,"s":0.62,"ex":1,"band":0,"m":{"x":-0.36,"y":-0.02,"rx":-1.1,"ry":0.3,"rz":0,"s":0.5,"ex":1}}'></div>
+  <div class="mk" style="top:80%" data-pose='{"x":-0.02,"y":-0.06,"rx":0.3,"ry":1.45,"rz":-0.08,"s":0.62,"ex":1,"band":0,"m":{"x":-0.36,"y":-0.02,"rx":-1.1,"ry":0.5,"rz":0,"s":0.5,"ex":1}}'></div>
+  <div class="pin">
+    <div id="tags"></div>
+    <div class="wrap">
+      <div class="intro"><h2>Calibre M.40, taken apart</h2><p>Seven layers, from the domed sapphire to the screwed caseback. Keep scrolling and the watch opens.</p></div>
+      <div></div>
+      <div class="figs"><div><b>312</b><span>parts</span></div><div><b>37</b><span>jewels</span></div><div><b>4 Hz</b><span>28,800 beats an hour</span></div><div><b>100 m</b><span>water resistance</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#reserve{height:260svh;color:var(--nink)}
+#reserve .pin .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:3vw;padding-block:90px 40px}
+#reserve .facts{grid-column:3}
+.big60{font:200 clamp(120px,19vw,320px)/.85 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big60 small{font-size:.32em;letter-spacing:0;margin-left:.08em;color:var(--nmute)}
+#reserve h2{font:300 clamp(28px,2.8vw,42px)/1.1 var(--disp);margin:18px 0 14px;max-width:16ch}
+#reserve p{color:var(--nmute);max-width:40ch}
+.gauge{height:2px;background:rgba(255,255,255,.14);margin-top:26px;max-width:380px}
+.gauge i{display:block;height:100%;background:var(--nink);transform-origin:left;transform:scaleX(var(--g,0))}
+.facts{justify-self:end;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.16);width:min(100%,360px)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:15px}
+.facts span{color:var(--nmute)}
+@media (max-width:760px){#reserve .pin .wrap{grid-template-columns:1fr;align-content:space-between}#reserve .facts{grid-column:1;justify-self:stretch;width:100%}.facts div:nth-child(n+3){display:none}.big60{font-size:26vw}#reserve h2{font-size:24px;max-width:22ch}#reserve p,.gauge{display:none}}
+</style>
+<section id="reserve">
+  <div class="mk" style="top:22%" data-pose='{"x":0,"y":-0.02,"rx":0.04,"ry":-0.14,"rz":0,"s":0.74,"bg":1,"m":{"y":0.02,"s":0.5}}'></div>
+  <div class="mk" style="top:74%" data-pose='{"x":0,"y":-0.02,"rx":0.04,"ry":0.14,"rz":0,"s":0.74,"bg":1,"m":{"y":0.02,"s":0.5}}'></div>
+  <div class="pin"><div class="wrap">
+    <div><div class="big60"><span id="hrs">0</span><small>h</small></div><h2>Take it off on Friday. It is still running on Sunday night.</h2><p>Two barrels in series keep the balance at full amplitude for sixty hours, so the rate barely drifts as the spring runs down.</p><div class="gauge"><i id="gauge"></i></div></div>
+    <div class="facts"><div>Barrels<span>Two, in series</span></div><div>Rate<span>−2 to +4 s a day</span></div><div>Hacking seconds<span>Yes</span></div><div>Lume<span>Hands and indices</span></div></div>
+  </div></div>
+</section>
+
+<style>
+#collection{height:190svh}
+#collection .pin .wrap{height:100%;display:grid;grid-template-rows:auto 1fr;padding-block:96px 36px}
+#collection .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+#collection h2{font:300 clamp(44px,5.6vw,88px)/1 var(--disp);letter-spacing:-.02em}
+.refs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"a . c" "b . d";align-content:space-evenly}
+.ref{display:grid;gap:6px;text-align:left;background:none;border:0;padding:16px 0;border-top:1px solid var(--line);max-width:300px;transition:border-color .4s}
+.ref:nth-child(1){grid-area:a}.ref:nth-child(2){grid-area:b}.ref:nth-child(3){grid-area:c}.ref:nth-child(4){grid-area:d}
+.ref:nth-child(3),.ref:nth-child(4){justify-self:end;text-align:right}
+.ref .p{font:300 clamp(26px,2.6vw,38px)/1 var(--disp)}
+.ref .n{font-weight:500}
+.ref .d{font-size:14px;color:var(--mute)}
+.ref:hover,.ref[aria-pressed=true]{border-color:var(--ink)}
+.ref[aria-pressed=true] .p{color:var(--accent)}
+@media (max-width:760px){.refs{display:flex;align-self:end;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.ref,.ref:nth-child(3),.ref:nth-child(4){flex:0 0 72%;scroll-snap-align:start;justify-self:auto;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}}
+</style>
+<section id="collection" data-drag>
+  <div class="mk" style="top:38%" data-pose='{"x":0,"y":-0.08,"rx":-0.08,"ry":0.2,"rz":0.06,"s":0.7,"m":{"y":0.06,"s":0.6}}'></div>
+  <div class="mk" style="top:62%" data-pose='{"x":0,"y":-0.08,"rx":-0.08,"ry":-0.2,"rz":0.04,"s":0.7,"m":{"y":0.06,"s":0.6}}'></div>
+  <div class="pin"><div class="wrap">
+    <div class="head"><h2>The collection</h2><p class="small" style="max-width:34ch">Four references, one calibre. Choose one to see it on the watch. Marvaux is a fictional house; references and prices are examples.</p></div>
+    <div class="refs" id="refs"></div>
+  </div></div>
+</section>
+
+<style>
+#tryon{padding-block:110px 120px}
+#tryon .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4vw;align-items:start}
+.stage{position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;padding-bottom:40px}
+.stage p{font-size:14px;color:var(--mute)}
+.panel{background:var(--panel);border-radius:22px;padding:clamp(22px,3vw,40px);display:grid;gap:26px;box-shadow:0 30px 80px -40px rgba(0,0,0,.3)}
+.panel h2{font:300 clamp(40px,4.4vw,64px)/1 var(--disp);letter-spacing:-.02em}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+legend{font-weight:500;font-size:15px;padding:0;margin-bottom:12px;display:flex;justify-content:space-between;width:100%}
+legend span{font-weight:400;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;transition:border-color .3s,background .3s}
+.opts input:checked+span{border-color:var(--ink);background:#f4f4f2}
+.opts input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.sw{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.fit{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:14px 16px;background:#f4f4f2;border-radius:12px;font-size:15px}
+.fit b{font-weight:500}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+.total b{font:300 34px/1 var(--disp)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts .btn{flex:1 1 180px}
+#said{min-height:1.4em;font-size:14px;color:var(--accent)}
+@media (max-width:900px){#tryon{padding:0;height:160svh}#tryon .wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12px}.stage{display:none}.panel{max-height:58svh;overflow:auto;overscroll-behavior:contain;gap:20px}}
+</style>
+<section id="tryon" data-drag>
+  <div class="mk" style="top:30%" data-pose='{"x":-0.42,"y":0.04,"rx":-0.74,"ry":-0.52,"rz":0,"s":0.58,"cush":1,"live":1,"m":{"x":0,"y":0.5,"s":0.44,"rx":-0.66,"ry":-0.42}}'></div>
+  <div class="mk" style="top:80%" data-pose='{"x":-0.42,"y":0.04,"rx":-0.74,"ry":-0.52,"rz":0,"s":0.58,"cush":1,"live":1,"m":{"x":0,"y":0.5,"s":0.44,"rx":-0.66,"ry":-0.42}}'></div>
+  <div class="wrap">
+    <div class="stage"><p>Shown on a display cushion at your wrist size. Drag to turn it. The hands show your time.</p></div>
+    <form class="panel" id="cfgForm" data-lenis-prevent>
+      <h2>Try it on</h2>
+      <fieldset><legend>Case <span id="lMetal"></span></legend><div class="opts" id="oMetal"></div></fieldset>
+      <fieldset><legend>Dial <span id="lDial"></span></legend><div class="opts" id="oDial"></div></fieldset>
+      <fieldset><legend>Strap <span id="lStrap"></span></legend><div class="opts" id="oStrap"></div></fieldset>
+      <fieldset><legend>Case size <span id="lSize"></span></legend><div class="opts" id="oSize"></div></fieldset>
+      <fieldset><legend><label for="wrist">Your wrist</label><span id="lWrist">17 cm</span></legend><input type="range" id="wrist" min="14" max="21" step="0.5" value="17"><div class="fit"><span id="fitText">Lug to lug 47 mm on a wrist about 56 mm across</span><b id="fitVerdict">A classic fit</b></div></fieldset>
+      <div class="total"><span>Your MX 40</span><b id="cfgPrice">CHF 9,800</b></div>
+      <div class="acts"><button class="btn" type="submit" id="cfgAdd">Add to bag</button><button class="btn ghost" type="button" id="bookBtn">Book a fitting</button></div>
+      <p id="said" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{position:relative;padding-top:58svh;overflow:hidden}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;padding-block:28px;border-top:1px solid var(--line);font-size:15px}
+footer h3{font-size:14px;font-weight:500;margin-bottom:10px}
+footer .cols p{color:var(--mute)}
+.news{display:flex;gap:8px;margin-top:10px}
+.news input{flex:1;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:16px}
+.word{font:200 clamp(70px,19.5vw,380px)/.8 var(--disp);letter-spacing:-.03em;text-align:center;white-space:nowrap;margin:0 -2vw;padding-bottom:2vw;user-select:none}
+footer .fine{font-size:13px;color:var(--mute);padding-bottom:24px}
+</style>
+<footer id="foot">
+  <div class="mk" style="top:20%" data-pose='{"x":0,"y":0.5,"rx":0.5,"ry":0.25,"rz":-0.12,"s":0.5,"m":{"y":0.46,"s":0.52}}'></div>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Boutiques</h3><p>Geneva · Paris · London · New York<br>By appointment, Tuesday to Saturday</p></div>
+      <div><h3>Service</h3><p>Five-year warranty<br>Servicing every eight to ten years</p></div>
+      <div><h3>Letters from the workshop</h3><form class="news" id="newsForm"><input id="newsEmail" type="email" placeholder="Email address" aria-label="Email address" required><button class="btn" type="submit">Join</button></form><p class="small" id="newsSaid" style="margin-top:8px"></p></div>
+    </div>
+    <p class="fine">Marvaux is a fictional watch house made for a design concept. Products, prices and boutiques are examples; nothing is sold and no payment is taken.</p>
+  </div>
+  <div class="word" aria-hidden="true">MARVAUX</div>
+</footer>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,11,12,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#bag{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);max-width:100vw}
+#bag[open]{display:flex;flex-direction:column;animation:slide .5s var(--ease)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh h2{font:300 30px/1 var(--disp)}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px;line-height:1}
+#lines{flex:1;overflow:auto;padding:4px 24px}
+.ln{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ln .n{font-weight:500}
+.ln .d{font-size:14px;color:var(--mute)}
+.ln .q{display:flex;gap:6px;align-items:center;grid-column:1/-1}
+.ln .q button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none}
+.ln .q .rm{width:auto;border:0;text-decoration:underline;font-size:14px;color:var(--mute);margin-left:8px}
+.empty{padding:40px 0;color:var(--mute)}
+.df{padding:20px 24px 26px;border-top:1px solid var(--line);display:grid;gap:12px}
+.df .row{display:flex;justify-content:space-between}
+.df .row b{font:300 26px/1 var(--disp)}
+#co,#book{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:22px}
+#co[open],#book[open]{display:flex;flex-direction:column;animation:pop .45s var(--ease)}
+@keyframes pop{from{transform:translateY(24px);opacity:0}}
+.db{padding:20px 24px 26px;overflow:auto;display:grid;gap:18px}
+.f{display:grid;gap:6px}
+.f label{font-size:14px;font-weight:500}
+.f input,.f select{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dl{display:grid;gap:8px}
+.dl label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.dl label:has(input:checked){border-color:var(--ink)}
+.dl input{accent-color:var(--ink);width:18px;height:18px}
+.note{background:#f4f4f2;border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mute)}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+<dialog id="bag" aria-label="Your bag">
+  <div class="dh"><h2>Your bag</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div id="lines"></div>
+  <div class="df"><div class="row"><span>Subtotal</span><b id="sub">CHF 0</b></div><p class="small">Insured delivery is included. Duties shown at checkout.</p><button class="btn" type="button" id="toCo">Checkout</button></div>
+</dialog>
+<dialog id="co" aria-label="Checkout">
+  <div class="dh"><h2 id="coTitle">Checkout</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <form class="db" id="coForm">
+    <div class="f"><label for="coEmail">Email</label><input id="coEmail" type="email" autocomplete="email" required></div>
+    <div class="two"><div class="f"><label for="coFirst">First name</label><input id="coFirst" autocomplete="given-name" required></div><div class="f"><label for="coLast">Last name</label><input id="coLast" autocomplete="family-name" required></div></div>
+    <div class="f"><label for="coAddr">Address</label><input id="coAddr" autocomplete="street-address" required></div>
+    <div class="two"><div class="f"><label for="coCity">City</label><input id="coCity" autocomplete="address-level2" required></div><div class="f"><label for="coCountry">Country</label><select id="coCountry" autocomplete="country-name"><option>Switzerland</option><option>United Kingdom</option><option>France</option><option>Germany</option><option>United States</option><option>United Arab Emirates</option><option>Bangladesh</option><option>Japan</option><option>Singapore</option></select></div></div>
+    <fieldset class="dl"><legend>Delivery</legend>
+      <label><span><b>Insured courier</b><br><span class="small">Signed for, 2 to 4 working days</span></span><span>Free <input type="radio" name="ship" id="shipCourier" value="0" checked></span></label>
+      <label><span><b>Collect at a boutique</b><br><span class="small">With a fitting and a strap change</span></span><span>Free <input type="radio" name="ship" id="shipBoutique" value="0"></span></label>
+      <label><span><b>Hand delivered by a watchmaker</b><br><span class="small">Sized and set on your wrist</span></span><span>CHF 450 <input type="radio" name="ship" id="shipHand" value="450"></span></label>
+    </fieldset>
+    <div class="note">This is a design concept. Placing the order shows a sample confirmation; no payment is taken and nothing ships.</div>
+    <div class="df" style="padding:0;border:0"><div class="row"><span>Total</span><b id="coTotal">CHF 0</b></div><button class="btn" type="submit" id="coPlace">Place order</button></div>
+  </form>
+</dialog>
+<dialog id="book" aria-label="Book a fitting">
+  <div class="dh"><h2>Book a fitting</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <form class="db" id="bookForm">
+    <p class="small" id="bookWhat"></p>
+    <div class="two"><div class="f"><label for="bkName">Name</label><input id="bkName" autocomplete="name" required></div><div class="f"><label for="bkEmail">Email</label><input id="bkEmail" type="email" autocomplete="email" required></div></div>
+    <div class="two"><div class="f"><label for="bkShop">Boutique</label><select id="bkShop"><option>Geneva</option><option>Paris</option><option>London</option><option>New York</option></select></div><div class="f"><label for="bkDate">Preferred day</label><input id="bkDate" type="date" required></div></div>
+    <div class="note">Sample form: the request stays on this page and is not sent anywhere.</div>
+    <button class="btn" type="submit">Request the fitting</button>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="watch3d.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
