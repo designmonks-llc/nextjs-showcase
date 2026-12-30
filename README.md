@@ -83,6 +83,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`marvaux-mx40`](marvaux-mx40/) | Marvaux MX 40 | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/marvaux-mx40/](https://lab.designmonks.co/projects/marvaux-mx40/) |
 | [`mental-health-tool`](mental-health-tool/) | Neuro Pulse, a Mental Health Self-Assessment Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/mental-health-tool/](https://lab.designmonks.co/projects/mental-health-tool/) |
 | [`monks-news-daily`](monks-news-daily/) | Monks News | [@ahp-011](https://github.com/ahp-011) | [monks-news.vercel.app](https://monks-news.vercel.app/) |
+| [`monks-office`](monks-office/) | Monks Office | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/monks-office/](https://lab.designmonks.co/projects/monks-office/) |
 | [`monkspay-fintech`](monkspay-fintech/) | Monks Pay, a Fintech Payment App Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/monkspay-fintech/](https://lab.designmonks.co/projects/monkspay-fintech/) |
 | [`morrow`](morrow/) | Morrow — Testosterone care that rises with you | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/morrow/](https://lab.designmonks.co/projects/morrow/) |
 | [`murmur`](murmur/) | Murmur — Arrange the sounds around you | [@adar2378](https://github.com/adar2378) | [lab/projects/murmur/](https://lab.designmonks.co/projects/murmur/) |
@@ -100,6 +101,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`revme-google-reviews`](revme-google-reviews/) | Revme, a Google Reviews Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/revme-google-reviews/](https://lab.designmonks.co/projects/revme-google-reviews/) |
 | [`saas-hr`](saas-hr/) | Monks HR, a Payroll and HR Software Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/saas-hr/](https://lab.designmonks.co/projects/saas-hr/) |
 | [`saas-product`](saas-product/) | MailMind, an AI Email Assistant Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/saas-product/](https://lab.designmonks.co/projects/saas-product/) |
+| [`seatline`](seatline/) | Seatline seat booking | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/seatline/](https://lab.designmonks.co/projects/seatline/) |
 | [`solar-energy-solutions`](solar-energy-solutions/) | Solynt, a Solar Energy Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/solar-energy-solutions/](https://lab.designmonks.co/projects/solar-energy-solutions/) |
 | [`sports-tournament`](sports-tournament/) | Bracket, a Sports Tournament Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/sports-tournament/](https://lab.designmonks.co/projects/sports-tournament/) |
 | [`stride-fitness-motion`](stride-fitness-motion/) | Stride Fitness Dashboard Motion | designmonks | [claude.ai](https://claude.ai/artifact/4W5htWWZWyvdagKtTNemEn) |
