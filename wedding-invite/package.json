@@ -1,0 +1,13 @@
+{
+  "name": "dm-wedding-invite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A playful wedding e-invite for DesignMonks and DevMonks: touch the glitter to scatter it, then open the invitation. Concept by Design Monks.",
+  "scripts": {
+    "dev": "npx --yes serve site",
+    "build:cf": "rm -rf out && cp -r site out"
+  },
+  "devDependencies": {
+    "wrangler": "4.155.0"
+  }
+}
