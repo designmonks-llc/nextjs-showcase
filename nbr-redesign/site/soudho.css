@@ -1,0 +1,453 @@
+/* the body font, with its vertical metrics balanced: letters sit in the true middle of every button, chip and field */
+@font-face{font-family:'Noto Sans Bengali';font-weight:400 700;font-display:swap;ascent-override:97.5%;descent-override:35%;line-gap-override:0%;src:url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-fJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mc4I3mYrtU3_I-n.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:'Noto Sans Bengali';font-weight:400 700;font-display:swap;ascent-override:97.5%;descent-override:35%;line-gap-override:0%;src:url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-fJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mc4P3mYrtU3_I-n.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Noto Sans Bengali';font-weight:400 700;font-display:swap;ascent-override:97.5%;descent-override:35%;line-gap-override:0%;src:url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-fJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mc4MXmYrtU3_A.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#10231C;--mut:#46584F;--g:#006A4E;--gd:#00402F;--sky:#DDEDE5;--con:#ECEFEA;--br:#8A2F1F;--mu2:#33473E;--ln:#D3DAD4;--p:max(24px,calc((100vw - 1200px)/2))}
+html{scroll-behavior:smooth;scroll-padding-top:96px;font-size:16px}html.big{font-size:18px}
+body{font:400 1rem/1.5 'Noto Sans Bengali',Inter,sans-serif;--lh:1.5;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.n{font-family:Inter,sans-serif}.w{padding:0 var(--p)}img,svg{display:block}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border:0;background:none;border-radius:0;padding:0}button,select{cursor:pointer}ul,ol{padding:0;list-style:none}em{font-style:normal}
+:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}[hidden]{display:none!important}
+h1,h2,.nf b,.rv h2 b,.ri dd b{font-family:'Tiro Bangla','Noto Sans Bengali',serif;font-weight:400!important}h1{font-size:2.5rem;line-height:1.3;--lh:1.3;text-wrap:balance}h2{font-size:2rem;line-height:1.3;--lh:1.3;font-weight:600;text-wrap:balance}h3{font-size:1.25rem;line-height:1.4;--lh:1.4;font-weight:600}
+.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}.sb{color:var(--mut)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px;z-index:99;background:#fff;padding:12px}.skip:focus{left:8px;top:8px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;background:var(--g);color:#fff;font-weight:600;border-radius:2px;white-space:nowrap;transition:background .2s}.bt:hover{background:var(--gd)}.bt .lucide,.tl .lucide{transition:transform .25s}.bt:hover .lucide{transform:translateX(4px)}
+.bt.wh{background:#fff;color:var(--gd)}.bt.wh:hover{background:var(--sky)}.bt.dk{background:var(--gd)}.bt.dk:hover{background:#002A1F}.bt.rd{background:#C4283C}.bt.rd:hover{background:#A31E30}.bt.gl{background:#1B4537}.bt.gl:hover{background:#285A49}
+.tl{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--g);font-weight:600}.tl:hover{color:var(--gd)}
+/* top */
+.ut{background:#02201A;color:#CFE3DA;font-size:1rem}.ut .w{display:flex;align-items:center;gap:24px;height:36px}.gv{display:flex;align-items:center;gap:8px;margin-right:auto;min-width:0}.gv svg{width:20px;flex:none}.gv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ut a:hover,.ut button:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}.en{opacity:.8}.ut button,.ut a{white-space:nowrap}.ut>.w>span:last-child{white-space:nowrap}
+header{position:sticky;top:0;z-index:20;background:#fff}header>.w{display:flex;align-items:center;gap:24px;height:72px}.lo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.25rem;line-height:1.3;--lh:1.3;white-space:nowrap}.lo img{width:44px;height:44px}.lo small{display:block;font:400 1rem/1.3 Inter,sans-serif;--lh:1.3;color:var(--mut)}
+#nav{display:flex;margin:0 auto}#nav>button{display:flex;align-items:center;gap:4px;height:72px;padding:0 11px;font-weight:500;border-bottom:3px solid transparent;border-top:3px solid transparent}#nav>button:hover,#nav>button[aria-expanded=true]{color:var(--g);border-bottom-color:var(--g)}#nav>button .lucide{width:15px;transition:transform .2s}#nav>button[aria-expanded=true] .lucide{transform:rotate(180deg)}
+.mm{position:absolute;left:0;right:0;top:72px;background:#fff;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.mm .w{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:32px;padding-bottom:36px}.mm h5,#mob h5{font-size:1rem;font-weight:500;color:var(--mut);margin-bottom:8px}.mm div>a:not(.pro){display:block;padding:7px 0;font-weight:500}.mm a:not(.pro):hover{color:var(--g);text-decoration:underline;text-underline-offset:5px}
+.pro{background:var(--sky);padding:24px;display:flex;flex-direction:column;gap:4px;grid-column:4}.pro b{font-size:1.25rem}.pro small{font-size:1rem;color:var(--br);font-weight:600}.pro em{margin-top:auto;padding-top:16px;color:var(--g);font-weight:600;display:flex;align-items:center;gap:8px}.mb{display:none;width:48px;height:48px;align-items:center;justify-content:center}.mb .lucide{width:24px;height:24px}
+#mob{position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 24px 32px;max-height:calc(100dvh - 72px);overflow:auto;border-top:1px solid var(--ln)}#mob summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-weight:600;font-size:1.25rem;border-bottom:1px solid var(--ln);cursor:pointer}#mob h5{margin-top:16px}#mob details a{display:flex;align-items:center;min-height:44px}
+/* morning */
+#hero{position:relative;background:var(--sky);height:840px;height:clamp(840px,58.33vw,1000px);overflow:clip}#hero .mo{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+#hero>.w{position:relative;display:grid;grid-template-columns:minmax(0,540px) 340px;justify-content:space-between;padding-top:56px}
+.dl{font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:24px;margin-bottom:16px}.dl i{width:8px;height:8px;background:#C4283C;margin-right:4px}.dl .d31{color:var(--br);font-weight:600}.hs h1{min-height:6.25rem}#hero .sb{margin:12px 0 24px;color:var(--mu2)}
+.sr{position:relative;display:flex;align-items:center;background:#fff;height:64px;padding:8px}.sr:focus-within{outline:2px solid var(--g)}.sr label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding-left:12px}.sr input{width:100%;height:48px;outline:0;font-size:1rem}.sr input::placeholder,.vi input::placeholder{color:#5B6C64;opacity:1}
+select{appearance:none;height:48px;padding:0 34px 0 14px;font-weight:500;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2310231C' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center}.sr select{border-left:1px solid var(--ln);margin-right:8px}
+#sRes{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;z-index:5;padding:8px;border-top:3px solid var(--g)}#sRes a{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:12px 12px}#sRes a b{font-weight:600}#sRes a small{font-size:1rem;color:var(--mut);grid-row:2}#sRes a em{font-size:1rem;color:var(--g);font-weight:600;grid-row:1/3;align-self:center}#sRes a.sel,#sRes a:hover{background:var(--sky)}#sRes p{padding:12px}
+.qk{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px}.qk a{display:flex;align-items:center;min-height:36px;font-weight:600;color:var(--gd);border-bottom:2px solid rgba(0,106,78,.3);line-height:1.2;--lh:1.2;transition:border-color .2s}.qk a:hover{border-color:var(--g)}.hi{margin-top:12px;color:var(--mu2);font-size:1rem}
+.vd{margin-top:12px;background:#fff;border-left:5px solid var(--g);padding:12px 16px}.vd.warn{border-color:#C98112}.vd.bad{border-color:#C4283C}.vd b{display:block}.vd small{font-size:1rem;color:var(--mut)}.vd em{font-size:1rem;font-weight:500;color:var(--mut);margin-left:8px}
+/* directory */
+section>.w{padding-top:104px;padding-bottom:104px}#hero>.w{padding-bottom:0}.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}.sh>p a{min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--g);font-weight:600;font-size:1.25rem;margin-left:8px}
+/* year */
+.cf{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--ln);margin-bottom:40px}.cf button{height:48px;font-weight:500;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}.cf button:hover{color:var(--ink)}.cf .on{color:var(--g);border-color:var(--g);font-weight:600}
+.ch{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px}.ch b{font-weight:600}.ch span{color:var(--mut)}#cList{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}.cr{display:grid;grid-template-columns:1fr;align-content:start;gap:2px;text-align:left;padding:20px 20px;background:#F6F9F7;transition:background .2s}.cr span{font-size:1rem;color:var(--mut)}.cr b{font-weight:600;font-size:1.25rem;line-height:1.45;--lh:1.45}.cr em{margin-top:8px;font-weight:500;color:var(--gd)}.cr:hover{background:var(--sky)}.cr[aria-pressed=true]{background:var(--gd);color:#fff}.cr[aria-pressed=true] span{color:#CFE3DA}.cr[aria-pressed=true] em{color:#FFC9B8}#cMore{margin-top:12px}
+.cy{margin-top:56px}.yb{display:flex;gap:4px}.yb span{padding:8px 12px;font-weight:600;font-size:1rem;min-width:0}.yb span:nth-child(1){background:var(--sky);color:var(--gd)}.yb span:nth-child(2){background:var(--g);color:#fff}.yb span:nth-child(3){background:#F3DDD5;color:var(--br)}#cYear{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--ln)}.mo2{position:relative;min-height:128px;padding:12px 4px 12px 12px;border-left:1px solid var(--ln)}.mo2:last-child{border-right:1px solid var(--ln)}.mo2>span{font-size:1rem;color:var(--mut);display:block}.mo2.now{background:var(--con)}.mo2.now>span{color:var(--ink);font-weight:600}.mo2 div{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.dy{width:34px;height:34px;font-weight:600;background:#E3E9E4;color:var(--ink)}.dy.pa{color:#5B6C64;background:none}.dy:not(.pa):hover{background:#C5DDD1}.dy.on{background:var(--g)!important;color:#fff}.td{position:absolute;top:0;bottom:0;width:2px;background:#C4283C}.td em{position:absolute;bottom:8px;right:2px;background:#C4283C;color:#fff;font-size:1rem;font-weight:600;line-height:24px!important;padding:0 8px;white-space:nowrap}.nt{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:16px;color:var(--mut);font-size:1rem}
+/* figures */
+#news{background:var(--con)}#news>.w{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:88px}.rv h2{font-size:1.25rem}.rv h2 b{font-size:2.5rem;font-weight:700;margin-right:4px}.lg2{display:flex;gap:20px;margin:28px 0 8px;font-size:1rem}.lg2 span{display:flex;align-items:center;gap:8px}.lg2 i{width:14px;height:14px;background:var(--g)}.lg2 span+span i{width:3px;background:var(--br)}.lg2 em{margin-left:auto;color:var(--mut)}
+.rb{display:grid;grid-template-columns:72px 1fr 118px;gap:12px;align-items:center;height:44px;font-size:1rem}.rb>div{position:relative;height:26px;background:#DCE3DD}.rb i{position:absolute;left:0;top:0;bottom:0;background:#7FB39F}.rb:last-child i{background:var(--g)}.rb u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-3px;background:var(--br)}.rb b{font-weight:600}.rb span:last-child{text-align:right;color:var(--mut);white-space:nowrap}.rb span b{color:var(--ink);font-size:1rem}.st{display:flex;justify-content:space-between;gap:24px;margin-top:28px;padding-top:20px;border-top:1px solid #C6CFC8}.st dt{font-weight:600;font-size:1.25rem}.st dd{margin:0;color:var(--mut);font-size:1rem}
+.rp{display:grid;grid-template-columns:250px 1fr;gap:32px;align-items:center}.cv{position:relative;aspect-ratio:5/7;background:var(--sky);overflow:hidden}.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 100%}.cv b,.cv span{position:relative;display:block;padding:0 20px}.cv b{padding-top:20px;font-size:1.25rem;line-height:1.35;--lh:1.35;max-width:170px;font-weight:600}.cv span{font-weight:500;color:var(--br);margin-top:4px}.ri h2{font-size:1.5rem}.ri select{background-color:#fff;margin:16px 0 20px}.ri dt{color:var(--mut);font-size:1rem}.ri dd{margin:0 0 16px}.ri dd b{font-size:1.75rem;line-height:1.25;--lh:1.25;font-weight:600;color:var(--g)}
+/* night */
+footer{background:var(--foot);color:#CFE3DA}.ni{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);width:100%;height:auto;max-height:900px;object-fit:cover;object-position:50% 100%}footer :is(a,button):hover{color:#fff}footer a:not(.bt):hover{text-decoration:underline;text-underline-offset:5px}.fw{display:flex;align-items:center;gap:12px;padding:32px 0;border-bottom:1px solid #1E3A30}.fw p{flex:1}.fw b{display:block;color:#fff;font-size:1.25rem;font-weight:600}
+.fa1{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px;padding:48px 0;border-bottom:1px solid #1E3A30}.fa1 small{font-size:1rem;display:block}.fa1 b{color:#fff;font-weight:500;font-size:1.25rem;display:block;margin-top:4px}footer .lo{color:#fff}footer .lo small{color:#B4C8BE;font-size:1rem}address{font-style:normal;margin-top:16px}.so{display:flex;gap:8px;margin-top:12px;margin-left:-13px}.so a{width:44px;height:44px;display:grid;place-items:center}.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;padding:48px 0}.fc h3{color:#fff;font-weight:600;font-size:1.25rem;margin-bottom:12px}.fc a{display:block;padding:8px 0}.fl a{min-height:32px;display:flex;align-items:center}.fl{display:flex;flex-wrap:wrap;gap:8px 28px;padding:20px 0;border-top:1px solid #1E3A30;font-weight:500}.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:20px 0 32px;border-top:1px solid #1E3A30;font-size:1rem;color:#B4C8BE}.fb nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.n,.en{font-family:Inter,sans-serif}
+.hs h1{min-height:0}.sr:focus-within{outline:2px solid var(--g)}.sr select{border:0;margin:0;font-size:1rem}.sr label{border-left:1px solid var(--ln);padding-left:20px;margin-right:8px}.sr .bt .lucide{width:20px;height:20px}.sr .bt{padding:0 20px}.hi{margin-top:12px}
+.qk{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:16px;background:#F1F7F4}.qk a{flex-direction:column;justify-content:center;gap:8px;min-height:80px;border:0;font-size:1rem;font-weight:600;color:var(--ink);text-align:center;position:relative;transition:background .2s,color .2s}.qk a+a:before{content:'';position:absolute;left:0;top:20px;bottom:20px;width:1px;background:#C9DBD2}.qk .lucide{width:24px;height:24px;color:var(--g);stroke-width:1.5}.qk a:hover,.qk a:focus-visible{background:var(--g);color:#fff}.qk a:hover:before,.qk a:hover+a:before{opacity:0}.qk a:hover .lucide,.qk a:focus-visible .lucide{color:#fff}
+.hv{align-self:start;margin-top:40px}#hero .hv h2{font-size:1.5rem;line-height:1.35;--lh:1.35}.hv>p{color:var(--mu2);font-size:1rem;margin:4px 0 16px}.vi{display:flex;height:52px;padding:4px;background:#fff}.vi:focus-within{outline:2px solid var(--g)}.vi input{flex:1;min-width:0;padding:0 12px;outline:0}.vi button{padding:0 16px;background:#DDEDE5;color:var(--gd);font-weight:600;font-size:1rem;transition:background .2s,color .2s}.vi button:hover{background:var(--g);color:#fff}.vs{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin-top:8px;font-size:1rem;color:var(--mu2)}.vs button{font:500 1rem/1.4 Inter,'Noto Sans Bengali',sans-serif;--lh:1.4;text-decoration:underline;text-underline-offset:5px;min-height:28px;color:var(--gd)}
+#notices{background:var(--gd);color:#fff}#notices .sb{color:#CFE3DA}.bt.wh{border:0}.ng{display:grid;grid-template-columns:5fr 7fr;gap:72px}.nf{display:flex;flex-direction:column;background:#0B5A44;padding:36px;transition:background .2s}.nf:hover{background:#0F6B52}.nf small{font-size:1rem;color:#CFE3DA;margin-bottom:12px}.nf b{font-size:2rem;line-height:1.4;--lh:1.4}.nf span{margin-top:auto;padding-top:40px;font-size:1.25rem;font-weight:600;color:#FFC9B8}.nr{display:grid;grid-template-columns:128px 1fr 18px;gap:20px;align-items:center;padding:20px 0;border-top:1px solid #2B6352}.nr:last-child{border-bottom:1px solid #2B6352}.nr span b{display:block;font-weight:600}.nr small{font-size:1rem;color:#CFE3DA}.nr h3{font-size:1.25rem;font-weight:500}.nr .lucide{transition:transform .25s}.nr:hover h3{text-decoration:underline;text-underline-offset:5px}.nr:hover .lucide{transform:translateX(4px)}
+#ereturn{position:relative;background:#E4F1EA;height:clamp(720px,52.78vw,960px);overflow:hidden}#ereturn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}.et{position:relative;padding:96px 0 0 var(--p);width:calc(var(--p) + 500px)}.et>p{margin-top:12px;color:var(--mu2);max-width:440px}.eb{margin-top:40px}.eb>div{padding:24px 0;border-top:1px solid #B4CCC0;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;max-width:480px}.eb h3{font-size:1.25rem}.eb p{font-size:1rem;color:var(--mu2);grid-row:2}.eb .bt{grid-row:1/3;grid-column:2;padding:0 16px}
+#news{background:var(--sky);overflow:hidden}#news>.w{padding-bottom:0}.br{width:100%;height:auto;margin-top:-4vw;display:block}.rv,.rp{position:relative;z-index:1}.rp{align-self:start}.cv{background:var(--gd);color:#fff}.cv b{font:400 1.5rem/1.4 'Tiro Bangla',serif;--lh:1.4;max-width:none;padding-top:24px}.cv span{color:#CFE3DA;position:absolute;left:0;bottom:20px;font-size:1.25rem}.nf b,h1,h2{text-wrap:balance}.rb>div{background:#C6D7CE}.rb i{background:#6FA892}.st,.st *{border-color:#A9C4B7}
+#help>.w{display:grid;grid-template-columns:5fr 7fr;gap:88px}.hc h2{margin-bottom:28px}.hc>p{color:var(--mut)}.ph{display:inline-block;font-size:2rem;font-weight:600;line-height:1.4;--lh:1.4;color:var(--g)}.ph:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.hw{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:32px;padding-top:24px;border-top:1px solid var(--ln)}.hw b{display:block;font-weight:600}.fq{border-bottom:1px solid var(--ln)}.fq:first-child{border-top:1px solid var(--ln)}.fq button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:72px;text-align:left;font-weight:600;font-size:1.25rem}.fq button:hover{color:var(--g)}.fq .lucide{transition:transform .3s;color:var(--g);width:20px;height:20px}.fq.on .lucide{transform:rotate(45deg)}.fa{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility .3s}.fa>div{overflow:hidden;color:var(--mu2);max-width:560px}.on>.fa{grid-template-rows:1fr;visibility:visible}.on>.fa>div{padding-bottom:24px}.fa ol{list-style:bengali;padding-left:24px;margin-top:8px}.fa li{padding:3px 0}.hq>.tl{margin-top:20px}
+#news>.w{grid-template-columns:minmax(0,500px) minmax(0,580px);justify-content:space-between;gap:64px}.rb{grid-template-columns:62px 1fr 122px;gap:8px;height:40px}.rb>div{height:22px}.st{gap:12px}.rp{grid-template-columns:290px 1fr;gap:40px;align-items:center}
+.bk{position:relative;padding:0 14px 14px 0}.bk:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,#B9C4BE 0 1px,#F7F6EF 1px 3px);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}.cv{background:#7E9CB8}.cv img{object-position:64% 100%}.cv:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(255,255,255,.22) 3%,rgba(0,0,0,.2) 5.5%,transparent 8%),linear-gradient(rgba(10,40,60,.5),transparent 42%,transparent 74%,rgba(8,20,24,.8) 90%)}.cv b,.cv span{z-index:2;padding-left:28px;padding-right:20px}.cv b{padding-top:14px;padding-right:0;font-size:1.25rem}.cv span{position:absolute;color:#fff;bottom:10px}
+.br{--m:linear-gradient(transparent,rgba(0,0,0,.28) 6%,rgba(0,0,0,.8) 14%,#000 20%);-webkit-mask:var(--m);mask:var(--m);margin-top:-5vw}#hero .sb,#hero .hi,#hero .hv>p,#hero .vs{color:var(--mu2)}#hero .dl .d31{color:var(--br)}#news .sb,#news .st dd,#news .lg2 em,#news .rb span:last-child,#news .ri dt{color:var(--mu2)}
+/* services: a few first */
+#svF{margin-bottom:24px}#sv{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--ln)}#sv li{outline:1px solid var(--ln)}#sv a{display:block;height:100%;padding:20px;transition:background .2s}#sv svg{width:36px;height:36px;display:block;margin-bottom:12px}#sv b{display:block;font-weight:600;font-size:1.25rem;line-height:1.4;--lh:1.4}#sv span{display:block;color:var(--mut);font-size:1rem;line-height:1.45;--lh:1.45;margin-top:2px}#sv em{display:inline-block;margin-top:8px;font-size:1rem;font-weight:600;color:var(--br)}#sv a:hover{background:var(--sky)}#sv a.hit{background:var(--gd);color:#fff}#sv a.hit :is(span,em){color:#fff}#svM{margin:24px auto 0;display:flex}#svM[hidden]{display:none}
+@media(max-width:1199px){#sv{grid-template-columns:1fr 1fr}}@media(max-width:599px){#sv a{display:grid;grid-template-columns:32px 1fr;column-gap:16px;padding:16px 16px}#sv svg{width:32px;height:32px;margin:2px 0 0;grid-row:1/4}#sv :is(span,em){grid-column:2}#sv{grid-template-columns:1fr}#svM{width:100%;justify-content:center}}
+@media(min-width:1200px){#hero .mo{margin-left:56px}}
+/* the notice: a paper pinned to the board */
+.nf,.nf:hover{background:none}.nf{position:relative;isolation:isolate;color:var(--ink);padding:40px 44px 32px;min-height:426px;align-items:center;text-align:center;border:0 solid;border-image:url(img/paper.webp) 210 fill/70px/20px stretch}.nf img{width:60px;height:60px;margin-bottom:16px}.nf small{color:var(--mut);margin:0 0 16px}.nf b{padding-top:20px;border-top:1px solid #BDB59E;width:100%}.nf i{font-style:normal;margin-top:auto;width:100%;padding-top:16px;border-top:1px solid #BDB59E;display:flex;align-items:center;justify-content:center;gap:16px}.nf i span{margin:0;padding:0;color:var(--br);font:400 2.5rem/1.3 'Tiro Bangla',serif;--lh:1.3}.nf .lucide{color:var(--g);transition:transform .25s}.nf:hover .lucide{transform:translateX(4px)}
+/* search: lower bar, the button sits 4px inside */
+@media(min-width:600px){.sr{height:56px;padding-right:4px}.sr .bt{height:48px;min-height:0;margin:0}}
+@media(max-width:599px){#hero .sr{padding:0 4px 4px}#hero .sr input{height:50px}#hero .sr label{margin-bottom:4px}}
+/* quick actions: words only, each one its own button */
+.hi{margin-top:20px;font-weight:500}.qk{display:flex;gap:8px;margin-top:8px;background:none}.qk a{flex:1 1 auto;min-height:40px;font-size:1rem;font-weight:500;background:#F1F7F4;white-space:nowrap}.qk a+a:before{display:none}
+@media(min-width:1200px) and (max-width:1319px){.qk{gap:4px}}
+@media(max-width:599px){.qk{display:grid;gap:8px}#hero .qk a{border:0}}
+/* the report book: page edges follow each side, back cover at the outside */
+.bk:before{background:linear-gradient(90deg,transparent calc(100% - 2.5px),#1F4438 0),repeating-linear-gradient(270deg,#fff 0 2px,#8CA397 2px 3px);clip-path:polygon(calc(100% - 14px) 0,100% 14px,100% 100%,calc(100% - 14px) calc(100% - 14px))}
+.bk:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent calc(100% - 2.5px),#1F4438 0),repeating-linear-gradient(0deg,#EDF0EA 0 2px,#7A9387 2px 3px);clip-path:polygon(0 calc(100% - 14px),calc(100% - 14px) calc(100% - 14px),100% 100%,14px 100%)}
+/* notices: one light colour for each kind of tax */
+.nr small[class]{display:inline-block;padding:3px 8px 1px;margin-top:4px;font-size:1rem;font-weight:500;line-height:24px!important;color:#10261D}.nr .ka{background:#F6DFA4}.nr .kc{background:#BFDDF2}.nr .kv{background:#F8CDBD}
+@media(max-width:599px){.nr span{align-items:center;margin-bottom:4px}.nr small[class]{margin-top:0}}
+/* one baseline for things that sit side by side */
+.sh>p a{align-items:baseline}.sh>p a .lucide{align-self:center}.vs{align-items:baseline}.fb{align-items:baseline}@media(min-width:900px){.sh:has(>.tl),.sh:has(>p){align-items:last baseline}}.tl .lucide{align-self:center}
+.sh>p a{min-height:0;padding:8px 0}.sh>p a .lucide{position:relative;top:1px}.yb span{display:flex;align-items:center}.qk a{line-height:1.5;--lh:1.5}.nf i .lucide{position:relative;top:-2px}.fa1>a{padding-top:2px}.mo2 div:has(>.dy.pa:first-child){margin-left:-8px}
+/* hero, three levels: 1 search on a deep green tray, 2 quick actions inside it, 3 the paper check, quiet on the sky */
+.ty{background:var(--gd);padding:12px}#hero .hi{color:#CFE3DA;margin-top:16px}.ty .qk a{background:#0F6049;color:#fff}.ty .qk a:hover,.ty .qk a:focus-visible{background:#fff;color:var(--gd)}
+.vi{background:rgba(255,255,255,.34);border-bottom:2px solid var(--gd);padding:0 0 0 4px}.vi input::placeholder{color:#2A4237}.vi button{background:none;color:var(--gd);padding:0 12px}.vi button:hover{background:var(--gd);color:#fff}.vi:focus-within{background:#fff}
+@media(max-width:599px){.ty{padding:8px}}
+/* the pass of light through a heading */
+h1,main h2,.nr h3,.eb h3,.fc h3,.cr b,#sv b{width:fit-content;max-width:100%}
+.go{--a:#0E7F58;--b:#E3273D;background:linear-gradient(100deg,currentColor 34%,var(--a) 44%,var(--b) 50%,var(--a) 56%,currentColor 66%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:pass 1.1s cubic-bezier(.45,.05,.25,1) both}.go.lt{--a:#7FE0B4;--b:#FF7A72}
+@keyframes pass{from{background-position:100% 0}to{background-position:0 0}}
+/* the paper check sits level with the search field */
+@media(min-width:900px){.hv{margin-top:143px}}
+/* the room */
+#ereturn{background:#DAD8D1}.eb>div{border-color:#BFC2B8}
+@media(max-width:1199px){.nf{min-height:380px}#ereturn>img{-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}}
+@media(max-width:599px){.nf{padding:36px 28px 28px;min-height:360px}#ereturn>img{height:300px;object-position:86% 100%}}
+/* shorter footer */
+.ni{height:clamp(300px,27vw,460px);object-position:50% 25%;-webkit-mask:linear-gradient(#000 66%,transparent 95%);mask:linear-gradient(#000 66%,transparent 95%)}footer .fw{position:relative;margin-top:-20px;padding:0 0 24px}.cg .ch{flex-wrap:wrap;gap:2px 16px}.fa1{padding:28px 0}.fc{padding:28px 0}.fc h3{margin-bottom:8px}.fc a{padding:4px 0}.fl{padding:12px 0}.fb{padding:16px 0 20px}address{margin-top:12px}.so{margin-top:4px}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){#hero .mo{animation:rise linear both;animation-timeline:scroll();animation-range:0 900px}.br{animation:glide linear both;animation-timeline:view()}@keyframes rise{to{transform:translateX(-50%) translateY(90px)}}@keyframes glide{from{transform:scale(1.08) translateX(2%)}to{transform:none}}}}
+@media(min-width:2080px){#hero{height:48vw}}
+@media(max-width:1319px){:root{--p:40px}#nav>button{padding:0 8px;font-size:1rem}header>.w{gap:16px}#hero>.w{grid-template-columns:minmax(0,500px) 320px}#news>.w{gap:48px;grid-template-columns:minmax(0,470px) minmax(0,520px)}.rp{grid-template-columns:250px 1fr;gap:32px}.ng,#help>.w{gap:48px}.hv>p{font-size:1rem}}
+@media(max-width:1199px){#nav{display:none}.mb{display:flex}header .bt{margin-left:auto}#hero{height:auto;display:flex;flex-direction:column}#hero .mo{position:relative;height:auto;aspect-ratio:12/7;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%);width:100%;left:0;transform:none;animation:none;object-fit:cover;object-position:50% 100%;order:2}#hero>.w{gap:40px}#news>.w{grid-template-columns:1fr;gap:64px}.rp{grid-template-columns:250px 1fr}.br{margin-top:0}.fa1{grid-template-columns:repeat(4,1fr)}.fa1>div{grid-column:1/-1}.fc{grid-template-columns:repeat(3,1fr)}#ereturn{height:auto}#ereturn>img{position:static;height:auto}.et{width:auto;padding:72px var(--p) 0}.eb{margin-bottom:0}.eb>div{max-width:none}.et>p{max-width:none}}
+@media(max-width:899px){:root{--p:24px}section>.w{padding-top:72px;padding-bottom:72px}.ut .lg{display:none}#hero>.w{grid-template-columns:1fr;padding-top:32px}.hv{margin-top:0}.ng,#help>.w{grid-template-columns:1fr;gap:40px}.sh{flex-direction:column;align-items:flex-start;gap:12px}#cYear{grid-template-columns:repeat(6,1fr)}.mo2{border-bottom:1px solid var(--ln);border-top:4px solid #F3B9A6;min-height:120px}.mo2.b1{border-top-color:#9CCBB8}.mo2.b2{border-top-color:var(--g)}.yb{margin-bottom:8px}.fw{flex-wrap:wrap}.fw p{flex:0 0 100%}}
+@media(max-width:599px){h1{font-size:2rem}h2{font-size:1.75rem}:root{--p:20px}.gv span{max-width:150px}.ut .w{gap:16px}header>.w{height:64px;gap:8px}.lo small{display:none}.lo img{width:36px;height:36px}.lo{font-size:1rem;gap:8px}header .bt{height:44px;padding:0 12px;font-size:1rem}.mb{width:44px;margin-right:-12px}.sr{flex-wrap:wrap;height:auto}.sr{padding:0 8px 8px}.sr label{flex:0 0 100%;order:-1;border:0;border-bottom:1px solid var(--ln);padding-left:12px;margin:0 0 8px}.sr input{height:54px}.sr select{flex:1}.sr .bt{flex:1}.qk{grid-template-columns:repeat(3,1fr)}.qk a:nth-child(4):before{display:none}.qk a:nth-child(n+4){border-top:1px solid #C9DBD2}#hero .mo{height:440px;aspect-ratio:auto}.nf{padding:24px}.nf b{font-size:1.75rem}.nr{grid-template-columns:1fr 18px;gap:2px 12px}.nr span{display:flex;gap:8px;grid-column:1}.nr h3{grid-column:1}.nr .lucide{grid-column:2;grid-row:1/3}.eb>div{grid-template-columns:1fr}.eb .bt{grid-column:1;grid-row:3;margin-top:16px}#ereturn>img{height:340px;object-position:88% 100%}.cf{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px;gap:24px;scrollbar-width:none}.cf button{white-space:nowrap;flex:none}.cr{grid-template-columns:1fr auto;padding:12px 16px}.cr b{grid-column:1}.cr em{grid-column:2;grid-row:1/3;align-self:center;margin:0}.yb span{font-size:1rem;padding:8px 8px;line-height:1.4;--lh:1.4}#cYear{grid-template-columns:repeat(4,1fr)}.rb{grid-template-columns:60px 1fr auto;gap:8px;font-size:1rem}.st{flex-direction:column;gap:12px}.st div{display:flex;justify-content:space-between;align-items:baseline}.rp{grid-template-columns:1fr}.bk{width:264px}.br{height:300px;object-fit:cover;object-position:30% 100%}.hw{flex-direction:column;align-items:stretch}.ph{font-size:2rem}.ni{height:230px;object-position:50% 40%}.fw .bt{flex:1;padding:0 12px}.fa1{grid-template-columns:1fr 1fr;gap:24px 16px}.fc{grid-template-columns:1fr 1fr}.fl{display:grid;grid-template-columns:1fr 1fr}.fb{flex-direction:column}}
+.pro label{display:flex;align-items:center;gap:8px;background:#fff;height:48px;padding:0 12px;margin-top:12px}.pro input{width:100%;height:44px;outline:0}.pro label:focus-within{outline:2px solid var(--g)}.fb nav a{display:flex;align-items:center;min-height:32px}
+/* notice rows: Bangla letters sit high in their line, so the chip and the row are balanced by the letters, not the box */
+.nr{padding:17px 0 20px}@media(max-width:599px){.nr{padding:17px 0 12px}}
+/* the same balance elsewhere: poster title in the middle of its two rules, date cards, open answer, footer rows and columns */
+.nf b{flex:1;display:flex;align-items:center;justify-content:center;padding:16px 0 4px}.nf i{margin-top:0}
+.cr{padding:20px 20px 16px}@media(max-width:599px){.cr{padding:13px 16px 11px}}
+.on>.fa>div{padding-bottom:16px}.fa ol{padding-left:17px}.td em{bottom:12px}
+.fa1{padding-bottom:15px}@media(min-width:1200px){.fc{grid-template-columns:1.6fr repeat(4,1fr)}}
+/* 3D service icons: one base, one top line. the words start on the left edge of the base */
+#sv img{display:block;width:96px;height:auto;margin-bottom:16px}#sv a{padding:20px 20px 20px}
+@media(max-width:599px){#sv a{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:88px;padding:15px 16px 13px 96px}#sv img{position:absolute;left:16px;top:50%;width:64px;margin:0;transform:translateY(-50%)}}
+/* paper check: a white field. quick chips: the same space on all four sides of the words */
+.vi,.vi:focus-within{background:#fff}.vi input::placeholder{color:#5B6C64}
+.qk a{padding-top:2px}@media(min-width:1200px){.qk{gap:4px}.qk a{min-height:36px}}
+@media(min-width:1200px) and (max-width:1319px){.qk{gap:4px}#hero>.w{grid-template-columns:minmax(0,530px) 320px}}
+/* revenue: three groups with clear space between them, a smaller chart, more air before the report */
+.lg2{margin:44px 0 8px}.rb{height:34px}.rb>div{height:18px}.rb u{top:-3px;bottom:-3px}.st{margin-top:40px;padding-top:28px}
+@media(min-width:1200px){#news>.w{grid-template-columns:minmax(0,440px) minmax(0,580px)}}
+@media(min-width:1200px) and (max-width:1319px){#news>.w{grid-template-columns:minmax(0,420px) minmax(0,520px)}}
+/* help: one heading, then the contact panel with both ways forward, and the questions beside it at the same height */
+#help>.w{grid-template-columns:5fr 7fr;gap:0 64px}#help .sh{grid-column:1/-1}
+.hc{display:flex;flex-direction:column;align-items:flex-start;background:#EAF3EE;padding:28px 28px 28px}.hc img{width:148px;height:auto;margin:0 0 20px}.hc .ph{line-height:1.3;--lh:1.3}
+.hw{display:block;width:100%;margin-top:auto;padding-top:24px;border-color:#A9C4B7}.hw:before{content:none}.hc>p:last-of-type{margin-bottom:24px}.hb{display:flex;gap:8px;margin-top:16px}.hb .bt{flex:1;padding:0 12px}
+@media(max-width:899px){#help>.w{grid-template-columns:1fr;gap:0}.hc{order:3;margin-top:32px;padding:24px 20px 20px}.hc img{width:120px}}
+#help h2{text-wrap:wrap}@media(min-width:900px){.hc img{width:114px;margin-bottom:20px}}
+/* footer: three groups with the same clear space, social links in their own colours */
+footer .fw{padding-bottom:44px}.fa1{padding:44px 0}.fc{padding:44px 0 40px}
+.so{gap:8px;margin:20px 0 0}.so a{width:40px;height:40px;transition:background .2s}.so svg{width:20px;height:20px}.sf{background:#1877F2}.sf:hover{background:#3B8DF6}.sy{background:#E0202B}.sy:hover{background:#F0404A}
+@media(max-width:899px){footer .fw{padding-bottom:36px}.fa1{padding:36px 0}.fc{padding:36px 0 32px}.so a{width:44px;height:44px}}
+/* buttons, style C: two flat folds at the right end, like the walls of the monument.
+   --p is the clear space on both sides of the words. --f is how far the fold reaches in at half height, so the right side is --p + --f */
+.bt{--b:#006A4E;--h:#00402F;--m:#CFE3DA;--t:#fff;--p:20px;--w:30px;--f:23.5px}.bt.wh{--b:#fff;--h:#DDEDE5;--m:#9CCBB8;--t:#00402F}.bt.dk{--b:#00402F;--h:#002A1F}.bt.rd{--b:#C4283C;--h:#A31E30;--m:#F3C4BC}.bt.gl{--b:#1B4537;--h:#285A49;--m:#6FA892}
+.bt.bt.bt{position:relative;isolation:isolate;overflow:hidden;background:var(--b);color:var(--t);border-radius:0;padding:0 calc(var(--p) + var(--f)) 0 var(--p)}.bt.bt.bt:hover{background:var(--h)}
+.bt.bt:before,.bt.bt:after{content:'';position:absolute;z-index:-1;top:-1px;bottom:-1px;right:-1px;transform-origin:100% 0;transition:transform .3s}
+.bt.bt:before{width:calc(var(--w) + 1px);background:color-mix(in srgb,var(--b) 84%,var(--m));clip-path:polygon(13px 0,100% 0,100% 100%,0 100%)}
+.bt.bt:after{width:calc(var(--w)/2 + 1px);background:color-mix(in srgb,var(--b) 62%,var(--m));clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}
+.bt.bt:hover:before{transform:scaleX(1.2)}.bt.bt:hover:after{transform:scaleX(1.5)}
+.hb .bt{--p:12px}
+@media(max-width:599px){header .bt,.fw .bt,.hb .bt{--p:10px;--w:22px;--f:15.5px}}
+@media(prefers-reduced-motion:reduce){.bt.bt:before,.bt.bt:after{transition:none}}
+/* report column: three groups. title with its year close together, then the figures, then the button */
+.ri h2{margin:0}.ri select{display:block;height:36px;min-height:0;padding-top:0;padding-bottom:0;margin:12px 0 0}
+.ri dl{margin:32px 0}.ri dd{margin:2px 0 0}.ri dd+dt{margin-top:20px}
+@media(max-width:899px){.ri select{height:44px}}
+/* paper check: first letter top and last line sit level with the top and bottom of the green search box */
+@media(min-width:900px){.hv{margin-top:203px}}
+@media(min-width:900px) and (max-width:1199px){.hv>p{margin-bottom:19px}.vs{margin-top:11px}}
+/* the room picture has a deeper wall now: section colour and rules follow it */
+#ereturn{background:#D4D0C7}.eb>div{border-color:#B1B1A5}
+/* ONE SET OF RULES, from the full audit. saved/round-24 is the state before it
+   type: 14 small, 16 text, 18 row titles, 20 and 24 small headings, 28 32 40 headings
+   button: 48 high, 20 beside the words, 12 between buttons. an arrow on the right goes somewhere, an icon on the left does a job, no icon opens more here
+   movement: colour .2s, arrow .25s and 4px. link underline 5px below, field outline 2px */
+#sv span,.eb p,.vi button,#nav>button{font-size:1rem}
+a,button,select{transition:color .2s,background-color .2s,border-color .2s}.nr .lucide,.nf .lucide,.bt .lucide{transition:transform .25s}
+.bt.bt.bt:hover .lucide{transform:none}.bt.bt.bt:hover .lucide-arrow-right{transform:translateX(4px)}.bt.bt.bt:active{background:var(--h);filter:brightness(.9)}
+.cf button:hover{color:var(--g)}.dy.pa:hover{background:var(--sky);color:var(--ink)}.sh>p a:hover .n{text-decoration:underline;text-underline-offset:5px}
+.hb{gap:12px}.hb .bt{--p:12px}.so{gap:12px}
+#svM,#cMore{display:flex;width:fit-content;margin:24px auto 0}#svF,#cFil{margin-bottom:32px}
+.ng{gap:64px}@media(min-width:900px) and (max-width:1319px){.ng,#help>.w{column-gap:48px}}
+@media(min-width:1200px){.et{padding-top:104px}}@media(max-width:899px){.et{padding-bottom:48px}}@media(min-width:900px) and (max-width:1199px){.et{padding-top:104px;padding-bottom:80px}}
+.fq .lucide{width:24px;height:24px}
+/* phone: a button that stands alone fills the row, everywhere */
+@media(max-width:599px){header .bt{--p:12px}header .bt .lucide{display:none}.sh>.bt,.ri>.bt,#svM,#cMore,.fw .bt{width:100%}.fw .bt{flex:0 0 100%;--p:20px;--w:30px;--f:23.5px}.hb .bt{--p:12px}.ri{width:100%}}
+@media(min-width:1200px){.hb .bt{--p:20px}}
+/* service cards: every card the same height, one line of text, the note in the top corner. 20 clear on all four sides,
+   the bottom is 17 because the text line itself holds 3 more under the letters */
+#sv{grid-auto-rows:1fr}#sv a{position:relative;padding:20px 20px 17px}#sv em{position:absolute;top:20px;right:20px;margin:0;line-height:20px!important}
+@media(max-width:599px){#sv a{padding:16px 16px 16px 96px;min-height:88px}#sv em{top:20px;right:16px}}
+/* SPACING, one ladder for every section
+   section edge 104, tablet and phone 72 · heading block to content 40 · heading to its small line 12
+   filter to content 32 · stacked blocks 40 · two separate groups 56 · content to its button 24
+   the filter words sit 12 inside a 48 high row, so that row starts 28 below the heading and the words read as 40 */
+.sh .sb{margin-top:12px}.sh:has(+.cf){margin-bottom:28px}.sh>p a{margin-block:-8px}
+@media(min-width:900px){.sh:has(>.bt){align-items:end}}
+.lg2{margin-top:40px}
+@media(max-width:1199px){#news>.w{row-gap:56px}}
+@media(max-width:899px){.ng{gap:40px}.hc{margin-top:40px}}
+@media(max-width:899px){.sh:has(>.bt){gap:24px}}
+/* RESPONSIVE AND ACCESS, from the audit. saved/round-27 is the state before it */
+html{scroll-padding-top:72px}#verify{scroll-margin-top:24px}
+.nt{font-size:1rem}
+/* small words, full size targets: the press area reaches past the letters */
+.cf button,.vs button,.ut a,.ut button{position:relative}.cf button:after,.vs button:after,.ut a:after,.ut button:after{content:'';position:absolute;inset:-8px -10px}.cf button:after{inset:0 -12px}.sh>p a,.ph{min-height:44px}
+/* date cards: an empty place stays white */
+#cList{background:none;border-color:var(--ln)}.cr{outline:1px solid var(--ln)}.cr:focus-visible{outline:3px solid #E8A33D;z-index:1}
+/* menu button turns into a close button, the open group shows it is open */
+.mb .lucide-x,.mb[aria-expanded=true] .lucide-menu{display:none}.mb[aria-expanded=true] .lucide-x{display:block}
+#mob summary .lucide{transition:transform .2s}#mob details[open] summary{color:var(--g)}#mob details[open] summary .lucide{transform:rotate(180deg)}#mob details[open]{padding-bottom:16px}
+#mob{max-height:calc(100dvh - 108px);overscroll-behavior:contain}.mu{display:none;gap:0 32px;margin-top:16px}.mu a{display:flex;align-items:center;min-height:44px;font-weight:500;color:var(--mut)}
+@media(min-width:600px) and (max-width:1199px){#mob{padding-left:var(--p);padding-right:var(--p)}}
+@media(max-width:1199px){.fc a{min-height:40px;display:flex;align-items:center;padding:0}.fl a,.fb nav a{min-height:44px}.fl{row-gap:0}.so a{width:44px;height:44px}.ri select{height:44px}.dy{width:44px;height:44px}.mo2{min-height:124px}.mo2.now{padding-bottom:40px}.td em{bottom:8px}}
+@media(max-width:899px){.mu{display:flex}.qk a{min-height:44px}.sh>p{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}.sh>p a{margin-left:0}#help>.w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:599px){html{scroll-padding-top:64px}.ut .w{flex-wrap:wrap;height:auto;gap:0 24px;padding-top:8px;padding-bottom:8px}.gv{flex:0 0 100%}.gv span{max-width:none;white-space:normal;line-height:1.4;--lh:1.4}#tsz{min-height:28px;margin-right:auto}#cYear{grid-template-columns:repeat(3,1fr)}.mb{flex:none}
+ .lo span{line-height:1.25;--lh:1.25}.fl a{min-height:44px}}
+@media(max-width:419px){header .lo span{white-space:normal;width:min-content;min-width:78px}}
+@media(max-width:359px){header .bt{--p:8px;--w:0px;--f:0px}header .bt:before,header .bt:after{display:none}header>.w{gap:4px}.hb{flex-wrap:wrap}.hb .bt{flex:1 1 100%}
+ #sv a{padding-left:84px}#sv img{width:56px;left:14px}#sv span{font-size:1rem}#sv em{position:static;margin-top:2px}}
+.fc a,.fl a{line-height:1.4;--lh:1.4}@media(max-width:1199px){.fc a,.fl a{padding:5px 0}}
+@media(min-width:600px) and (max-width:1199px){.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}}
+@media(max-width:379px){h1{font-size:1.75rem}.hb{flex-wrap:wrap}.hb .bt{flex:1 1 100%}}
+@media(max-width:599px){.ut .w>span:last-child,#tsz{line-height:28px!important}}
+/* phone: one line top bar (flag only, the words stay for screen readers), one line deadline, search button only as wide as it needs */
+@media(max-width:599px){.ut .w{flex-wrap:nowrap;height:40px;padding-top:0;padding-bottom:0;gap:20px}.gv{flex:none;position:relative}.gv svg{width:25px}.gv span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#tsz{margin-right:0}
+ .dl{font-size:1rem;gap:0 4px}.dl i{width:7px;height:7px;margin-right:2px}.sr .bt{flex:none}}
+@media(max-width:374px){.dl i{display:none}}
+/* TEXT COLOUR, four steps in every section. 1 title: darkest. 2 body: --mu2. 3 dates, labels, notes: --mut. 4 accent: red for deadlines and warnings, green for actions and figures.
+   on dark green the same steps are white, #CFE3DA and --md. saved/round-29 is the state before it */
+:root{--mut:#586A61;--md:#A3C2B5}
+.dl{font-weight:400;color:var(--mu2)}.dl b{color:var(--ink);font-weight:600}
+.sh>p{color:var(--mut)}
+.nr>span b{font-weight:400;font-size:1rem;color:var(--md)}.nr h3{font-weight:600;color:#fff}#notices .sb{color:var(--md)}
+.nr small.ka{background:#255841;color:#F6DFA4}.nr small.kc{background:#1D574C;color:#BFDDF2}.nr small.kv{background:#255544;color:#F8CDBD}
+.cr em{color:var(--mu2)}
+#news .rv>p,#news .rv h2,#news .ri dd{color:var(--mu2)}#news .rv h2 b{color:var(--ink)}#news .lg2 span,#news .rb>span:first-child{color:var(--mu2)}
+.hw p{color:var(--mu2)}.hw p b{color:var(--ink)}
+.fa1 small,footer .lo small,.fb,.fb a{color:var(--md)}.fl a{font-weight:400}
+/* phone search: the scope is a small chip of its own, away from the button */
+@media(max-width:599px){.sr{justify-content:space-between}.sr select{flex:none;height:40px;padding:0 32px 0 12px;margin-left:8px;font-size:1rem;background-color:var(--sky);background-position:right 10px center}}
+/* phone header: the Board name on one line */
+@media(max-width:419px){html:not(.big) header .lo span{white-space:nowrap;width:auto;min-width:0}}
+@media(max-width:389px){html:not(.big) header .lo{gap:8px}html:not(.big) header .lo img{width:30px;height:30px}html:not(.big) header>.w{gap:8px}html:not(.big) header .bt{--p:8px;--w:14px;--f:10px}html:not(.big) .mb{width:40px;margin-right:-12px}}
+@media(max-width:344px){html:not(.big) header .lo span{white-space:normal;width:min-content;min-width:78px}html:not(.big) header .bt{--w:0px;--f:0px}}
+@media(max-width:599px){#hero>.w{grid-template-columns:minmax(0,1fr)}.hv,.vi input{min-width:0}}
+/* TYPE HIERARCHY, one ladder for the whole page. saved/round-30 is the state before it.
+   1 page title 44 | 2 section title 36 | 3 panel title 28 24 | 4 group title 20 | 5 item title 18/600 | 6 body 16 | 7 meta 14. phone: 32 26 24 22 20 18 16 14
+   nothing in a section is larger than its title, a label is never smaller than what it leads. --k lets another script match the Bangla letters by eye (en.css) */
+:root{--k:1;--t1:2.75rem;--t2b:2.5rem;--t2:2.25rem;--t3:1.75rem;--t4:1.5rem;--t5:1.25rem}
+@media(max-width:599px){:root{--t1:2rem;--t2b:2rem;--t2:1.75rem;--t3:1.5rem;--t4:1.5rem}}
+@media(max-width:379px){:root{--t1:1.75rem;--t2b:1.75rem;--t2:1.5rem;--t3:1.25rem;--t4:1.25rem}}
+h1{font-size:calc(var(--t1)*var(--k))}h2{font-size:calc(var(--t2)*var(--k))}
+.nf b,#news .ri h2{font-size:calc(var(--t3)*var(--k))}#hero .hv h2{font-size:calc(var(--t4)*var(--k))}
+.nf i span.d31,#news .ri dd b{font-size:calc(var(--t4)*var(--k))}.nf i span.d31{font-size:calc(var(--t3)*var(--k))}
+#news .rv h2.big{font-size:var(--t5)}#news .rv h2.big b{font-size:calc(var(--t2b)*var(--k))}
+.hc a.ph{font-size:var(--t4)}.ch b{font-size:var(--t5);line-height:1.4;--lh:1.4}.fw p b{font-size:var(--t5);line-height:1.4;--lh:1.4}
+.fc h3{font-size:1rem}.fa1 b{font-weight:600}
+#sv em,.yb span{font-weight:500}.vi button,.vs button{color:var(--g)}
+#news .rv h2.big{color:var(--ink)}
+/* service icons 20% smaller at every size. on phones the words move in by the same amount, so the space between stays */
+#sv img{width:77px}@media(max-width:599px){#sv img{width:51px}#sv a{padding-left:83px}}@media(max-width:359px){#sv img{width:45px}#sv a{padding-left:73px}}
+/* hero: the paper check is a pale sibling of the search tray. same paddings, field, small label and chip, so both sides share every line */
+#hero .sb{line-height:24px!important;margin:8px 0 24px}#hero .hi,#hero .vs span{margin:12px 0 0;font-size:1rem;font-weight:500;line-height:20px!important}
+#hero .hv h2{font-size:calc(1.75rem*var(--k));line-height:1.3;--lh:1.3}#hero .hv>p{font-size:1rem;line-height:24px!important;margin:4px 0 24px}
+.vt{padding:12px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.vt .vi{height:56px;padding:4px;border:0}.vt .vi button{background:var(--g);color:#fff;padding:0 20px}.vt .vi button:hover{background:var(--gd)}
+.vt .vs{display:block;margin:0}.vt .vs span{display:block}.vt .vs button{display:flex;align-items:center;min-height:36px;margin-top:8px;padding:0 12px;background:#DDEDE5;color:var(--gd);text-decoration:none;transition:background .2s,color .2s}.vt .vs button:hover{background:var(--gd);color:#fff}
+@media(min-width:900px){#hero .hv{position:relative;align-self:end;margin:0}#vV{position:absolute;left:0;right:0;top:100%;z-index:2}}
+@media(min-width:1200px){#hero>.w{padding-top:clamp(80px,5.6vw,108px)}#hero .qk a{min-height:36px}}
+@media(min-width:1320px){#hero>.w{grid-template-columns:minmax(0,540px) 372px}}
+@media(max-width:599px){.vt{padding:8px}#hero .hv h2{font-size:calc(1.5rem*var(--k))}}
+/* room for the whole number in the field on narrower desktops */
+@media(min-width:1000px) and (max-width:1319px){#hero>.w{grid-template-columns:minmax(0,530px) 356px;column-gap:32px}}
+@media(min-width:900px) and (max-width:999px){.vt .vi input{padding:0 0 0 12px;font-size:1rem}.vt .vi button{padding:0 12px}}
+@media(min-width:900px) and (max-width:1199px){.vt .vs button{min-height:40px}}@media(max-width:359px){.vt .vi input{padding:0 0 0 8px;font-size:1rem}.vt .vi button{padding:0 12px}}
+/* service and date tabs: a pale fill on each, a strong one on the chosen, no line under them. the cards keep the only lines */
+#svF,#cFil{gap:8px;border:0;margin-bottom:24px}.cf button{height:44px;margin:0;border:0;padding:2px 20px 0;background:#EBF3EF;color:var(--ink);white-space:nowrap;transition:background .2s,color .2s}.cf button:hover{background:#D3E6DD;color:var(--gd)}.cf button.on{background:var(--g);color:#fff}.cf button:after{inset:-2px 0}
+/* more room inside the service cards on every side */
+@media(min-width:600px){#sv a{padding:24px 24px 21px}#sv em{top:24px;right:24px}#sv img{margin-bottom:16px}}@media(min-width:1320px){#sv a{padding:28px 28px 25px}#sv em{top:28px;right:28px}}
+@media(max-width:599px){#svF,#cFil{gap:8px}.cf button{padding:2px 16px 0}#sv a{padding:20px 20px 20px 87px;min-height:96px}#sv img{left:20px}#sv em{top:24px;right:20px}}@media(max-width:359px){#sv a{padding:16px 16px 16px 77px}#sv img{left:16px}}
+@media(max-width:359px){.vt .vi input{letter-spacing:-.03em}.vt .vi button{padding:0 8px}}
+/* new rules: the date is a filled tag beside the title, each notice a filled row, the newest a little stronger. shorter than before */
+#notices .sb{color:var(--ink);background:#E9E2CC;width:fit-content;font-weight:500;line-height:24px!important;padding:5px 12px 3px;margin-top:16px}
+#notices .ng>div{display:grid;gap:4px;grid-auto-rows:1fr}
+.nr,.nr:last-child{grid-template-columns:104px minmax(0,1fr) auto 18px;gap:0 20px;min-height:64px;padding:12px 20px;border:0;background:rgba(255,255,255,.07);transition:background .2s}.nr:first-child{background:rgba(255,255,255,.15)}.nr:hover{background:rgba(255,255,255,.2)}
+.nr>span{display:contents}.nr>span b{grid-column:1;grid-row:1;font-size:1rem;color:#DCEBE3;padding-top:2px}.nr:first-child>span b{color:#fff;font-weight:600}.nr h3{grid-column:2;grid-row:1;padding-top:2px}.nr small[class]{grid-column:3;grid-row:1;margin:0;padding:4px 12px 0;color:#10261D}.nr small.ka{background:#F6DFA4;color:#10261D}.nr small.kc{background:#BFDDF2;color:#10261D}.nr small.kv{background:#F8CDBD;color:#10261D}.nr .lucide{grid-column:4;grid-row:1}
+.nf{min-height:336px;padding:32px 44px 24px}.nf img{width:52px;height:52px;margin-bottom:12px}.nf small{margin-bottom:12px}.nf i{padding-top:12px}
+@media(min-width:900px){#notices .sh>div{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}#notices .sh{align-items:center}#notices .sb{margin:0}}
+@media(max-width:599px){#notices .ng>div{grid-auto-rows:auto}.nr,.nr:last-child{align-content:center;grid-template-columns:auto 1fr 18px;gap:4px 8px;padding:16px 16px}.nr>span b{font-size:1rem}.nr small[class]{grid-column:2;justify-self:start}.nr h3{grid-column:1/3;grid-row:2}.nr .lucide{grid-column:3;grid-row:1/3}.nf{min-height:320px;padding:32px 28px 24px}}
+/* e return: two filled cards with their icons, so the left side holds its own beside the room. buttons fill the card, so both are one size */
+.et{width:calc(var(--p) + 560px)}.et h2{font-size:calc(var(--t1))}.et>p{max-width:none}
+.eb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}.eb>div{display:flex;flex-direction:column;align-items:flex-start;max-width:none;padding:24px;border:0;background:#F3F1EC}.eb>div:first-child{background:var(--gd);color:#fff}.eb>div:first-child p{color:#CFE3DA}
+.eb img{width:88px;height:auto;margin-bottom:16px}.eb p{margin:2px 0 20px}.eb .bt,.eb>div .bt{width:100%;margin-top:auto}
+@media(min-width:1200px) and (max-width:1319px){.et{width:calc(var(--p) + 520px)}.eb>div{padding:20px}}
+@media(max-width:1199px){.et{width:auto}}
+@media(max-width:599px){.eb{grid-template-columns:1fr}.eb>div{padding:20px}.eb img{width:72px;margin-bottom:12px}}
+#cFil .on,#svF .on{font-weight:600}.cf button:hover{color:var(--gd)}.cf button.on:hover{background:var(--gd);color:#fff}
+@media(min-width:1200px) and (max-width:1319px){.et h2{font-size:calc(var(--t2b))}}
+/* narrow desktops and larger text: nothing squeezed */
+@media(max-width:1099px){.ng{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(min-width:900px) and (max-width:999px){#hero>.w{column-gap:24px}.qk{gap:4px}.qk a{letter-spacing:-.02em}}
+@media(min-width:600px){html.big .qk{flex-wrap:wrap}}html.big .eb .bt{--p:8px;--w:0px;--f:0px;padding:0 8px;letter-spacing:-.02em}html.big .eb .bt:before,html.big .eb .bt:after{display:none}
+html.big #hero .qk a{padding:2px 8px 0}@media(max-width:359px){html.big #hero .qk a{padding:2px 3px 0;letter-spacing:-.03em}}
+/* service cards: 4 more between icon and words, on phones too where they sit side by side */
+@media(min-width:600px){#sv img{margin-bottom:20px}}@media(max-width:599px){#sv a{padding-left:91px}}@media(max-width:359px){#sv a{padding-left:81px}}
+/* new rules: the date tag and the kind chips are full round, chips quiet again: a faint tint of their own colour */
+#notices .sb,.nr small[class]{border-radius:99px}#notices .sb{padding:5px 16px 3px}.nr small[class]{padding:4px 12px 0}
+.nr small.ka{background:rgba(246,223,164,.12);color:#FBE9B8}.nr small.kc{background:rgba(191,221,242,.12);color:#D6EBF9}.nr small.kv{background:rgba(248,205,189,.12);color:#FCE0D6}.nr:first-child{background:rgba(255,255,255,.12)}.nr:hover{background:rgba(255,255,255,.15)}
+/* new rules: the date tag takes the site's red, the paper is a tenth narrower so the two sides have air between them */
+#notices .sb{background:#C4283C;color:#fff}@media(min-width:1200px){.nf{width:90%}}
+/* the date tag: small, straight, beside the title and level with its middle */
+#notices .sh>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px}#notices h2{margin:0}
+#notices .sb{margin:0;font-size:1rem;line-height:20px!important;padding:2px 8px 0;white-space:nowrap}
+@media(min-width:1100px){#notices .sh>div{flex-wrap:nowrap}#notices h2{white-space:nowrap}}
+/* new rules: date and kind are one pair, 8px apart, then a wide gap, and every title starts on one line */
+@media(min-width:600px){.nr,.nr:last-child{grid-template-columns:9.7rem minmax(0,1fr) 18px;column-gap:0}.nr>span{display:flex;align-items:center;gap:8px;grid-column:1;grid-row:1}.nr>span b,.nr small[class]{white-space:nowrap}.nr h3{grid-column:2;padding-left:40px;padding-right:16px}.nr .lucide{grid-column:3}}
+@media(min-width:1100px) and (max-width:1199px){.nr,.nr:last-child{grid-template-columns:5.75rem minmax(0,1fr) 18px;align-content:center}.nr>span{flex-direction:column;align-items:flex-start;gap:4px}}
+@media(min-width:600px) and (max-width:767px){.nr h3{padding-left:24px;padding-right:12px}}
+/* the last row of the list opens all notices: as wide and tall as a notice, a stronger green. it has no date or kind, so its words start where the dates start */
+.nr.mr{background:rgba(255,255,255,.2)}.nr.mr:hover,.nr.mr:focus-visible{background:rgba(255,255,255,.28)}.nr.mr:focus-visible .lucide{transform:translateX(4px)}
+.nr.mr h3{grid-column:1/3;padding-left:0}@media(max-width:599px){.nr.mr h3,.nr.mr .lucide{grid-row:1}}
+
+/* the hero with its checking strip is as tall as the screen under the header (108), so both are seen without a scroll */
+/* hero: words and search on the left, the monument on the right, checking a paper in one full strip below in the deepest green */
+#lead{--vs:104px;--lh0:clamp(416px,100svh - 108px - var(--vs),56vw);position:relative;z-index:2;background:var(--sky)}@media(max-height:759px){#lead{--vs:104px}}.lm{position:absolute;inset:0 0 var(--vs);overflow:clip}#lead .mo{position:absolute;height:max(111.4%,42vw);width:auto;max-width:none;top:-3.4%;left:calc(50% + min(336px,50vw - 360px));transform:translateX(-60.63%)}
+#lead>.lw{position:relative;z-index:1;min-height:var(--lh0);padding-top:max(32px,(var(--lh0) - 344px)*.3);padding-bottom:32px}#lead .dl{margin:0 0 12px}#lead h1{min-height:0;max-width:35rem}html[lang=bn] #lead h1{--lh:1.3333;line-height:1.3333}
+.lc{width:min(680px,52vw);margin-top:32px;background:#fff}.ls{position:relative;display:flex;height:80px;padding:16px 16px 16px 4px}/* on click a soft grey layer runs up from the bottom and the field is white again, no outline */.ls{background:linear-gradient(rgba(16,35,28,.05),rgba(16,35,28,.05)) bottom/100% 0 no-repeat}.ls:focus-within{outline:0;animation:sweep .45s ease-out}@keyframes sweep{0%{background-position:bottom;background-size:100% 0}50%{background-position:bottom;background-size:100% 100%}50.01%{background-position:top;background-size:100% 100%}100%{background-position:top;background-size:100% 0}}@media(prefers-reduced-motion:reduce){.ls:focus-within{animation:none}}.ls input,.lv input{flex:1;min-width:0;padding:0 16px;outline:0;font-size:1rem;background:none}.ls input,.lv input{text-overflow:ellipsis}.ls input::placeholder,.lv input::placeholder{color:#5B6C64;opacity:1}.ls .bt{height:48px;min-height:0;flex:none}.ls .bt .lucide{width:20px;height:20px}
+.lq{display:flex;background:#E2ECE7;border-top:1px solid #C5D6CD}.lq a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:1rem;line-height:24px;--lh:1.5;font-weight:500;color:var(--ink);white-space:nowrap;transition:background .2s,color .2s}.lq a+a{border-left:1px solid #C5D6CD}.lq a:hover,.lq a:focus-visible{background:var(--g);color:#fff}
+#verify{position:relative;background:#002B20;color:#fff;scroll-margin-top:200px}#verify>.w{min-height:var(--vs);padding-top:20px;padding-bottom:20px;display:grid;grid-template-columns:1fr minmax(0,560px);gap:16px 40px;align-items:center}#verify h2{font-size:calc(1.5rem*var(--k,1));line-height:1.35;--lh:1.35}#verify p{margin-top:4px;color:#CFE3DA}
+.lv{position:relative;display:flex;height:56px;padding:4px;background:#fff;color:var(--ink)}/* the checking field stays quiet, so the search above leads. it only gets a little brighter when used, never white, no outline */.lv{background:rgba(255,255,255,.12);color:#fff;transition:background .2s}.lv input{color:inherit;caret-color:#fff}.lv input::placeholder{color:#C3D9CF}.lv:hover{background:rgba(255,255,255,.17)}.lv:focus-within{background:rgba(255,255,255,.22);outline:0}.lv:focus-within input::placeholder{color:#DCE8E1}
+.lv button{flex:none;padding:0 20px;background:#B9D3C7;color:var(--gd);font-weight:600;font-size:1rem;white-space:nowrap;transition:background .2s,color .2s}.lv button:hover{background:var(--g);color:#fff}.lx{position:relative}.lv:focus-within{outline-color:#8FC7B1}#vV{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:2;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference) and (min-width:1200px){@supports(animation-timeline:scroll()){#lead .mo{animation:lift linear both;animation-timeline:scroll();animation-range:0 900px}@keyframes lift{from{transform:translateX(-60.63%)}to{transform:translateX(-60.63%) translateY(60px)}}}}
+@media(max-width:1199px){#lead{display:flex;flex-direction:column}#lead>.lw{width:100%;min-height:0;padding-top:56px;padding-bottom:0}.lc{width:min(680px,100%)}.lm{position:relative;inset:auto;aspect-ratio:12/7;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}#lead .lm{order:1}#verify{order:2}#verify>.w{grid-template-columns:1fr minmax(0,480px)}#lead .mo{height:100%;top:0;left:50%}}
+@media(max-width:899px){#vV{position:static}#vV:not(:empty){margin-top:8px}#verify>.w{grid-template-columns:minmax(0,1fr);padding-top:32px;padding-bottom:32px}}
+@media(max-width:599px){#lead>.lw{padding-top:32px}.lc{margin-top:24px}.ls{height:64px;padding:8px 8px 8px 4px}.ls input,.lv input{padding:0 12px}.lq{display:grid;grid-template-columns:1fr 1fr}.lq a{min-height:48px;justify-content:flex-start;padding:0 16px}.lq a+a{border-left:0}.lq a:nth-child(even){border-left:1px solid #C5D6CD}.lq a:nth-child(n+3){border-top:1px solid #C5D6CD}.ls .bt.bt.bt{width:48px;padding:0;font-size:0;gap:0}.ls .bt:before,.ls .bt:after{display:none}.lv button{padding:0 12px}}
+@media(max-width:599px){#verify .vi .bt{padding:0 32px 0 12px}}
+@media(max-width:599px){#verify .vi input{padding:0 4px 0 12px;font-size:1rem}}
+@media(max-width:379px){#verify .vi .bt{padding:0 12px}#verify .vi .bt:before,#verify .vi .bt:after{display:none}}
+
+/* 4 PX TYPE GRID. every text size is 16, 20, 24, 28 ..., and every line height rounds to 4. write --lh:1.3 beside line-height; build.py stops on a size off the grid */
+/* a white button on a pale panel turns green on hover, it used to fade into the panel */
+.hb .bt.wh{--h:#006A4E}.hb .bt.wh:hover{color:#fff}.hb .bt.wh:hover:before,.hb .bt.wh:hover:after{opacity:.2}.sf{background:#1467D8}.sf:hover{background:#0F55B5}.sy{background:#CF1B26}.sy:hover{background:#AD141E}
+@supports (line-height:round(1em,4px)){*:where(:not(.scr,.scr *)){line-height:round(calc(var(--lh,1.5)*1em),4px)!important}}
+/* what the 16 px text needed: room in the header, in the footer row and beside the two big titles */
+#nav>button{white-space:nowrap}@media(min-width:1200px){#nav>button{padding:0 4px}header>.w{gap:16px}}
+@media(min-width:1200px) and (max-width:1319px){header .lo small{display:none}}
+.et h2{font-size:var(--t2b)}@media(min-width:1200px){.fa1 small{white-space:nowrap}}.fa1>a{display:flex;flex-direction:column;justify-content:space-between}
+@media(max-width:429px){html header .lo span,html:not(.big) header .lo span{white-space:normal;width:min-content;min-width:88px}header .bt{flex:none}}
+@media(max-width:344px){header .bt{white-space:normal;width:min-content;min-width:96px;text-align:center;line-height:20px!important}}
+@media(max-width:389px){html.big header .bt{white-space:normal;width:min-content;min-width:104px;text-align:center;line-height:20px!important}}
+@media(min-width:600px){.rb{grid-template-columns:auto 1fr 8.25rem}}.eb .bt{--p:8px}
+@media(max-width:344px){html header .bt{min-width:104px;padding:0 4px}}@media(max-width:389px){html.big header .bt{min-width:112px;padding:0 4px}}
+html.big header .bt{--p:8px}@media(min-width:900px) and (max-width:1199px){.hb .bt{--p:8px;--w:16px}.hb .bt .lucide{display:none}html.big #calendar .bt{--p:8px}}
+@media(max-width:429px){html.big .hb .bt .lucide{display:none}}@media(max-width:599px){html.big header .bt{--w:12px;--f:8px}}
+@media(min-width:1320px){#nav>button{padding:0 8px}}@media(max-width:389px){html.big header .bt{font-size:16px;min-width:104px}}
+@media(max-width:389px){html.big header .bt{padding:0 4px!important;--w:0px;--f:0px}html.big header .bt:before,html.big header .bt:after{display:none}}@media(min-width:600px) and (max-width:767px){html.big header .bt .lucide{display:none}}
+html.big #nav>button{padding:0 4px}
+/* the last loose paddings, on the 4 px grid */
+.sr select,#ry{padding-left:16px;padding-right:36px}.fa ol{padding-left:20px}.fa li{padding-top:4px;padding-bottom:4px}#nav>button .lucide{width:16px;height:16px}
+
+/* the pinned notice: paper colour under the paper picture, so its joins never show at any browser zoom. equal room above and below the days left, and the arrow takes the colour of its words. on the English page the date tag sits a step lower beside the heading; on the Bangla page it is centred */
+.nf,.nf:hover{background:linear-gradient(#E7E1CC,#E7E1CC) center/calc(100% - 2px) calc(100% - 2px) no-repeat}
+.nf i{padding-top:24px}.nf i .lucide{color:var(--br);top:0}
+@media(min-width:600px){html[lang=en] #notices .sb{position:relative;top:4px}}
+
+/* phones: the due date sits under the card text, so it never runs over the title. with larger text the year in the revenue chart stays on one line */
+@media(max-width:599px){#sv em{position:static;margin-top:4px}html.big .rb>span:first-child{white-space:nowrap}html.big .rb{grid-template-columns:max-content 1fr auto}}
+
+/* the days left on the pinned notice reads as a text button: 16, 600, the arrow close beside it, a line under the words on hover */
+.nf i{gap:8px}.nf i span.d31{font:600 1rem/1.5 'Noto Sans Bengali',sans-serif;--lh:1.5}.nf i .lucide{width:20px;height:20px}
+.nf:hover .d31,.nf:focus-visible .d31{text-decoration:underline;text-underline-offset:5px}
+
+/* Bangla pages: the menu bar button keeps its side room with larger text and on small phones */
+@media(min-width:600px){html[lang=bn].big header .bt.bt{--p:20px}}
+@media(min-width:1200px) and (max-width:1439px){html[lang=bn].big header .bt.bt{--p:16px;flex:none}}
+@media(min-width:1200px) and (max-width:1279px){html[lang=bn].big header .bt.bt{--f:17px}}
+@media(min-width:390px) and (max-width:599px){html[lang=bn].big header .bt.bt{--p:12px}}
+@media(min-width:375px) and (max-width:389px){html[lang=bn]:not(.big) header .bt.bt{--p:12px}}
+@media(max-width:374px){html[lang=bn] header .bt.bt.bt{width:108px;min-width:0;padding:0 12px!important;--w:0px;--f:0px;white-space:normal;text-align:center;line-height:20px!important}html[lang=bn] header .bt.bt:before,html[lang=bn] header .bt.bt:after{display:none}}
+
+/* the top utility bar is 14 on the Bangla pages too, asked for by the user */
+html[lang=bn] .ut,html[lang=bn] .ut *{font-size:.875rem!important}
+
+/* the red notes on the service cards are 14 in both languages, asked for by the user */
+html #sv em{font-size:.875rem!important}
+
+/* Bangla, larger text: the search panel is wider, so the quick links stay on one line */
+@media(min-width:768px){html[lang=bn].big #hero>.w{grid-template-columns:minmax(0,704px)}html[lang=bn].big #hero .hs{max-width:none}html[lang=bn].big #hero .qk{flex-wrap:nowrap;gap:4px}html[lang=bn].big #hero .qk a{padding-left:8px;padding-right:8px;white-space:nowrap}}
+@media(max-width:599px){html[lang=bn].big #hero .qk{grid-template-columns:repeat(2,minmax(0,1fr))}html[lang=bn].big #hero .qk a{white-space:nowrap}}
+/* the logo in the header a touch smaller: seal 42, name 18, second line 15. the English name was already smaller, so only its seal changes */
+@media(min-width:600px){header .lo img{width:42px;height:42px}html:not([lang=en]) header .lo{font-size:1.125rem}html:not([lang=en]) header .lo small{font-size:.9375rem}}
+@media(max-width:599px){.br{height:auto;aspect-ratio:2880/1300;object-fit:fill}}
+/* footer, 30 Dec 2026: NBR and its phone numbers in one column at the left, the links in one steady grid at the right. the long NBR list runs in two columns. same words, same colours. before: saved/footer-before */
+footer:not(#z) .fa1>a{display:block;padding:0;align-self:start}footer:not(#z) .fa1>a b{margin-top:4px}
+footer:not(#z) .fc>div:nth-child(3){grid-column:span 2}footer:not(#z) .fc>div:nth-child(3) ul{columns:2;column-gap:32px}footer:not(#z) .fc li{break-inside:avoid}
+footer:not(#z) .fb{display:grid;grid-template-columns:1fr auto;gap:16px 32px;align-items:center}footer:not(#z) .fb nav{grid-column:1/-1;order:-1;gap:8px 32px}
+@media(min-width:700px){footer:not(#z) .fc{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}footer:not(#z) .fc>div:nth-child(4){order:-1}footer:not(#z) .fc>div:nth-child(-n+2){order:-2}footer:not(#z) .fl{gap:8px 32px}}
+@media(max-width:699px){footer:not(#z) .fb{grid-template-columns:1fr}footer:not(#z) .fc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}footer:not(#z) .fc>div:nth-child(3) ul{column-gap:24px}}
+@media(min-width:1100px){footer:not(#z)>.w{display:grid;grid-template-columns:360px minmax(0,1fr)}footer:not(#z) :is(.fw,.fl,.fb){grid-column:1/-1}
+footer:not(#z) .fa1{display:flex;flex-direction:column;justify-content:space-between;gap:40px;border:0;padding:48px 24px 48px 0}footer:not(#z) .fa1>div{margin-bottom:8px}footer:not(#z) address{margin-top:24px}footer:not(#z) .so{margin-top:24px}
+footer:not(#z) .fc{padding:48px 0 48px 48px;border-left:1px solid #1E3A30;align-content:space-between}footer:not(#z) .fc li a{padding:8px 0}
+footer:not(#z) .fl{padding:20px 0;gap:8px 16px}footer:not(#z) .fb{padding:20px 0 32px}}
+@media(min-width:1320px){footer:not(#z) .fl{justify-content:space-between}}
+@media(max-width:699px){footer:not(#z) .fa1>a:nth-of-type(1){grid-column:1/-1}}
+@media(min-width:700px) and (max-width:1099px){footer:not(#z) .fa1{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* return cards on the home page: 280 px each, so the line under "first time" stays on one line */
+@media(min-width:1200px){.et{width:calc(var(--p) + 572px)}}@media(min-width:1200px) and (max-width:1319px){.et{width:calc(var(--p) + 556px)}}
+/* language switch in the top bar: a flag before each name, a thin line between. the page's own language is white and bold */
+.lng{display:flex;align-items:center}.lng>*{display:inline-flex;align-items:center;gap:8px}.lng svg{width:20px;height:12px;flex:none}.lng b{color:#fff}.lng>*+*{margin-left:12px;padding-left:12px;border-left:1px solid #3B5A4F;line-height:16px}
+/* Bangla tax chips in the rules section: 14 px, a size down like the English ones */
+html[lang=bn] #notices#notices small[class]{font-size:.875rem!important}html[lang=bn] #notices#notices small[class]{line-height:20px!important;--lh:1.4286;padding:4px 8px 0!important}
+/* narrowest phones: the top bar holds the flags and "smaller text" in one line */
+@media(max-width:359px){.ut .w.w{gap:12px}.lng>*{gap:4px}.lng>*+*{margin-left:8px;padding-left:8px}}
+/* wide screens: from the header to the line above the title is 96 px on every page and in every hero, so the title does not jump between pages (see hero-switch.css and ret.css) */
+@media(min-width:1200px){#lead>.lw{padding-top:96px}}
+/* due dates: the days left sit in a rounded chip, the same as the tax kinds in the rules section (asked by the user) */
+#cList .cr em{font-size:.875rem!important}
+#cList .cr em{justify-self:start;line-height:20px!important;--lh:1.4286;padding:6px 10px 2px;border-radius:99px;font-weight:500;white-space:nowrap;background:#DCEBE3;color:var(--gd)}
+#cList .cr[aria-pressed=true] em{background:rgba(248,205,189,.12);color:#FCE0D6}
+/* every rounded chip has the same room as the days left: 28 high, 10 at the sides (asked by the user) */
+html[lang=bn] #notices#notices .nr small[class]{padding:6px 10px 2px!important}
+html[lang=bn] #notices#notices .sb{padding:5px 10px 3px}
+/* the year in the annual report is a rounded chip (asked by the user) */
+#news #ry{border-radius:99px}
+/* phones: the days left stand on the line of the date, and the title below has the full width (asked by the user) */
+@media(max-width:599px){#cList .cr{column-gap:8px}#cList .cr b{grid-column:1/3}#cList .cr em{grid-row:1;align-self:start;margin:-2px 0}html[lang=en] #cList .cr em,html.big #cList .cr em{margin:0}}
+/* phones, Bangla: the three parts of the year in 14 on a line of 20 (asked by the user) */
+@media(max-width:599px){
+html[lang=bn] .yb span{font-size:.875rem!important}
+html[lang=bn] .yb span{line-height:20px;--lh:1.4286;text-wrap:balance}
+}
+@media(max-width:599px){html.big[lang=bn] .yb span{line-height:24px}}
+/* phones: 8 more between the chart's key and its rows, 16 in all (asked by the user) */
+@media(max-width:599px){#news .rv .lg2{margin-bottom:16px}}
+/* where the picture stands under the words, the ground above it is the sky of the picture, not light green (asked by the user) */
+@media(max-width:1199px){#lead:not([data-h]){background:#B7CADB}#lead:not([data-h]) .lm{-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}}
+/* phones, Bangla: the board's name in the header stands on two lines in 14 (asked by the user) */
+@media(max-width:429px){
+html[lang=bn] header .lo span{font-size:.875rem!important}
+html:not(.big)[lang=bn] header .lo span{line-height:20px;--lh:1.4286;min-width:78px}
+}
+/* the three parts of the year break into even lines, and the narrowest phones get the room for two */
+.yb span{text-wrap:balance}
+@media(max-width:359px){html[lang=bn] .yb span{padding:8px 4px}}
+/* phones, Bangla: "file your return" in the header stays on one line, with large text too. under 345 there is no room for it (asked by the user) */
+@media(min-width:345px) and (max-width:389px){
+html:root[lang=bn] header .bt.bt.bt{width:auto;min-width:0;padding:0 12px!important;font-size:16px;white-space:nowrap;line-height:24px!important}
+}
+@media(min-width:345px) and (max-width:374px){html:root[lang=bn] header .bt.bt.bt{padding:0 8px!important}html:root[lang=bn] header .lo img{width:30px;height:30px}}
+/* phones: 8 more between the bars and their numbers, 16 in all (asked by the user) */
+@media(max-width:599px){.rb span:last-child{padding-left:8px}}
+/* large text audit: a question on two lines keeps 16 above and below, the tabs grow with their words */
+.fq button{padding-top:16px;padding-bottom:16px}
+html.big .cf button{height:48px}
+/* Bangla footer: the reading text is a calm grey with only a hint of green, as bright as before. English has its own greys in en.css (asked by the user) */
+html[lang=bn] footer{color:#D8DCDA;--md:#B2BAB6}
+/* Bangla: the red date tag beside the news title is the same size as the tags in the list, 14 px (asked by the user) */
+html[lang=bn] #notices#notices .sb{font-size:.875rem!important}html[lang=bn] #notices#notices p.sb{padding:5px 10px 3px}
+/* the same deep red on both languages (asked by the user) */
+#notices#notices p.sb{background:#84262F}
+/* Bangla on phones: the titles of the dates and of the footer note step down from 20 to 16, and get air above or below, so nothing sits pressed against its heading (asked by the user) */
+@media(max-width:599px){html[lang=bn] #cList .cr{row-gap:8px;padding:16px}html[lang=bn] #cList .cr b{font-size:1rem;line-height:24px!important}
+html[lang=bn] #calendar .cg .ch{row-gap:8px;padding-bottom:16px}
+html[lang=bn] footer .fw p b{font-size:1rem;line-height:24px!important;margin-bottom:8px}html[lang=bn] footer .fw p{margin-bottom:12px}}
+/* Bangla on phones: the questions and the notice titles are the same size as the heading of the footer note, 16 on 24 (asked by the user) */
+@media(max-width:599px){html[lang=bn] #faq#faq .fq button span,html[lang=bn] #notices#notices .nr h3{font-size:1rem!important;line-height:24px!important}}
+/* Bangla on phones: twice the room between the bars and their numbers, 32 in all. under 360 the bars need the room, so 16 stays (asked by the user) */
+@media(min-width:360px) and (max-width:599px){html[lang=bn] .rb span:last-child{padding-left:24px}}
+/* Bangla: the revenue figure is set in Noto Sans Bengali semi bold, since Tiro Bangla has one weight only (asked by the user) */
+html[lang=bn]:not([data-type="2"]) #news#news .rv h2.big,html[lang=bn]:not([data-type="2"]) #news#news .rv h2.big b{font-family:'Noto Sans Bengali',Inter,sans-serif;font-weight:600!important}
+/* Bangla, spacing audit: the same air above and below in every box, and words that start on one line (asked by the user) */
+html[lang=bn] #faq .fa ol li:last-child{padding-bottom:0}
+html[lang=bn] #news .cv b{padding-top:20px}
+@media(max-width:599px){html[lang=bn] #mob{padding-left:20px;padding-right:20px}html[lang=bn] #sRes a,html[lang=bn] #sRes p{padding-left:8px;padding-right:8px}html[lang=bn] #help .hc{padding-top:20px}}
