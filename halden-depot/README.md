@@ -13,7 +13,7 @@ Three pages: `index.html` (the 3D warehouse), `catalogue.html` and `checkout.htm
 
 ## 3D model credits
 
-The shoe is [Materials Variants Shoe](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe) and the watch is [Chronograph Watch](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChronographWatch), both from Khronos glTF Sample Assets under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both were converted and resized for the web. The licence does not cover the logos in their textures (Khronos, DGG): replace those before any commercial use.
+The shoe is [Materials Variants Shoe](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe) and the watch is [Chronograph Watch](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChronographWatch), both from Khronos glTF Sample Assets under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both were converted and resized for the web, and the Khronos, DGG and 3DCommerce logos were removed from the watch textures.
 
 ## Run locally
 
