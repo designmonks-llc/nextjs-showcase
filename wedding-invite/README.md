@@ -1,4 +1,4 @@
-# DesignMonks & DevMonks Wedding Invite
+# Wedding Invite
 
 A playful wedding e-invite for DesignMonks and DevMonks: touch the glitter to scatter it, then open the invitation. Concept by Design Monks.
 
