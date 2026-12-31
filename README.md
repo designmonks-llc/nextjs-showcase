@@ -110,5 +110,5 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`thikana`](thikana/) | Thikana Case Study · An AI home agent for families in Dhaka | [@atiq31416](https://github.com/atiq31416) | [lab/projects/thikana/](https://lab.designmonks.co/projects/thikana/) |
 | [`tourism-experiences`](tourism-experiences/) | EchoWay, a Tourism Experiences Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/tourism-experiences/](https://lab.designmonks.co/projects/tourism-experiences/) |
 | [`web3-crypto-swap-motion`](web3-crypto-swap-motion/) | Web3 Crypto Dashboard – Swap Motion | designmonks | [claude.ai](https://claude.ai/artifact/CG2BFXiuXgfYREJYUvxK9D) |
-| [`wedding-invite`](wedding-invite/) | DesignMonks & DevMonks | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/wedding-invite/](https://lab.designmonks.co/projects/wedding-invite/) |
+| [`wedding-invite`](wedding-invite/) | Wedding Invite | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/wedding-invite/](https://lab.designmonks.co/projects/wedding-invite/) |
 <!-- lab:projects:end -->
