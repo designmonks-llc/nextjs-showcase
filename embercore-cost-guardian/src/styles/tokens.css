@@ -1,0 +1,109 @@
+/*
+ * Design tokens for Embercore: the values.
+ *
+ * Every variable mirrors a Figma variable (collection "3. Mode", Dark mode).
+ * The Figma name is in the comment beside it. Components never read these
+ * directly; they use the Tailwind utilities that theme.css builds from them,
+ * for example `bg-card` or `text-muted-foreground`.
+ *
+ * The product is dark only. To add a light mode later, give these same
+ * names a second set of values under a `.light` selector; no component
+ * needs to change.
+ *
+ * Tinted colors (subtle fills, soft borders) are derived from their base
+ * color with color-mix, so a tone is defined once. The percentages are the
+ * transparency values set in Figma.
+ */
+:root {
+  /* ── Surfaces, darkest to lightest ─────────────────────────────── */
+  --background: #070818; /* base/background · page */
+  --surface-sunken: #0b0d22; /* surface/sunken · wells set into a card */
+  --card: #10132c; /* base/card · cards and the side panel */
+  --popover: #161a38; /* base/popover · menus, dialogs, tooltips */
+  --secondary: #1c2146; /* base/secondary · toast, secondary buttons */
+  --muted: #161a38; /* base/muted · hover fills */
+  --accent: #242a57; /* base/accent · selected and active fills */
+
+  /* ── Text ──────────────────────────────────────────────────────── */
+  --foreground: #f2f3ff; /* base/foreground */
+  --muted-foreground: #9aa1d0; /* base/muted-foreground */
+  --card-foreground: #f2f3ff; /* base/card-foreground */
+  --popover-foreground: #f2f3ff; /* base/popover-foreground */
+  --secondary-foreground: #f2f3ff; /* base/secondary-foreground */
+  --accent-foreground: #f2f3ff; /* base/accent-foreground */
+
+  /* ── Lines ─────────────────────────────────────────────────────── */
+  --border: #2a3063; /* base/border · outline of raised surfaces */
+  --border-subtle: #1c2146; /* border/subtle · dividers, lines on the page */
+  --input: #343b78; /* base/input · outline of inputs and outline buttons */
+  --ring: #7c86ff; /* base/ring · keyboard focus ring */
+  --scrim: #070818; /* alpha/* · the page color, laid over a fill to darken it on hover */
+
+  /* ── Brand and actions ─────────────────────────────────────────── */
+  --primary: #4f5bff; /* base/primary */
+  --primary-foreground: #ffffff; /* base/primary-foreground */
+  /*
+   * Text links. Not a Figma variable: the kit colors link text with
+   * base/primary, which is 3.7:1 on the page and fails AA for text.
+   * This is indigo/400 (the same value as base/ring), 6.3:1.
+   */
+  --link: #7c86ff;
+  --primary-subtle: color-mix(in srgb, var(--primary) 18%, transparent); /* brand/primary-subtle */
+  --primary-border: color-mix(in srgb, var(--primary) 50%, transparent); /* brand/primary-border */
+  --brand-gradient-start: #4f5bff; /* brand/gradient-start */
+  --brand-gradient-end: #8b4dff; /* brand/gradient-end */
+  --brand-glow: color-mix(in srgb, var(--primary) 35%, transparent); /* brand/glow */
+  --brand-ember: #ff6b1a; /* brand/ember · not used by the logo: in Figma the mark's core is bound to money/wasted (#ff8a3d), and LogoMark follows Figma */
+  --brand-ember-subtle: color-mix(in srgb, var(--brand-ember) 14%, transparent);
+  --destructive: #ff5c7a; /* base/destructive */
+  --destructive-foreground: #ffffff; /* base/destructive-foreground */
+
+  /* ── Data marks (charts, meters, sparklines) ───────────────────── */
+  --data-primary: #7c86ff; /* data/primary · the value being shown */
+  --data-secondary: #a5acff; /* data/secondary · icons and accents on data */
+  --data-muted: #555da3; /* data/muted · past or context data, 3:1 on cards */
+  --data-track: #1c2146; /* data/track · the empty part of a meter */
+
+  /* ── Money ─────────────────────────────────────────────────────── */
+  --money-wasted: #ff8a3d; /* money/wasted · ember, only for waste */
+  --money-wasted-subtle: color-mix(in srgb, var(--money-wasted) 14%, transparent);
+  --money-wasted-border: color-mix(in srgb, var(--money-wasted) 45%, transparent);
+  --money-saved: #34e0a1; /* money/saved */
+  --money-saved-subtle: color-mix(in srgb, var(--money-saved) 14%, transparent);
+  --money-saved-border: color-mix(in srgb, var(--money-saved) 40%, transparent);
+
+  /* ── Status ────────────────────────────────────────────────────── */
+  --status-success: #34e0a1; /* status/success · mint: done, kept, live */
+  --status-success-subtle: color-mix(in srgb, var(--status-success) 14%, transparent);
+  --status-success-border: color-mix(in srgb, var(--status-success) 40%, transparent);
+  --status-warning: #ffb020; /* status/warning · amber: the one caution */
+  --status-warning-subtle: color-mix(in srgb, var(--status-warning) 14%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--status-warning) 40%, transparent);
+  --status-danger: #ff5c7a; /* status/danger · red: failure only */
+  --status-danger-subtle: color-mix(in srgb, var(--status-danger) 14%, transparent);
+  --status-danger-border: color-mix(in srgb, var(--status-danger) 40%, transparent);
+  --status-info: #38bdf8; /* status/info · kit value; our Info tone uses the brand indigo */
+  --status-info-subtle: color-mix(in srgb, var(--status-info) 14%, transparent);
+  --status-info-border: color-mix(in srgb, var(--status-info) 40%, transparent);
+
+  /* ── Sidebar ───────────────────────────────────────────────────── */
+  --sidebar: #0b0d22; /* base/sidebar-background */
+  --sidebar-foreground: #daddf5; /* base/sidebar-foreground */
+  --sidebar-primary: #4f5bff; /* base/sidebar-primary */
+  --sidebar-primary-foreground: #ffffff; /* base/sidebar-primary-foreground */
+  --sidebar-accent: #1c2146; /* base/sidebar-accent */
+  --sidebar-accent-foreground: #f2f3ff; /* base/sidebar-accent-foreground */
+  --sidebar-border: #1c2146; /* base/sidebar-border */
+  --sidebar-ring: #7c86ff; /* base/sidebar-ring */
+
+  /* ── Light on a surface ────────────────────────────────────────── */
+  /*
+   * Plain white, used only at low strength for light catching a surface:
+   * the Stat Card's icon badge (5% fill, 8% outline) and the glow behind
+   * its dot texture. Not a Figma variable: Figma writes these as raw white.
+   */
+  --highlight: #ffffff;
+
+  /* ── Shadow ink ────────────────────────────────────────────────── */
+  --shadow-ink: #02030f; /* the near-black used by every drop shadow */
+}
