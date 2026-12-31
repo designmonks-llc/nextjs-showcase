@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Checkout — Halden Depot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Jost:wght@300;400;500;600&family=Tenor+Sans&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Checkout: the familiar two-column store checkout (details left, order summary right) in the depot's black and amber. */
+:root{padding-top:env(safe-area-inset-top,0px)}
+main{padding-top:96px;min-height:100dvh}
+.co{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start;padding-bottom:90px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;color:var(--mute);margin:10px 0 26px}
+.crumbs b{color:var(--amber);font-weight:500}
+.co h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:6px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.sec{padding-block:30px;border-top:1px solid var(--line);display:grid;gap:16px}
+.sec > legend,.sec > h2{font-family:var(--display);font-weight:400;font-size:1.7rem;padding:0;float:left;width:100%;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;clear:both}
+.f{grid-column:span 6;display:grid;gap:6px}
+.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+.f label{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.f input,.f select{width:100%;min-height:50px;padding:0 14px;background:var(--char);border:1px solid var(--line);border-radius:6px;font-size:1rem;transition:border-color .25s,background .25s}
+.f input:hover,.f select:hover{border-color:rgba(239,233,221,.3)}
+.f input:focus,.f select:focus{outline:0;border-color:var(--amber);background:#1d1b18}
+.check{display:flex;gap:10px;align-items:center;color:var(--dim);font-size:.92rem;clear:both}
+.check input{width:18px;height:18px;accent-color:var(--amber)}
+.ship{display:grid;gap:10px;clear:both}
+.opt{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .3s,background .3s}
+.opt input{width:18px;height:18px;accent-color:var(--amber);margin:0}
+.opt b{display:block;font-weight:600}
+.opt span{color:var(--dim);font-size:.88rem}
+.opt em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.opt:has(input:checked){border-color:var(--bone);background:rgba(239,233,221,.04)}
+.opt--ceo{border-color:rgba(240,166,58,.45);background:linear-gradient(100deg,rgba(240,166,58,.1),rgba(240,166,58,0) 60%)}
+.opt--ceo b{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.1}
+.opt--ceo em{color:var(--amber);font-family:var(--display);font-size:1.5rem;font-weight:400}
+.opt--ceo:has(input:checked){border-color:var(--amber);background:linear-gradient(100deg,rgba(240,166,58,.22),rgba(240,166,58,.04) 70%);box-shadow:0 0 0 1px var(--amber),0 18px 50px -20px rgba(240,166,58,.5)}
+.badge{display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-ink);background:var(--amber);border-radius:999px;padding:.2rem .6rem;margin-bottom:6px}
+.paynote{clear:both;border:1px dashed var(--line);border-radius:8px;padding:18px;color:var(--dim);display:grid;gap:6px}
+.paynote b{color:var(--bone)}
+.place{display:grid;gap:12px;padding-top:26px;border-top:1px solid var(--line)}
+.place .btn{width:100%;min-height:58px;font-size:.86rem}
+.err{color:#ff8f6b;min-height:1.3em;font-size:.9rem}
+/* summary */
+.sum{position:sticky;top:92px;background:var(--coal);border:1px solid var(--line);border-radius:10px;padding:24px;display:grid;gap:18px}
+.sum h2{font-family:var(--display);font-weight:400;font-size:1.7rem}
+.sl{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.sl__img{position:relative;aspect-ratio:4/5;border-radius:6px;background:radial-gradient(circle at 50% 62%,#2b2620,#0b0b0b 75%);border:1px solid var(--line)}
+.sl__img img{width:100%;height:100%;object-fit:contain}
+.sl__img i{position:absolute;right:-8px;top:-8px;min-width:22px;height:22px;border-radius:50%;background:var(--bone);color:var(--ink);font:600 .7rem var(--mono);display:grid;place-items:center}
+.sl span{display:block;color:var(--dim);font-size:.84rem}
+.sl > b{font-variant-numeric:tabular-nums}
+.lines{display:grid;gap:16px}
+.code{display:grid;grid-template-columns:1fr auto;gap:8px}
+.code input{min-height:46px;padding:0 14px;background:var(--char);border:1px solid var(--line);border-radius:6px;min-width:0}
+.code input:focus{outline:0;border-color:var(--amber)}
+.code .btn{min-height:46px;padding-inline:1.1rem}
+.tot{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.tot .row{color:var(--dim)}
+.tot .row b{color:var(--bone);font-weight:500;font-variant-numeric:tabular-nums}
+.tot .grand{border-top:1px solid var(--line);padding-top:14px;color:var(--bone);align-items:baseline}
+.tot .grand b{font-family:var(--display);font-size:2.2rem;font-weight:400}
+.tot .ceo b{color:var(--amber)}
+.edit{background:none;border:0;padding:0;color:var(--dim);text-decoration:underline;text-underline-offset:3px;font-size:.84rem;justify-self:start}
+.done{max-width:760px;padding-bottom:110px}
+.done h1{font-size:clamp(3rem,9vw,6.4rem);margin:16px 0 22px}
+.done p{color:var(--dim);max-width:52ch;margin-bottom:12px}
+.done .receipt{border:1px solid var(--line);border-radius:10px;padding:24px;margin:30px 0;display:grid;gap:12px;background:var(--coal)}
+.nothing{padding:60px 0 120px;display:grid;gap:18px;justify-items:start}
+.nothing h1{font-size:clamp(2.6rem,7vw,5rem)}
+@media (max-width:900px){.co{grid-template-columns:1fr}.sum{position:static;order:-1}.f.h,.f.t{grid-column:span 6}}
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="wrap" id="view"></div>
+</main>
+<div class="grain" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
+
+<template id="tpl">
+  <p class="crumbs mono"><a href="catalogue.html">Catalogue</a><span>›</span><b>Details</b><span>›</span><b>Delivery</b><span>›</span><b>Payment</b></p>
+  <div class="co">
+    <form id="form" novalidate>
+      <h1 class="display">Sign it <em>out</em></h1>
+      <p class="fine">One page. Nothing here is sent anywhere.</p>
+
+      <fieldset class="sec" style="margin-top:26px"><legend>Contact</legend>
+        <div class="grid"><div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div></div>
+        <label class="check"><input type="checkbox" id="news" name="news"> Tell me when new pieces reach the depot</label>
+      </fieldset>
+
+      <fieldset class="sec"><legend>Delivery address</legend>
+        <div class="grid">
+          <div class="f"><label for="country">Country or region</label><select id="country" name="country" autocomplete="country-name"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Germany</option><option>France</option><option>United Arab Emirates</option><option>Bangladesh</option><option>Japan</option><option>Australia</option></select></div>
+          <div class="f h"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required></div>
+          <div class="f h"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" required></div>
+          <div class="f"><label for="addr">Address</label><input id="addr" name="addr" autocomplete="address-line1" required></div>
+          <div class="f"><label for="addr2">Apartment, suite (optional)</label><input id="addr2" name="addr2" autocomplete="address-line2"></div>
+          <div class="f t"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+          <div class="f t"><label for="region">State or region</label><input id="region" name="region" autocomplete="address-level1"></div>
+          <div class="f t"><label for="zip">Postcode</label><input id="zip" name="zip" autocomplete="postal-code" required></div>
+          <div class="f"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="sec"><legend>Delivery method</legend>
+        <div class="ship">
+          <label class="opt"><input type="radio" name="ship" id="ship-std" value="std" checked><div><b>Standard</b><span>3 to 5 working days, tracked</span></div><em>Free</em></label>
+          <label class="opt"><input type="radio" name="ship" id="ship-exp" value="exp"><div><b>Express</b><span>Next working day, before noon</span></div><em>$25</em></label>
+          <label class="opt opt--ceo"><input type="radio" name="ship" id="ship-ceo" value="ceo"><div><i class="badge">By appointment</i><b>Hand-delivered by the CEO</b><span>He carries it up himself, knocks, and thanks you by name.</span></div><em>$3,000</em></label>
+        </div>
+      </fieldset>
+
+      <section class="sec"><h2>Payment</h2>
+        <div class="paynote"><b>Demonstration store. No payment is taken.</b><span>In a live store your card, wallet or pay-later options would appear here. Placing the order shows a sample confirmation and nothing ships.</span></div>
+      </section>
+
+      <div class="place"><p class="err" id="err" role="alert"></p><button class="btn btn--solid" type="submit" id="place">Place order</button><p class="fine">By placing the order you agree to nothing at all. This is a concept.</p></div>
+    </form>
+
+    <aside class="sum" aria-label="Order summary">
+      <div class="row"><h2>Your order</h2><button type="button" class="edit" id="edit">Edit bag</button></div>
+      <div class="lines" id="lines"></div>
+      <form class="code" id="codeform"><input id="code" name="code" placeholder="Discount code" aria-label="Discount code" autocomplete="off"><button class="btn" type="submit">Apply</button></form>
+      <p class="fine" id="codemsg" role="status">Try DEPOT09 for ten percent off.</p>
+      <div class="tot">
+        <div class="row"><span>Subtotal</span><b id="sSub"></b></div>
+        <div class="row" id="rDisc" hidden><span>Discount (DEPOT09)</span><b id="sDisc"></b></div>
+        <div class="row" id="rShip"><span id="sShipL">Delivery</span><b id="sShip"></b></div>
+        <div class="row grand"><span>Total</span><b id="sTot"></b></div>
+      </div>
+    </aside>
+  </div>
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function () {
+  const { $, money, bySku, bag } = H;
+  document.body.classList.add("arrive");
+  const ui = H.chrome({ page: "checkout" }); H.footer(); H.motion();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("arrive")));
+  const view = $("#view"), SHIP = { std: ["Standard delivery", 0], exp: ["Express delivery", 25], ceo: ["Hand-delivered by the CEO", 3000] };
+  let disc = false, placed = false;
+
+  function sums() {
+    const sub = bag.subtotal(), d = disc ? Math.round(sub * .1) : 0, m = (view.querySelector("input[name=ship]:checked") || { value: "std" }).value;
+    return { sub, d, m, ship: SHIP[m][1], total: sub - d + SHIP[m][1] };
+  }
+  function draw() {
+    if (placed) return;
+    const ls = bag.lines();
+    if (!ls.length) { view.innerHTML = '<div class="nothing"><p class="kicker">Checkout</p><h1 class="display">Your bag is <em>empty.</em></h1><p style="color:var(--dim);max-width:44ch">Choose a bay on the depot floor, open its volume and sign something out first.</p><a class="btn btn--solid" href="index.html">To the depot floor</a><a class="btn" href="catalogue.html">Open the catalogue</a></div>'; return; }
+    if (!$("#form")) { view.innerHTML = ""; view.append($("#tpl").content.cloneNode(true)); wire(); }
+    $("#lines").innerHTML = ls.map(l => { const p = bySku(l.sku); return '<div class="sl"><div class="sl__img"><img alt="" src="' + H.plate(l.sku, 240, 300) + '"><i>' + l.qty + "</i></div><div><b>" + p.name + "</b><span>" + p.colour + " · " + l.size + "</span></div><b>" + money(p.price * l.qty) + "</b></div>"; }).join("");
+    const s = sums();
+    $("#sSub").textContent = money(s.sub); $("#rDisc").hidden = !disc; $("#sDisc").textContent = "−" + money(s.d);
+    $("#sShipL").textContent = SHIP[s.m][0]; $("#sShip").textContent = s.ship ? money(s.ship) : "Free"; $("#rShip").classList.toggle("ceo", s.m === "ceo");
+    $("#sTot").textContent = money(s.total); $("#place").textContent = "Place order · " + money(s.total);
+  }
+  function wire() {
+    view.querySelectorAll("input[name=ship]").forEach(r => r.addEventListener("change", draw));
+    $("#edit").addEventListener("click", () => ui.open());
+    $("#codeform").addEventListener("submit", e => { e.preventDefault(); const v = $("#code").value.trim().toUpperCase(); if (v === "DEPOT09") { disc = true; $("#codemsg").textContent = "DEPOT09 applied: ten percent off your pieces."; } else { disc = false; $("#codemsg").textContent = v ? "That code is not on our list. Try DEPOT09." : "Enter a code first."; } draw(); });
+    $("#form").addEventListener("submit", e => {
+      e.preventDefault(); const f = e.target, bad = [...f.querySelectorAll("[required]")].find(i => !i.value.trim() || !i.checkValidity());
+      if (bad) { $("#err").textContent = "Please fill in " + (f.querySelector('label[for="' + bad.id + '"]').textContent.toLowerCase()) + (bad.type === "email" && bad.value ? " with a valid address." : "."); bad.focus(); return; }
+      const s = sums(), ls = bag.lines(), name = $("#first").value.trim(), no = "HD-" + String(Date.now()).slice(-6);
+      placed = true; bag.clear();
+      view.innerHTML = '<div class="done"><p class="kicker">Order ' + no + " · sample confirmation</p><h1 class=\"display\">Signed out, <em>" + esc(name) + '.</em></h1><p>' +
+        (s.m === "ceo" ? "The CEO has been told. He is finding his coat, and he will knock twice." : s.m === "exp" ? "Your pieces leave the depot tonight and arrive before noon on the next working day." : "Your pieces leave the depot within a day and arrive in three to five working days.") +
+        '</p><p>This is a demonstration store, so no payment was taken and nothing will ship.</p><div class="receipt">' + ls.map(l => { const p = bySku(l.sku); return '<div class="row"><span>' + l.qty + " × " + p.name + ", " + p.colour + " (" + l.size + ")</span><b>" + money(p.price * l.qty) + "</b></div>"; }).join("") +
+        (s.d ? '<div class="row"><span>Discount</span><b>−' + money(s.d) + "</b></div>" : "") + '<div class="row"><span>' + SHIP[s.m][0] + "</span><b>" + (s.ship ? money(s.ship) : "Free") + '</b></div><div class="row" style="border-top:1px solid var(--line);padding-top:12px"><span>Total</span><b class="display" style="font-size:2rem">' + money(s.total) + '</b></div></div><a class="btn btn--solid" href="index.html">Back to the depot floor</a></div>';
+      scrollTo({ top: 0 });
+    });
+  }
+  const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  document.addEventListener("bag", draw); draw();
+})();
+</script>
+</body>
+</html>

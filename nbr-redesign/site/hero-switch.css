@@ -1,0 +1,38 @@
+/* home hero, second picture and layout, shown when the small switch puts data-h="2" on #lead. loaded after soudho.css. the first hero stays as it is */
+.mo2h,.vn2{display:none}
+.hsw{display:none}@media(min-width:1320px){.hsw{position:absolute;z-index:3;right:16px;top:50%;transform:translateY(-50%);display:grid;background:#fff}.hsw button{width:32px;height:32px;padding:0;border:0;background:none;color:var(--ink);font:500 1rem/2rem inherit;font-family:inherit;cursor:pointer}.hsw button:hover{background:#DDEDE5}.hsw button[aria-pressed=true]{background:#00402F;color:#fff}.hsw button:focus-visible{outline:2px solid #00402F;outline-offset:2px}}@media print{.hsw{display:none}}
+#lead[data-h="2"] .mo{display:none}#lead[data-h="2"] .mo2h{display:block}#lead[data-h="2"] .vn1{display:none}#lead[data-h="2"] .vn2{display:block}
+#lead[data-h="2"]{--vs:0px;--lh0:clamp(840px,58.33vw,1000px);--gl:rgba(236,230,219,.88)}
+#lead[data-h="2"] .lc{position:relative;width:min(680px,100%);margin-top:24px;background:none}
+#lead[data-h="2"] .lc:before{content:'';position:absolute;inset:72px 0 0;background:var(--gl);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#lead[data-h="2"] .ls{z-index:3;height:72px;padding:12px 12px 12px 4px;background-color:#fff}
+#lead[data-h="2"] .lq{position:relative;background:#fff;border-top:1px solid #C5D6CD;padding:0 20px;justify-content:flex-start;gap:clamp(12px,4vw - 12px,28px)}
+#lead[data-h="2"] .lq a{flex:none;border:0;min-height:44px;color:var(--gd)}
+#lead[data-h="2"] .lq a:hover,#lead[data-h="2"] .lq a:focus-visible{background:none;color:var(--g);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#lead[data-h="2"] #verify{background:none;color:var(--ink)}
+#lead[data-h="2"] #verify>.w{max-width:none;width:auto;min-height:0;margin:0;padding:16px 20px;display:grid;grid-template-columns:auto minmax(0,320px);justify-content:space-between;gap:12px 32px;align-items:center}
+html.big #lead[data-h="2"] #verify>.w{grid-template-columns:auto minmax(0,352px)}
+#lead[data-h="2"] #verify h2{font-size:calc(1.25rem*var(--k,1));line-height:28px;--lh:1.4;white-space:nowrap}
+#lead[data-h="2"] #verify p{margin-top:0;font-size:.875rem;line-height:20px;--lh:1.4286;color:#1D3329;white-space:nowrap}
+#lead[data-h="2"] .lv,#lead[data-h="2"] .lv:hover,#lead[data-h="2"] .lv:focus-within{height:48px;padding:0;background:none;color:var(--ink);box-shadow:inset 0 -1px var(--gd)}
+#lead[data-h="2"] .lv:hover,#lead[data-h="2"] .lv:focus-within{box-shadow:inset 0 -2px var(--gd)}
+#lead[data-h="2"] .lv input{padding:0;caret-color:auto}#lead[data-h="2"] .lv input::placeholder,#lead[data-h="2"] .lv:focus-within input::placeholder{color:#55665E}
+#lead[data-h="2"] .lv button,#lead[data-h="2"] .lv button:hover{padding:0 0 0 16px;background:none;color:var(--gd)}#lead[data-h="2"] .lv button:hover{text-decoration:underline;text-underline-offset:6px}
+/* wide: the title keeps its place, the foot of the form rests on the tree tops at 56% of the hero height */
+@media(min-width:1200px){#lead[data-h="2"]{--kk:365px;--ft:calc(var(--lh0)*.56 - var(--kk));--tp:clamp(80px,5.6vw,108px)}html.big #lead[data-h="2"]{--kk:385px}#lead[data-h="2"]>.lw{padding-top:var(--tp)}#lead[data-h="2"] .lc{margin-top:min(88px,24px + var(--ft) - var(--tp))}
+#lead[data-h="2"] .mo2h{position:absolute;height:100%;width:auto;max-width:none;bottom:0;left:calc(50% + 240px);transform:translateX(-50%)}}
+@media(max-width:1199px){#lead[data-h="2"]{--gl:#F1ECE2}#lead[data-h="2"] .mo2h{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:63% 100%}}
+@media(max-width:767px){#lead[data-h="2"] #verify>.w,html.big #lead[data-h="2"] #verify>.w{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:600px) and (max-width:699px){html.big #lead[data-h="2"] .lq{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px;padding-top:4px;padding-bottom:4px}}
+@media(max-width:599px){#lead[data-h="2"] .lc:before{top:64px}#lead[data-h="2"] .ls{height:64px;padding:8px 8px 8px 4px}#lead[data-h="2"] .lq{gap:0;padding:4px 16px}#lead[data-h="2"] .lq a:nth-child(n){padding:0;border:0}#lead[data-h="2"] #verify>.w{padding:16px}}
+/* English: the example is longer, so the field is wider, and the title is lower, so the form comes down by as much */
+@media(min-width:768px){html[lang=en] #lead[data-h="2"] #verify>.w{grid-template-columns:auto minmax(0,384px);column-gap:24px}html[lang=en].big #lead[data-h="2"] #verify>.w{grid-template-columns:auto minmax(0,416px)}}
+@media(min-width:1200px){html[lang=en] #lead[data-h="2"]{--kk:349px}html[lang=en].big #lead[data-h="2"]{--kk:373px}}
+/* the form a little higher and 4 px roomier in each row, on wide screens. larger text keeps its own spacing */
+@media(min-width:1200px){html:not(.big) #lead[data-h="2"]{--kk:381px}html[lang=en]:not(.big) #lead[data-h="2"]{--kk:365px}
+html:not(.big) #lead[data-h="2"] .lc{margin-top:min(64px,24px + var(--ft) - var(--tp))}
+html:not(.big) #lead[data-h="2"] .lc:before{top:80px}html:not(.big) #lead[data-h="2"] .ls{height:80px;padding:16px 16px 16px 4px}html:not(.big) #lead[data-h="2"] .lq a{min-height:48px}html:not(.big) #lead[data-h="2"] #verify>.w{padding:20px}}
+/* the same light parallax as the first hero: the picture goes 60 px slower than the page. it starts when the top edge is already under the header, so no gap opens there */
+@media(prefers-reduced-motion:no-preference) and (min-width:1200px){@supports(animation-timeline:scroll()){#lead[data-h="2"] .mo2h{animation:lift2 linear both;animation-timeline:scroll();animation-range:60px 960px}@keyframes lift2{from{transform:translateX(-50%)}to{transform:translateX(-50%) translateY(60px)}}}}
+/* wide: 96 px from the header to the line above the title, the same as the first hero and the e return page. the form keeps at least 32 px from the title */
+@media(min-width:1200px){html #lead#lead[data-h="2"]{--tp:96px}html #lead#lead[data-h="2"] .lc{margin-top:max(32px,min(64px,24px + var(--ft) - var(--tp)))}}

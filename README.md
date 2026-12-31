@@ -72,18 +72,23 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`fairhollow`](fairhollow/) | Fairhollow — Private Golf Estate | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/fairhollow/](https://lab.designmonks.co/projects/fairhollow/) |
 | [`fee-beauty-store`](fee-beauty-store/) | Fee. Botanéa Skincare, an Online Beauty Store Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/fee-beauty-store/](https://lab.designmonks.co/projects/fee-beauty-store/) |
 | [`furniture-website`](furniture-website/) | Ekoa, a Furniture Website Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/furniture-website/](https://lab.designmonks.co/projects/furniture-website/) |
+| [`halden-depot`](halden-depot/) | Halden Depot | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/halden-depot/](https://lab.designmonks.co/projects/halden-depot/) |
 | [`heatline`](heatline/) | Heatline | [@adar2378](https://github.com/adar2378) | [lab/projects/heatline/](https://lab.designmonks.co/projects/heatline/) |
+| [`horae-perfume`](horae-perfume/) | Horae Perfume House | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/horae-perfume/](https://lab.designmonks.co/projects/horae-perfume/) |
 | [`icosa`](icosa/) | Icosa — The operating layer for your company | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/icosa/](https://lab.designmonks.co/projects/icosa/) |
 | [`image-generation-workflow-motion`](image-generation-workflow-motion/) | Image Generation Workflow — Motion | designmonks | [claude.ai](https://claude.ai/artifact/8Z1nNvEQagMk58PwPRBY23) |
 | [`interior-design`](interior-design/) | Château Élise, an Interior Design Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/interior-design/](https://lab.designmonks.co/projects/interior-design/) |
 | [`kairo`](kairo/) | Kairo — Your body speaks. Kairo translates. | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/kairo/](https://lab.designmonks.co/projects/kairo/) |
 | [`lode`](lode/) | Lode — Autonomous trucks for every road on earth | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/lode/](https://lab.designmonks.co/projects/lode/) |
+| [`marvaux-mx40`](marvaux-mx40/) | Marvaux MX 40 | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/marvaux-mx40/](https://lab.designmonks.co/projects/marvaux-mx40/) |
 | [`mental-health-tool`](mental-health-tool/) | Neuro Pulse, a Mental Health Self-Assessment Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/mental-health-tool/](https://lab.designmonks.co/projects/mental-health-tool/) |
 | [`monks-news-daily`](monks-news-daily/) | Monks News | [@ahp-011](https://github.com/ahp-011) | [monks-news.vercel.app](https://monks-news.vercel.app/) |
+| [`monks-office`](monks-office/) | Monks Office | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/monks-office/](https://lab.designmonks.co/projects/monks-office/) |
 | [`monkspay-fintech`](monkspay-fintech/) | Monks Pay, a Fintech Payment App Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/monkspay-fintech/](https://lab.designmonks.co/projects/monkspay-fintech/) |
 | [`morrow`](morrow/) | Morrow — Testosterone care that rises with you | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/morrow/](https://lab.designmonks.co/projects/morrow/) |
 | [`murmur`](murmur/) | Murmur — Arrange the sounds around you | [@adar2378](https://github.com/adar2378) | [lab/projects/murmur/](https://lab.designmonks.co/projects/murmur/) |
 | [`navix-smart-home-motion`](navix-smart-home-motion/) | Navix — Smart Home Motion | designmonks | [claude.ai](https://claude.ai/artifact/V8x7SYPFPVHCNsX7Rkfxum) |
+| [`nbr-redesign`](nbr-redesign/) | জাতীয় রাজস্ব বোর্ড | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/nbr-redesign/](https://lab.designmonks.co/projects/nbr-redesign/) |
 | [`northline`](northline/) | Northline Homepage v5 | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/northline/](https://lab.designmonks.co/projects/northline/) |
 | [`obscura`](obscura/) | OBSCURA Pictures — Film & Commercial Production | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/obscura/](https://lab.designmonks.co/projects/obscura/) |
 | [`oclea`](oclea/) | Oclea | [@hafij-designmonks](https://github.com/hafij-designmonks) | [lab/projects/oclea/](https://lab.designmonks.co/projects/oclea/) |
@@ -97,6 +102,7 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`revme-google-reviews`](revme-google-reviews/) | Revme, a Google Reviews Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/revme-google-reviews/](https://lab.designmonks.co/projects/revme-google-reviews/) |
 | [`saas-hr`](saas-hr/) | Monks HR, a Payroll and HR Software Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/saas-hr/](https://lab.designmonks.co/projects/saas-hr/) |
 | [`saas-product`](saas-product/) | MailMind, an AI Email Assistant Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/saas-product/](https://lab.designmonks.co/projects/saas-product/) |
+| [`seatline`](seatline/) | Seatline seat booking | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/seatline/](https://lab.designmonks.co/projects/seatline/) |
 | [`solar-energy-solutions`](solar-energy-solutions/) | Solynt, a Solar Energy Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/solar-energy-solutions/](https://lab.designmonks.co/projects/solar-energy-solutions/) |
 | [`sports-tournament`](sports-tournament/) | Bracket, a Sports Tournament Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/sports-tournament/](https://lab.designmonks.co/projects/sports-tournament/) |
 | [`stride-fitness-motion`](stride-fitness-motion/) | Stride Fitness Dashboard Motion | designmonks | [claude.ai](https://claude.ai/artifact/4W5htWWZWyvdagKtTNemEn) |
@@ -104,4 +110,5 @@ Written by `lab/build.mjs`: don't edit by hand. `By` is whoever added the folder
 | [`thikana`](thikana/) | Thikana Case Study · An AI home agent for families in Dhaka | [@atiq31416](https://github.com/atiq31416) | [lab/projects/thikana/](https://lab.designmonks.co/projects/thikana/) |
 | [`tourism-experiences`](tourism-experiences/) | EchoWay, a Tourism Experiences Landing Page Concept | [@atiq31416](https://github.com/atiq31416) | [lab/projects/tourism-experiences/](https://lab.designmonks.co/projects/tourism-experiences/) |
 | [`web3-crypto-swap-motion`](web3-crypto-swap-motion/) | Web3 Crypto Dashboard – Swap Motion | designmonks | [claude.ai](https://claude.ai/artifact/CG2BFXiuXgfYREJYUvxK9D) |
+| [`wedding-invite`](wedding-invite/) | Wedding Invite | [@asifdesignmonks](https://github.com/asifdesignmonks) | [lab/projects/wedding-invite/](https://lab.designmonks.co/projects/wedding-invite/) |
 <!-- lab:projects:end -->

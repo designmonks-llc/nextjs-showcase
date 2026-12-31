@@ -1,0 +1,5 @@
+/* revenue section: the small switch between the two pictures, same look as on the home hero. 1 the terminal, 2 the Padma Bridge */
+#news{position:relative}#news .br2,#news[data-pic="2"] .br1{display:none}#news[data-pic="2"] .br2{display:block}
+#news .hsw{position:absolute;z-index:3;right:16px;bottom:20vw;display:grid;background:#fff}
+#news .hsw button{width:32px;height:32px;padding:0;border:0;background:none;color:var(--ink);font-size:1rem;line-height:2rem;font-weight:500;font-family:inherit;cursor:pointer}#news .hsw button:hover{background:#DDEDE5}#news .hsw button[aria-pressed=true]{background:#00402F;color:#fff}#news .hsw button:focus-visible{outline:2px solid #00402F;outline-offset:2px}
+@media(min-width:1320px){#news .hsw{top:auto;transform:none}}@media(max-width:599px){#news .hsw{bottom:16px}}@media print{#news .hsw{display:none}}

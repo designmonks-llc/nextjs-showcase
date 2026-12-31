@@ -1,0 +1,43 @@
+/* English only, loaded after every other style sheet: a clear step between titles and the text under them. the step comes from size. big titles 550, small titles 600 as before, buttons 700, all reading text 500, menus and filters stay 500. to undo: take the en-type.css line out of en.py */
+html body{font-weight:500}
+html:root :is(input,#sv span,#verify p,#lead .dl,#start .dl,#start .cb a,.go2 p){font-weight:500}
+html:root input::placeholder{font-weight:500}
+html:root :is(h1,h2,.nf b,.cv b,.rv h2 b,.ri dd b,#ct,.bg b,.ld .or b){font-weight:550!important;letter-spacing:-.06em!important}
+html:root :is(#start .go2 h2,#verify h2,.nf b,.cv b){letter-spacing:-.05em!important}
+html:root :is(h3,#sv b,.cr b,.fq button span,.ch b,.eb h3,.fw p b,.hw p b,.s4 button b,.st dt,.sx2 p){font-weight:600!important}
+html:root :is(h3,#sv b,.cr b,.fq button span,.ch b,.eb h3,.fw p b,.s4 button b,.st dt){letter-spacing:-.03em}
+html:root .bt{font-weight:700!important;letter-spacing:-.03em}
+html:root .sx2 p small,html:root .rv h2.big{font-weight:500!important}
+html:root .rv h2.big{letter-spacing:-.02em!important}
+html:root :is(.ut,#nav>button,.lq a,.cf button:not(.on),.qk a,.yb span,.ck span,.wl>li>span,.hsw button,.cb li:last-child){font-weight:500}
+@media(min-width:1200px){
+html:root h1,html:root .et h2{font-size:calc(3.25rem*var(--k,1));--lh:1.08}
+html:root main .sh h2,html:root #who h2{font-size:calc(2.75rem*var(--k,1));--lh:1.1}
+}
+/* the news rows stay on one line. with larger text the title of the e return page keeps two lines */
+html:root :is(#nr h3,.nr h3){font-weight:600!important;letter-spacing:-.024em}
+@media(min-width:1200px){html:root.big #start h1{font-size:calc(3rem*var(--k,1))}}
+/* notice headings 18 on a 28 line, asked by the user: off the 4 px grid on purpose. the date column gives up 16 px so each heading stays on one line */
+html:root .nr h3{font-size:1.125rem;--lh:1.5556}
+@media(min-width:1200px){html:root .nr,html:root .nr:last-child{grid-template-columns:14rem minmax(0,1fr) 18px}html:root .nr h3{padding-right:4px}}
+@media(min-width:1200px) and (max-width:1319px){html:root .nr,html:root .nr:last-child{grid-template-columns:13rem minmax(0,1fr) 18px}html:root .nr h3{padding-right:0;letter-spacing:-.04em!important}}
+/* titles of 28 and smaller are not squeezed: letters -.03em, and at least 4 px between a title and its description (asked by the user) */
+html:root :is(#start .go2 h2,#verify h2,.nf b,.cv b){letter-spacing:-.03em!important}
+@media(min-width:1320px){html:root #start#start .go2 h2{margin-bottom:4px}}
+/* asked by the user: heavier tabs above the due dates, days left in a chip like the tax kinds, and a bigger question above "Open a ticket online" */
+html:root #cFil#cFil button,html:root #svF#svF button{font-weight:600}
+/* the tabs not chosen are a little lighter in colour, full colour under the mouse */
+html:root :is(#cFil,#svF) button:not(.on):not(:hover){color:rgba(16,38,29,.72)}
+html:root #cList .cr em{font-weight:600;letter-spacing:-.012em;padding:2px 10px}
+html:root .hw p b{font-size:1.25rem;--lh:1.4;letter-spacing:-.03em}
+html:root .fw p b{padding-bottom:12px}
+/* every chip has the same room as the days left: 24 high, 10 at the sides */
+html:root[lang=en] :is(.nr small[class],#notices .sb,#when .sx2 b,#cYear em,#bands u){padding:2px 10px!important}
+/* phones: the name in 14 on two lines like the Bangla page, so the button beside it stays on one line, with large text too */
+@media(min-width:360px) and (max-width:389px){
+html:root[lang=en] header .lo img{width:30px;height:30px}
+html:root[lang=en] header .lo span{font-size:14px!important;--lh:1.4286;white-space:normal;width:104px!important;min-width:0!important}
+html:root:root[lang=en] header .bt.bt.bt{width:auto;min-width:0;font-size:16px;padding:0 8px!important;white-space:nowrap;line-height:24px!important}
+}
+/* large text on a desktop: the name takes two lines, not three */
+@media(min-width:1200px){html:root.big[lang=en] header .lo span{white-space:normal;width:144px!important;min-width:0!important}}
